@@ -43,52 +43,16 @@
 
 static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params & params) {
     switch (arch) {
-        case LLM_ARCH_TALKIE:
-            return new llama_model_talkie(params);
-        case LLM_ARCH_STARCODER:
-            return new llama_model_starcoder(params);
-        case LLM_ARCH_STABLELM:
-            return new llama_model_stablelm(params);
-        case LLM_ARCH_SENSENOVA_U1:
-            return new llama_model_sensenova_u1(params);
-        case LLM_ARCH_ZONOS3:
-            return new llama_model_zonos3(params);
-        case LLM_ARCH_TINY_VOCA:
-            return new llama_model_tiny_voca(params);
-        case LLM_ARCH_STARCODER2:
-            return new llama_model_starcoder2(params);
-        case LLM_ARCH_XVERSE:
-            return new llama_model_xverse(params);
         case LLM_ARCH_DEEPSEEK4:
             return new llama_model_deepseek4(params);
         case LLM_ARCH_DEEPSEEK41:
             return new llama_model_deepseek41(params);
-        case LLM_ARCH_XING4_0:
-            return new llama_model_xing4_0(params);
-        case LLM_ARCH_T5:
-            return new llama_model_t5(params);
-        case LLM_ARCH_T5ENCODER:
-            return new llama_model_t5encoder(params);
-        case LLM_ARCH_WAVTOKENIZER_DEC:
-            return new llama_model_wavtokenizer_dec(params);
-        case LLM_ARCH_SEED_OSS:
-            return new llama_model_seed_oss(params);
-        case LLM_ARCH_SMOLLM3:
-            return new llama_model_smollm3(params);
-        case LLM_ARCH_ZAYA1:
-            return new llama_model_zaya1(params);
-        case LLM_ARCH_SMALLTHINKER:
-            return new llama_model_smallthinker(params);
         case LLM_ARCH_QWEN35:
             return new llama_model_qwen35(params);
         case LLM_ARCH_QWEN4EXP:
             return new llama_model_qwen4exp(params);
         case LLM_ARCH_DFLASH:
             return new llama_model_dflash(params);
-        case LLM_ARCH_STEP35:
-            return new llama_model_step35(params);
-        case LLM_ARCH_SPARK2_5:
-            return new llama_model_spark2_5(params);
         default:
             throw std::runtime_error(std::string("unsupported model architecture: '") + llm_arch_name(arch) + "'");
     }
