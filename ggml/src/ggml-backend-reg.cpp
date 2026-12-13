@@ -61,7 +61,6 @@
 #endif
 
 #ifdef GGML_USE_RPC
-#include "ggml-rpc.h"
 #endif
 
 #ifdef GGML_USE_VIRTGPU_FRONTEND
@@ -134,7 +133,6 @@ struct ggml_backend_registry {
 #ifdef GGML_USE_BLAS
 #endif
 #ifdef GGML_USE_RPC
-        register_backend(ggml_backend_rpc_reg());
 #endif
 #ifdef GGML_USE_OPENVINO
 #endif
@@ -549,7 +547,6 @@ void ggml_backend_load_all_from_path(const char * dir_path) {
 
     ggml_backend_load_best("hip",      silent, dir_path);
     ggml_backend_load_best("hrx",      silent, dir_path);
-    ggml_backend_load_best("rpc",      silent, dir_path);
     ggml_backend_load_best("sycl",     silent, dir_path);
     ggml_backend_load_best("cpu",      silent, dir_path);
     // check the environment variable GGML_BACKEND_PATH to load an out-of-tree backend

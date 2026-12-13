@@ -597,7 +597,6 @@ elseif (GGML_CPU)
 endif()
 
 ggml_add_backend(HRX)
-ggml_add_backend(RPC)
 ggml_add_backend(SYCL)
 
 foreach (target ggml-base ggml)
