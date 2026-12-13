@@ -85,7 +85,6 @@
 #include "ggml-sycl/fill.hpp"
 #include "ggml-sycl/cumsum.hpp"
 #include "ggml-sycl/diag.hpp"
-#include "ggml-sycl/solve_tri.hpp"
 #include "ggml-sycl/gated_delta_net.hpp"
 
 #define MEM_SIZE_2M	0x00200000
@@ -6486,9 +6485,6 @@ static bool ggml_sycl_compute_forward(ggml_backend_sycl_context & ctx, struct gg
         case GGML_OP_DIAG:
             ggml_sycl_diag(ctx, dst);
             break;
-        case GGML_OP_SOLVE_TRI:
-            ggml_sycl_solve_tri(ctx, dst);
-            break;
         case GGML_OP_ROLL:
             ggml_sycl_roll(ctx, dst);
             break;
@@ -7152,7 +7148,6 @@ static bool check_graph_compatibility(ggml_backend_sycl_context * ctx, ggml_cgra
 #endif
                 break;
             case GGML_OP_OUT_PROD:
-            case GGML_OP_SOLVE_TRI:
                 // these call oneMKL and wait on the host
                 GGML_LOG_DEBUG("%s: disabling SYCL graphs due to unsupported node type %s\n", __func__,
                                ggml_op_name(node_op));
@@ -7812,8 +7807,6 @@ static bool do_ggml_backend_sycl_device_supports_op(ggml_backend_dev_t dev, cons
         case GGML_OP_CUMSUM:
         case GGML_OP_DIAG:
             return op->src[0]->type == GGML_TYPE_F32;
-        case GGML_OP_SOLVE_TRI:
-            return op->src[0]->ne[0] <= SYCL_SOLVE_TRI_MAX_N && op->src[1]->ne[0] <= SYCL_SOLVE_TRI_MAX_K;
         case GGML_OP_FLASH_ATTN_EXT:
             // K/V row lists and bias are not supported
             return op->src[5] == nullptr && !ggml_flash_attn_ext_has_bias(op) && ggml_sycl_flash_attn_ext_supported(device, op);
