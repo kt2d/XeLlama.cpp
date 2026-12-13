@@ -89,7 +89,6 @@
 #include "ggml-sycl/opt-step.hpp"
 #include "ggml-sycl/solve_tri.hpp"
 #include "ggml-sycl/gated_delta_net.hpp"
-#include "ggml-sycl/pool.hpp"
 #include "ggml-sycl/cross_entropy_loss.hpp"
 
 #define MEM_SIZE_2M	0x00200000
@@ -6145,15 +6144,7 @@ static void ggml_sycl_scale(ggml_backend_sycl_context & ctx, ggml_tensor * dst) 
     ggml_sycl_op_scale(ctx, dst);
 }
 
-static void ggml_sycl_pool2d(ggml_backend_sycl_context & ctx, ggml_tensor * dst) {
-    scope_op_debug_print scope_dbg_print(__func__, dst, /*num_src=*/1);
-    ggml_sycl_op_pool2d(ctx, dst);
-}
 
-static void ggml_sycl_pool1d(ggml_backend_sycl_context & ctx, ggml_tensor * dst) {
-    scope_op_debug_print scope_dbg_print(__func__, dst, /*num_src=*/1);
-    ggml_sycl_op_pool1d(ctx, dst);
-}
 
 
 
@@ -6391,9 +6382,6 @@ static bool ggml_sycl_compute_forward(ggml_backend_sycl_context & ctx, struct gg
         case GGML_OP_PAD_REFLECT_1D:
             ggml_sycl_op_pad_reflect_1d(ctx,dst);
             break;
-        case GGML_OP_UPSCALE:
-            ggml_sycl_upscale(ctx, dst);
-            break;
         case GGML_OP_PAD:
             ggml_sycl_pad(ctx, dst);
             break;
@@ -6476,12 +6464,6 @@ static bool ggml_sycl_compute_forward(ggml_backend_sycl_context & ctx, struct gg
             break;
         case GGML_OP_ROPE_BACK:
             ggml_sycl_rope_back(ctx, dst);
-            break;
-        case GGML_OP_POOL_2D:
-            ggml_sycl_pool2d(ctx, dst);
-            break;
-        case GGML_OP_POOL_1D:
-            ggml_sycl_pool1d(ctx, dst);
             break;
         case GGML_OP_SUM:
             ggml_sycl_sum(ctx, dst);
@@ -7820,8 +7802,6 @@ static bool do_ggml_backend_sycl_device_supports_op(ggml_backend_dev_t dev, cons
         case GGML_OP_ROPE:
         case GGML_OP_ROPE_BACK:
             return op->src[0]->type == GGML_TYPE_F32 || op->src[0]->type == GGML_TYPE_F16;
-        case GGML_OP_UPSCALE:
-            return true;
         case GGML_OP_SUM:
         case GGML_OP_SUM_ROWS:
         case GGML_OP_MEAN:
@@ -7837,8 +7817,6 @@ static bool do_ggml_backend_sycl_device_supports_op(ggml_backend_dev_t dev, cons
                 ggml_is_contiguous(src0) &&
                 k > 0 && k <= src0->ne[0];
         }
-        case GGML_OP_POOL_2D:
-        case GGML_OP_POOL_1D:
         case GGML_OP_ACC:
             return true;
         case GGML_OP_PAD:
