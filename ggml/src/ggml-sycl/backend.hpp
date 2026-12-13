@@ -25,7 +25,6 @@
 #include "fattn.hpp"
 #include "fusion.hpp"
 #include "gated_delta_net.hpp"
-#include "gla.hpp"
 #include "mmq.hpp"
 #include "mmvq.hpp"
 #include "norm.hpp"
@@ -41,8 +40,6 @@
 #include "softmax.hpp"
 #include "topk-moe.hpp"
 #include "topk-radix.hpp"
-#include "tsembd.hpp"
-#include "wkv.hpp"
 
 
 #endif  // GGML_SYCL_BACKEND_HPP
