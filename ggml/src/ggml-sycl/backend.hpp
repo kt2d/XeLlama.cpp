@@ -17,8 +17,6 @@
 #include "col2im-1d.hpp"
 #include "common.hpp"
 #include "concat.hpp"
-#include "conv.hpp"
-#include "conv3d.hpp"
 #include "convert.hpp"
 #include "count-equal.hpp"
 #include "cpy.hpp"

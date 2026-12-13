@@ -80,9 +80,6 @@
 #include "ggml-sycl/set.hpp"
 #include "ggml-sycl/dsv4-hc.hpp"
 #include "ggml-sycl/lightning-indexer.hpp"
-#include "ggml-sycl/conv2d.hpp"
-#include "ggml-sycl/conv2d-dw.hpp"
-#include "ggml-sycl/conv2d-transpose.hpp"
 #include "ggml-sycl/ssm_conv.hpp"
 #include "ggml-sycl/sycl_hw.hpp"
 #include "ggml-sycl/ssm_scan.hpp"
@@ -6173,10 +6170,6 @@ static void ggml_sycl_col2im_1d(ggml_backend_sycl_context & ctx, ggml_tensor * d
     ggml_sycl_op_col2im_1d(ctx, dst);
 }
 
-static void ggml_sycl_conv_3d(ggml_backend_sycl_context & ctx, ggml_tensor * dst) {
-    scope_op_debug_print scope_dbg_print(__func__, dst, /*num_src=*/2);
-    ggml_sycl_op_conv_3d(ctx, dst);
-}
 
 static void ggml_sycl_sum(ggml_backend_sycl_context & ctx, ggml_tensor * dst) {
     scope_op_debug_print scope_dbg_print(__func__, dst, /*num_src=*/1);
@@ -6241,21 +6234,6 @@ static bool ggml_sycl_compute_forward(ggml_backend_sycl_context & ctx, struct gg
     switch (dst->op) {
         case GGML_OP_ARGMAX:
             ggml_sycl_argmax(ctx, dst);
-            break;
-        case GGML_OP_CONV_2D:
-            ggml_sycl_op_conv2d(ctx, dst);
-            break;
-        case GGML_OP_CONV_2D_DW:
-            ggml_sycl_op_conv2d_dw(ctx, dst);
-            break;
-        case GGML_OP_CONV_3D:
-            ggml_sycl_conv_3d(ctx, dst);
-            break;
-        case GGML_OP_CONV_TRANSPOSE_1D:
-            ggml_sycl_op_conv_transpose_1d(ctx, dst);
-            break;
-        case GGML_OP_CONV_TRANSPOSE_2D:
-            ggml_sycl_op_conv2d_transpose(ctx, dst);
             break;
         case GGML_OP_REPEAT:
             ggml_sycl_repeat(ctx, dst);
@@ -7243,7 +7221,6 @@ static bool check_graph_compatibility(ggml_backend_sycl_context * ctx, ggml_cgra
 #endif
                 break;
             case GGML_OP_OUT_PROD:
-            case GGML_OP_CONV_3D:
             case GGML_OP_SOLVE_TRI:
                 // these call oneMKL and wait on the host
                 GGML_LOG_DEBUG("%s: disabling SYCL graphs due to unsupported node type %s\n", __func__,
@@ -7533,24 +7510,6 @@ static bool do_ggml_backend_sycl_device_supports_op(ggml_backend_dev_t dev, cons
         (ggml_backend_sycl_device_context *)dev->context;
     int device = sycl_ctx->device;
     switch (op->op) {
-        case GGML_OP_CONV_TRANSPOSE_1D:
-            {
-                ggml_type src0_type = op->src[0]->type;
-                ggml_type src1_type = op->src[1]->type;
-                if (src0_type == GGML_TYPE_F32 && src1_type == GGML_TYPE_F32) {
-                    return true;
-                }
-                return false;
-            }
-        case GGML_OP_CONV_2D:
-            // WHCN: contiguous [KW,KH,IC,OC] kernel and [W,H,C,N] input
-            // CWHN: channel-fastest input (C fastest) and kernel with OC fastest
-            return (ggml_is_contiguous(op->src[0]) && ggml_is_contiguous(op->src[1])) ||
-                   (op->src[1]->nb[2] == ggml_type_size(op->src[1]->type) &&
-                    op->src[0]->nb[3] == ggml_type_size(op->src[0]->type));
-        case GGML_OP_CONV_2D_DW:
-        case GGML_OP_CONV_TRANSPOSE_2D:
-            return true;
         case GGML_OP_UNARY:
             switch (ggml_get_unary_op(op)) {
                 case GGML_UNARY_OP_SGN:
@@ -7894,19 +7853,6 @@ static bool do_ggml_backend_sycl_device_supports_op(ggml_backend_dev_t dev, cons
 #endif
                    ) &&
                    op->src[0]->type == op->type;
-        case GGML_OP_CONV_3D: {
-            const int32_t * opts = (const int32_t *) op->op_params;
-            // zero kernel volume, channels or output makes the im2col GEMM degenerate (k == 0 or m == 0)
-            // and MKL BLAS rejects it; let those fall back to the CPU backend
-            const int64_t knl_n_total = op->src[0]->ne[0] * op->src[0]->ne[1] * op->src[0]->ne[2] * opts[9];
-            const int64_t patch_total = op->ne[0] * op->ne[1] * op->ne[2] * opts[10];
-            return op->type == GGML_TYPE_F32 &&
-                   (op->src[0]->type == GGML_TYPE_F32 || op->src[0]->type == GGML_TYPE_F16) &&
-                   op->src[1]->type == GGML_TYPE_F32 &&
-                   ggml_is_contiguous(op->src[0]) &&
-                   ggml_is_contiguous(op->src[1]) &&
-                   knl_n_total > 0 && patch_total > 0;
-        }
         case GGML_OP_SUM:
         case GGML_OP_SUM_ROWS:
         case GGML_OP_MEAN:
