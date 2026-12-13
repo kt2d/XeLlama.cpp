@@ -43,12 +43,6 @@
 
 static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params & params) {
     switch (arch) {
-        case LLM_ARCH_LLAMA:
-            return new llama_model_llama(params);
-        case LLM_ARCH_LLAMA4:
-            return new llama_model_llama4(params);
-        case LLM_ARCH_LLAMA_EMBED:
-            return new llama_model_llama_embed(params);
         case LLM_ARCH_MAINCODER:
             return new llama_model_maincoder(params);
         case LLM_ARCH_MAION_CODER:
@@ -75,10 +69,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_qwen(params);
         case LLM_ARCH_QWEN2:
             return new llama_model_qwen2(params);
-        case LLM_ARCH_LLADA:
-            return new llama_model_llada(params);
-        case LLM_ARCH_LLADA_MOE:
-            return new llama_model_llada_moe(params);
         case LLM_ARCH_RND1:
             return new llama_model_rnd1(params);
         case LLM_ARCH_QWEN2VL:
@@ -103,8 +93,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_moshi(params);
         case LLM_ARCH_ZONOS3:
             return new llama_model_zonos3(params);
-        case LLM_ARCH_KOKORO:
-            return new llama_model_kokoro(params);
         case LLM_ARCH_TINY_VOCA:
             return new llama_model_tiny_voca(params);
         case LLM_ARCH_PHI2:
@@ -121,8 +109,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_plamo3(params);
         case LLM_ARCH_ORION:
             return new llama_model_orion(params);
-        case LLM_ARCH_INTERNLM2:
-            return new llama_model_internlm2(params);
         case LLM_ARCH_MINICPM3:
             return new llama_model_minicpm3(params);
         case LLM_ARCH_STARCODER2:
@@ -133,8 +119,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_mamba2(params);
         case LLM_ARCH_MAPLE:
             return new llama_model_maple(params);
-        case LLM_ARCH_JAMBA:
-            return new llama_model_jamba(params);
         case LLM_ARCH_XVERSE:
             return new llama_model_xverse(params);
         case LLM_ARCH_OLMO:
@@ -161,10 +145,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_t5(params);
         case LLM_ARCH_T5ENCODER:
             return new llama_model_t5encoder(params);
-        case LLM_ARCH_JAIS:
-            return new llama_model_jais(params);
-        case LLM_ARCH_JAIS2:
-            return new llama_model_jais2(params);
         case LLM_ARCH_NEMOTRON:
             return new llama_model_nemotron(params);
         case LLM_ARCH_NEMOTRON_H:
@@ -187,36 +167,12 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_seed_oss(params);
         case LLM_ARCH_MINICPM5_MOE:
             return new llama_model_minicpm5_moe(params);
-        case LLM_ARCH_LAGUNA:
-            return new llama_model_laguna(params);
         case LLM_ARCH_RICURSIVE:
             return new llama_model_ricursive(params);
-        case LLM_ARCH_HUNYUAN_MOE:
-            return new llama_model_hunyuan_moe(params);
-        case LLM_ARCH_HUNYUAN_VL:
-            return new llama_model_hunyuan_vl(params);
-        case LLM_ARCH_HUNYUAN_DENSE:
-            return new llama_model_hunyuan_dense(params);
-        case LLM_ARCH_HY_V3:
-            return new llama_model_hy_v3(params);
-        case LLM_ARCH_HY_V4:
-            return new llama_model_hy_v4(params);
-        case LLM_ARCH_HY_V4_FLASH:
-            return new llama_model_hy_v4_flash(params);
         case LLM_ARCH_SMOLLM3:
             return new llama_model_smollm3(params);
         case LLM_ARCH_OPENAI_MOE:
             return new llama_model_openai_moe(params);
-        case LLM_ARCH_INKLING2:
-            return new llama_model_inkling2(params);
-        case LLM_ARCH_INKLING2_LOOP:
-            return new llama_model_inkling2_loop(params);
-        case LLM_ARCH_LFM2:
-            return new llama_model_lfm2(params);
-        case LLM_ARCH_LFM2MOE:
-            return new llama_model_lfm2moe(params);
-        case LLM_ARCH_LFM3:
-            return new llama_model_lfm3(params);
         case LLM_ARCH_ZAYA1:
             return new llama_model_zaya1(params);
         case LLM_ARCH_SMALLTHINKER:
@@ -227,10 +183,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_minimax_m2(params);
         case LLM_ARCH_MINIMAX_M3:
             return new llama_model_minimax_m3(params);
-        case LLM_ARCH_HRM_TEXT:
-            return new llama_model_hrm_text(params);
-        case LLM_ARCH_LIMITE:
-            return new llama_model_limite(params);
         case LLM_ARCH_PANGU_EMBED:
             return new llama_model_pangu_embed(params);
         case LLM_ARCH_QWEN3NEXT:
@@ -249,22 +201,12 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_dflash(params);
         case LLM_ARCH_MIMO2:
             return new llama_model_mimo2(params);
-        case LLM_ARCH_KIMI_LINEAR:
-            return new llama_model_kimi_linear(params);
-        case LLM_ARCH_KIMI_K3:
-            return new llama_model_kimi_k3(params);
-        case LLM_ARCH_KIMI_K31:
-            return new llama_model_kimi_k31(params);
         case LLM_ARCH_RAON1_MINI:
             return new llama_model_raon1_mini(params);
         case LLM_ARCH_STEP35:
             return new llama_model_step35(params);
         case LLM_ARCH_SPARK2_5:
             return new llama_model_spark2_5(params);
-        case LLM_ARCH_K2_HORIZON:
-            return new llama_model_k2_horizon(params);
-        case LLM_ARCH_KOLIBRI1:
-            return new llama_model_kolibri1(params);
         default:
             throw std::runtime_error(std::string("unsupported model architecture: '") + llm_arch_name(arch) + "'");
     }
