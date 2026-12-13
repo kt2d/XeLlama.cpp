@@ -43,8 +43,6 @@
 
 static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params & params) {
     switch (arch) {
-        case LLM_ARCH_CLIP:
-            return new llama_model_clip(params);
         case LLM_ARCH_LLAMA:
             return new llama_model_llama(params);
         case LLM_ARCH_LLAMA4:
@@ -59,8 +57,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_talkie(params);
         case LLM_ARCH_DECI:
             return new llama_model_deci(params);
-        case LLM_ARCH_BAICHUAN:
-            return new llama_model_baichuan(params);
         case LLM_ARCH_FALCON:
             return new llama_model_falcon(params);
         case LLM_ARCH_GROK:
@@ -69,24 +65,12 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_starcoder(params);
         case LLM_ARCH_REFACT:
             return new llama_model_refact(params);
-        case LLM_ARCH_BERT:
-            return new llama_model_bert(params);
-        case LLM_ARCH_JINA_BERT_V2:
-            return new llama_model_jina_bert_v2(params);
-        case LLM_ARCH_JINA_BERT_V3:
-            return new llama_model_jina_bert_v3(params);
-        case LLM_ARCH_NOMIC_BERT:
-            return new llama_model_nomic_bert(params);
-        case LLM_ARCH_NOMIC_BERT_MOE:
-            return new llama_model_nomic_bert_moe(params);
         case LLM_ARCH_MODERN_BERT:
             return new llama_model_modern_bert(params);
         case LLM_ARCH_NEO_BERT:
             return new llama_model_neo_bert(params);
         case LLM_ARCH_EUROBERT:
             return new llama_model_eurobert(params);
-        case LLM_ARCH_BLOOM:
-            return new llama_model_bloom(params);
         case LLM_ARCH_MPT:
             return new llama_model_mpt(params);
         case LLM_ARCH_STABLELM:
@@ -149,8 +133,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_plamo3(params);
         case LLM_ARCH_GPT2:
             return new llama_model_gpt2(params);
-        case LLM_ARCH_CODESHELL:
-            return new llama_model_codeshell(params);
         case LLM_ARCH_ORION:
             return new llama_model_orion(params);
         case LLM_ARCH_INTERNLM2:
@@ -185,12 +167,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_jamba(params);
         case LLM_ARCH_XVERSE:
             return new llama_model_xverse(params);
-        case LLM_ARCH_COMMAND_R:
-            return new llama_model_command_r(params);
-        case LLM_ARCH_COHERE2:
-            return new llama_model_cohere2(params);
-        case LLM_ARCH_COHERE2MOE:
-            return new llama_model_cohere2moe(params);
         case LLM_ARCH_DBRX:
             return new llama_model_dbrx(params);
         case LLM_ARCH_OLMO:
@@ -207,8 +183,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_openelm(params);
         case LLM_ARCH_GPTNEOX:
             return new llama_model_gptneox(params);
-        case LLM_ARCH_ARCTIC:
-            return new llama_model_arctic(params);
         case LLM_ARCH_DEEPSEEK:
             return new llama_model_deepseek(params);
         case LLM_ARCH_DEEPSEEK2:
@@ -231,14 +205,10 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_mistral4(params);
         case LLM_ARCH_MISTRAL_LARGE4:
             return new llama_model_mistral_large4(params);
-        case LLM_ARCH_CHATGLM:
-            return new llama_model_chatglm(params);
         case LLM_ARCH_GLM4:
             return new llama_model_glm4(params);
         case LLM_ARCH_GLM4_MOE:
             return new llama_model_glm4_moe(params);
-        case LLM_ARCH_BITNET:
-            return new llama_model_bitnet(params);
         case LLM_ARCH_T5:
             return new llama_model_t5(params);
         case LLM_ARCH_T5ENCODER:
@@ -267,8 +237,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_rwkv6qwen2(params);
         case LLM_ARCH_RWKV7:
             return new llama_model_rwkv7(params);
-        case LLM_ARCH_ARWKV7:
-            return new llama_model_arwkv7(params);
         case LLM_ARCH_GRANITE:
             return new llama_model_granite(params);
         case LLM_ARCH_GRANITE_MOE:
@@ -281,26 +249,14 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_granite_hybrid(params);
         case LLM_ARCH_GRANITE_SWA:
             return new llama_model_granite_swa(params);
-        case LLM_ARCH_CHAMELEON:
-            return new llama_model_chameleon(params);
         case LLM_ARCH_WAVTOKENIZER_DEC:
             return new llama_model_wavtokenizer_dec(params);
         case LLM_ARCH_PLM:
             return new llama_model_plm(params);
-        case LLM_ARCH_BAILINGMOE:
-            return new llama_model_bailingmoe(params);
-        case LLM_ARCH_BAILINGMOE2:
-            return new llama_model_bailingmoe2(params);
-        case LLM_ARCH_BAILINGMOE3:
-            return new llama_model_bailingmoe3(params);
         case LLM_ARCH_SEED_OSS:
             return new llama_model_seed_oss(params);
         case LLM_ARCH_DOTS1:
             return new llama_model_dots1(params);
-        case LLM_ARCH_ARCEE:
-            return new llama_model_arcee(params);
-        case LLM_ARCH_AFMOE:
-            return new llama_model_afmoe(params);
         case LLM_ARCH_MINICPM5_MOE:
             return new llama_model_minicpm5_moe(params);
         case LLM_ARCH_LAGUNA:
@@ -347,8 +303,6 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_smallthinker(params);
         case LLM_ARCH_GROVEMOE:
             return new llama_model_grovemoe(params);
-        case LLM_ARCH_APERTUS:
-            return new llama_model_apertus(params);
         case LLM_ARCH_MINIMAX_01:
             return new llama_model_minimax_01(params);
         case LLM_ARCH_MINIMAX_M2:
@@ -357,12 +311,8 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_minimax_m3(params);
         case LLM_ARCH_HRM_TEXT:
             return new llama_model_hrm_text(params);
-        case LLM_ARCH_BEAM:
-            return new llama_model_beam(params);
         case LLM_ARCH_LIMITE:
             return new llama_model_limite(params);
-        case LLM_ARCH_COGVLM:
-            return new llama_model_cogvlm(params);
         case LLM_ARCH_PANGU_EMBED:
             return new llama_model_pangu_embed(params);
         case LLM_ARCH_QWEN3NEXT:
@@ -371,12 +321,8 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_qwen35(params);
         case LLM_ARCH_QWEN35MOE:
             return new llama_model_qwen35moe(params);
-        case LLM_ARCH_CLEF:
-            return new llama_model_clef(params);
         case LLM_ARCH_VLLM_DECISION2:
             return new llama_model_vllm_decision2(params);
-        case LLM_ARCH_CLOVER_MOE:
-            return new llama_model_clover_moe(params);
         case LLM_ARCH_QWEN4EXP:
             return new llama_model_qwen4exp(params);
         case LLM_ARCH_MISTRAL3:

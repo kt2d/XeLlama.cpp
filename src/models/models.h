@@ -254,17 +254,6 @@ struct llama_model_deci : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_baichuan : public llama_model_base {
-    llama_model_baichuan(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_falcon : public llama_model_base {
     llama_model_falcon(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -314,57 +303,10 @@ struct llama_model_refact : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_bert : public llama_model_base {
-    llama_model_bert(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
 
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
 
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
-struct llama_model_jina_bert_v2 : public llama_model_base {
-    llama_model_jina_bert_v2(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
 
-    using graph = llama_model_bert::graph;
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
-
-struct llama_model_jina_bert_v3 : public llama_model_base {
-    llama_model_jina_bert_v3(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    using graph = llama_model_bert::graph;
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
-
-struct llama_model_nomic_bert : public llama_model_base {
-    llama_model_nomic_bert(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    using graph = llama_model_bert::graph;
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
-
-struct llama_model_nomic_bert_moe : public llama_model_base {
-    llama_model_nomic_bert_moe(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    using graph = llama_model_bert::graph;
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_modern_bert : public llama_model_base {
     llama_model_modern_bert(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -407,32 +349,9 @@ struct llama_model_eurobert : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_bloom : public llama_model_base {
-    llama_model_bloom(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 // Quant-only stub for mmproj GGUFs
 // none of these are ever called, they only exist to satisfy the llama_model_base interface
-struct llama_model_clip : public llama_model_base {
-    llama_model_clip(const struct llama_model_params & params) : llama_model_base(params) {}
-
-    [[noreturn]]
-    void load_arch_hparams(llama_model_loader & ml) override;
-
-    [[noreturn]]
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    [[noreturn]]
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_mpt : public llama_model_base {
     llama_model_mpt(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -872,17 +791,6 @@ struct llama_model_zonos3 : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_codeshell : public llama_model_base {
-    llama_model_codeshell(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_orion : public llama_model_base {
     llama_model_orion(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -1113,47 +1021,8 @@ struct llama_model_xverse : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_command_r : public llama_model_base {
-    llama_model_command_r(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
 
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
 
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
-
-struct llama_model_cohere2 : public llama_model_base {
-    llama_model_cohere2(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    llama_rope_params get_rope_params(const llama_cparams & cparams, int il) const override;
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
-
-struct llama_model_cohere2moe : public llama_model_base {
-    llama_model_cohere2moe(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    struct graph_mtp : public llm_graph_context {
-        graph_mtp(const llm_graph_params & params);
-    };
-
-    llama_rope_params get_rope_params(const llama_cparams & cparams, int il) const override;
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_dbrx : public llama_model_base {
     llama_model_dbrx(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -1254,17 +1123,6 @@ struct llama_model_gptneox : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_arctic : public llama_model_base {
-    llama_model_arctic(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_deepseek : public llama_model_base {
     llama_model_deepseek(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -1759,17 +1617,6 @@ struct llama_model_mistral4 : public llama_model_deepseek2 {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_chatglm : public llama_model_base {
-    llama_model_chatglm(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_glm4 : public llama_model_base {
     llama_model_glm4(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -1799,17 +1646,6 @@ struct llama_model_glm4_moe : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_bitnet : public llama_model_base {
-    llama_model_bitnet(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_t5 : public llama_model_base {
     llama_model_t5(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -2006,17 +1842,6 @@ struct llama_model_rwkv7 : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_arwkv7 : public llama_model_base {
-    llama_model_arwkv7(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_build_rwkv7_base {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_granite : public llama_model_base {
     llama_model_granite(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -2151,17 +1976,6 @@ struct llama_model_granite_swa : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_chameleon : public llama_model_base {
-    llama_model_chameleon(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_wavtokenizer_dec : public llama_model_base {
     llama_model_wavtokenizer_dec(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -2219,51 +2033,8 @@ struct llama_model_hrm_text : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_bailingmoe : public llama_model_base {
-    llama_model_bailingmoe(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
 
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
 
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
-
-struct llama_model_bailingmoe2 : public llama_model_base {
-    llama_model_bailingmoe2(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
-
-struct llama_model_bailingmoe3 : public llama_model_base {
-    llama_model_bailingmoe3(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-    uint32_t graph_nodes_per_tensor() const override { return 32; }
-
-    struct graph : public llm_build_delta_net_base {
-        graph(const llm_graph_params & params);
-
-        // causal conv1d over one of Q/K/V, qkv selects which third of the conv state row is used
-        ggml_tensor * build_causal_conv1d(llm_graph_input_rs * inp_rs, ggml_tensor * conv_states_all, ggml_tensor * conv_state_all,
-                                          int64_t qkv, ggml_tensor * x, ggml_tensor * proj_w, ggml_tensor * conv_w,
-                                          int64_t d_conv, int64_t head_dim, int64_t n_head, int64_t n_seq_tokens, int64_t n_seqs, int il);
-    };
-
-    struct graph_mtp : public llm_graph_context {
-        graph_mtp(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_seed_oss : public llama_model_base {
     llama_model_seed_oss(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -2289,29 +2060,7 @@ struct llama_model_dots1 : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_arcee : public llama_model_base {
-    llama_model_arcee(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
 
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
-
-struct llama_model_afmoe : public llama_model_base {
-    llama_model_afmoe(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_minicpm5_moe : public llama_model_base {
     llama_model_minicpm5_moe(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -2325,17 +2074,6 @@ struct llama_model_minicpm5_moe : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_beam : public llama_model_base {
-    llama_model_beam(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 
 struct llama_model_ricursive : public llama_model_base {
@@ -2828,17 +2566,6 @@ struct llama_model_grovemoe : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_apertus : public llama_model_base {
-    llama_model_apertus(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_minimax_01 : public llama_model_base {
     llama_model_minimax_01(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -2890,18 +2617,6 @@ struct llama_model_minimax_m3 : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_cogvlm : public llama_model_base {
-    llama_model_cogvlm(const struct llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct graph : public llm_graph_context {
-        graph(const llm_graph_params & params);
-    };
-
-    llama_rope_params get_rope_params(const llama_cparams & cparams, int il) const override;
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_pangu_embed : public llama_model_base {
     llama_model_pangu_embed(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -3033,97 +2748,6 @@ struct llama_model_qwen35 : public llama_model_base {
 };
 
 // Qwen3.5 backbone evaluated without memory, with a joint decision head on top of its hidden states
-struct llama_model_clef : public llama_model_qwen35 {
-    llama_model_clef(const struct llama_model_params & params) : llama_model_qwen35(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-
-    struct attn {
-        ggml_tensor * wq = nullptr;
-        ggml_tensor * bq = nullptr;
-        ggml_tensor * wk = nullptr;
-        ggml_tensor * bk = nullptr;
-        ggml_tensor * wv = nullptr;
-        ggml_tensor * bv = nullptr;
-        ggml_tensor * wo = nullptr;
-        ggml_tensor * bo = nullptr;
-    };
-
-    struct norm {
-        ggml_tensor * w = nullptr;
-        ggml_tensor * b = nullptr;
-    };
-
-    // the first n_layer_routing blocks have no self attention
-    struct head_layer {
-        norm self_norm;
-        attn self_attn;
-        norm cross_norm;
-        norm cross_norm_kv; // routing blocks only
-        attn cross_attn;
-        norm ffn_norm;
-        ggml_tensor * ffn_up     = nullptr;
-        ggml_tensor * ffn_up_b   = nullptr;
-        ggml_tensor * ffn_down   = nullptr;
-        ggml_tensor * ffn_down_b = nullptr;
-    };
-
-    uint32_t n_layer_routing = 0;
-    uint32_t n_layer_joint   = 0;
-    uint32_t n_head_decision = 0;
-
-    std::vector<head_layer> head_layers; // routing blocks, then joint blocks
-
-    norm hidden_norm;
-    norm option_summary_norm;
-    norm field_norm;
-    norm option_norm;
-
-    ggml_tensor * proj_memory          = nullptr;
-    ggml_tensor * proj_question        = nullptr;
-    ggml_tensor * proj_option_question = nullptr;
-    ggml_tensor * proj_global          = nullptr;
-    ggml_tensor * proj_option_context  = nullptr;
-    ggml_tensor * proj_option_lexical  = nullptr;
-    ggml_tensor * scales               = nullptr; // prior scale, joint scale, residual gate
-    ggml_tensor * scorer               = nullptr;
-    ggml_tensor * scorer_b             = nullptr;
-    ggml_tensor * scorer_out           = nullptr;
-    ggml_tensor * scorer_out_b         = nullptr;
-    ggml_tensor * output_lexical       = nullptr;
-
-    class input_decision;
-
-    struct graph : public llm_build_delta_net_base {
-        graph(const llm_graph_params & params);
-    private:
-        llm_graph_input_attn_no_cache * build_attn_inp_causal();
-
-        ggml_tensor * build_layer_attn(
-        llm_graph_input_attn_no_cache * inp_attn,
-                    ggml_tensor * cur,
-                    ggml_tensor * inp_pos,
-                            int   il);
-
-        ggml_tensor * build_layer_attn_linear(
-                    ggml_tensor * cur,
-                            int   il);
-
-        // hidden: [n_embd, n_tokens], returns one score per option: [1, n_options]
-        ggml_tensor * build_head(
-                    ggml_tensor * hidden,
-                 input_decision * inp);
-
-        ggml_tensor * build_head_norm(ggml_tensor * cur, const norm & n);
-        ggml_tensor * build_head_attn(ggml_tensor * q, ggml_tensor * kv, const attn & a, ggml_tensor * kq_mask = nullptr);
-        ggml_tensor * build_head_ffn (ggml_tensor * cur, const head_layer & layer);
-
-        const llama_model_clef & model;
-    };
-
-    bool has_lm_head() const override { return false; }
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_qwen4exp : public llama_model_base {
     llama_model_qwen4exp(const struct llama_model_params & params) : llama_model_base(params) {}
@@ -3286,24 +2910,6 @@ struct llama_model_qwen35moe : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
-struct llama_model_clover_moe : public llama_model_base {
-    llama_model_clover_moe(const llama_model_params & params) : llama_model_base(params) {}
-    void load_arch_hparams(llama_model_loader & ml) override;
-    void load_arch_tensors(llama_model_loader & ml) override;
-    uint32_t graph_nodes_per_tensor() const override { return 32; }
-
-    struct graph : public llm_build_delta_net_base {
-        graph(const llm_graph_params & params);
-    private:
-        ggml_tensor * build_layer_attn(llm_graph_input_attn_kv * inp_attn, ggml_tensor * cur, ggml_tensor * inp_pos, int il);
-        ggml_tensor * build_layer_attn_linear(llm_graph_input_rs * inp, ggml_tensor * cur, int il);
-        ggml_tensor * build_layer_ffn(ggml_tensor * cur, int il);
-        ggml_tensor * build_norm_gated(ggml_tensor * input, ggml_tensor * weights, ggml_tensor * gate, int il);
-        std::pair<ggml_tensor *, ggml_tensor *> build_qkvz(ggml_tensor * input, int il);
-    };
-
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
-};
 
 struct llama_model_mistral3 : public llama_model_base {
     llama_model_mistral3(const struct llama_model_params & params) : llama_model_base(params) {}
