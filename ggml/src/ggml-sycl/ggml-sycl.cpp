@@ -82,7 +82,6 @@
 #include "ggml-sycl/lightning-indexer.hpp"
 #include "ggml-sycl/ssm_conv.hpp"
 #include "ggml-sycl/sycl_hw.hpp"
-#include "ggml-sycl/ssm_scan.hpp"
 #include "ggml-sycl/fill.hpp"
 #include "ggml-sycl/cumsum.hpp"
 #include "ggml-sycl/diag.hpp"
@@ -6504,9 +6503,6 @@ static bool ggml_sycl_compute_forward(ggml_backend_sycl_context & ctx, struct gg
         case GGML_OP_SSM_CONV:
             ggml_sycl_ssm_conv(ctx, dst);
             break;
-        case GGML_OP_SSM_SCAN:
-            ggml_sycl_ssm_scan(ctx, dst);
-            break;
         case GGML_OP_FILL:
             ggml_sycl_fill(ctx, dst);
             break;
@@ -7843,15 +7839,6 @@ static bool do_ggml_backend_sycl_device_supports_op(ggml_backend_dev_t dev, cons
             return op->type == GGML_TYPE_F32;
         case GGML_OP_ARANGE:
             return op->type == GGML_TYPE_F32;
-        case GGML_OP_SSM_SCAN:
-            if (op->src[3]->ne[0] == 1) {
-                // Mamba2
-                // (kernel only supports (d_state == 128 || d_state == 256) && d_head % WARP_SIZE == 0)
-                return (op->src[0]->ne[0] == 128 || op->src[0]->ne[0] == 256) && op->src[0]->ne[1] % WARP_SIZE == 0;
-            } else {
-                // TODO Mamba-1 not yet ported to SYCL
-                return false;
-            }
         case GGML_OP_FILL:
             return op->type == GGML_TYPE_F32 || op->type == GGML_TYPE_F16;
         case GGML_OP_CUMSUM:
