@@ -925,28 +925,8 @@ static void mul_mat_vec_q4_0_q8_1_sycl_switch_ncols(
 }
 
 
-static void mul_mat_vec_q4_1_q8_1_sycl(const void *vx, const void *vy,
-                                       float *dst, const int ncols,
-                                       const int nrows,
-                                       dpct::queue_ptr stream) {
-    launch_mul_mat_vec_q<QK4_0, QI4_1, block_q4_1,
-                                      VDR_Q4_1_Q8_1_MMVQ, vec_dot_q4_1_q8_1, QK4_1>(
-        vx, vy, dst, ncols, nrows, 1, 0, 0, stream);
-}
 
 
-static void mul_mat_vec_q4_1_q8_1_sycl_switch_ncols(
-        const void * vx, const void * vy, float * dst,
-        const int ncols, const int nrows, const int ncols_dst,
-        const int stride_col_y, const int stride_col_dst,
-        dpct::queue_ptr stream) {
-    if (ncols_dst < 1 || ncols_dst > 8) {
-        GGML_ABORT("unsupported ncols_dst=%d for Q4_1 multi-col MMVQ", ncols_dst);
-    }
-    launch_mul_mat_vec_q<QK4_0, QI4_1, block_q4_1,
-                                      VDR_Q4_1_Q8_1_MMVQ, vec_dot_q4_1_q8_1, QK4_1>(
-        vx, vy, dst, ncols, nrows, ncols_dst, stride_col_y, stride_col_dst, stream);
-}
 
 
 static void mul_mat_vec_mxfp4_q8_1_sycl(const void * vx, const void * vy, float * dst, const int ncols, const int nrows,
@@ -989,52 +969,12 @@ static void mul_mat_vec_nvfp4_q8_1_sycl_switch_ncols(
 }
 
 
-static void mul_mat_vec_q5_0_q8_1_sycl(const void *vx, const void *vy,
-                                       float *dst, const int ncols,
-                                       const int nrows,
-                                       dpct::queue_ptr stream) {
-    launch_mul_mat_vec_q<QK5_0, QI5_0, block_q5_0,
-                                      VDR_Q5_0_Q8_1_MMVQ, vec_dot_q5_0_q8_1, QK5_0>(
-        vx, vy, dst, ncols, nrows, 1, 0, 0, stream);
-}
 
 
-static void mul_mat_vec_q5_0_q8_1_sycl_switch_ncols(
-        const void * vx, const void * vy, float * dst,
-        const int ncols, const int nrows, const int ncols_dst,
-        const int stride_col_y, const int stride_col_dst,
-        dpct::queue_ptr stream) {
-    if (ncols_dst < 1 || ncols_dst > 8) {
-        GGML_ABORT("unsupported ncols_dst=%d for Q5_0 multi-col MMVQ", ncols_dst);
-    }
-    launch_mul_mat_vec_q<QK5_0, QI5_0, block_q5_0,
-                                      VDR_Q5_0_Q8_1_MMVQ, vec_dot_q5_0_q8_1, QK5_0>(
-        vx, vy, dst, ncols, nrows, ncols_dst, stride_col_y, stride_col_dst, stream);
-}
 
 
-static void mul_mat_vec_q5_1_q8_1_sycl(const void *vx, const void *vy,
-                                       float *dst, const int ncols,
-                                       const int nrows,
-                                       dpct::queue_ptr stream) {
-    launch_mul_mat_vec_q<QK5_1, QI5_1, block_q5_1,
-                                      VDR_Q5_1_Q8_1_MMVQ, vec_dot_q5_1_q8_1, QK5_1>(
-        vx, vy, dst, ncols, nrows, 1, 0, 0, stream);
-}
 
 
-static void mul_mat_vec_q5_1_q8_1_sycl_switch_ncols(
-        const void * vx, const void * vy, float * dst,
-        const int ncols, const int nrows, const int ncols_dst,
-        const int stride_col_y, const int stride_col_dst,
-        dpct::queue_ptr stream) {
-    if (ncols_dst < 1 || ncols_dst > 8) {
-        GGML_ABORT("unsupported ncols_dst=%d for Q5_1 multi-col MMVQ", ncols_dst);
-    }
-    launch_mul_mat_vec_q<QK5_1, QI5_1, block_q5_1,
-                                      VDR_Q5_1_Q8_1_MMVQ, vec_dot_q5_1_q8_1, QK5_1>(
-        vx, vy, dst, ncols, nrows, ncols_dst, stride_col_y, stride_col_dst, stream);
-}
 
 
 static void reorder_mul_mat_vec_q8_0_q8_1_sycl(const void * vx, const void * vy, float * dst, const int ncols,

@@ -72,12 +72,6 @@ static void lightning_indexer_f32_sycl(
                             dfloat2 kv;
                             if (k_type == GGML_TYPE_Q4_0) {
                                 dequantize_q4_0(k_base, ib, iqs, kv);
-                            } else if (k_type == GGML_TYPE_Q4_1) {
-                                dequantize_q4_1(k_base, ib, iqs, kv);
-                            } else if (k_type == GGML_TYPE_Q5_0) {
-                                dequantize_q5_0(k_base, ib, iqs, kv);
-                            } else {
-                                dequantize_q5_1(k_base, ib, iqs, kv);
                             }
                             k_local[j] = (idx % QK4_0) < (QK4_0/2) ? static_cast<float>(kv.x()) : static_cast<float>(kv.y());
                         }
