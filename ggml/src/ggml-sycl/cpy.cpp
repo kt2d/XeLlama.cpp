@@ -752,12 +752,8 @@ static void ggml_cpy_f16_q5_0_sycl(const char * cx, char * cdst, const int ne, c
 
 static bool ggml_sycl_is_quantized_type(enum ggml_type type) {
     switch (type) {
-        case GGML_TYPE_Q1_0:
-        case GGML_TYPE_Q2_0:
         case GGML_TYPE_Q4_0:
         case GGML_TYPE_Q8_0:
-        case GGML_TYPE_MXFP4:
-        case GGML_TYPE_NVFP4:
         case GGML_TYPE_Q3_K:
         case GGML_TYPE_Q4_K:
         case GGML_TYPE_Q5_K:
@@ -773,12 +769,8 @@ static bool ggml_sycl_is_quantized_type(enum ggml_type type) {
 
 static bool ggml_sycl_can_quantize_rows_sycl(enum ggml_type type) {
     switch (type) {
-        case GGML_TYPE_Q1_0:
-        case GGML_TYPE_Q2_0:
         case GGML_TYPE_Q4_0:
         case GGML_TYPE_Q8_0:
-        case GGML_TYPE_MXFP4:
-        case GGML_TYPE_NVFP4:
         case GGML_TYPE_Q3_K:
         case GGML_TYPE_Q4_K:
         case GGML_TYPE_Q5_K:
@@ -881,16 +873,6 @@ static void ggml_sycl_quantize_rows_sycl(const char * cx, char * cdst, const ggm
                                                                             nb02, nb03, ne10, ne11, ne12, nb10, nb11,
                                                                             nb12, nb13, stream);
             break;
-        case GGML_TYPE_Q1_0:
-            ggml_sycl_quantize_rows_q<SrcScalar, cpy_blck_f32_q1_0, QK1_0>(cx, cdst, ne, ne00, ne01, ne02, nb00, nb01,
-                                                                            nb02, nb03, ne10, ne11, ne12, nb10, nb11,
-                                                                            nb12, nb13, stream);
-            break;
-        case GGML_TYPE_Q2_0:
-            ggml_sycl_quantize_rows_q<SrcScalar, cpy_blck_f32_q2_0, QK2_0>(cx, cdst, ne, ne00, ne01, ne02, nb00, nb01,
-                                                                            nb02, nb03, ne10, ne11, ne12, nb10, nb11,
-                                                                            nb12, nb13, stream);
-            break;
         case GGML_TYPE_Q4_0:
             ggml_sycl_quantize_rows_q<SrcScalar, cpy_blck_f32_q4_0, QK4_0>(cx, cdst, ne, ne00, ne01, ne02, nb00, nb01,
                                                                             nb02, nb03, ne10, ne11, ne12, nb10, nb11,
@@ -900,16 +882,6 @@ static void ggml_sycl_quantize_rows_sycl(const char * cx, char * cdst, const ggm
             ggml_sycl_quantize_rows_q<SrcScalar, cpy_blck_f32_iq4_nl, QK4_NL>(cx, cdst, ne, ne00, ne01, ne02, nb00,
                                                                                nb01, nb02, nb03, ne10, ne11, ne12,
                                                                                nb10, nb11, nb12, nb13, stream);
-            break;
-        case GGML_TYPE_MXFP4:
-            ggml_sycl_quantize_rows_q<SrcScalar, cpy_blck_f32_mxfp4, QK_MXFP4>(cx, cdst, ne, ne00, ne01, ne02, nb00,
-                                                                                nb01, nb02, nb03, ne10, ne11, ne12,
-                                                                                nb10, nb11, nb12, nb13, stream);
-            break;
-        case GGML_TYPE_NVFP4:
-            ggml_sycl_quantize_rows_q<SrcScalar, cpy_blck_f32_nvfp4, QK_NVFP4>(cx, cdst, ne, ne00, ne01, ne02, nb00,
-                                                                                nb01, nb02, nb03, ne10, ne11, ne12,
-                                                                                nb10, nb11, nb12, nb13, stream);
             break;
         default:
             GGML_ABORT("unsupported quantized target type in sycl quantizer src1->type=%s\n",
