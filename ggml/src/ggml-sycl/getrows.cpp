@@ -609,19 +609,6 @@ void ggml_sycl_op_get_rows(ggml_backend_sycl_context & ctx, ggml_tensor * dst) {
             get_rows_sycl<QK_K, 1, dequantize_iq4_xs>(ctx, dst->src[0], dst->src[1], dst, (const float *)dst->src[0]->data,
             src1_i32, (float *)dst->data, ctx.stream());
             break;
-        case GGML_TYPE_Q2_K:
-            if (src0_reordered) {
-                const void * vx = dst->src[0]->data;
-                get_rows_sycl_reorder_k<3, 64, 1>(dst->src[0], dst->src[1], dst, src1_i32, (float *)dst->data, ctx.stream(),
-                    [=](float * y, int64_t ib, uint8_t * scales_local, const sycl::nd_item<3> & item_ct1, int64_t nb) {
-                        dequantize_block_q2_K_reorder(vx, y, ib, item_ct1, nb);
-                        GGML_UNUSED(scales_local);
-                    });
-                break;
-            }
-            get_rows_sycl_f32<QK_K, 1, dequantize_q2_K_f32>(ctx, dst->src[0], dst->src[1], dst, (const float *)dst->src[0]->data,
-            src1_i32, (float *)dst->data, ctx.stream());
-            break;
         case GGML_TYPE_Q3_K:
             if (src0_reordered) {
                 const void * vx = dst->src[0]->data;

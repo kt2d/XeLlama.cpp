@@ -690,12 +690,6 @@ static to_t_sycl_t<dst_t> ggml_get_dequant_sycl(ggml_type type, ggml_tensor * ds
             } else {
                 return dequantize_block_sycl<QK8_0, QR8_0, dequantize_q8_0, dst_t>;
             }
-        case GGML_TYPE_Q2_K:
-            if (is_reordered_src0(dst)) {
-                return dequantize_row_q2_K_sycl_reorder;
-            } else {
-                return dequantize_row_q2_K_sycl;
-            }
         case GGML_TYPE_Q3_K:
             if (is_reordered_src0(dst)) {
                 return dequantize_row_q3_K_sycl_reorder;
