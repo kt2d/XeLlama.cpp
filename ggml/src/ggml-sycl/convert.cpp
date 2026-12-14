@@ -684,16 +684,6 @@ static to_t_sycl_t<dst_t> ggml_get_dequant_sycl(ggml_type type, ggml_tensor * ds
             } else {
                 return dequantize_block_sycl<QK4_0, QR4_0, dequantize_q4_0, dst_t>;
             }
-        case GGML_TYPE_Q4_1:
-            if constexpr (std::is_same_v<dst_t, float>) {
-                return dequantize_row_q4_1_sycl;
-            } else {
-                return dequantize_block_sycl<QK4_1, QR4_1, dequantize_q4_1, dst_t>;
-            }
-        case GGML_TYPE_Q5_0:
-            return dequantize_block_sycl<QK5_0, QR5_0, dequantize_q5_0, dst_t>;
-        case GGML_TYPE_Q5_1:
-            return dequantize_block_sycl<QK5_1, QR5_1, dequantize_q5_1, dst_t>;
         case GGML_TYPE_Q8_0:
             if (is_reordered_src0(dst)) {
                 return dequantize_row_q8_0_sycl_reorder;
@@ -829,12 +819,6 @@ to_fp16_nc_sycl_t ggml_get_to_fp16_nc_sycl(ggml_type type) {
             return dequantize_block_nc_sycl<QK1_0, QR1_0, dequantize_q1_0>;
         case GGML_TYPE_Q4_0:
             return dequantize_block_nc_sycl<QK4_0, QR4_0, dequantize_q4_0>;
-        case GGML_TYPE_Q4_1:
-            return dequantize_block_nc_sycl<QK4_1, QR4_1, dequantize_q4_1>;
-        case GGML_TYPE_Q5_0:
-            return dequantize_block_nc_sycl<QK5_0, QR5_0, dequantize_q5_0>;
-        case GGML_TYPE_Q5_1:
-            return dequantize_block_nc_sycl<QK5_1, QR5_1, dequantize_q5_1>;
         case GGML_TYPE_Q8_0:
             return dequantize_block_nc_sycl<QK8_0, QR8_0, dequantize_q8_0>;
         default:

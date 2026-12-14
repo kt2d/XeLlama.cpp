@@ -1505,10 +1505,6 @@ static int64_t get_row_rounding(ggml_type type, const std::array<float, GGML_SYC
     switch(type) {
         case GGML_TYPE_Q1_0:
         case GGML_TYPE_Q4_0:
-        case GGML_TYPE_Q4_1:
-            return max_compute_capability >= VER_GEN9 ? 128 : 64;
-        case GGML_TYPE_Q5_0:
-        case GGML_TYPE_Q5_1:
         case GGML_TYPE_Q8_0:
             return 64;
         case GGML_TYPE_F16:
@@ -4539,9 +4535,6 @@ static bool ggml_sycl_supports_dmmv(enum ggml_type type) {
     switch (type) {
         case GGML_TYPE_Q1_0:
         case GGML_TYPE_Q4_0:
-        case GGML_TYPE_Q4_1:
-        case GGML_TYPE_Q5_0:
-        case GGML_TYPE_Q5_1:
         case GGML_TYPE_Q8_0:
         case GGML_TYPE_Q2_K:
         case GGML_TYPE_Q3_K:
@@ -7548,10 +7541,7 @@ static bool do_ggml_backend_sycl_device_supports_op(ggml_backend_dev_t dev, cons
                     case GGML_TYPE_Q2_K:
                     case GGML_TYPE_Q3_K:
                     case GGML_TYPE_Q4_0:
-                    case GGML_TYPE_Q4_1:
                     case GGML_TYPE_Q4_K:
-                    case GGML_TYPE_Q5_0:
-                    case GGML_TYPE_Q5_1:
                     case GGML_TYPE_Q5_K:
                     case GGML_TYPE_Q6_K:
                     case GGML_TYPE_Q8_0:

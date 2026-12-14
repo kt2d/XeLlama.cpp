@@ -63,10 +63,7 @@ static void lightning_indexer_f32_sycl(
                             k_local[j] = static_cast<float>(k_row[lane_base + j]);
                         }
                     } break;
-                    case GGML_TYPE_Q4_0:
-                    case GGML_TYPE_Q4_1:
-                    case GGML_TYPE_Q5_0:
-                    case GGML_TYPE_Q5_1: {
+                    case GGML_TYPE_Q4_0: {
 #pragma unroll
                         for (int64_t j = 0; j < ELEMS_PER_LANE; ++j) {
                             const int64_t idx = lane_base + j;

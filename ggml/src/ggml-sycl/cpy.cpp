@@ -755,9 +755,6 @@ static bool ggml_sycl_is_quantized_type(enum ggml_type type) {
         case GGML_TYPE_Q1_0:
         case GGML_TYPE_Q2_0:
         case GGML_TYPE_Q4_0:
-        case GGML_TYPE_Q4_1:
-        case GGML_TYPE_Q5_0:
-        case GGML_TYPE_Q5_1:
         case GGML_TYPE_Q8_0:
         case GGML_TYPE_MXFP4:
         case GGML_TYPE_NVFP4:
@@ -786,9 +783,6 @@ static bool ggml_sycl_can_quantize_rows_sycl(enum ggml_type type) {
         case GGML_TYPE_Q1_0:
         case GGML_TYPE_Q2_0:
         case GGML_TYPE_Q4_0:
-        case GGML_TYPE_Q4_1:
-        case GGML_TYPE_Q5_0:
-        case GGML_TYPE_Q5_1:
         case GGML_TYPE_Q8_0:
         case GGML_TYPE_MXFP4:
         case GGML_TYPE_NVFP4:
@@ -902,21 +896,6 @@ static void ggml_sycl_quantize_rows_sycl(const char * cx, char * cdst, const ggm
             break;
         case GGML_TYPE_Q2_0:
             ggml_sycl_quantize_rows_q<SrcScalar, cpy_blck_f32_q2_0, QK2_0>(cx, cdst, ne, ne00, ne01, ne02, nb00, nb01,
-                                                                            nb02, nb03, ne10, ne11, ne12, nb10, nb11,
-                                                                            nb12, nb13, stream);
-            break;
-        case GGML_TYPE_Q5_1:
-            ggml_sycl_quantize_rows_q<SrcScalar, cpy_blck_f32_q5_1, QK5_1>(cx, cdst, ne, ne00, ne01, ne02, nb00, nb01,
-                                                                            nb02, nb03, ne10, ne11, ne12, nb10, nb11,
-                                                                            nb12, nb13, stream);
-            break;
-        case GGML_TYPE_Q5_0:
-            ggml_sycl_quantize_rows_q<SrcScalar, cpy_blck_f32_q5_0, QK5_0>(cx, cdst, ne, ne00, ne01, ne02, nb00, nb01,
-                                                                            nb02, nb03, ne10, ne11, ne12, nb10, nb11,
-                                                                            nb12, nb13, stream);
-            break;
-        case GGML_TYPE_Q4_1:
-            ggml_sycl_quantize_rows_q<SrcScalar, cpy_blck_f32_q4_1, QK4_1>(cx, cdst, ne, ne00, ne01, ne02, nb00, nb01,
                                                                             nb02, nb03, ne10, ne11, ne12, nb10, nb11,
                                                                             nb12, nb13, stream);
             break;
