@@ -31,8 +31,10 @@ XeLlama.cpp（llama.cpp SYCL fork、Intel Arc 混成）の改善。
   - DFlash ownhead drafter、`--spec-type draft-dflash`、
     `--spec-draft-n-max 3`、`--spec-draft-n-ubatch 256`、drafter は SYCL0
   - env: `GGML_SYCL_SPARSE_FA=1`、`GGML_SYCL_FA_DPAS_SG8=1`、
-    `GGML_SYCL_SPARSE_FA_PREFILL=32`、`GGML_SYCL_FA_ONEDNN=0`（MKL FA 経路。
-    2026-12-15 に本番 environ で確認済み）
+    `GGML_SYCL_SPARSE_FA_PREFILL=32`、`GGML_SYCL_FA_ONEDNN=0`（MKL FA 経路）、
+    `GGML_SYCL_DPAS_GEMM=0`（既定は1なので明示が必須）、
+    `LLAMA_SERVER_SLOTS_DEBUG=1`、`LLAMA_DFLASH_DEV=0`。
+    いずれも 2026-12-15 に本番 environ で確認済み
 - 作業土台は `solid-backends`: 非SYCL backend、未使用モデル・op・
   量子化型を削除済み（Group 1–4A、実機検証済み）。4A で停止が決定済み。
   4B 以降は再提案しない。本番は当面 main（b12887 系）のまま残し、
