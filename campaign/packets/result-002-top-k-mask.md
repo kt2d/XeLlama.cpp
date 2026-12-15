@@ -216,7 +216,7 @@ sha が動けば (b)=スタックが ≥62k で非決定（long context の腕�
 4. **セッション長（≥62k）はスコープ外: step0/step3 の greedy sha が両腕で割れる**
    （本ステップ再抽出 `window.out:71` `521e718fd2f5` vs `:88` `bbdc4739fcc6`、
    `:77` `bbcb3832e70c` vs `:94` `f95bc86d61fc`。S-07 F-01 :37-83 High）。run-to-run control が
-   無く、カーネル選択のずれました既存の非決定も区別不能。
+   無く、カーネル選択のずれか、既存の非決定かも区別不能。
 5. **F-01 が G-B 宛ての未解決反証行で、決着させるのは S-07 指名の control run**
    （同一 session fixture に baseline バイナリを2回。sha が動けば≥62k でスタック非決定＝
    長文脈の腕間 sha 主張が全般に無効、安定なら after 腕の正確性反証。S-07 :74-83,:258-260）。
