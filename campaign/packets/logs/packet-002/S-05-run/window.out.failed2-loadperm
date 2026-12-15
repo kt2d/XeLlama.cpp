@@ -1,0 +1,21 @@
+[WIN 2026-12-15T10:59:10Z] WINDOW START (llama-server confirmed not running)
+[WIN 2026-12-15T10:59:10Z] START arm=baseline phase=accuracy
+fixtures written under /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/fixtures (code=KX-7391-QZ)
+[baseline] === accuracy phase (greedy corpus + needle 3 arms; D5: first) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline/accuracy/conditions.txt
+[baseline] starting server (production shape, ub=2048 debug=plain)
+0.00.262.117 I srv  llama_server: initializing ...
+0.00.262.129 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.262.918 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.264.464 I srv    load_model: loading model '/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf'
+0.00.264.562 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+0.00.264.600 E gguf_init_from_file: failed to open GGUF file '/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf' (Permission denied)
+0.00.264.647 E llama_model_load: error loading model: llama_model_loader: failed to load model from /mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+0.00.264.649 E llama_model_load_from_file_impl: failed to load model
+0.00.264.650 E cmn  common_init_: failed to load model '/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf'
+0.00.264.660 E srv    load_model: failed to load model, '/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf'
+0.00.264.665 I srv    operator(): operator(): cleaning up before exit...
+0.00.264.916 E srv  server_run_i: exiting due to model loading error
+ABORT: server exited during load
+[WIN 2026-12-15T10:59:12Z] END arm=baseline phase=accuracy rc=1
+[WIN 2026-12-15T10:59:12Z] ABORT: harness failed rc=1 arm=baseline phase=accuracy

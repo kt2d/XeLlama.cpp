@@ -1,0 +1,137 @@
+# S-04 static validation — run-topk-mask-v3.sh (script authoring only, no GPU, no llama-server)
+# host: workspace container (python 3.10.6; python3 installed via apt for py_compile/selftest)
+# date: 2026-12-15T09:28:14Z
+# harness: campaign/run-topk-mask-v3.sh  sha256=84104ed08f31768d9e609320cd179d75668620274b6492c8bb6529f8e1b338a0
+
+$ sh -n campaign/run-topk-mask-v3.sh   # POSIX sh (dash) syntax check
+(no output) exit=0
+$ bash -n campaign/run-topk-mask-v3.sh
+(no output) exit=0
+
+$ sh campaign/run-topk-mask-v3.sh help   # usage path, exits 0
+usage: sh run-topk-mask-v3.sh <command>
+commands:
+  accuracy  greedy fixed corpus + needle 3 arms (production shape, ub 2048)
+  fallback  GGML_SYCL_DEBUG=1 run; [SYCL][OP] histogram + top_k_mask hits (D4)
+  session   initial prefill + >=2 incremental appends + decode; acceptance/
+            mean len per step (premise-sheet rule)
+  vram      VRAM slope at ub 2048/1024/512 x probe lengths (R5 sampling)
+  all       accuracy -> fallback -> session -> vram (D5 order)
+  compare   offline both-arms gate verdict (BASE_OUT/AFTER_OUT/ARM1/ARM2)
+  selftest  static checks; never touches the GPU
+exit=0
+
+## selftest: py_compile all helpers, fixture generation, synthetic both-arms
+## compare (expect PASS), L0 sampler probe attempt (fails cleanly off-host)
+$ sh campaign/run-topk-mask-v3.sh selftest
+[arm] selftest (no GPU, no llama-server)
+fixtures written under /tmp/opencode/v3-selftest-85436/fixtures (code=KX-7391-QZ)
+total 1644
+-rw-r--r-- 1 root root  43434 Dec 15 09:28 fb-append.txt
+-rw-r--r-- 1 root root  14574 Dec 15 09:28 fb-short.txt
+-rw-r--r-- 1 root root   2919 Dec 15 09:28 greedy-a.txt
+-rw-r--r-- 1 root root  14574 Dec 15 09:28 greedy-b.txt
+-rw-r--r-- 1 root root  43434 Dec 15 09:28 greedy-c.txt
+-rw-r--r-- 1 root root 130056 Dec 15 09:28 needle-early-long.txt
+-rw-r--r-- 1 root root  15726 Dec 15 09:28 needle-early-short.txt
+-rw-r--r-- 1 root root 130056 Dec 15 09:28 needle-late-long.txt
+-rw-r--r-- 1 root root 231280 Dec 15 09:28 session-step0.txt
+-rw-r--r-- 1 root root 289259 Dec 15 09:28 session-step1.txt
+-rw-r--r-- 1 root root 347051 Dec 15 09:28 session-step2.txt
+-rw-r--r-- 1 root root 404843 Dec 15 09:28 session-step3.txt
+[PASS] accuracy: greedy corpus + needle 3 arms - both-arms agreement (anomaly arm judged by agreement, not must-PASS)
+    greedy-a: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    greedy-b: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    greedy-c: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    needle-early-long: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+    needle-early-short: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+    needle-late-long: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+[INFO] needle code presence:
+    needle-early-long: code baseline=True after=True
+    needle-early-short: code baseline=True after=True
+    needle-late-long: code baseline=True after=True
+[PASS] mechanism: SYCL top_k_mask op executions baseline=0 -> after=57 (baseline 0 = CPU fallback; after >0 = fused kernel)
+    sycl_op_calls baseline=1234 after=1234 (workload identity check)
+    op histograms: /tmp/opencode/v3-selftest-85436/tree/baseline/fallback/op_histogram.txt vs /tmp/opencode/v3-selftest-85436/tree/after/fallback/op_histogram.txt
+[PASS] speed: session total time 100.0s -> 101.0s (+1.00%, limit +2.0%)
+    includes initial prefill + >=2 incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+[PASS] capacity: VRAM slope unchanged within 1.0 KiB/token (expected unchanged; moved => sel-mask cut-out report)
+    ub2048: 42.60 -> 42.58 KiB/token  delta=-0.02
+
+compare exit: PASS (0 non-PASS gate(s))
+compare selftest exit=0 (expect 0)
+ERR libze_loader not found - set VRAM_CMD to an external sampler
+[arm] info: built-in L0 sampler unavailable here (expected off the Arc host; VRAM_CMD covers S-05)
+SELFTEST OK (tree left at /tmp/opencode/v3-selftest-85436)
+selftest exit=0
+
+## negative compare: greedy divergence, fallback count inversion, +10% session,
+## slope moved +2.3 KiB/token -> every gate must FAIL, exit=1
+$ OUT=<divergent synthetic tree> sh campaign/run-topk-mask-v3.sh compare
+[arm] compare /tmp/opencode/v3-negcheck-81386/tree/baseline vs /tmp/opencode/v3-negcheck-81386/tree/after -> /tmp/opencode/v3-negcheck-81386/tree/compare (offline, no GPU)
+[FAIL] accuracy: greedy corpus + needle 3 arms - both-arms agreement (anomaly arm judged by agreement, not must-PASS)
+    greedy-a: DIFFER sha1=sha-greedy-a.. sha2=sha-greedy-a.. -
+    greedy-b: DIFFER sha1=sha-greedy-b.. sha2=sha-DIFFEREN.. -
+    greedy-c: DIFFER sha1=sha-greedy-c.. sha2=sha-greedy-c.. -
+    needle-early-long: DIFFER sha1=sha-needle-e.. sha2=sha-needle-e.. -
+    needle-early-short: DIFFER sha1=sha-needle-e.. sha2=sha-needle-e.. -
+    needle-late-long: DIFFER sha1=sha-needle-l.. sha2=sha-needle-l.. -
+[INFO] needle code presence:
+    needle-early-long: code baseline=False after=False
+    needle-early-short: code baseline=False after=False
+    needle-late-long: code baseline=False after=False
+[FAIL] mechanism: SYCL top_k_mask op executions baseline=9 -> after=0 (baseline 0 = CPU fallback; after >0 = fused kernel)
+    sycl_op_calls baseline=10 after=10 (workload identity check)
+    op histograms: /tmp/opencode/v3-negcheck-81386/tree/baseline/fallback/op_histogram.txt vs /tmp/opencode/v3-negcheck-81386/tree/after/fallback/op_histogram.txt
+[FAIL] speed: session total time 100.0s -> 110.0s (+10.00%, limit +2.0%)
+    includes initial prefill + >=2 incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+[FAIL] capacity: VRAM slope unchanged within 1.0 KiB/token (expected unchanged; moved => sel-mask cut-out report)
+    ub2048: 42.60 -> 44.90 KiB/token  delta=+2.30  <== MOVED (sel-mask side; separate-report trigger)
+
+compare exit: REVIEW (4 non-PASS gate(s))
+negative compare exit=1
+
+## summarize.py per-step acceptance deltas from real log line format
+## ("draft acceptance = %0.5f ( N accepted / M generated), mean len = %5.2f")
+snapshots (step, rate, accepted, generated, meanlen):
+step1	NA	NA	NA	NA
+step2	0.65000	650	1000	3.30
+step3	0.64000	960	1500	3.25
+session_summary (derived step3 acceptance = 310/500 = 0.62, mean len = 1+310/144.05 = 3.152):
+STEP	WALL_S	PROMPT_N	CACHE_N	PRED_N	TPS	ACC_STEP	MEANLEN_STEP
+step0	100.000	32000	0	128	9.1	-	-
+step1	12.500	8000	32000	128	9.2	-	-
+step2	13.100	8000	40000	128	9.0	-	-
+step3	12.900	8000	48000	128	9.3	0.6200	3.152
+TOTAL_SESSION wall_s=138.500 n_requests=4
+
+## slope.py OLS smoke (synthetic probes)
+slope=349.024 KiB/token n=3 r2=0.998969
+slope_kib_per_token=349.0239 n=3 r2=0.998969 intercept_bytes=42163425059
+
+## fallback extraction chain on synthetic [SYCL][OP] logs
+## (baseline: no top_k_mask = CPU fallback invisible; after: kernel visible)
+-- baseline histogram + summary:
+     20 ggml_sycl_mul_mat
+      1 ggml_sycl_add
+topk_hits=0
+sycl_op_calls=21
+-- after histogram + summary:
+     20 ggml_sycl_mul_mat
+      4 ggml_sycl_op_top_k_mask
+      1 ggml_sycl_add
+topk_hits=5
+sycl_op_calls=25
+
+## ask.py failure path (dead port, fresh REC dir path): clean record + exit 4
+RES id=needle-test ERROR URLError(ConnectionRefusedError(111, 'Connection refused'))
+ask dead-port exit=4
+recorded:
+{"id": "needle-test", "kind": "chat", "file": "needle-early-short.txt", "t0": 1797326895.327591, "wall_s": 0.001, "error": "URLError(ConnectionRefusedError(111, 'Connection refused'))"}
+
+# NOTES
+# - No llama-server started; no GPU touched; Arc host untouched in this step.
+# - v2 production guard kept: pgrep -x llama-server -> refuse (preflight).
+# - Built-in L0 sysman sampler is best-effort (zesMemoryGetState, same struct path as
+#   ggml/src/ggml-sycl/mem.cpp); S-05 must confirm the module audit on-host once, or set
+#   VRAM_CMD to the previous-campaign sysman_sampler (module filter: 1GiB < size <= L0_MAX_MOD 27GiB).

@@ -1,0 +1,2 @@
+topk_hits=3328
+sycl_op_calls=260516
