@@ -153,3 +153,12 @@ a.out.*
 
 AGENTS.local.md
 .pi/SYSTEM.md
+
+opencode.json
+
+AGENTS.md
+llama.cpp-AGENTS.md
+.agents
+.devcontainer
+.opencode
+.workflow_doc
