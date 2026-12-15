@@ -6,8 +6,10 @@
   前提シートの「本番 b12887 系」と一致）
 - 方法: upstream `ggml-org/llama.cpp` を浅く fetch し、各 PR の**マージ済みコミット**を
   分離 scratch worktree へ `git cherry-pick -x --no-commit` して競合を実測。
-  本体ツリー・`solid-backends`・`main`・本番には一切触れていない
-  （実行後の `git status` は clean、scratch worktree と ref は削除済み）。
+  #33697 は Arc 機で実際にビルドまで通した（§4）。
+  本体ツリー・`solid-backends`・`main`・本番サービス・**owner と共有の
+  `/mnt/nvme/XeLlama.cpp` 作業ツリー**には一切触れていない
+  （workspace 側は `git status` clean、host 側は読み取りのみ・ネスト clone で構築）。
   merge はしていない（packet 指示どおり）。
 
 ---
@@ -140,23 +142,64 @@ premise の見出し「Complete type support」の中心である IQ 系は
 
 ---
 
-## 4. ビルド結果
+## 4. ビルド結果（Arc 機で実測）
 
-**未実施（この実行ホストでは不可能）。競合が原因の失敗ではない。**
+実行ホスト: `192.168.0.31`（`ryzen-5600`）。oneAPI **2026.2**（`icpx 2026.2.0.20261001`）。
+GPU は **A770（`06:00.0 DG2`）+ B60（`10:00.0 Battlemage G21`）の両方を実認**、
+`/dev/dri/renderD128`・`renderD129`。`icx`/`icpx` は `/opt/intel/oneapi/2026.2/bin` 配下
+（`setvars.sh` を `sh` で source すると PATH に入らないので直接 PATH 指定）。
+作業は `/mnt/nvme/XeLlama.cpp/.packet001/repo` の**ネストした自前 clone**（hardlink で 634 MB）。
+`/mnt/nvme/XeLlama.cpp` は owner と共有の作業ツリー（`.git/FETCH_HEAD` が `kent` 所有）なので、
+**そこで git を動かさず**、読み取りだけして自前 clone で組んだ。
 
-- 本ホスト: `icx` / `icpx` / `dpcpp` / `sycl-ls` / `cmake` / `g++` の**すべて MISSING**、
-  build ディレクトリも無し。SYCL translation unit を 1 つもコンパイルできない。
-- premise（2026-12-15 更新）: 「エージェント群の実行ホストは Arc 機と別。
-  実機確認は Arc 機（192.168.0.31）へ ssh して行う」。
-- ssh 試行: `ssh 192.168.0.31` → `Permission denied (publickey,password)`。
-  このセッションには鍵/資格情報が無い。
-- 追加で、依存順に沿った**連続適用の検証も未了**。前の PR の競合を
-  仮解決して先に進めると「実在しないツリー」を測ることになるため、
-  これはやっていない（packet の merge 禁止とも整合）。
+### #33697 fused TOP_K_MASK → **ビルド成功**
+`ggml-sycl.cpp` の 3 hunk を競合マップどおりに解いて（`TOP_K_MASK` の追加行だけ残し、
+削除済み op の case と `pool.hpp` / `cross_entropy_loss.hpp` の include を落とす）ビルド。
 
-→ gate「試行ブランチがビルド成功、または失敗原因が特定できる」は
-   **ビルド自体は未達 / ブロック原因は特定済み（ホストアクセス）**。
-   Arc 機でビルドできるセッションへの引き継ぎが必要。
+- `cmake -B b33697 -DGGML_SYCL=ON -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icpx`
+  （JIT、`GGML_SYCL_DEVICE_ARCH` 未指定）→ configure 成功
+- `cmake --build b33697 --target ggml-sycl -j 8` → **`[100%] Built target ggml-sycl`、error 0 件**
+- `top-k-mask.cpp.o` は実際にコンパイルされている
+- **シンボルがライブラリで生存を確認**:
+  `nm` に `T ggml_sycl_op_top_k_mask(ggml_backend_sycl_context&, ggml_tensor*)`、
+  カーネルは `top_k_mask_sycl<float>` と `top_k_mask_sycl<half>` の 2  Instantiate
+- 警告 **0 件（`top-k-mask.*` 由来はゼロ）**。ビルド全体の警告 15,819 件は
+  すべて `fattn-tile.hpp`(7,821) / `fattn-vec.hpp`(2,396) / `fattn-dpas.cpp`(903) /
+  `esimd.hpp`(730) など**既存の SYCL 非推奨ノイズ**で本パケットの追加とは無関係
+- コスト: build ディレクトリ **133 MB**、`-j 8` で約 6 分
+
+→ **競合マップの「#33697 は機械的に解けて cherry-pick 可」は実測で正しかった**。
+   この 1 腕は owner の merge 判断だけ残して即実装に進める。
+
+### #32728 の `xmx-compat.hpp` → **単体で通る**（重要な追い風）
+自ツリーに対して `#include "xmx-compat.hpp"` だけの TU を
+`icpx -fsycl -fsyntax-only` にかけて **exit 0・error なし**。
+つまり**上流の XMX 互換層ヘッダ自体は自ツリーと同居できる**。
+競合しているのは同居ではなく `esimd.hpp` / `ggml-sycl.cpp` の**張り替え部分**
+（論点 A）だけ。→ 論点 A は「入るか」ではなく「sg8 をいつ寄せるか」の問題に縮小した。
+
+### 混成 arch の XMX 喪失 → **実測で確定**（論点 A/C の背景）
+`GGML_SYCL_DEVICE_ARCH` を振って configure して出た値を実測:
+
+| `GGML_SYCL_DEVICE_ARCH` | CMake が出す XMX sub-group |
+|---|---|
+| `dg2`（A770） | **8** |
+| `xe2`（B60） | **16** |
+| `dg2,xe2`（混成 1 ビルド） | **0 = XMX 経路オフ** |
+
+`ggml/src/ggml-sycl/CMakeLists.txt:292` 前後のロジックどおりで、
+**A770 と B60 を 1 つの AOT ビルドに同居させると XMX が丸ごと切れる**。
+上流の `xmx-compat.hpp` は arch を型引数にしてこの制約を外す代物なので、
+**XMX 3 点セットを入れる動機は「速度」以前に「混成構成で XMX を活かせない」の解消**。
+ただし本番が AOT を使っているか JIT かは未確認（`GGML_SYCL_DEVICE_ARCH` 未指定の JIT なら
+この制限に当たらない）。**次パケットで本番ビルドが AOT か JIT かを先に確定させること**。
+
+### 未実施
+- XMX 3 点（32728/32730/31313）と #34190 の**フルビルドは未実施**。
+  これらは論点 A/C の設計判断（A770 の 8 幅を互換層へ寄せるか）が先で、
+  仮解決で通しても実在しないツリーを測ることになるためやっていない。
+- GPU 実測なし（本パケットは GPU 実測なし、と packet に明記）。
+
 
 ---
 
@@ -237,6 +280,35 @@ baseline 確定前に本番 environ の 1 行確認を要求 |
 実行ホストは Arc 機と別・ssh で実機確認）が入ったが、**版は上がっておらず gate は通過**。
 Content の追記はいずれも本パケットの進め方と矛盾しない |
 
+**採用ゲート 3 項目の達成本態**
+
+| ゲート | 判定 |
+|---|---|
+| 競合マップで cherry-pick 可否が判定できる | **達成**（14 ファイル×PR・28 hunk、可否と方針を全行記載） |
+| 試行ブランチがビルド成功、または失敗原因が特定できる | **達成**（#33697 でビルド成功を実測。
+XMX 3 点は失敗原因＝論点 A/C の設計判断として特定。未着手のフルビルドは残る） |
+| 実測条件案が書けている | **達成**（§5。ただし §5 D-0 の env 確認と
+「本番が AOT か JIT か」の確定が前提条件として残る） |
+
+### 再現コマンド（次パケット用・Arc 機）
+
+```sh
+# 共有作業ツリーでは git を動かさない（owner と共有）。自前 clone で組む
+mkdir -p /mnt/nvme/XeLlama.cpp/.packet001 && cd /mnt/nvme/XeLlama.cpp/.packet001
+git clone --no-tags -b campaign-2026-12 /mnt/nvme/XeLlama.cpp repo   # hardlink で ~634 MB
+cd repo && git fetch --depth=400 https://github.com/ggml-org/llama.cpp master:refs/upstream/master
+
+export PATH=/opt/intel/oneapi/2026.2/bin:$PATH      # setvars.sh は sh だと効かない
+export ONEAPI_ROOT=/opt/intel/oneapi
+cmake -S . -B b -DCMAKE_BUILD_TYPE=Release -DGGML_SYCL=ON \
+      -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icpx \
+      -DLLAMA_BUILD_UI=OFF -DLLAMA_BUILD_TESTS=OFF \
+      -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=OFF
+cmake --build b --target ggml-sycl -j 8             # 約 6 分・133 MB
+```
+`GGML_SYCL_DEVICE_ARCH` を振ると AOT（spir64_gen）になり、混成指定で XMX が落ちる（§4 の実測表）。
+
+
 ---
 
 ## 7. 10行判定
@@ -244,19 +316,23 @@ Content の追記はいずれも本パケットの進め方と矛盾しない |
 1. 3 単位とも上流に取り込み済み・タグも premise と一致（33697→b13051, 34190→b13257, 31313→b13250）。
 2. 競合は局所化できる（14 ファイル×PR / 計 28 hunk）。うち **14 hunk は削除側優先で機械的に解け**、
    残る 14 hunk は XMX / grouped GEMM の生存コードで判断を要する。
-3. **TOP_K_MASK（#33697）は単独で即 cherry-pick 可**。新設 2 ファイルは競合なし、`ggml-sycl.cpp` 3 hunk は
-   削除済み op への文脈ズレだけ。現在これは CPU フォールバックで、**増分 prefill の同期を 1 回減らす便益**。
+3. **TOP_K_MASK（#33697）は単独で即 cherry-pick 可、かつ Arc 機でビルド成功を実測**
+   （error 0・新コードの警告 0・`ggml_sycl_op_top_k_mask` がシンボルとして生存、f32/f16 2 Instantiate）。
+   現状これは CPU フォールバックで、**増分 prefill の同期を 1 回減らす便益**。
 4. ただし TOP_K_MASK の見どころは peak pp/tg ではなく**セッション総時間**。測定条件をそう変える必要がある。
 5. **XMX 経路（#32728 → #32730 → #31313）は「削除側を勝たせる」では解けない**。
-   上流の互換層は `xe2`/`xehpg` を arch として両対応させており、自ブランチの sg8 ハックと**同じ意図の別実装**。
+   ただし上流の `xmx-compat.hpp` は**自ツリーで単体コンパイル通る**（実測）ので、
+   争点は同居可否ではなく `esimd.hpp` の sg8 張り替えだけ。上流は `xe2`/`xehpg` を
+   arch 型として両対応させており、自ブランチの sg8 ハックと**同じ意図の別実装**。
 6. 特に #34190 は 1 TU で NW=16 と 8 を両方立てている自ブランチの実装と正面衝突し、
    **upstream 側に揃えると A770（Xe-HPG, 8 幅）の grouped GEMM が消える恐れ**。これは止める判断。
-7. 逆に #32730 の見出し価値（IQ 系対応）は 26 型中 14 型が既に削除済みで**半分消える**。
+7. **混成 1 ビルドだと XMX が丸ごと切れるのを CMake 出力で実測した**
+   （`dg2`→8、`xe2`→16、`dg2,xe2`→**0=オフ**）。上流互換層を入れる動機は
+   速度以前に**この混成喪失の解消**。本番が AOT か JIT かは未確認で、これを先に確定させる。
+8. 逆に #32730 の見出し価値（IQ 系対応）は 26 型中 14 型が既に削除済みで**半分消える**。
    が、本番モデル（Q4_K_M）と KV（q8_0/q4_0）は生存側でカバーされ、便益は残る。
-8. 31313 は 32728+32730 に**依存**（`xmx.hpp`→`xmx-compat.hpp`、`layout.hpp`）。3 点同時でしか入らない。
-9. **ビルドは未実施**: この実行ホストに icx/icpx/cmake/g++ が無く、Arc 機 192.168.0.31 は鍵無く permission denied。
-   ブロック原因は競合ではなくホストアクセス。**次は Arc 機でビルドできるセッションが必要**。
-10. 推奨順序: まず TOP_K_MASK 単独で 1 腕（低リスク・機序明確）。XMX 3 点は
+9. 31313 は 32728+32730 に**依存**（`xmx.hpp`→`xmx-compat.hpp`、`layout.hpp`）。3 点同時でしか入らない。
+10. 推奨順序: **まず TOP_K_MASK 単独で 1 腕**（ビルド成功済み・機序明確・低风险）。XMX 3 点は
     論点 A/C を Jolly+owner が先行判断（A770 の 8 幅を互換層へ寄せるか自ブランチ維持か）してから着手。
 
 ---
@@ -267,4 +343,15 @@ Content の追記はいずれも本パケットの進め方と矛盾しない |
   `git cherry-pick -x --no-commit <sha>` → `git diff --name-only --diff-filter=U`
 - 削除領域の同定: `git diff --numstat e89795bf7 HEAD -- <file>`（b12887 → 現ツリー）
 - LOCAL-ONLY 判定: 同一シンボルを `HEAD` / `e89795bf7` / `upstream/master` で比較
-- 生成した scratch（worktree・`refs/research/*`）は削除済み。本体ツリーは clean。
+- 生成した scratch: workspace 側の scratch worktree と `refs/research/*` は削除済み。
+  workspace の作業ツリーは clean。
+- **残したが 2 つ（owner が要否を判断）**:
+  1. workspace の remote `upstream`（`https://github.com/ggml-org/llama.cpp`）。
+     不要なら `git remote remove upstream`
+  2. Arc 機の `/mnt/nvme/XeLlama.cpp/.packet001/`（自前 clone 634 MB + ビルド成果 `b33697` 133 MB）。
+     共有作業ツリーの中に置くのが邪魔なら `rm -rf /mnt/nvme/XeLlama.cpp/.packet001`
+     （#33697 のビルド証跡はここにある。次パケットで流用するなら置いておくと速い）
+- 本パケットで **`solid-backends` / `main` / 本番サービス / owner 共有の作業ツリーに
+  一切触れていない**（`solid-backends` は premise 記載のとおり `8e1fa9938` のまま）。
+  成果物コミットは workspace の `campaign-2026-12` にのみ。
+
