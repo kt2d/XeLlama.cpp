@@ -1,0 +1,31 @@
+== ANCHORS (head/tail per window; drift limits 1.0% pp / 0.5% tg; recorded comparators 380.448/5.162) ==
+w1-h1-131k-20261212: anchors incomplete
+w1-h1-131k-r16-20261212: pp head=380.496 tail=380.628 drift=0.035% vs-rec=+0.030% | tg head=5.1619 tail=5.1616 drift=0.007% vs-rec=-0.005%
+w2-h1-131k-r16-20261212: pp head=379.942 tail=379.910 drift=0.008% vs-rec=-0.137% | tg head=5.1611 tail=5.1605 drift=0.011% vs-rec=-0.023%
+w3-h1-131k-r16-20261212: pp head=379.901 tail=379.975 drift=0.019% vs-rec=-0.134% | tg head=5.1618 tail=5.1612 drift=0.011% vs-rec=-0.009%
+w4-h3-131k-r16-20261212: pp head=379.890 tail=379.866 drift=0.006% vs-rec=-0.150% | tg head=5.1611 tail=5.1611 drift=0.000% vs-rec=-0.018%
+w5-h3-131k-r16-20261212: pp head=380.446 tail=379.977 drift=0.123% vs-rec=-0.062% | tg head=5.1608 tail=5.1602 drift=0.013% vs-rec=-0.029%
+w6-h3-131k-r16-20261212: pp head=379.800 tail=379.930 drift=0.034% vs-rec=-0.153% | tg head=5.1596 tail=5.1603 drift=0.014% vs-rec=-0.040%
+w7-262k-confirm-r16-20261212: anchors incomplete
+
+== H1 harness decomposition (mode-B fallback: O-share only; f inside D_s NOT measurable) ==
+w1-h1-131k-r16-20261212: n=300 step-wall med=194.1ms | O_s/W med=0.1413% p75=0.1537% max=0.2050% | D_s thread-CPU-busy med=99.95% | RUN walls_med_ms=194.09 O_frac_mean=0.00148 n=300 LOAD_MS=6510.2 FILL_MS=350687.8
+w2-h1-131k-r16-20261212: n=300 step-wall med=194.1ms | O_s/W med=0.1395% p75=0.1468% max=0.1919% | D_s thread-CPU-busy med=99.95% | RUN walls_med_ms=194.10 O_frac_mean=0.00144 n=300 LOAD_MS=6496.0 FILL_MS=350759.3
+w3-h1-131k-r16-20261212: n=300 step-wall med=194.1ms | O_s/W med=0.1399% p75=0.1515% max=0.1984% | D_s thread-CPU-busy med=99.95% | RUN walls_med_ms=194.07 O_frac_mean=0.00146 n=300 LOAD_MS=6509.0 FILL_MS=351183.7
+
+== Sampler host/CPU + VRAM envelopes (min free GiB per device per window) ==
+
+== H3 faces @131K (r2 x windows => n up to 6; tie floor 0.17% tg) ==
+ts 5/5: n=6 med=5.1591 samples=[5.1558, 5.156, 5.1588, 5.1595, 5.1623, 5.1634]
+ts 6/4: n=6 med=5.2710 samples=[5.2685, 5.2695, 5.2708, 5.2712, 5.2722, 5.2756]
+ts 7/3: n=6 med=5.1598 samples=[5.1586, 5.1589, 5.1594, 5.1601, 5.1607, 5.1609]
+pairwise 7/3 vs 6/4: delta=+2.156% -> WIN 6/4
+pairwise 7/3 vs 5/5: delta=-0.013% -> TIE
+pairwise 6/4 vs 5/5: delta=-2.123% -> WIN 6/4
+
+== 262K tier (r1; REFUSE=recorded outcome c) ==
+w7-262k-confirm-r16-20261212_arm_ts55.json: med=2.9319 vs-rec-262(3.004)=-2.401% samples=[2.9319]
+w7-262k-confirm-r16-20261212_arm_ts64.json: med=3.0346 vs-rec-262(3.004)=+1.020% samples=[3.0346]
+w7-262k-confirm-r16-20261212_arm_ts73.json: med=2.9981 vs-rec-262(3.004)=-0.198% samples=[2.9981]
+
+== W8 pp arm ==

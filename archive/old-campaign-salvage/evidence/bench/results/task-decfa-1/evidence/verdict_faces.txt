@@ -1,0 +1,9 @@
+tg_samples=[5.1635, 5.16808, 5.16343, 5.16571]
+D_131=193.626 ms (median of reciprocals of same-window tg131 -r2 samples)
+w_off_med=193.979 w_on_med=250.697 delta_measured=-0.2924
+O_A770_direct=-0.2924 (A/B step-delta share of step time)
+O_B60=0.0 (structural no-op, 25_ 2.3 [F])
+slope c e-3 ms/tok: c16_131=1.0671 c65_131=1.0681 c16_65=1.0656 mean_c=1.0669
+floor a=54.120 ms (48_ B.3 says ~55 ms)
+f_P=0.7209 (proportional-term share of 131K step; FA-class upper face)
+O_gate_value=-0.2108 (negative => below 0.05 => RECORDED-NOT-GO)

@@ -1,0 +1,9 @@
+dataset,face,type,device,rows,ne00,byte_mismatch,nbytes,first_mm_row,first_mm_blk,first_mm_byte,classes,status
+main,ref,q8_0,B60,4096,256,0,1114112,-1,-1,-1,none,ok
+main,asset,q8_0,B60,4096,256,0,1114112,-1,-1,-1,none,ok
+main,f0dev,q8_0,B60,4096,256,1,1114112,0,1,6,b:1;,ok
+main,f0cpu,q8_0,B60,4096,256,1,1114112,0,1,6,b:1;,ok
+main,ref,q5_1,B60,4096,256,0,786432,-1,-1,-1,none,ok
+main,asset,q5_1,B60,4096,256,0,786432,-1,-1,-1,none,ok
+main,f0dev,q5_1,B60,4096,256,1,786432,0,1,16,b:1;,ok
+main,f0cpu,q5_1,B60,4096,256,1,786432,0,1,16,b:1;,ok

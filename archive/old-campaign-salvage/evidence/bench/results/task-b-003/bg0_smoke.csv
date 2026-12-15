@@ -1,0 +1,17 @@
+dataset,face,type,device,rows,ne00,byte_mismatch,nbytes,first_mm_row,first_mm_blk,first_mm_byte,classes,status
+main,ref,q8_0,B60,1,256,0,272,-1,-1,-1,none,ok
+main,asset,q8_0,B60,1,256,0,272,-1,-1,-1,none,ok
+main,f0dev,q8_0,B60,1,256,0,272,-1,-1,-1,none,ok
+main,f0cpu,q8_0,B60,1,256,0,272,-1,-1,-1,none,ok
+main,ref,q5_1,B60,1,256,0,192,-1,-1,-1,none,ok
+main,asset,q5_1,B60,1,256,0,192,-1,-1,-1,none,ok
+main,f0dev,q5_1,B60,1,256,0,192,-1,-1,-1,none,ok
+main,f0cpu,q5_1,B60,1,256,0,192,-1,-1,-1,none,ok
+tie,ref,q8_0,B60,1,256,0,272,-1,-1,-1,none,ok
+tie,asset,q8_0,B60,1,256,0,272,-1,-1,-1,none,ok
+tie,f0dev,q8_0,B60,1,256,124,272,0,0,3,a:124;,ok
+tie,f0cpu,q8_0,B60,1,256,124,272,0,0,3,a:124;,ok
+tie,ref,q5_1,B60,1,256,0,192,-1,-1,-1,none,ok
+tie,asset,q5_1,B60,1,256,0,192,-1,-1,-1,none,ok
+tie,f0dev,q5_1,B60,1,256,0,192,-1,-1,-1,none,ok
+tie,f0cpu,q5_1,B60,1,256,0,192,-1,-1,-1,none,ok

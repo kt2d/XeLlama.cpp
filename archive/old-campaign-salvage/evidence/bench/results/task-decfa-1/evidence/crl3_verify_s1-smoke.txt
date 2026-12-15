@@ -1,0 +1,5 @@
+CRL3_VERIFY window=s1-smoke-decfa1-20261214 legs=4 journal_lines=15 prepost=1 journal=1 accounting=1 face=1 containment=1 ladder_advances=0 overall=1
+  leg=s0-4k-off face=100/5 acct=0.0505 esc=none
+  leg=s1-4k-on face=100/5 acct=0.0523 esc=none
+  leg=s2-4k-off2 face=100/5 acct=0.0603 esc=none
+  leg=s3-131k-dump face=100/5 acct=0.0567 esc=none

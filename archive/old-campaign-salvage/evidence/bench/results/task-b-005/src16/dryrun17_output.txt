@@ -1,0 +1,40 @@
+==== GATE A: close-guard resolution (record-#16 defect class) 2026-12-12T22:13:53Z ====
+A1 wh3_16.sh guard-path tag=anchor_head_pp131 RESOLVES (d1cell writes ${W}_anchor_head_pp131.json)
+A1 wh3_16.sh guard-path tag=anchor_head_tg131 RESOLVES (d1cell writes ${W}_anchor_head_tg131.json)
+A1 wh3_16.sh guard-path tag=anchor_tail_pp131 RESOLVES (d1cell writes ${W}_anchor_tail_pp131.json)
+A1 wh3_16.sh guard-path tag=anchor_tail_tg131 RESOLVES (d1cell writes ${W}_anchor_tail_tg131.json)
+A1 w7_16.sh guard-path tag=anchor_head_pp131 RESOLVES (d1cell writes ${W}_anchor_head_pp131.json)
+A1 w7_16.sh guard-path tag=anchor_head_tg131 RESOLVES (d1cell writes ${W}_anchor_head_tg131.json)
+A1 w7_16.sh guard-path tag=anchor_tail_pp131 RESOLVES (d1cell writes ${W}_anchor_tail_pp131.json)
+A1 w7_16.sh guard-path tag=anchor_tail_tg131 RESOLVES (d1cell writes ${W}_anchor_tail_tg131.json)
+A1 w8_16.sh guard-path tag=anchor_head_pp131 RESOLVES (d1cell writes ${W}_anchor_head_pp131.json)
+A1 w8_16.sh guard-path tag=anchor_head_tg131 RESOLVES (d1cell writes ${W}_anchor_head_tg131.json)
+A1 w8_16.sh guard-path tag=anchor_tail_pp131 RESOLVES (d1cell writes ${W}_anchor_tail_pp131.json)
+A1 w8_16.sh guard-path tag=anchor_tail_tg131 RESOLVES (d1cell writes ${W}_anchor_tail_tg131.json)
+A1_STATIC_RESOLUTION rc=1 (expect 1)
+A2 anchor JSONs present:
+  -rw-rw-r-- 1 opencode opencode 51 Dec 13 07:13 /tmp/opencode/task-b005/dry17/guardprobe17_anchor_head_pp131.json
+  -rw-rw-r-- 1 opencode opencode 51 Dec 13 07:13 /tmp/opencode/task-b005/dry17/guardprobe17_anchor_head_tg131.json
+  -rw-rw-r-- 1 opencode opencode 51 Dec 13 07:13 /tmp/opencode/task-b005/dry17/guardprobe17_anchor_tail_pp131.json
+  -rw-rw-r-- 1 opencode opencode 51 Dec 13 07:13 /tmp/opencode/task-b005/dry17/guardprobe17_anchor_tail_tg131.json
+ANCHOR_DRIFT pp=0.0079% (lim 1.0) tg=0.0019% (lim 0.5) PASS
+A2_FIXED_GUARD rc=0 (expect 0 = guard RESOLVES and EVALUATES; no abort)
+WINDOW_INVALID anchor-drift
+A3_DEFECT_REPRO rc=40 (expect 40 = typo'd path fires window_abort_invalid WITHOUT evaluating; recorded close-guard defect class reproduced in isolation)
+  FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opencode/task-b005/dry17/guardprobe17_anchor_tg131.json'
+GATE_A_RESULT=fixed-guard-resolution VERIFIED; record-#16 defect class REFUSED by the fixed paths
+==== GATE B: C-R3 machinery (dryrun16 class) 2026-12-12T22:13:54Z ====
+DRY leg_a rc=0
+DRY leg_b rc=0
+DRY leg_c rc=0
+CRL3_VERIFY window=dry17-crl3 legs=3 journal_lines=1 prepost=1 journal=1 accounting=1 face=1 containment=1 ladder_advances=0 overall=1
+  leg=leg_a face=100/5 acct=0.0779 esc=none
+  leg=leg_b face=100/5 acct=0.0820 esc=none
+  leg=leg_c face=100/5 acct=0.0839 esc=none
+DRY VERIFY rc=0
+WINDOW_INVALID sampler-leak-prestart-leg_refuse
+DRY REFUSE rc=40 (expect 40 = pre-start gate refused)
+CRL3 PRECHECK leg=leg_refuse samplers=1 2026-12-12T22:14:20Z
+LEAK_PRESTART leg=leg_refuse count=1 (C-R3 item 2i: refused; window invalid) 2026-12-12T22:14:20Z
+DRY after-abort-containment samplers=0 (expect 0)
+DRY17_DONE 2026-12-12T22:14:21Z
