@@ -1,0 +1,6 @@
+[P004R] superseded previous replay_r1 run dir -> /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r1.superseded-20261216T200211Z (idempotency policy: fresh tree, old evidence kept) | UTC 2026-12-16T20:02:11Z
+[P004R] post-check[replay_r1]: raw齐 (requests/acceptance/conditions/checkpoint_events/fixture_shas; acc-snap rows=4, checkpoint_event_lines=1) | UTC 2026-12-16T20:14:28Z
+[P004R] superseded previous replay_r2 run dir -> /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r2.superseded-20261216T201448Z (idempotency policy: fresh tree, old evidence kept) | UTC 2026-12-16T20:14:48Z
+[P004R] post-check[replay_r2]: raw齐 (requests/acceptance/conditions/checkpoint_events/fixture_shas; acc-snap rows=4, checkpoint_event_lines=1) | UTC 2026-12-16T20:27:03Z
+[P004R] INFO gate3 replay_r1 vs replay_r2 rc=0 (informational ONLY - D5: output equality is not a gate; >=62k nondeterminism out of scope) | UTC 2026-12-16T20:27:03Z
+[P004R] REPLAY2 done: 2 runs complete + conditions + raw (work2 gate). Evidence: /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r{1,2}/session/ | UTC 2026-12-16T20:27:03Z
