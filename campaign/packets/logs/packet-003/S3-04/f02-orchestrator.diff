@@ -1,0 +1,32 @@
+--- /workspaces/XeLlama.cpp/campaign/packets/logs/packet-003/S3-02/orch_p003.sh	2026-12-16 01:01:36.336776890 +0000
++++ /tmp/opencode/s304/orch_p003.sh	2026-12-16 02:09:54.395653730 +0000
+@@ -99,6 +99,11 @@
+ DEV_TARGET=${DEV_TARGET:-SYCL0}                 # confirm via list-devices: must be the 24 GB B60 (R1)
+ SDEV_CTX_CANDIDATES=${SDEV_CTX_CANDIDATES:-"262144 131072 98304 81920 73728 65536"}  # descending: first fit = largest fitting ctx (R1). floor 65536 >= step0 61,961+128
+ PROD_SPLIT="-sm tensor -ts 6,4"
++# S3-04 (F-02, S3-03 review advisory): informational PROD-DIFF line appended to
++# every run's ARM_NOTES -> conditions notes=. argv/env untouched (S3-03 §C).
++# This makes orch sha differ from S3-02-reviewed e23f595f.. by this diff only
++# (evidence: logs/packet-003/S3-04/f02-orchestrator.diff).
++ARM_NOTES_PRODINFO=${ARM_NOTES_PRODINFO:-"PROD-DIFF(info): prod has ZES_ENABLE_SYSMAN=1 (free-mem query only, docs/backend/SYCL.md:841); runs keep v3.1/S-05/S-09 baseline shape by design (S3-03 F-02)"}
+ 
+ log() { echo "[P003] $* | UTC $(date -u +%FT%TZ)"; }
+ die() { echo "[P003] ABORT: $*" >&2; exit "${2:-1}"; }
+@@ -169,7 +174,7 @@
+     guards "$1"
+     log "==== $1 accuracy START"
+     local rc=0
+-    ARM="$1" BIN="$2" ARM_NOTES="$3" \
++    ARM="$1" BIN="$2" ARM_NOTES="$3 ${ARM_NOTES_PRODINFO}" \
+         DRAFT_ON=1 SPLIT_ARGS="$PROD_SPLIT" GGML_SYCL_SPARSE_FA=1 CTX=262144 \
+         sh "$H" accuracy || rc=$?
+     log "==== $1 accuracy END rc=$rc"
+@@ -209,7 +214,7 @@
+             guards "${prefix}_${rep}"
+             log "==== ${prefix}_${rep} session0 START ctx=$c draft_on=$draft split=[$split] sparse_fa=$spfa"
+             local rc2=0
+-            ARM="${prefix}_${rep}" BIN="$bin" ARM_NOTES="$notes (rep $rep, ctx $c)" \
++            ARM="${prefix}_${rep}" BIN="$bin" ARM_NOTES="$notes (rep $rep, ctx $c) ${ARM_NOTES_PRODINFO}" \
+                 DRAFT_ON="$draft" SPLIT_ARGS="$split" GGML_SYCL_SPARSE_FA="$spfa" CTX="$c" \
+                 sh "$H" session0 || rc2=$?
+             log "==== ${prefix}_${rep} session0 END rc=$rc2"
