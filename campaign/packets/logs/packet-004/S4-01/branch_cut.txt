@@ -1,0 +1,26 @@
+# S4-01 workspace branch operations (2026-12-16, workspace = RTX3060 side, /workspaces/XeLlama.cpp)
+
+# D6: working branch cut from campaign-2026-12 tip @ 5b9d26fc6
+$ git rev-parse campaign-2026-12
+5b9d26fc625d60fa861702746228a0d0f281d535
+$ git branch p004-capacity 5b9d26fc6
+$ git rev-parse p004-capacity
+5b9d26fc625d60fa861702746228a0d0f281d535
+
+# D4 info: product-range diff 431b7ccf4..5b9d26fc6 is empty (125/125 files under campaign/)
+$ git diff --name-only 431b7ccf4 5b9d26fc6 -- ggml llama common tools examples server CMakeLists.txt   # -> empty (see diff-product-431b7ccf4-5b9d26fc6.txt)
+$ git diff --name-only 431b7ccf4 5b9d26fc6 | cut -d/ -f1 | sort | uniq -c
+    125 campaign
+
+# product patch commit (on p004-capacity only; NOT merged)
+$ git log --oneline -1 p004-capacity
+0adf435ae S4-01 packet-004 work1: optional per-tensor reserve breakdown log (LLAMA_RESERVE_TENSOR_LOG)
+$ git rev-parse p004-capacity
+0adf435ae9795fbd725f1ae4fe9fb4d578f93cad
+$ git diff --stat 5b9d26fc6 p004-capacity
+ src/llama-context.cpp | 37 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+# history note: first revision 59d16c02204021bb1029cc4cc9859f14afee6bae failed to compile
+# (member access into incomplete type ggml_cgraph); amended to 0adf435ae using public
+# accessors ggml_graph_n_nodes/ggml_graph_nodes. 59d16c022 was never built successfully.

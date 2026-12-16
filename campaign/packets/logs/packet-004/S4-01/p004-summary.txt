@@ -1,0 +1,30 @@
+[2026-12-16T11:17:48Z] toolchain: cmake version 4.3.4 | Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+[2026-12-16T11:17:48Z] GGML_SYCL_DEVICE_ARCH before unset: [<unset>]
+[2026-12-16T11:17:48Z] JIT (owner-confirmed 2026-12-16): GGML_SYCL_DEVICE_ARCH=[<unset>]
+[2026-12-16T11:17:48Z] HEAD before fetch: 0adf435ae9795fbd725f1ae4fe9fb4d578f93cad
+[2026-12-16T11:17:48Z] fetched p004-capacity = 0adf435ae9795fbd725f1ae4fe9fb4d578f93cad
+HEAD is now at 0adf435ae S4-01 packet-004 work1: optional per-tensor reserve breakdown log (LLAMA_RESERVE_TENSOR_LOG)
+[2026-12-16T11:17:48Z] HEAD now: 0adf435ae9795fbd725f1ae4fe9fb4d578f93cad
+[2026-12-16T11:17:48Z] worktree dirty tracked lines: 0
+[2026-12-16T11:17:48Z] diff 431b7ccf4..59d16c022 total files: 126
+[2026-12-16T11:17:48Z] product-range files: 1 (expect 1: src/llama-context.cpp)
+src/llama-context.cpp
+[2026-12-16T11:17:48Z] configure p004log ...
+[2026-12-16T11:17:51Z] configure exit=0 in 3s
+-- GGML_SYCL_TARGET=INTEL
+[2026-12-16T11:17:51Z] build -j 8 (expect ~240s; detailed log keeps growing in /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log-build.log) ...
+[2026-12-16T11:21:51Z] build exit=0 in 240s
+[2026-12-16T11:21:51Z] build errors: 0 | warnings: 15821
+[100%] Linking CXX executable ../bin/llama
+[100%] Built target llama-app
+[2026-12-16T11:21:51Z] sha256 (p004log arm):
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server
+16cba0b0b34585985182c190b992c0e75bf40178b612b9ec2b8eabbc4d1c74d3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libggml-sycl.so.1
+16cba0b0b34585985182c190b992c0e75bf40178b612b9ec2b8eabbc4d1c74d3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libggml-sycl.so.1.1.1
+[2026-12-16T11:21:51Z] llama-server --version (cwd=/home/opencode, outside git tree; GPU untouched):
+version: 1.1.0-dev (build 12963, commit 0adf435ae)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+[2026-12-16T11:21:51Z] grep patch tag in binary: 0
+[2026-12-16T11:21:51Z] build dir size: 251M
+[2026-12-16T11:21:51Z] post: HEAD=0adf435ae9795fbd725f1ae4fe9fb4d578f93cad
+[2026-12-16T11:21:51Z] === ALL DONE ===
