@@ -1,0 +1,2 @@
+23:0.13.660.301 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+71:4.00.176.196 W ~llama_context:  SYCL_Host compute buffer size of  25.0078 MiB, does not match expectation of   6.1338 MiB
