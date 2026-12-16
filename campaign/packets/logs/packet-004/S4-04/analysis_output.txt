@@ -1,0 +1,108 @@
+==============================================================================
+S4-04  ctx-scaling attribution  (all values re-derived from raw logs)
+==============================================================================
+
+[1] ub2048: named buffer allocations (log lines, MiB):
+    load_tensors                 CPU_Mapped model buffer size    682.03
+    load_tensors                     Meta() model buffer size   8870.63
+    llama_context                     CPU  output buffer size      0.95
+    llama_kv_cache                 Meta() KV buffer size    4160.00
+    init_rotation                  Meta() rotation buffer size      4.25
+    llama_memory_recurrent         Meta() RS buffer size      91.80
+    llama_kv_cache                 Meta() KV buffer size    1088.01
+    init_rotation                  Meta() rotation buffer size      4.00
+    sched_reserve                  Meta() compute buffer size   3245.12
+    sched_reserve                     CPU compute buffer size    420.13
+    load_tensors                      SYCL0 model buffer size   2074.24
+    llama_context               SYCL_Host  output buffer size      0.95
+    llama_kv_cache                  SYCL0 KV buffer size      45.00
+    sched_reserve                   SYCL0 compute buffer size    274.90
+    sched_reserve               SYCL_Host compute buffer size      6.13
+    sched_reserve                   SYCL0 compute buffer size    274.90
+    sched_reserve               SYCL_Host compute buffer size      6.13
+
+[1] ub512: named buffer allocations (log lines, MiB):
+    load_tensors                 CPU_Mapped model buffer size    682.03
+    load_tensors                     Meta() model buffer size   8870.63
+    llama_context                     CPU  output buffer size      0.95
+    llama_kv_cache                 Meta() KV buffer size    4160.00
+    init_rotation                  Meta() rotation buffer size      4.25
+    llama_memory_recurrent         Meta() RS buffer size      91.80
+    llama_kv_cache                 Meta() KV buffer size    1088.01
+    init_rotation                  Meta() rotation buffer size      4.00
+    sched_reserve                  Meta() compute buffer size   1620.12
+    sched_reserve                     CPU compute buffer size    107.85
+    load_tensors                      SYCL0 model buffer size   2074.24
+    llama_context               SYCL_Host  output buffer size      0.95
+    llama_kv_cache                  SYCL0 KV buffer size      45.00
+    sched_reserve                   SYCL0 compute buffer size    274.90
+    sched_reserve               SYCL_Host compute buffer size      6.13
+    sched_reserve                   SYCL0 compute buffer size    274.90
+    sched_reserve               SYCL_Host compute buffer size      6.13
+
+[2] ctx-scaling device buffers (KiB/token at ctx 262144):
+    main KV physical (K q8_0 + V q4_0)   =   6656.00 MiB = 26.0000 KiB/token
+    indexer KV physical (idx q8_0)        =   1088.01 MiB =  4.2500 KiB/token
+    rotation buffers (2 x init_rotation)  =      8.25 MiB =  0.0322 KiB/token
+    RS buffer (ctx-INdependent, 1 cell)   =     91.80 MiB   (excluded: equal at ub512/2048, 1 cell)
+    drafter SWA KV (2304 cells, const)    =     45.00 MiB   (excluded: ctx-INdependent)
+
+[3] target compute-buffer reserve (max meta slice):
+    cb(2048) = 3245.12 MiB   cb(512) = 1620.12 MiB
+    linear fit: reserve(ub) = 1078.45 MiB + 1.0579 MiB/ub
+    ctx-intercept = 1078.45 MiB = 4.2127 KiB/token   <== ub-independent
+    both-GPU-slices upper bound 2x      = 2156.91 MiB = 8.4254 KiB/token
+    drafter cb SYCL0 values seen: [274.9] MiB (identical across ub2048/512 -> draft-ubatch-256-fixed, ZERO ctx-scaling contribution)
+
+[4] cross-checks:
+    L0 loaded delta (2048-512, both GPUs)      =   3250.03 MiB
+    breakdown unaccounted delta (Meta row)     =   1625.00 MiB  (== cb delta 1625.00)
+    residual L0 - cb(max slice)                =   1625.03 MiB (2nd slice growth)
+    -> ub-dependent load delta fully absorbed by the two device compute-buffer slices;
+       NO additional ub-dependent device source exists at load time.
+    first-inference reserve materialization (probe_2048-loaded): ub2048 1161.11 MiB, ub512 734.69 MiB (lazy; probe_8192 adds 440.27/26.58)
+    ub2048 jump vs ub->0 intercept: 1161.1 vs 1078.5 MiB  (92.9%)  -> intercept materializes at first inference
+
+[5] ub-independent ctx-dim graph tensors (ne ratio 1:1 across ub pair, dim>=32768):
+    per-block nominal @ub2048: block0=44450.9 MiB
+    (block1/2 drafter: only vocab-248320 result_output nodes -> excluded; drafter ctx-scaling = 0)
+      blk0 SET_ROWS     dims=(262144,)        alias    n=64   nominal=  8832.0 MiB
+      blk0 VIEW         dims=(262144,)        alias    n=64   nominal=  8832.0 MiB
+      blk0 VIEW         dims=(65536,)         alias    n=64   nominal=  8191.9 MiB
+      blk0 PERMUTE      dims=(262144,)        alias    n=32   nominal=  6656.0 MiB
+      blk0 RESHAPE      dims=(65536,)         alias    n=48   nominal=  3072.0 MiB
+      blk0 GET_ROWS     dims=(262144,)        STORAGE  n=16   nominal=  2048.0 MiB
+      blk0 ADD          dims=(65536,)         STORAGE  n=48   nominal=  1536.0 MiB
+      blk0 VIEW         dims=(786432,)        alias    n=384  nominal=   864.0 MiB
+      blk0 GET_ROWS     dims=(65600,)         STORAGE  n=16   nominal=   512.5 MiB
+      blk0 RESHAPE      dims=(65600,)         alias    n=16   nominal=   512.5 MiB
+      blk0 CONT         dims=(65536,)         STORAGE  n=16   nominal=   512.0 MiB
+      blk0 SCALE        dims=(65536,)         STORAGE  n=16   nominal=   512.0 MiB
+      blk0 RMS_NORM     dims=(65536,)         STORAGE  n=16   nominal=   512.0 MiB
+      blk0 MUL          dims=(65536,)         STORAGE  n=16   nominal=   512.0 MiB
+      blk0 ROPE         dims=(65536,)         STORAGE  n=16   nominal=   512.0 MiB
+      blk0 CPY          dims=(786432,)        alias    n=144  nominal=   288.0 MiB
+      blk0 RESHAPE      dims=(786432,)        alias    n=48   nominal=   144.0 MiB
+      blk0 FILL         dims=(786432,)        STORAGE  n=48   nominal=   144.0 MiB
+      blk0 GET_ROWS     dims=(786432,)        STORAGE  n=48   nominal=   144.0 MiB
+      blk0 VIEW         dims=(71680,)         alias    n=288  nominal=    52.5 MiB
+      blk0 RESHAPE      dims=(71680,)         alias    n=48   nominal=    13.1 MiB
+      blk0 FILL         dims=(71680,)         STORAGE  n=48   nominal=    13.1 MiB
+      blk0 GET_ROWS     dims=(71680,)         STORAGE  n=48   nominal=    13.1 MiB
+      blk0 CPY          dims=(71680,)         alias    n=96   nominal=    13.1 MiB
+      blk0 FILL         dims=(262144,)        STORAGE  n=16   nominal=     8.0 MiB
+      blk0 RESHAPE      dims=(262144,)        alias    n=1    nominal=     1.0 MiB
+    STORAGE-holding (non-alias) ctx-scaling nominal = 6978.8 MiB = 27.26 KiB/token nominal
+    materialized reserve ctx-intercept 1078 MiB (4.21 KiB/token)
+    -> packing/alias factor = 6.5x  (ggml-alloc shares lifetimes across the
+       16 sequential per-layer QSA sel/pool chains; see report.md s.4)
+    TOP_K_MASK ne=[262144,ub] (ub x ctx dual-scaling, ub-PROPORTIONAL bucket): nominal 16384 MiB @ub2048 -> reserve ub-slope content, not the intercept
+
+[6] sheet-fit reconciliation (premise-sheet.md 63-70; slopes 42.6/39.7/37.4 @ ub2048/1024/512):
+    sheet linear fit slope k=0.0033064 KiB/1K-tok-per-ub ; intercept C=35.9500 KiB/token
+    C - KV(26.00) - idxKV(4.25) = 5.7000 KiB/token
+    sheet states unexplained ~5.9 (5.70 by strict LSQ re-derivation; rounding).
+    reserve ctx-intercept interval [4.21, 8.43] KiB/token  CONTAINS 5.70-5.90 -> attribution closes inside the interval.
+    out-of-reserve ub-independent ctx-scaling device allocation = 0.00 KiB/token
+    (exhausted by [2] enumeration + [4] load-delta absorption; checkpoints serialize to
+     host RAM (server-context.cpp), rope cache host, drafter ctx-independent).

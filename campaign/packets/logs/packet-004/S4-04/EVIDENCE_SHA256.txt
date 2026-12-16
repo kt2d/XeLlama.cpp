@@ -1,0 +1,12 @@
+# S4-04 evidence sha256 (generated 2026-12-16T15:47:48Z)
+# inputs referenced (committed in ../S4-03/, sha256 of raw files used):
+ed030f6bc4a88bef3acecfef8e33cfde700a07fed0f90e17f29eb2a200c3cabe  ../S4-03/arc_raw/breakdown/ub2048/server.log.gz
+a147bfc2b86ab4336a008ace91185655fc7bf34d84112719a6f6c84bbffb2563  ../S4-03/arc_raw/breakdown/ub512/server.log.gz
+c159b21d80a346454c5d3d56eee2391266fb9029830ab97ad766ab1c5be827e3  ../S4-03/arc_raw/breakdown/ub2048/reserve_breakdown.tsv
+82b182e24adfe33e10c79609b00da3cd04a171e6ac9196dab4e2bd00cad52ae6  ../S4-03/arc_raw/breakdown/ub512/reserve_breakdown.tsv
+3c04cae5fa95ff3a17d69789d1c252a972a045d25522ea9b6926dc796f8bb1d2  ../S4-03/arc_raw/run/p004log/vram/ub2048/vram_samples.tsv
+4a18e0771cbb9fd0dd06a5f06f7628f436651eafc4e00a58055dd3733c125d84  ../S4-03/arc_raw/run/p004log/vram/ub512/vram_samples.tsv
+# own files:
+a6195ea1e8a143af729f467fb1dd316b39f61426c93828984a3a0b6d0b231a06  analyze_s404.py
+2f2d861cb440e2175cde1326a8981562572bd199e062e57ea2209c72eccbac53  analysis_output.txt
+b5a284c780b3f03baf08f28ffe7d540a22124998a7b83549511a4412b091a768  report.md
