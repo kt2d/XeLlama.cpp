@@ -1,0 +1,6 @@
+# Arc-side scripts after phase2 + r3 (unchanged from reviewed evidence, except
+# the new S3-05 r3 driver). Path: /mnt/nvme/XeLlama.cpp/.packet002/p003-run/
+47060aeef1093c2e637fbaa1da4d5d3d66f22e20017ee4d84e0368163297a9b7  orch_p003.sh (S3-04 F-02 version)
+8b4d17d20f8736d59a88d4e9ff1f777dce4591dc9ed08db08f17e01c018a533c  run-p003-arms.sh
+e78c4c0c8c6d73f1f751abe038e7ab98ab19349c8595ad2f31fa0c20539ba322  p003_verdict.py
+4c49733295cc3fbd72f955cdbf20e564765a32114ff08ced583bf2a66bfed4b8  s305_dfoff_r3.sh (S3-05 r3 driver, local copy in this dir)

@@ -1,0 +1,12 @@
+[R3] GGML_SYCL_DEVICE_ARCH before unset = [UNSET]
+[R3] dfoff_r3 session0 START ctx=262144 draft_on=0 split=[-sm tensor -ts 6,4] sparse_fa=1 | UTC 2026-12-16T06:34:05Z
+[dfoff_r3] === session0 phase (step0 only; p003 >=62k isolation arms) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/dfoff_r3/session0/conditions.txt
+[dfoff_r3] starting server (production shape, ub=2048 debug=plain)
+[dfoff_r3] server healthy
+RES id=step0 wall=336.503 prompt_n=61961 cache_n=0 pred_n=128 tps=15.799523700342998 sha=998035f1916f lp=- code=-
+acc-snap step=step0: no acceptance line yet
+[dfoff_r3] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/dfoff_r3/session0/session_summary.txt
+assert/UR error lines: 0
+[R3] dfoff_r3 session0 END rc=0 | UTC 2026-12-16T06:39:56Z
