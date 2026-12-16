@@ -4,6 +4,9 @@
 - 管理: owner + Jolly。エージェント群は読み取り専用。
 - このシートが唯一の前提正本。旧 `.workflow_doc` は正本ではない。
 - 前提が変わったら版を上げ、変更点を1行で記録する。
+  - 2026-12-16 オーナー裁定による v1 記録補完（版上げなし）: §現在の本番前提へ
+    4 行反映（JIT 確定 / `ZES_ENABLE_SYSMAN=1` / ctx 262144 の注記 / `-mg 0`。
+    出典 packet-003 作業1・`logs/packet-003/S3-09/reflection-input.md` v2）
   エージェントは前提の陳腐化に気づいたら、作業を止めずに
   「前提ドリフト疑い」として証拠付きで報告する（勝手に書き換えない）。
 
@@ -27,14 +30,21 @@ XeLlama.cpp（llama.cpp SYCL fork、Intel Arc 混成）の改善。
 - 本番構成（b12887 系 main）:
   - `-ctk q8_0 -ctv q4_0`（KV 名目 26.0 KiB/token）、MTP off
   - `-sm tensor -ts 6,4`、`-b 4096 -ub 2048`、`-np 1`、ctx 262144
+    （`-c` 指定なし・モデル既定。`n_ctx: 262144` 確認済み・
+    owner 確認 2026-12-16・出典 packet-003 作業1）
   - `--ctx-checkpoints 4 --checkpoint-min-step 8192`
   - DFlash ownhead drafter、`--spec-type draft-dflash`、
     `--spec-draft-n-max 3`、`--spec-draft-n-ubatch 256`、drafter は SYCL0
+  - `-mg 0`（owner 確認 2026-12-16・出典 packet-003 作業1）
   - env: `GGML_SYCL_SPARSE_FA=1`、`GGML_SYCL_FA_DPAS_SG8=1`、
     `GGML_SYCL_SPARSE_FA_PREFILL=32`、`GGML_SYCL_FA_ONEDNN=0`（MKL FA 経路）、
     `GGML_SYCL_DPAS_GEMM=0`（既定は1なので明示が必須）、
     `LLAMA_SERVER_SLOTS_DEBUG=1`、`LLAMA_DFLASH_DEV=0`。
-    いずれも 2026-12-15 に本番 environ で確認済み
+    いずれも 2026-12-15 に本番 environ で確認済み。
+    本番 llama-server の env に `ZES_ENABLE_SYSMAN=1` を含む
+    （owner 確認 2026-12-16・出典 packet-003 作業1）。
+    本番 llama-server に `GGML_SYCL_DEVICE_ARCH` の指定なし = JIT 確定
+    （owner 確認 2026-12-16・出典 packet-003 作業1）
 - 作業土台は `solid-backends`: 非SYCL backend、未使用モデル・op・
   量子化型を削除済み（Group 1–4A、実機検証済み）。4A で停止が決定済み。
   4B 以降は再提案しない。本番は当面 main（b12887 系）のまま残し、
