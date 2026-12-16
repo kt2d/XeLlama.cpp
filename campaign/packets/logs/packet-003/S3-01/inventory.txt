@@ -1,0 +1,59 @@
+# S3-01 棚卸し記録 — Arc 機 .packet002/（2026-12-15T23:53Z 接続 / 実施 2026-12-16 Implement）
+
+目的: S3-01 1 回目起動（cancelled・報告なし）が残した中途作業の有無を棚卸しし、
+正規状態を確認してから着手する（Row 追加指示）。
+注: Arc 機のローカル時刻は JST。`ls --time-style=+%FT%TZ` の末尾 Z はリテラルで
+実体は JST 表示（このファイル内の mtime 解釈はそこで補正して記載する）。
+
+## 1. .packet002/ 上位一覧（実施前に観察された状態）
+
+```
+=== ls -la .packet002/
+total 80
+drwxrwxr-x  5 opencode opencode  4096 Dec 15 23:43 .
+drwxrwxr-x 35 opencode users     4096 Dec 16 07:37 ..
+-rw-rw-r--  1 opencode opencode 15302 Dec 15 18:39 build_arms.out
+-rw-r--r--  1 opencode opencode  2920 Dec 15 18:31 build_arms.sh
+-rw-r--r--  1 opencode opencode 17829 Dec 15 18:23 p002-topk.bundle
+drwxrwxr-x 35 opencode opencode  4096 Dec 15 18:35 repo
+drwxrwxr-x  6 opencode opencode  4096 Dec 15 21:34 s05-window
+drwxrwxr-x  3 opencode opencode  4096 Dec 16 00:12 s09-control
+-rw-rw-r--  1 opencode opencode  2840 Dec 15 19:44 sampler.log
+-rw-rw-r--  1 opencode opencode 15649 Dec 15 18:39 summary.txt
+```
+
+全 mtime（JST）は packet-002 の活動時刻と一致:
+repo=09:35Z(S-02 ビルド完了)、s05-window=12:34Z(S-05 窓終了)、
+s09-control=15:12Z(S-09 bundle 作成)。新建物なし。
+
+## 2. cancelled セッションの痕跡探索（S-09 終了 2026-12-16 00:30 JST 以降の更新ファイル）
+
+```
+=== files modified since Dec16 00:30 JST, excluding s09-control internals:
+(空 — find -newermt "2026-12-16 00:30" ! -newermt "2026-12-16 08:50" は 0 件)
+
+=== running build/server processes:
+(空 — pgrep -af "cmake|ninja|icx|llama-server|git " → rc=1)
+```
+
+## 3. repo/.git 状態（読み取り）と共有ツリー ref（読み取り cat のみ）
+
+```
+repo HEAD: 9b26302a8570023403c1d3b02c1ae82ff4026c6f   (S-02 bafter ビルド後の detached のまま)
+repo status --porcelain: ?? bafter/  ?? bbase/        (S-02 のビルドディレクトリのみ・追跡外)
+共有ツリー /mnt/nvme/XeLlama.cpp/.git/refs/heads/campaign-2026-12 = 431b7ccf488da084f5689ec07ee78adc39789754
+共有ツリー HEAD: ref: refs/heads/campaign-2026-12
+df /mnt/nvme: 88G 空き
+```
+
+## 4. 結論と実施した処置
+
+- **cancelled セッションが残した中途ディレクトリ（clone 途中・ビルド途中）は存在しない**
+  （新建物ゼロ・プロセスゼロ）。削除も使い回しも不要で、`.packet002/` は既に正規状態
+  （= packet-002 引き継ぎ時点のまま）。
+- 従って削除操作は行わない。`repo/bbase`・`repo/bafter`・`s05-window/`・`s09-control/`
+  と `repo/` の git 状態には棚卸し段階で書き込みゼロ（ls/find/pgrep/cat と読み取り git
+  status/rev-parse のみ）。
+- 以後の S3-01 本作業（431b7ccf4 の fetch→checkout→ビルド）で `repo/` の git が
+  変化した点は report.md §5 に diff で記録する（受理条件どおりの作業による変化）。
+- bbase/、bafter/ の中身はビルド前後で sha256 を取り、非変更を確認済み（bin_identity.txt）。
