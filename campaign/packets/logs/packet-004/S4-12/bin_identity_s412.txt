@@ -1,0 +1,60 @@
+# S4-12 bin identity / guards (Arc ryzen-5600 .packet002/repo, 2026-12-17)
+
+Target: p004-capacity new commit eb42a7239d008da28fba765d02efdce7a0aa2e99 (parent 0adf435ae,
+append-only). Fix = LLAMA_RESERVE_TENSOR_LOG is enabled only by a NON-EMPTY value (empty string
+now means OFF, matching the patch comment). Transport: workspace bundle
+p004-capacity-eb42a7239.bundle sha256 3826ed8427f3de1f3f7e4c038e535e5019032d9a653684abc66857382279194e
+(identical workspace/Arc), fetched into nest clone local ref p004-capacity (sha equality proves
+content identity). Clean rebuild (rm -rf p004log; configure; build -j8), JIT, SERVER=ON.
+
+## llama-server sha: BEFORE rebuild (measured before rm)
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554   == S4-01 record (no drift before start)
+
+## llama-server sha: AFTER clean rebuild of the fixed commit
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554   (byte-identical to before)
+IMPORTANT: this is NOT proof of "unchanged behavior". llama-server is a thin driver: the patched
+translation unit (src/llama-context.cpp) compiles into libllama.so.1.1.0, and the embedded
+build-info string lives in libllama-common.so.1 (strings count=1 for commit string; 0 in
+llama-server / libllama.so.1.1.0 / libllama-server-impl.so - see linkage_provenance.txt).
+The 47e6b477 equality therefore only means the driver and its link inputs outside the llama lib
+did not change. Provenance of the rebuilt arm is established by --version + libllama sha below.
+
+## p004log arm after rebuild (fixed commit)
+- llama-server                 47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554
+- libllama.so.1.1.0 (CHANGED)  0242b9656565a4e0cf9bfeaec594164b5e1aca0cfdfa8f2b124620f0e741579b
+  (contains the fixed predicate; this is the new arm sha to record from now on)
+- libllama-common.so.1         a52ac6b534b7ebc5e4631a22664d8775cff76a5731d4b73807aa6b9864895eff
+  (delta vs prior = embedded git build-info string only; no common/ source change in the fix)
+- libllama-server-impl.so      9cb2afceefa6d5b8ab3a099bddf913d52f52ca8c06617e4bd47eb3f415638497
+- libggml-sycl.so.1.1.1        16cba0b0b34585985182c190b992c0e75bf40178b612b9ec2b8eabbc4d1c74d3
+  == S4-01 record (no ggml change)
+- llama-server --version (cwd=/home/opencode, outside git tree):
+  version: 1.1.0-dev (build 12964, commit eb42a7239)  -> tree-derived, matches the fix commit
+- patch tag: strings libllama.so | grep -c LLAMA_RESERVE_TENSOR_LOG = 1
+- build: configure exit 0 (3s); build exit 0 (241s); errors 0; warnings 15794
+  (below S4-01 band 15,819-15,828; warning line counts vary slightly with parallel-build output
+  interleaving - pass criteria used: errors 0 + "Built target llama-app")
+- LIMITATION (honest): S4-01 recorded only llama-server + libggml-sycl shas for p004log, so a
+  prior libllama.so sha for before/after comparison was not available. Arm identity for FUTURE
+  runs must therefore record --version (build+commit) and/or libllama.so.1.1.0 sha: the
+  llama-server sha 47e6b477 is identical for the 0adf435ae and eb42a7239 builds and can no
+  longer distinguish them on its own.
+
+## predicate logic test (predtest/; compiled standalone from the predicate lines extracted
+## verbatim from src/llama-context.cpp of the fixed commit; NOT llama-server, no GPU)
+env unset -> enable=0 | env empty -> enable=0 | env "1" -> enable=1
+(the owner-flagged case, empty string, is now disabled)
+
+## guards (R4-style, before + after identical)
+- shared tree /mnt/nvme/XeLlama.cpp HEAD: 431b7ccf488da084f5689ec07ee78adc39789754 (read-only)
+- bbase bin      3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed (unchanged)
+- bafter-p003    3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f (unchanged)
+- llama-server service inactive + pgrep count 0 before and after (no server launched; GPU untouched)
+- nest clone tracked-dirty lines: 0
+- nest clone state after S4-12: HEAD detached eb42a7239 / ref p004-capacity = eb42a7239 /
+  p004log/ rebuilt from fixed commit; bbase/ bafter/ bafter-p003/ non-touch
+
+## measured-series note (do-not-rewrite)
+S4-03 / S4-07 / S4-11 measurements remain tied to the 0adf435ae build (bin_identity of S4-01:
+--version build 12963 commit 0adf435ae). They are NOT re-measured or rewritten here. All builds
+of p004log from now on derive from the fix commit (or its descendants).

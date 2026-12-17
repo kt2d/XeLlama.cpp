@@ -1,0 +1,6 @@
+== predicate logic test (retry, fixed generation) 2026-12-17T01:35:08Z ==
+snippet == workspace extraction: SNIPPET_IDENTICAL (diff above run)
+predtest compiled with g++
+env unset  -> enable=0
+env empty  -> enable=0
+env "1"    -> enable=1

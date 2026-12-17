@@ -46,6 +46,7 @@
 | `S4-07/` | `a9d34d124` | replay 2 回 run bundle: conditions（arm/date/run-id 差のみ）・requests/acceptance（mean len 含む）・checkpoint イベント・TOTAL_SESSION・gate3 INFO・出力 sha raw・guards 4 時点・MARKER ダミー開示（run 証拠ゼロ明記） |
 | `S4-08/` | `453c903c7` | ゲート検証 `gate-verification.md`（**pass 3/3・不能なし**）＋ `repro_s408.sh`（96 PASS/0 FAIL・決定論的。本ステップで再実測 §7-1） |
 | `S4-11/` | （本 commit） | オーダー済み追加計測（2026-12-17・rc=0）: 腕 E ub=1 → **load 時 assert で不可能**（raw 保持）→ ub=128 breakdown・腕 F `-c 131072` load+probe。`report.md`＋`analyze_s411.py`（オフライン再導出・`analysis_output.txt`）。guards 4 時点・pre_audit・bin sha 前後再実測 |
+| `S4-12/` | （本 commit） | patch ズレ修正（オーナー指摘 2026-12-16＝S4-02 F-01 の根本修正・merge 前）: `p004-capacity` 上に追記のみの新コミットで env を**非空値のときのみ有効**（空文字=OFF・コメントどおり）＋ p004log クリーン再ビルド（新 arm sha=libllama.so・`--version`=修正後コミット・llama-server/libggml-sycl はビット一致）。述部ロジック 3 ケース実測（unset/空→OFF・"1"→ON）。**本結果の実測系列（S4-03/07/11）は `0adf435ae` ビルドに紐づく記録のまま非書き換え。以後のビルドは修正後コミット**（arm 同一性は `--version` と libllama sha で記録—報告 §4） |
 | （S4-09） | — | 反証原文は `.workflow_doc/20_challenge.md`（Row が逐語転記・launch #35）。`logs/` 配下でないため本表は索引のみ |
 
 ## 3. ゲート判定（packet-004 の 3 項目 + 停止条件 + 硬ゲート1）— 最終状態
@@ -271,8 +272,8 @@ awk -F'\t' '$2=="loaded"{a=$3} $2=="probe_2048"{printf "%.2f MiB\n",($3-a)/10485
 
 ## 8. 10行判定
 
-1. **差分: 本番系は不変。差分はログのみ patch を作業ブランチに保持**（`p004-capacity` @ `0adf435ae`・
-   `src/llama-context.cpp` **+37/−0**・env `LLAMA_RESERVE_TENSOR_LOG` 既定 OFF・割当経路ゼロ diff・S4-02 レビュー PASS・
+1. **差分: 本番系は不変。差分はログのみ patch を作業ブランチに保持**（`p004-capacity` @ `0adf435ae` ＋ S4-12 の追記のみ修正コミット・
+   `src/llama-context.cpp` **+42/−0 合計**・env `LLAMA_RESERVE_TENSOR_LOG` 既定 OFF・非空値でのみ有効（ズレは S4-12 で修正）・割当経路ゼロ diff・S4-02 レビュー PASS・実測系列は `0adf435ae` ビルドに紐づく（§2 S4-12 行）・
    **未 merge**〔merge はオーナーのみ・§6-1①〕）。`campaign-2026-12` は基点 `5b9d26fc6` から製品コード 0 ファイル
    （120/120 が `campaign/` 配下・§7-0）。硬ゲート1 版一致（packet-004 == シート `版: v1`）。
 2. **作業1 ゲート: PASS（機構帰属）— 未説明は在 reserve の ctx 切片に帰属。数値は S4-11 で実測束
