@@ -7,6 +7,8 @@
   - 2026-12-16 オーナー裁定による v1 記録補完（版上げなし）: §現在の本番前提へ
     4 行反映（JIT 確定 / `ZES_ENABLE_SYSMAN=1` / ctx 262144 の注記 / `-mg 0`。
     出典 packet-003 作業1・`logs/packet-003/S3-09/reflection-input.md` v2）
+  - 2026-12-18 v1 記録補完（版上げなし）: `indexer_k` の型と reserve
+    ctx-slice 項を反映（出典 packet-004 result-004 / packet-005 result-005）
   エージェントは前提の陳腐化に気づいたら、作業を止めずに
   「前提ドリフト疑い」として証拠付きで報告する（勝手に書き換えない）。
 
@@ -28,7 +30,10 @@ XeLlama.cpp（llama.cpp SYCL fork、Intel Arc 混成）の改善。
 - モデル: Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf（16.67 GB、XL ではない）。
   64層 = GDN 48 + full-attention 16（QSA indexer 付き）。
 - 本番構成（b12887 系 main）:
-  - `-ctk q8_0 -ctv q4_0`（KV 名目 26.0 KiB/token）、MTP off
+  - `-ctk q8_0 -ctv q4_0`（KV 名目 26.0 KiB/token）、MTP off。
+    QSA の `indexer_k` は `-ctk` に追従し、本番では q8_0。
+    このため #31313 の lightning indexer XMX は本番形状で発火しない
+    （packet-005 実測・NO-GO。TYPES 指定にも判別力なし）
   - `-sm tensor -ts 6,4`、`-b 4096 -ub 2048`、`-np 1`、ctx 262144
     （`-c` 指定なし・モデル既定。`n_ctx: 262144` 確認済み・
     owner 確認 2026-12-16・出典 packet-003 作業1）
@@ -66,8 +71,12 @@ XeLlama.cpp（llama.cpp SYCL fork、Intel Arc 混成）の改善。
   2026-12-15 判別（単体 B60、q8_0/q4_0）: 傾き ub2048 42.6 /
   ub1024 39.7 / ub512 37.4 KiB/token。名目26.0超え16.6の内訳は
   graph reserve 約6.5（-ub に比例）+ indexer KV 約4.25 +
-  未説明 約5.9（ub 非依存）。-ub 512 化は262kで約1.7 GiB 節約（推定）、
-  prefill 速度との交換。
+  reserve 内 ctx-slice（QSA sel/pool、`build_qsa_sel`）である。
+  packet-004 の campaign rig 実測では ctx-slice は
+  [4.19, 4.88] KiB/token。単体 B60 側の 5.70–5.90 はその上端の外で、
+  数値包含は主張しない。B60 固有差と残余約463 MiB は先送り
+  （棄却ではない）。meta-buffer size INFO は和ではなく max-slice。
+  -ub 512 化は262kで約1.7 GiB 節約（推定）、prefill 速度との交換。
 - needle 異常: needle が先頭8,192トークン内 かつ 総量約28,672超で落ちる。
   機序未確定（indexer / GDN chunk 境界が候補）。正確性ゲートには
   この異常域を必ず含める。
@@ -86,24 +95,27 @@ XeLlama.cpp（llama.cpp SYCL fork、Intel Arc 混成）の改善。
 
 ## 現在の候補（順位付き）
 
-1. **forward-sync 試行**: fused TOP_K_MASK（#33697、b13051）、
-   lightning indexer XMX（#31313、opt-in、XMX 互換層依存）、
-   grouped GEMM 分割（#34190、b13257）。本番 b12887 は未適用。
-   sel-mask 側の容量・速度と indexer 精度（needle/greedy）を見る。
-   作業土台は `solid-backends`（上記）。
-2. **未説明 約5.9 KiB/token の帰属**: forward-sync 前後で測ると
-   sel-mask 分と切り分けられる。
-3. **session replay 計測**: 実分布（大きなツール出力の追記＋短い decode）
-   を再現する replay を作り、候補評価の物差しにする。
-4. **decode 床の再導出**: 旧候補3は継承しない。現行構成
+1. **grouped GEMM 分割（#34190、b13257）**: MoE 経路が主対象で、
+   dense 27B 本番への直接の効きは限定的。配置変更を検討する場合に
+   価値が上がる。A770 8-wide grouped GEMM を消さない形が前提。
+   fused TOP_K_MASK（#33697）は packet-002 で取り込み済み。
+   lightning indexer XMX（#31313）は packet-005 で現行本番前提
+   NO-GO（下記）。
+2. **decode 床の再導出**: 旧候補3は継承しない。現行構成
    （QSA + DFlash verify）で分解を測り直してから候補化する。
-5. 後段: inferzero 方式 W8 展開の XeLlama への輸入
+3. 後段: inferzero 方式 W8 展開の XeLlama への輸入
    （decode のバイト増で tg が落ちないこと、262k 常駐が門）。
+   session replay は packet-004 で再実行可能な物差しとして定常化済み
+   （≥62k 出力回帰の検出には使えない）。
 
 ## 閉じたもの・非目標
 
 - 旧キャンペーン（XeLlama 以前起動、UD-Q4_K_XL / q5_1 / QSA なし前提）は
   終了。再計画しない。
+- packet-005 XMX 取り込みは現行本番前提で NO-GO（2026-12-18）。
+  再開は前提変更を名指しした別 packet＋owner 承認のみ:
+  (a) indexer key/cache の f16 デカップリング、
+  (b) q8_0→f16 cast 腕、(c) q8_0 XMX サポート実装。
 - 専用ランタイム（G-A）は NO-GO 確定。資産利用のみ可。
 - GDN-1 / DECFA-1 は NO-GO（下記サルベージ扱い参照）。
 - 広いパラメータ sweep は、ボトルネックの証拠なしにしない。
