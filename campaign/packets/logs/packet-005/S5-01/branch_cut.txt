@@ -1,0 +1,26 @@
+# S5-01 branch operations (2026-12-17; workspace = RTX3060 side + Arc nest clone)
+
+## workspace /workspaces/XeLlama.cpp
+$ git rev-parse campaign-2026-12
+d957b22e294f6140149890eea6c86565682c41bb
+$ git branch p005-xmx d957b22e294f6140149890eea6c86565682c41bb
+$ git rev-parse p005-xmx
+d957b22e294f6140149890eea6c86565682c41bb
+# (local ref only; NO push)
+
+## transport: workspace -> bundle -> Arc nest clone (one direction; shared tree git READ-ONLY)
+$ git bundle create p005-campaign-d957b22e2.bundle campaign-2026-12 --not 431b7ccf4
+# tip refs/heads/campaign-2026-12 = d957b22e2...; prereq 431b7ccf4 (= nest clone campaign-2026-12-p003)
+# size 1,033,125 B; sha256 da96b62757857a3e5d49a26805e40e5480594377b687a87e7f1144251251ca86
+# Arc-side sha256 identical (phaseA.log "bundle sha256 actual"); git bundle verify exit 0 on Arc
+
+## Arc nest clone .packet002/repo (full log: phaseA.log)
+# HEAD before: eb42a7239d008da28fba765d02efdce7a0aa2e99 DETACHED
+#   (= p004-capacity tip after the S4-12 fix commit; map Notes' "HEAD=0adf435ae" was the
+#    pre-S4-12 state. eb42a7239 confirmed ancestor of d957b22e2 in workspace.)
+$ git fetch "$BUNDLE" campaign-2026-12     # exit 0, FETCH_HEAD = d957b22e2...
+$ git checkout --detach d957b22e294f6140149890eea6c86565682c41bb   # exit 0; tracked dirty lines 0
+$ git checkout -b p005-xmx                 # exit 0
+$ git branch --show-current; git rev-parse HEAD
+p005-xmx
+d957b22e294f6140149890eea6c86565682c41bb

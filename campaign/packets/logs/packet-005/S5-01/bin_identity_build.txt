@@ -1,0 +1,7 @@
+0971fd3802711ab1453239a72d0ad4f08df87368b0f3c42aaf299c77aada8c65  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/llama-server
+2e06be6a7410b12e43f1ae8440ab5f0b223bfe41f1a3a36dd1d2df69fe8daa13  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libllama.so
+2e06be6a7410b12e43f1ae8440ab5f0b223bfe41f1a3a36dd1d2df69fe8daa13  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libllama.so.1
+2e06be6a7410b12e43f1ae8440ab5f0b223bfe41f1a3a36dd1d2df69fe8daa13  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libllama.so.1.1.0
+80bfea22d7bf73eb6725e874e084fbea129f06f81f5e212510fb1247a5a1879a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libggml-sycl.so
+80bfea22d7bf73eb6725e874e084fbea129f06f81f5e212510fb1247a5a1879a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libggml-sycl.so.1
+80bfea22d7bf73eb6725e874e084fbea129f06f81f5e212510fb1247a5a1879a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libggml-sycl.so.1.1.1

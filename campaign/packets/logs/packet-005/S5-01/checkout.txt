@@ -1,0 +1,2 @@
+Previous HEAD position was eb42a7239 S4-12 packet-004: make LLAMA_RESERVE_TENSOR_LOG require a non-empty value (comment/impl drift fix)
+HEAD is now at d957b22e2 Merge branch 'p004-capacity' into campaign-2026-12
