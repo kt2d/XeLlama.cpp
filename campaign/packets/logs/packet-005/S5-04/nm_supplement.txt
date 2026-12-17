@@ -1,0 +1,10 @@
+## supplementary: XMX compile-path evidence (stage1 vs baseline p005base)
+# compile_commands.json -DGGML_SYCL_SUPPORT_XMX token count (stage1; >0 = XMX code paths compiled):
+65
+# nm -C | grep -ci xmx : stage1 / baseline:
+4220
+1980
+# nm -C | grep -c mul_mat_vec_q_xmx (mmvq XMX run fns; stage1):
+6
+# TUs built that consume esimd.hpp (object files present):
+find: ‘ggml/src/ggml-sycl/CMakeFiles’: No such file or directory

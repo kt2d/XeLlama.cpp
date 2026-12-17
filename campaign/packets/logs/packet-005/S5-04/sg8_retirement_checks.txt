@@ -1,0 +1,10 @@
+--- numstat (expect 0 insertions both files) ---
+0	55	ggml/src/ggml-sycl/mmvq.cpp
+0	16	ggml/src/ggml-sycl/mmvq.hpp
+--- residual references (expect 0) ---
+0 hits in ggml/src
+--- sg8 string counts in edited files (informational) ---
+ggml/src/ggml-sycl/mmvq.cpp:0
+ggml/src/ggml-sycl/mmvq.hpp:0
+--- common.hpp sg8 knobs KEPT (design-memo 1(c)) ---
+5

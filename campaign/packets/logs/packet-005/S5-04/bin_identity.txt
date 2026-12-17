@@ -1,0 +1,29 @@
+# S5-04 stage1 bin identity (condition header + standing practice: --version + libllama.so sha256)
+
+## condition header
+arm=p005s1  date=2026-12-17  host=ryzen-5600 (Arc machine, 192.168.0.31)
+tree=nest clone /mnt/nvme/XeLlama.cpp/.packet002/repo  branch=p005-xmx  commit=d54627ec7 (stage1 tip: d957b22e2 + e09ad5d12 cherry-pick #32728 + sg8 retirement)
+build_mode=JIT (GGML_SYCL_DEVICE_ARCH unset, recorded [<unset>] before configure; configure output GGML_SYCL_TARGET=INTEL; GGML_SYCL_XMX_AOT_SG grep in build log = 0)
+config=Release, GGML_SYCL=ON, icx/icpx (IntelLLVM 2026.2.0), cmake 4.3.4, UI/TESTS/EXAMPLES=OFF, LLAMA_BUILD_SERVER=ON, -j 8
+configure exit 0 (3s); FULL build exit 0 (242s); errors 0; warnings 15755 (esimd.hpp share 710 vs baseline 771, xmx-compat.hpp 0 — no new warning types)
+raw logs (Arc): .packet002/repo/p005s1-configure.log sha256 37064aa08c69ea6e6d443fc65ed1cb07ce7c1d334d1eddefe3c134b056eb59fe
+                .packet002/repo/p005s1-build.log    sha256 2e8e8866321034f9ae6c0becd893ad4d441860f63f7851aa5c7e9cc785f9f57b
+
+## identity (acceptance 3)
+--version: version: 1.1.0-dev (build 12978, commit d54627ec7) / built with IntelLLVM 2026.2.0 for Linux x86_64
+  -> binary directly derived from the p005-xmx stage1 tip (commit string embedded; build number 12978 = 12976 baseline + 2 stage1 commits)
+libllama.so sha256  (canonical identity per standing practice, owner ruling 2026-12-17):
+  398088a0682fe6677d3e8a01586e752af58e5d0e6763e9f7e8364f03caecb037  (libllama.so = .so.1 = .so.1.1.0)
+reference-only shas (thin-driver rule; NOT used for identity):
+  llama-server     98e6b9f4371653a7faaa341f3d6cdd733ae61bbd47dffdf3c17f8fdb6681ad80
+  libggml-sycl     6bced2dee15784072a5d88bb0b01c46ad5fd3aafac6f014d338926157adaeb2a (= .so.1 = .so.1.1.1)
+
+## GPU untouched during S5-04
+compile/link + llama-server --version once (cwd=/home/opencode). No server run.
+production llama-server: systemctl inactive + pgrep 0 measured before and after (phaseB/phaseB2 logs).
+
+## S5-10 handoff (A2 arm = stage1 tip; replay entry remains `bash orch_p004_replay.sh replay2` only)
+arm=p005s1  bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p005s1/bin/llama-server  bin_sha=98e6b9f4371653a7faaa341f3d6cdd733ae61bbd47dffdf3c17f8fdb6681ad80
+arm=p005s1  libllama_sha=398088a0682fe6677d3e8a01586e752af58e5d0e6763e9f7e8364f03caecb037  version=build 12978 @ d54627ec7
+build_mode=JIT
+predecessor baseline handoff (unchanged, S5-01): arm=p005base libllama_sha=2e06be6a7410b12e43f1ae8440ab5f0b223bfe41f1a3a36dd1d2df69fe8daa13 (build 12976 @ d957b22e2)

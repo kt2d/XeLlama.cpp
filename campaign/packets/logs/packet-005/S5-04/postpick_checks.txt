@@ -1,0 +1,27 @@
+--- stat d957b22e2..HEAD ---
+ docs/backend/SYCL.md                    |   2 +
+ ggml/CMakeLists.txt                     |   1 +
+ ggml/src/ggml-sycl/CMakeLists.txt       |   5 +
+ ggml/src/ggml-sycl/common.hpp           |   8 +
+ ggml/src/ggml-sycl/esimd.hpp            | 321 +++++++++++++++-----------------
+ ggml/src/ggml-sycl/fused-gemm-esimd.cpp |  74 ++++----
+ ggml/src/ggml-sycl/fused-gemm.cpp       |  69 +++++--
+ ggml/src/ggml-sycl/fused-gemm.hpp       |   3 +-
+ ggml/src/ggml-sycl/ggml-sycl.cpp        |  16 ++
+ ggml/src/ggml-sycl/xmx-compat.hpp       | 307 ++++++++++++++++++++++++++++++
+ 10 files changed, 577 insertions(+), 229 deletions(-)
+--- deleted-op revival grep on added lines (expect 0 hits) ---
+0 hits
+--- conflict markers anywhere in tree (expect 0) ---
+0 hits
+--- F-11(a) fattn added lines (expect 0) ---
+0 hits
+--- 4 new-file byte identity vs upstream (xmx-compat.hpp; empty diff = identical) ---
+3a8342f731d6dd103d44d48df5870b9518fffc827224b2edfb0f3a6d807211c9  ggml/src/ggml-sycl/xmx-compat.hpp
+3a8342f731d6dd103d44d48df5870b9518fffc827224b2edfb0f3a6d807211c9  -
+--- LOCAL-ONLY 5 extern survival in common.hpp ---
+159:extern int g_ggml_sycl_fa_dpas_sg8;
+160:extern int g_ggml_sycl_dpas_gemm;
+161:extern int g_ggml_sycl_xmx_sg8;
+162:extern int g_ggml_sycl_xmx_sg8_grf;
+163:extern int g_ggml_sycl_fa_sg8_probe;

@@ -1,0 +1,11 @@
+# esimd.hpp include sites in working tree (mmvq.cpp:10 has space after #, evades plain '#include' grep)
+ggml/src/ggml-sycl/mmvq.cpp:10:#    include "esimd.hpp"
+ggml/src/ggml-sycl/dmmv.cpp:12:    #include "esimd.hpp"
+# dmmv consumer symbols in UPSTREAM esimd.hpp (expected: WG_SIZE=1, esimd_reorder_q_traits=7)
+GGML_SYCL_DMMV_ESIMD_WG_SIZE: 1
+esimd_reorder_q_traits: 7
+# mmvq non-sg8 XMX symbols in UPSTREAM esimd.hpp (expected >=1 each)
+xmx_supported: 1
+xmx_mul_mat_ncols: 1
+# sg8-only alias expected ABSENT upstream (=0; retirement commit needed before build)
+xmx_traits_q4_k_sg8: 0
