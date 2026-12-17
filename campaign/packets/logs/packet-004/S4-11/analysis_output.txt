@@ -1,0 +1,52 @@
+==============================================================================
+S4-11  owner-ordered additional measurement analysis (F-01 / F-02)
+==============================================================================
+
+[1] F-01: cb(ub) third point near ub->0 — linearity premise and intercept
+------------------------------------------------------------------------------
+committed 2-pt fit (512,2048): intercept a2=1078.45 MiB slope s2=1.05794 MiB/ub  (=4.2127 KiB/token)
+arm E measured: ub=128 cb=1205.87 MiB
+2-pt line prediction at ub=128: 1213.87 MiB ; deviation = -8.00 MiB (-0.0313 KiB/token)
+pair slopes: (E,512)=1.07878  (E,2048)=1.06211  (512,2048)=1.05794  spread=0.02083 (1.97% of s2)
+3-pt LSQ: intercept a3=1073.12 MiB (SE 4.20, df=1) slope b3=1.06092  (=4.1919 KiB/token)
+pair-fit intercepts: (E,512)=1067.79  (E,2048)=1069.92  (512,2048)=1078.45 MiB
+=> intercept max-slice point: 1073.12 MiB = 4.1919 KiB/token; pair-span 1067.79..1078.45 MiB = 4.1710..4.2127 KiB/token
+   (was: ub 2-pt EXTRAPOLATION 1078.45 MiB = 4.2127 KiB/token with untested linearity)
+
+[2] F-02: first-inference jump at ctx=131072 vs the 592.4+0.2776*ub model
+------------------------------------------------------------------------------
+committed 262k jumps: ub2048 1161.11 MiB  ub512 734.69 MiB  -> const 592.55 + slope 0.2776*ub
+arm F ctx=131072 ub=2048: loaded 26376.46 -> probe_2048 27496.20 MiB  JUMP 1119.75 MiB
+models at (ctx=131072, ub=2048):
+  A) const ctx-INdependent (and ub part ctx-independent): 1161.11 MiB
+  B) whole jump ctx-proportional:                          580.56 MiB
+  C) const ctx-proportional, ub part unchanged:            864.84 MiB
+measured 1119.75 MiB -> implied const term = 551.18 MiB (=93.02% of 262k const 592.55; ctx ratio 50%)
+second step (probe_8192-probe_2048): 262k 440.27 MiB | 131k 440.25 MiB | delta -0.02 MiB
+
+[3] loaded-L0 delta across ctx (secondary: physical/both-slice reserve bound)
+------------------------------------------------------------------------------
+L0 loaded: 262k ub2048 33539.04 MiB  131k ub2048 26376.46 MiB  delta 7162.58 MiB
+KV physical (measured log lines): 262k [6656.0, 1088.0]  131k [3328.0, 544.0]  -> KV ctx-delta 3872.00 MiB
+ctx-INVARIANT by measurement (identical log values both arms): rotation 4.25+4.00, SWA KV 45.00 (2304 cells), RS 163.20, model buffers
+SYCL0 compute buffer (device slice1): 262k ['274.90']  131k ['274.90'] -> identical => 0 ctx-scaling
+residual = device ctx-scaling reserve (compute-buffer) content, physical (all slices): 3290.58 MiB
+Meta max-slice ctx content at ub=2048: C(2048) = 2*(cb(262k)-cb(131k)) = 2*(3245.12-1831.24) = 2827.76 MiB
+cb slice-linearity: cb(131k,2048)/cb(262k,2048) = 0.5643 (pure ctx-linear would be 0.5000; > 0.5 => cb has a ctx-independent part)
+physical/max-slice ratio of ctx-scaling reserve content = 3290.58/2827.76 = 1.1637
+=> 2x (both-slice full-duplicate) upper would need ~5656 MiB: DISFAVORED (deficit 2365 MiB, far beyond cross-run noise)
+updated bracket (max-slice 3-pt a3=1073.12 MiB = 4.1919 KiB/token; physical upper = a3 x ratio):
+  [4.1919, 4.8780] KiB/token   (was [4.2127, 8.4254]: 2x both-slice upper)
+NOTE: secondary, cross-run samples; noise precedents - probe-step agreement between runs
+      440.27 vs 440.25 MiB (|d|=0.02 MiB, [2] above); idle baseline stable ~62 MB; loaded-level
+      cross-run reproducibility precedent +/-12 KiB.
+
+[4] sanity / presence / assert-UR
+------------------------------------------------------------------------------
+armE: BEGIN=3 END=3 kind=node=8497 assert/UR=0
+armF: BEGIN=4 END=4 kind=node=15612 assert/UR=0
+ctx-dim shape keys: armE=28 ub2048=28 | shared=26 byte-identical=True (nominal 43320.90 MiB)
+armE-only keys all carry ub=128 dim: True [('RESHAPE', '262144,128,1,1'), ('TOP_K_MASK', '262144,128,1,1')]
+ub2048-only keys all carry ub=2048 dim: True [('RESHAPE', '262144,2048,1,1'), ('TOP_K_MASK', '262144,2048,1,1')]
+=> ub-independent ctx-dim reserve graph identical at ub=128 (QSA intercept tensors persist; only ub-coupled shapes differ)
+armE TOP_K_MASK shapes (ub x ctx dual-scaling): [('TOP_K', '16,256,1,1'), ('TOP_K', '512,128,1,1'), ('TOP_K_MASK', '262144,128,1,1')]
