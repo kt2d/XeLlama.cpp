@@ -1,0 +1,20 @@
+# S5-08 workspace dry-run cross-check (conflict-shape prediction -> Arc reality)
+# Method (stage1/2 precedent; git 2.34.1 on workspace lacks `merge-tree --write-tree`, so a scratch
+# worktree was used): git worktree add --detach /tmp/opencode/s508/dry e2a328591
+#   -> git cherry-pick -x --no-commit d6affb538 -> conflict capture -> scripted union resolution
+#   -> diff extraction. Worktree removed after (git worktree remove + prune; verified only the main
+#   worktree remained).
+## Prediction vs Arc Phase A measurement (identical):
+- conflict files: ggml/src/ggml-sycl/common.hpp (1 block), ggml/src/ggml-sycl/ggml-sycl.cpp (3 blocks)
+- conflict_raw: 57 lines both; all four blocks union-shaped (LOCAL-ONLY additions vs upstream
+  lightning-indexer additions at the same positions)
+- auto-merge clean: docs/backend/SYCL.md, fused-gemm.{cpp,hpp}, lightning-indexer.cpp,
+  tests/test-backend-ops.cpp; new file xmx.hpp
+## Applied-diff sha256 cross-check:
+- workspace dry-resolved diff sha256 : 2ae98e1b513a7100dc6be6deebbd49aeaf19c15a62c635081facf4b9a481c033
+- Arc applied (e2a328591..341a3e925) sha256: 2ae98e1b513a7100dc6be6deebbd49aeaf19c15a62c635081facf4b9a481c033
+  (byte-identical resolution; review S5-07 4.1 "conflict prediction against the stage2-tip shape")
+## numstat equality: applied numstat == upstream d6affb538 numstat line-for-line (see
+##   cherry_pick_apply_numstat.txt); stat tail 8 files +864/-361 == upstream stat tail.
+## NOTE (dry-run limitation inherited from S5-06 lesson): conflict-shape-only checks cannot catch
+##   link-surface coupling; p005s3 FULL build (exit 0) is the compile+link adjudicator.

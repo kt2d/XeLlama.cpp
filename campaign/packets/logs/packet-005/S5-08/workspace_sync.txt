@@ -1,0 +1,12 @@
+# S5-08 workspace sync record (Arc -> workspace, git-over-ssh via sshpass env only; no push)
+# fetch: GIT_SSH_COMMAND="sshpass -e ssh ..." git fetch --no-tags
+#        ssh://opencode@192.168.0.31/mnt/nvme/XeLlama.cpp/.packet002/repo p005-xmx:p005-xmx
+From ssh://192.168.0.31/mnt/nvme/XeLlama.cpp/.packet002/repo
+   e2a328591..341a3e925  p005-xmx   -> p005-xmx
+workspace p005-xmx after sync: 341a3e925489ee4b873edfcb99bf9adcd74bda04 (fast-forward, single commit on stage2 tip)
+workspace campaign-2026-12 untouched at sync time: af5f16f286fd2fbe4ae27a4f... (see git log; evidence commit made after)
+p005-xmx log after sync:
+341a3e925 sycl: lightning indexer VEC and XMX optimization (#31313)
+e2a328591 sycl: XMX enablement 2/4 - Complete type support (#32730)
+d54627ec7 sycl: retire the local sg8 mmvq launcher (packet-005 S5-04)
+No tags transported (--no-tags). reflog: single ff entry.

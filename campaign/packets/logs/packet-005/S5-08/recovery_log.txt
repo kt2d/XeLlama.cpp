@@ -1,0 +1,36 @@
+# S5-08 recovery / incident log
+# Incidents: 2, both script-level (no product impact, no tainted artifacts)
+
+## Incident 1: s508_phaseA2.sh bash quoting bug (awk program missing closing quote)
+- Where: line `s2=$(git show "$TIP:...fused-gemm.cpp" | awk '/^template .../,/^}$/ | grep -c 'case ...')`
+  — the awk program lacked its closing `'` after `/^}$/` (3 single quotes on the line instead of 4).
+- Effect window: bash parses the whole `{ ... } | tee postpick_checks.txt` group BEFORE executing it.
+  The cherry-pick + union resolution + `--continue` (sections 1-3) had ALREADY run and produced the
+  product commit 341a3e925489ee4b873edfcb99bf9adcd74bda04 exactly as designed (8 files, -x trailer,
+  numstat == upstream, applied sha == dry-run prediction). Only the CHECK group (sections 4) and the
+  numstat/applied-diff group (section 9) failed to parse and did not run. Exit=2 with
+  "syntax error near unexpected token `('".
+- Recovery: fixed the quoting in s508_phaseA2.sh (archived fixed version), extracted sections 4+9
+  into s508_phaseA4.sh (standalone, sets CP=$(git rev-parse HEAD)), executed A4 on Arc against the
+  already-created commit. All checks PASS (postpick_checks.txt). No commit was rewritten: the commit
+  predates the failure and is exactly what A2 intended.
+- Lesson candidate: scripts that mix awk-program single quotes inside `$( )` belong in a `bash -n`
+  gate BEFORE first execution (S5-06 scripts were never bash -n'd; done for every S5-08 script now).
+
+## Incident 2: `xargs say` no-op (cosmetic)
+- `git diff ... | wc -l | xargs -I{} say "unmerged remaining: {}"` — xargs cannot see the shell
+  function `say` ("xargs: failed to run command 'say'"), so the check line printed an error and the
+  underlying value was not shown at that moment. The guarded `git cherry-pick --continue` itself
+  verifies unmerged==0 (continue would fail otherwise; exit=0 observed) and postpick confirms.
+  Fixed to command substitution in the archived script.
+
+## Non-incidents (verified normal)
+- Phase A cherry-pick exit=1 with exactly the 2 conflict files predicted by the workspace dry run
+  (common.hpp 1 block, ggml-sycl.cpp 3 blocks; conflict_raw 57 lines both sides) -> F-08-style
+  re-measurement matched, not a deviation.
+- fetch with --no-tags: no new tags on Arc (8843 before/after; the S5-06 piggyback tag event did NOT
+  repeat). The workspace-side tag b13093 is pre-existing noise (CR-06-04); untouched, not counted
+  as new contamination, and not involved in this step (the review's 4.6 instruction honored).
+- esimd.hpp warning count moved 710 -> 714 (total 15770 -> 15764): the same deprecated-instantiation
+  noise re-attributed after xmx.hpp joined the include chain (lightning-indexer.cpp now includes
+  xmx.hpp); xmx.hpp itself 0, lightning-indexer.cpp 0, fused-gemm.cpp 0, layout.hpp 0.
