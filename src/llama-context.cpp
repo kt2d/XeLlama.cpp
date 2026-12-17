@@ -765,6 +765,44 @@ void llama_context::sched_new(const sched_params & params) {
     sched_params_cur = params;
 }
 
+// [TAG_P004_RESERVE_TENSOR_LOG] packet-004 work 1: optional per-tensor breakdown log for the reserved
+// worst-case pp graph. Observability only - enabled by setting env LLAMA_RESERVE_TENSOR_LOG to a
+// non-empty value (an empty string keeps the log disabled). Default off: no new log lines,
+// allocation logic untouched, behavior unchanged.
+// Enumerates node tensors (the ggml-alloc compute-buffer occupants) via public accessors only;
+// struct ggml_cgraph is an incomplete type outside ggml internals, so leaf tensors are not listed.
+static void llama_log_reserve_tensors(const ggml_cgraph * gf) {
+    static const bool enable = []() {
+        const char * LLAMA_RESERVE_TENSOR_LOG = getenv("LLAMA_RESERVE_TENSOR_LOG");
+        return LLAMA_RESERVE_TENSOR_LOG != nullptr && LLAMA_RESERVE_TENSOR_LOG[0] != '\0';
+    }();
+    if (!enable || !gf) {
+        return;
+    }
+
+    // read-only usage; the public accessors take non-const pointers
+    ggml_cgraph * g = const_cast<ggml_cgraph *>(gf);
+    const int n_nodes = ggml_graph_n_nodes(g);
+    ggml_tensor ** nodes = ggml_graph_nodes(g);
+
+    LLAMA_LOG_INFO("%s: BEGIN graph nodes = %d (leaf tensors not enumerated)\n", __func__, n_nodes);
+
+    size_t nbytes_nodes = 0;
+
+    for (int i = 0; i < n_nodes; ++i) {
+        const ggml_tensor * t = nodes[i];
+        LLAMA_LOG_INFO("%s: kind=node idx=%d name=%s op=%s ne=[%zu,%zu,%zu,%zu] nbytes=%zu\n",
+                __func__, i, t->name, ggml_op_name(t->op),
+                (size_t) t->ne[0], (size_t) t->ne[1], (size_t) t->ne[2], (size_t) t->ne[3],
+                (size_t) ggml_nbytes(t));
+        nbytes_nodes += ggml_nbytes(t);
+    }
+
+    LLAMA_LOG_INFO("%s: END nodes_total = %.2f MiB (sum of node tensor nbytes;"
+            " ggml-alloc alignment/reuse not reflected)\n",
+            __func__, nbytes_nodes / 1024.0 / 1024.0);
+}
+
 void llama_context::sched_reserve() {
     if (!sched_need_reserve) {
         return;
@@ -894,6 +932,10 @@ void llama_context::sched_reserve() {
         if (!gf) {
             throw std::runtime_error("failed to allocate compute pp buffers");
         }
+
+        // [TAG_P004_RESERVE_TENSOR_LOG] observability only - no-op unless LLAMA_RESERVE_TENSOR_LOG
+        // is set to a non-empty value
+        llama_log_reserve_tensors(gf);
     }
 
     for (size_t i = 0; i < backend_ptrs.size(); ++i) {
