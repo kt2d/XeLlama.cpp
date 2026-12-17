@@ -1,0 +1,8 @@
+# warning mix p005s2 (stage1 p005s1 total was 15755; esimd.hpp 710, xmx-compat.hpp 0)
+total: 15770
+esimd.hpp: 710
+xmx-compat.hpp: 0
+fused-gemm-esimd.cpp: 0
+fused-gemm.cpp: 0
+layout.hpp: 0
+AOT-SG grep in build log (expect 0): 0

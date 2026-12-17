@@ -1,0 +1,18 @@
+--- numstat d54627ec77cd28559501e154f2e8a97f0add906c..HEAD ---
+3	3	docs/backend/SYCL.md
+10	0	ggml/src/ggml-sycl/common.hpp
+28	0	ggml/src/ggml-sycl/convert.cpp
+69	0	ggml/src/ggml-sycl/dequantize.hpp
+86	0	ggml/src/ggml-sycl/dmmv.cpp
+7	0	ggml/src/ggml-sycl/dmmv.hpp
+707	108	ggml/src/ggml-sycl/fused-gemm-esimd.cpp
+4	1	ggml/src/ggml-sycl/fused-gemm-esimd.hpp
+459	309	ggml/src/ggml-sycl/fused-gemm.cpp
+52	21	ggml/src/ggml-sycl/fused-gemm.hpp
+101	12	ggml/src/ggml-sycl/ggml-sycl.cpp
+428	0	ggml/src/ggml-sycl/layout.hpp
+61	2	ggml/src/ggml-sycl/mmvq.cpp
+38	0	ggml/src/ggml-sycl/quants.hpp
+92	0	ggml/src/ggml-sycl/vecdotq.hpp
+--- stat ---
+ 15 files changed, 2145 insertions(+), 456 deletions(-)

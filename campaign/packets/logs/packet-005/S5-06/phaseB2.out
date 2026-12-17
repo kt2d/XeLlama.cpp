@@ -1,0 +1,85 @@
+[2026-12-17T11:36:17Z] stage2 tip: e2a32859139e80a43042838fe6f9cc8f7fdb6062
+[2026-12-17T11:36:17Z] rev-list HEAD: 12979 (must be 12979 = 12978 + 1)
+[2026-12-17T11:36:17Z] service before: systemctl=inactive pgrep=0
+[2026-12-17T11:36:18Z] JIT: GGML_SYCL_DEVICE_ARCH=[<unset>] | cmake version 4.3.4 | Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+[2026-12-17T11:36:18Z] === 1. configure p005s2 (new dir) ===
+[2026-12-17T11:36:21Z] configure exit=0 in 3s
+[2026-12-17T11:36:21Z] === 2. FULL build ===
+[2026-12-17T11:40:27Z] BUILD exit=0 in 246s | errors: 0 | warnings: 15770
+[100%] Linking CXX executable ../bin/llama
+[100%] Built target llama-app
+# warning mix p005s2 (stage1 p005s1 total was 15755; esimd.hpp 710, xmx-compat.hpp 0)
+total: 15770
+esimd.hpp: 710
+xmx-compat.hpp: 0
+fused-gemm-esimd.cpp: 0
+fused-gemm.cpp: 0
+layout.hpp: 0
+AOT-SG grep in build log (expect 0): 0
+fecdcd63e5d51feefd1297a52dc6b0413b1d3ac2c494e0fd7a837c6015cd66ee  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2-configure.log
+be86d72b0418d2037587dd01fbe50a8df62be86df7f0bf914bb3f7f8a3eb656a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2-build.log
+[2026-12-17T11:40:27Z] === 3. bin identity (acceptance 4) ===
+version: 1.1.0-dev (build 12979, commit e2a328591)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+27670ff0a91916bc1c095f4f7cae6265814ba04863ac8bb35d0fc0f289eee2cd  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2/bin/llama-server
+7d2b269fa327252097566f8ff89f93e6e2089c4b547efa9b7ac4816967674aef  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2/bin/libllama.so
+7d2b269fa327252097566f8ff89f93e6e2089c4b547efa9b7ac4816967674aef  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2/bin/libllama.so.1
+7d2b269fa327252097566f8ff89f93e6e2089c4b547efa9b7ac4816967674aef  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2/bin/libllama.so.1.1.0
+48182c7a84ffe78ede5b604af0f08a5bff7b66d4ed9a1c603d7d4ef77113be3a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2/bin/libggml-sycl.so
+48182c7a84ffe78ede5b604af0f08a5bff7b66d4ed9a1c603d7d4ef77113be3a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2/bin/libggml-sycl.so.1
+48182c7a84ffe78ede5b604af0f08a5bff7b66d4ed9a1c603d7d4ef77113be3a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2/bin/libggml-sycl.so.1.1.1
+[2026-12-17T11:40:27Z] === 4. nm survival record (acceptance 5; probes fixed per review CR-05-01/02) ===
+# stage2 tip e2a32859139e80a43042838fe6f9cc8f7fdb6062 | p005s2/bin/libggml-sycl.so
+## CR-05-01 fixed survival probe mul_mat_vec_q_xmx (stage1=6, expect >=6):
+6
+## sg8 launcher must stay GONE (expect 0):
+0
+## mmvq op survival (expect >=1):
+1
+## grouped_gemm total (continuation counter; p005base=4409, p005s1=4409; stage2 = +3 adopted INSTANCE lines x4):
+stage2:    6127
+baseline:  4409
+stage1:    4409
+## NW=8 AND NW=16 materialization survival, named types (acceptance 5; q4_K/q8_0 weights + q4_0 KV adopted at stage2 + F-09 existing iq3_xxs/q2_K):
+  block_q4_K                                    NW16=2 NW8=2
+  block_q8_0                                    NW16=2 NW8=2
+  block_q4_0                                    NW16=2 NW8=2
+  block_q5_K                                    NW16=2 NW8=2
+  block_q6_K                                    NW16=2 NW8=2
+  block_q3_K                                    NW16=2 NW8=2
+  block_iq3_xxs                                 NW16=2 NW8=2
+  block_q2_K                                    NW16=2 NW8=2
+  block_iq4_nl                                  NW16=2 NW8=2
+  block_iq4_xs                                  NW16=2 NW8=2
+  block_iq3_s                                   NW16=2 NW8=2
+  sycl::_V1::detail::half_impl::half            NW16=2 NW8=2
+  sycl::_V1::ext::oneapi::bfloat16              NW16=2 NW8=2
+## sample demangled names (q4_0 adopted pair):
+000000000041b6e0 W bool ggml_sycl_grouped_gemm_esimd<block_q4_0, sycl::_V1::ext::oneapi::bfloat16, 16>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::ext::oneapi::bfloat16 const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+000000000041cc10 W bool ggml_sycl_grouped_gemm_esimd<block_q4_0, sycl::_V1::ext::oneapi::bfloat16, 8>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::ext::oneapi::bfloat16 const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+000000000041ac40 W bool ggml_sycl_grouped_gemm_esimd<block_q4_0, sycl::_V1::detail::half_impl::half, 16>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::detail::half_impl::half const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+000000000041c180 W bool ggml_sycl_grouped_gemm_esimd<block_q4_0, sycl::_V1::detail::half_impl::half, 8>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::detail::half_impl::half const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+## fattn sg8 symbols survival (continuity F-11(b), stage1=48):
+48
+## dmmv esimd reorder instantiation (continuity, stage1=680):
+982
+## nm -C | grep -ci xmx: stage2 / stage1 / baseline (informational):
+4700
+4220
+1980
+## CR-05-02: compile_commands.json -DGGML_SYCL_SUPPORT_XMX TU count (replaces failed find probe; stage1=65, 32730 adds no new .cpp):
+65
+[2026-12-17T11:40:49Z] === 5. asset guards + cleanup ===
+3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed  /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server
+3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server
+d9874b058e0a98b001007f05bcc08953244a03f3bdd6949ae495e7fa233ba368  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter/bin/llama-server
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server
+2e06be6a7410b12e43f1ae8440ab5f0b223bfe41f1a3a36dd1d2df69fe8daa13  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libllama.so
+398088a0682fe6677d3e8a01586e752af58e5d0e6763e9f7e8364f03caecb037  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s1/bin/libllama.so
+[2026-12-17T11:40:49Z] p005s1 libllama.so must equal stage1 handoff 398088a0682fe6677d3e8a01586e752af58e5d0e6763e9f7e8364f03caecb037 (untouched)
+[2026-12-17T11:40:49Z] shared tree HEAD after: 431b7ccf488da084f5689ec07ee78adc39789754
+[2026-12-17T11:40:49Z] service after: systemctl=inactive pgrep=0
+[2026-12-17T11:40:49Z] research ref deleted: 0
+0 remaining
+[2026-12-17T11:40:49Z] rev-list HEAD after ref cleanup: 12979 | boundaries on HEAD chain: 0
+[2026-12-17T11:40:49Z] === PHASE B DONE (build exit 0) ===
