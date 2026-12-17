@@ -1,0 +1,15 @@
+[S510-INFO3] guards: svc=inactive pgrep=0 fuser=empty L0=OK used=62025728 total=42748346368
+[S510-INFO3] p005s3 lib identity MATCH (libggml-sycl 910a4317.. / libllama 520106fb..)
+[S510-INFO3] probe built in stage/ (icpx; stage has symlinks to p005s3 lib*.so)
+[S510-INFO3] === probe stdout+stderr (production env8, LIGHTNING env unset): ===
+    Build with Macros:
+    Running with Environment Variables:
+      GGML_SYCL_LIGHTNING_INDEXER: 0
+      GGML_SYCL_LIGHTNING_INDEXER_XMX_TYPES: 7
+      GGML_SYCL_LIGHTNING_INDEXER_XMX_SHAPES: 255
+[S510-INFO3] === 3-line verdict: ===
+      GGML_SYCL_LIGHTNING_INDEXER: 0
+      GGML_SYCL_LIGHTNING_INDEXER_XMX_TYPES: 7
+      GGML_SYCL_LIGHTNING_INDEXER_XMX_SHAPES: 255
+[S510-INFO3] INFO 3 lines present (n=3)
+[S510-INFO3] CR-07-03 positive evidence: INDEXER=0 / TYPES=7 / SHAPES=255 at default env (opt-in default OFF at behavior level)

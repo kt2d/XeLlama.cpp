@@ -1,0 +1,51 @@
+[S510-A1_base] bin re-check MATCH: p005base (build 12976@d957b22e2 (baseline, S5-01)) libllama=2e06be6a7410b12e43f1ae8440ab5f0b223bfe41f1a3a36dd1d2df69fe8daa13
+[S510-A1_base] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[S510-A1_base] modules: level_zero :gpu count=2 (expect 2)
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[S510-A1_base] ==== A1_base accuracy START (bin=p005base VERB=4, production shape, env8, ub=2048 ctx=262144)
+fixtures written under /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures (code=KX-7391-QZ)
+[A1_base] === accuracy phase (greedy corpus + needle 3 arms; D5: first) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/A1_base/accuracy/conditions.txt
+[A1_base] starting server (production shape, ub=2048 debug=plain)
+[A1_base] server healthy
+RES id=greedy-a wall=8.058 prompt_n=773 cache_n=0 pred_n=56 tps=27.429957603260075 sha=c1a52bcedcb2 lp=- code=-
+RES id=greedy-b wall=23.27 prompt_n=3818 cache_n=0 pred_n=59 tps=24.802700928604573 sha=397f53c79c5c lp=- code=-
+RES id=greedy-c wall=62.479 prompt_n=11358 cache_n=0 pred_n=58 tps=21.758133533864434 sha=8b2ffda911cc lp=- code=-
+RES id=needle-early-short wall=39.064 prompt_n=4119 cache_n=0 pred_n=10 tps=24.572037021869114 sha=473020b79dea lp=- code=True
+RES id=needle-late-long wall=180.056 prompt_n=33989 cache_n=0 pred_n=10 tps=16.161877363674567 sha=473020b79dea lp=- code=True
+RES id=needle-early-long wall=226.245 prompt_n=33989 cache_n=0 pred_n=10 tps=16.12761603371747 sha=473020b79dea lp=- code=True
+[A1_base] server stopped
+accuracy summary -> /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/A1_base/accuracy/summary.txt
+assert/UR error lines: 0
+[A1_base] needle early-long is the known anomaly zone: judged by BOTH-ARMS AGREEMENT in compare, not must-PASS (R1)
+[S510-A1_base] ==== A1_base accuracy END rc=0
+[S510-A1_base] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[S510-A1_base] modules: level_zero :gpu count=2 (expect 2)
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[S510-A1_base] requests.jsonl lines: 6
+[S510-A1_base] --- summary.txt ---
+RESULT id=greedy-a sha=c1a52bcedcb2ca2e11594b981c114a8890151475c653c8bfcd426e2c038117fd lp=- code=None wall=8.058 prompt_n=773 pred_n=56
+RESULT id=greedy-b sha=397f53c79c5c10c07f74dbcad4d2b072be6f2917891f5204c1689770ce8940a0 lp=- code=None wall=23.27 prompt_n=3818 pred_n=59
+RESULT id=greedy-c sha=8b2ffda911cc7e6abae75941417a2846bced1a724f31ba75410dd4c987348b31 lp=- code=None wall=62.479 prompt_n=11358 pred_n=58
+RESULT id=needle-early-short sha=473020b79dea052d594f1fe397260a3b04e843f5f41f789210d5db4a8c412bab lp=- code=True wall=39.064 prompt_n=4119 pred_n=10
+RESULT id=needle-late-long sha=473020b79dea052d594f1fe397260a3b04e843f5f41f789210d5db4a8c412bab lp=- code=True wall=180.056 prompt_n=33989 pred_n=10
+RESULT id=needle-early-long sha=473020b79dea052d594f1fe397260a3b04e843f5f41f789210d5db4a8c412bab lp=- code=True wall=226.245 prompt_n=33989 pred_n=10
+assert/UR error lines: 0
+[S510-A1_base] --- assert/UR scan ---
+0
+0
+[S510-A1_base] --- indexer_k evidence (free capture) ---
+0
+indexer_k mentions: 0
+[S510-A1_base] --- LIGHTNING_INDEXER INFO lines (CR-07-03: expect 0 / 7 / 255 at default env) ---
+[S510-A1_base] arm done. sha256:
+    1694b15e113a2089bacb94100531f6a279f8298d468bc3640a29dfaa89344935  requests.jsonl
+    fe06b612c8f7e3a679311d47068118596334d83212b36477e665907952d79d8f  summary.txt
+    54ce49dc5a659bc2eb91d2f7598ab8f8f22d692ef82abf31df1462b28ccb7ff8  conditions.txt
+    d7e970e0ed18f37bd14a579973246db0955cf8607007822e807a22b3f124a1fb  server.log.gz

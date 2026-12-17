@@ -1,0 +1,11 @@
+probe canon_noverb: 45 words
+probe verb_unset: 45 words
+probe verb3: 45 words
+probe verb4: 47 words
+argv probes (fake-bin, no GPU) UTC 2026-12-17T14:27:21Z
+OK canonical vs run-p005(VERB unset): BYTE-IDENTICAL
+OK canonical vs run-p005(VERB=3): BYTE-IDENTICAL
+diff VERB=3 vs VERB=4 (expect only +'-lv' +'4'):
+36a37,38
+> -lv
+> 4

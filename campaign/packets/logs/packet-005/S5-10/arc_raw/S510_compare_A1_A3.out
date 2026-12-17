@@ -1,0 +1,11 @@
+[AGREE] greedy-a:  sha1=c1a52bcedcb2.. sha2=c1a52bcedcb2.. -  (prompt_n 773/773 cache_n 0/0)
+[AGREE] greedy-b:  sha1=397f53c79c5c.. sha2=397f53c79c5c.. -  (prompt_n 3818/3818 cache_n 0/0)
+[AGREE] greedy-c:  sha1=8b2ffda911cc.. sha2=8b2ffda911cc.. -  (prompt_n 11358/11358 cache_n 0/0)
+[AGREE] needle-early-short:  sha1=473020b79dea.. sha2=473020b79dea.. -  (prompt_n 4119/4119 cache_n 0/0)
+       needle_code_found: A1_base=True A3_stage2=True -> AGREE
+[AGREE] needle-early-long:  sha1=473020b79dea.. sha2=473020b79dea.. -  (prompt_n 33989/33989 cache_n 0/0)
+       needle_code_found: A1_base=True A3_stage2=True -> AGREE
+[AGREE] needle-late-long:  sha1=473020b79dea.. sha2=473020b79dea.. -  (prompt_n 33989/33989 cache_n 0/0)
+       needle_code_found: A1_base=True A3_stage2=True -> AGREE
+compare A1_base vs A3_stage2: PASS (0 non-agree)
+CMP_A1_A3_EXIT=0

@@ -1,0 +1,39 @@
+== A1 (p005base, -lv 4) free capture UTC 2026-12-17T14:56:51Z
+-- indexer KV cache creation + type line (K q8_0 = indexer_k node type; static chain llama-model.cpp params.type_k -> llama_kv_cache -> kpool_access view -> get_rows -> cb indexer_k):
+221:0.07.004.797 I operator(): creating indexer KV cache, size = 262144 cells
+222-0.07.032.553 I llama_kv_cache:     Meta() KV buffer size =  1088.01 MiB
+223-0.07.032.557 I llama_kv_cache: size = 1088.00 MiB (262144 cells,  16 layers,  1/1 seqs), K (q8_0): 1088.00 MiB, V (q4_0):    0.00 MiB
+224-0.07.032.558 I llama_kv_cache: n_rot_k = 256, n_embd_head_k_all = 256
+-- verbosity confirmation:
+3:0.00.195.344 I cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+-- graph reserve shape:
+236:0.07.056.347 I sched_reserve: graph: nodes = 7115, splits = 2, input objects = 5, input tensors = 19
+481:0.16.114.291 I sched_reserve: graph: nodes = 7115, splits = 2, input objects = 5, input tensors = 19
+-- per-device buffers (F-05 input):
+5:0.00.195.598 I cmn  common_param:   - SYCL0   : Intel(R) Arc(TM) Pro B60 Graphics (24480 MiB, 24400 MiB free)
+6:0.00.195.637 I cmn  common_param:   - SYCL1   : Intel(R) Arc(TM) A770 Graphics (16288 MiB, 16258 MiB free)
+89:0.00.235.474 I llama_prepare_model_devices: - device 0: SYCL0 (Intel(R) Arc(TM) Pro B60 Graphics)
+90:0.00.235.474 I llama_prepare_model_devices: - device 1: SYCL1 (Intel(R) Arc(TM) A770 Graphics)
+191:0.01.140.748 I load_tensors:   CPU_Mapped model buffer size =   682.03 MiB
+192:0.01.140.750 I load_tensors:       Meta() model buffer size =  8870.63 MiB
+213:0.06.917.497 I llama_context:        CPU  output buffer size =     0.95 MiB
+214:0.06.994.835 I llama_kv_cache:     Meta() KV buffer size =  4160.00 MiB
+222:0.07.032.553 I llama_kv_cache:     Meta() KV buffer size =  1088.01 MiB
+234:0.07.056.343 I sched_reserve:     Meta() compute buffer size =  3245.12 MiB
+235:0.07.056.346 I sched_reserve:        CPU compute buffer size =   420.13 MiB
+236:0.07.056.347 I sched_reserve: graph: nodes = 7115, splits = 2, input objects = 5, input tensors = 19
+297:0.13.259.991 I llama_prepare_model_devices: using device SYCL0 (Intel(R) Arc(TM) Pro B60 Graphics) (unknown id) - 6450 MiB free
+384:0.13.476.311 I load_tensors:        SYCL0 model buffer size =  2074.24 MiB
+400:0.13.650.963 I llama_context:  SYCL_Host  output buffer size =     0.95 MiB
+406:0.13.652.960 I llama_kv_cache:      SYCL0 KV buffer size =    45.00 MiB
+415:0.13.654.874 I sched_reserve:      SYCL0 compute buffer size =   274.90 MiB
+416:0.13.654.876 I sched_reserve:  SYCL_Host compute buffer size =     6.13 MiB
+417:0.13.654.878 I sched_reserve: graph (pp bs=256, tg bs=1): nodes = 691 / 471, splits = 2 / 2, input objects = 3 / 3, input tensors = 5 / 5
+426:0.13.659.510 I sched_reserve:      SYCL0 compute buffer size =   274.90 MiB
+427:0.13.659.512 I sched_reserve:  SYCL_Host compute buffer size =     6.13 MiB
+428:0.13.659.514 I sched_reserve: graph (pp bs=256, tg bs=1): nodes = 691 / 471, splits = 2 / 2, input objects = 3 / 3, input tensors = 5 / 5
+430:0.13.682.565 I sched_graph_realloc: graph reallocation: nodes = 677 (changed = 1), splits = 2, n_same = 0, n_diff = 1
+479:0.16.114.287 I sched_reserve:     Meta() compute buffer size =  3405.12 MiB
+480:0.16.114.290 I sched_reserve:        CPU compute buffer size =   420.13 MiB
+-- graph-dump mechanism check (design-memo expected -lv 4 node dump; count of indexer_k node-name lines in log):
+0
