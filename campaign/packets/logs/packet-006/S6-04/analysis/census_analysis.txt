@@ -1,0 +1,85 @@
+== microbench envelope (join: device_name == dev_phys; conservative across runtime dupes) ==
+   launch_floor_q = queued-launch floor (runtime-memcpy envelope, C-6); copy_pipe bandwidth per size bucket
+ Intel(R) Arc(TM) A770 Graphics         launch_floor_q=5718 ns  launch_floor_sync=11852 ns  copy_pipe: 1MiB=183.2 64MiB=225.4 256MiB=225.7 GB/s
+ Intel(R) Arc(TM) Pro B60 Graphics      launch_floor_q=5154 ns  launch_floor_sync=8917 ns  copy_pipe: 1MiB=205.6 64MiB=659.3 256MiB=669.6 GB/s
+
+== census table (raw recount; sums over all rows of run x device x label) ==
+run              device                               label     rows    nodes computed    gdn replay   cpy get_rows   copy_bytes    wall_s   alpha   gdnC    unM
+short_verify_on  Intel(R) Arc(TM) A770 Graphics       decode    1365     9534     9534      0      0     0     42            0     1.010       0      0      0
+short_verify_on  Intel(R) Arc(TM) A770 Graphics       empty        1       13        0      0      0     0      0            0     0.001       0      0      0
+short_verify_on  Intel(R) Arc(TM) A770 Graphics       prefill    415    30735    17689      0      0     0    704            0     3.309       0      0    352
+short_verify_on  Intel(R) Arc(TM) A770 Graphics       verify    1056   116204    37802   1056   1056  6528   4416   1784665344     3.040    1056      0   1056
+short_verify_on  Intel(R) Arc(TM) Pro B60 Graphics    decode    1365     9534     9534      0      0     0     42            0     1.035       0      0      0
+short_verify_on  Intel(R) Arc(TM) Pro B60 Graphics    empty        1       13        0      0      0     0      0            0     0.001       0      0      0
+short_verify_on  Intel(R) Arc(TM) Pro B60 Graphics    prefill    458    45843    25408      0      0    39    802         3712     4.249       0      0    352
+short_verify_on  Intel(R) Arc(TM) Pro B60 Graphics    verify    1056   116204    37802   1056   1056  6528   4416   2294569728     2.908    1056      0   1056
+k40_verify_on    Intel(R) Arc(TM) A770 Graphics       decode     780     5448     5448      0      0     0     24            0     0.685       0      0      0
+k40_verify_on    Intel(R) Arc(TM) A770 Graphics       empty       20      260        0      0      0     0      0            0     0.076       0      0      0
+k40_verify_on    Intel(R) Arc(TM) A770 Graphics       prefill   1772    52884    33908      0      0     0   1024            0    70.569       0      0    512
+k40_verify_on    Intel(R) Arc(TM) A770 Graphics       verify    1536   169024    54592   1536   1536  9408   6336   2466398592    24.429    1536      0   1536
+k40_verify_on    Intel(R) Arc(TM) Pro B60 Graphics    decode     780     5448     5448      0      0     0     24            0     0.731       0      0      0
+k40_verify_on    Intel(R) Arc(TM) Pro B60 Graphics    empty       20      260        0      0      0     0      0            0     0.035       0      0      0
+k40_verify_on    Intel(R) Arc(TM) Pro B60 Graphics    prefill   1951    70192    44050      0      0    21   1077         1984   147.346       0      0    512
+k40_verify_on    Intel(R) Arc(TM) Pro B60 Graphics    verify    1536   169024    54592   1536   1536  9408   6336   3171083904    43.512    1536      0   1536
+short_decode_on  Intel(R) Arc(TM) A770 Graphics       decode    4290    29964    29964      0      0     0    132            0     1.534       0      0      0
+short_decode_on  Intel(R) Arc(TM) A770 Graphics       empty        1       13        0      0      0     0      0            0     0.001       0      0      0
+short_decode_on  Intel(R) Arc(TM) A770 Graphics       prefill   4351   301874   137382   3216      0  6720   2432   4804853760     6.751    3216   3216   4288
+short_decode_on  Intel(R) Arc(TM) Pro B60 Graphics    decode    4290    29964    29964      0      0     0    132            0     2.218       0      0      0
+short_decode_on  Intel(R) Arc(TM) Pro B60 Graphics    empty        1       13        0      0      0     0      0            0     0.001       0      0      0
+short_decode_on  Intel(R) Arc(TM) Pro B60 Graphics    prefill   4351   301874   137382   3216      0  6720   2432   6177669120     7.284    3216   3216   4288
+k40_decode_on    Intel(R) Arc(TM) A770 Graphics       decode    2210    15436    15436      0      0     0     68            0     0.937       0      0      0
+k40_decode_on    Intel(R) Arc(TM) A770 Graphics       empty       20      260        0      0      0     0      0            0     0.076       0      0      0
+k40_decode_on    Intel(R) Arc(TM) A770 Graphics       prefill   4716   251766   119358   2592      0  5472   2016   3912523776    91.765    2592   2592   3456
+k40_decode_on    Intel(R) Arc(TM) Pro B60 Graphics    decode    2210    15436    15436      0      0     0     68            0     1.284       0      0      0
+k40_decode_on    Intel(R) Arc(TM) Pro B60 Graphics    empty       20      260        0      0      0     0      0            0     0.035       0      0      0
+k40_decode_on    Intel(R) Arc(TM) Pro B60 Graphics    prefill   4716   251766   119358   2592      0  5472   2016   5030387712   186.644    2592   2592   3456
+
+== fusion firing recount (raw sums) ==
+   C-1: fuse_gdn_cache==0 is NOT evidence that replay is not firing: the early return
+   inspects src[6]; n_gdn_replay>0 rows below ARE the verify-round replay evidence.
+ short_verify_on  rows_with_n_gdn_replay>0= 2112  alpha= 2112 convwin=   0 gdn_cache=   0 unary_mul= 2816
+ k40_verify_on    rows_with_n_gdn_replay>0= 3072  alpha= 3072 convwin=   0 gdn_cache=   0 unary_mul= 4096
+ short_decode_on  rows_with_n_gdn_replay>0=    0  alpha= 6432 convwin=   0 gdn_cache=6432 unary_mul= 8576
+ k40_decode_on    rows_with_n_gdn_replay>0=    0  alpha= 5184 convwin=   0 gdn_cache=5184 unary_mul= 6912
+
+== verify rounds ==
+   round = 48 consecutive verify rows (1 GDN island each) within decode window;
+   round wall = entry(round k) -> entry(round k+1) [full device-side cycle period]
+dev_id -> dev_phys map (raw): {'0': 'Intel(R) Arc(TM) Pro B60 Graphics', '1': 'Intel(R) Arc(TM) A770 Graphics'}
+   short_verify_on  dev0 Intel(R) Arc(TM) Pro B60 Graphics    total=1056 prefill-phase(pre-window)=  96 (slice wall med  14431 us) | decode-window= 960 (stray trimmed=0, rounds=20, slice wall med    260 us)
+        prefill-phase replay slices (info only, NOT in D3): bytes=369.4 MB wall_total=2.65 s
+   short_verify_on  dev1 Intel(R) Arc(TM) A770 Graphics       total=1056 prefill-phase(pre-window)=  96 (slice wall med   8028 us) | decode-window= 960 (stray trimmed=0, rounds=20, slice wall med    458 us)
+        prefill-phase replay slices (info only, NOT in D3): bytes=287.3 MB wall_total=2.59 s
+   k40_verify_on    dev0 Intel(R) Arc(TM) Pro B60 Graphics    total=1536 prefill-phase(pre-window)=1008 (slice wall med  40199 us) | decode-window= 528 (stray trimmed=0, rounds=11, slice wall med    261 us)
+        prefill-phase replay slices (info only, NOT in D3): bytes=2114.3 MB wall_total=43.37 s
+   k40_verify_on    dev1 Intel(R) Arc(TM) A770 Graphics       total=1536 prefill-phase(pre-window)=1008 (slice wall med  20458 us) | decode-window= 528 (stray trimmed=0, rounds=11, slice wall med    454 us)
+        prefill-phase replay slices (info only, NOT in D3): bytes=1644.4 MB wall_total=24.18 s
+
+ON/OFF census perturbation (same binary/fixture/seed; C-3/D9 disclosure):
+  short  ON tps=20.663 prompt_ms=7799 predicted_ms=3049 wall=10.855s | OFF tps=27.715 predicted_ms=2273 wall=8.253s
+        decode-phase inflation census-ON/OFF = tps_OFF/tps_ON = 1.341 (request-wall ratio 1.315 is prefill-dominated, NOT used)
+  40k    ON tps=11.890 prompt_ms=299455 predicted_ms=2607 wall=302.090s | OFF tps=13.782 predicted_ms=2249 wall=205.749s
+        decode-phase inflation census-ON/OFF = tps_OFF/tps_ON = 1.159 (request-wall ratio 1.468 is prefill-dominated, NOT used)
+
+== D3 arithmetic ==
+   numerator (removable UPPER BOUND per round): ALL CPY inside the round's 48 verify slices
+   (superset of what GDN-cache replay fusion could remove):
+     t = copy_bytes / copy_pipe_bw(bucket of mean per-copy size, conservative MIN across
+         runtime dupes and adjacent buckets) + n_cpy * launch_floor_q (runtime-memcpy
+         enqueue envelope, C-6). Per-copy-size bandwidth already contains per-op latency,
+     so adding the launch floor double-counts latency => deliberate upper bound.
+   denominator = decode-window round span (census-ON serialized wall=entry+wait).
+   C-3: census-ON wall is INFLATED by split-end wait serialization => ceiling understated;
+   production estimate scales ceiling by decode-phase tps ratio (OFF/ON).
+  short dev0 Intel(R) Arc(TM) Pro B60 Graphics    rounds=20 wall_med=   144 ms cpy_med= 96.3 MB n_cpy_med=288 (round-mean bucket 262144)
+        ceiling(census-ON wall, per-slice bw): min=0.81% med=2.32% max=2.65%  [round-mean-bucket sensitivity: med=2.32%]
+        ceiling(production-scaled x1.341, C-3): min=1.09% med=3.11% max=3.56%   [2% gate: verdict deferred to S6-05]
+  short dev1 Intel(R) Arc(TM) A770 Graphics       rounds=20 wall_med=   144 ms cpy_med= 74.9 MB n_cpy_med=288 (round-mean bucket 65536)
+        ceiling(census-ON wall, per-slice bw): min=1.30% med=3.72% max=4.24%  [round-mean-bucket sensitivity: med=5.62%]
+        ceiling(production-scaled x1.341, C-3): min=1.75% med=4.99% max=5.69%   [2% gate: verdict deferred to S6-05]
+  40k   dev0 Intel(R) Arc(TM) Pro B60 Graphics    rounds=11 wall_med=   232 ms cpy_med= 96.3 MB n_cpy_med=288 (round-mean bucket 262144)
+        ceiling(census-ON wall, per-slice bw): min=0.62% med=1.44% max=1.63%  [round-mean-bucket sensitivity: med=1.44%]
+        ceiling(production-scaled x1.159, C-3): min=0.71% med=1.67% max=1.89%   [2% gate: verdict deferred to S6-05]
+  40k   dev1 Intel(R) Arc(TM) A770 Graphics       rounds=11 wall_med=   232 ms cpy_med= 74.9 MB n_cpy_med=288 (round-mean bucket 65536)
+        ceiling(census-ON wall, per-slice bw): min=0.99% med=2.31% max=2.60%  [round-mean-bucket sensitivity: med=3.50%]
+        ceiling(production-scaled x1.159, C-3): min=1.14% med=2.68% max=3.01%   [2% gate: verdict deferred to S6-05]

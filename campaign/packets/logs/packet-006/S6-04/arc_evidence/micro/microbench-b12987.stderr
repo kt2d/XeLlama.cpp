@@ -1,0 +1,4 @@
+microbench: gpu_local_idx=0 dev=Intel(R) Arc(TM) A770 Graphics
+microbench: gpu_local_idx=1 dev=Intel(R) Arc(TM) A770 Graphics
+microbench: gpu_local_idx=2 dev=Intel(R) Arc(TM) Pro B60 Graphics
+microbench: gpu_local_idx=3 dev=Intel(R) Arc(TM) Pro B60 Graphics

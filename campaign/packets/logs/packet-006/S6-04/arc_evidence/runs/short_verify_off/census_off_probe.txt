@@ -1,0 +1,4 @@
+probe: census OFF (env unset)
+census_dir_new_files=[]
+server_log_p006_census_lines=0
+workload_executed_completion_tokens=64
