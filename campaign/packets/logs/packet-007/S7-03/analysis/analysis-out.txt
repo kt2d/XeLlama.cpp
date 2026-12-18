@@ -1,0 +1,84 @@
+== 1) class-coverage raw recount (acceptance 4 via S7-02 form): sum(11 class cols) == n_computed ==
+  k108_verify_on   dev0 Intel(R) Arc(TM) Pro B60 Graphics    rows= 9039 sum_class=    216041 n_computed=    216041 cov_gap_abs=0 MATCH
+  k108_verify_on   dev1 Intel(R) Arc(TM) A770 Graphics       rows= 8589 sum_class=    195601 n_computed=    195601 cov_gap_abs=0 MATCH
+  k108_decode_on   dev0 Intel(R) Arc(TM) Pro B60 Graphics    rows=11298 sum_class=    218842 n_computed=    218842 cov_gap_abs=0 MATCH
+  k108_decode_on   dev1 Intel(R) Arc(TM) A770 Graphics       rows=11298 sum_class=    218842 n_computed=    218842 cov_gap_abs=0 MATCH
+  COVERAGE VERDICT: PASS | total data rows: 40224
+
+== 2) verify-round revalidation at 108k (acceptance 2, context-specific) ==
+  k108_verify_on   dev0 gdn_total=3216 window= 576(%48=0) rounds=12 | acceptance-derived=12 (completion 32 - accepted 20) MATCH | fp=True gtm={4: 528, 1: 48} | span_ms med=389.9 min=101.1 max=700.4
+  k108_verify_on   dev1 gdn_total=3216 window= 576(%48=0) rounds=12 | acceptance-derived=12 (completion 32 - accepted 20) MATCH | fp=True gtm={4: 528, 1: 48} | span_ms med=389.9 min=101.0 max=700.4
+
+== 3) plain-decode round 4 checks at 108k (acceptance 10 via S7-02 finalized definition, context-specific re-verify) ==
+  definition under test (S7-02 finalized): 48 consecutive rows/device, row_kind==target & n_gdn==1 &
+  n_gdn_replay==0 inside request decode window; 1 round = 1 emitted token; first post-prompt round may
+  carry pp-remainder columns (context-specific gtm: observed below; short was 4, 40k was 4).
+  k108_decode_on   dev0 gdn_total=4224(%48=0) window_rows=1536 rounds=32 | C1=True C2(toks=32)=True C3(p90/p10=1.01)=True C4=True
+       window gtm hist={4: 48, 1: 1488} pre-window gtm hist={2: 96, 2048: 2544, 610: 48} span_ms med=98.9 p10=98.7 p90=99.2
+  k108_decode_on   dev1 gdn_total=4224(%48=0) window_rows=1536 rounds=32 | C1=True C2(toks=32)=True C3(p90/p10=1.01)=True C4=True
+       window gtm hist={4: 48, 1: 1488} pre-window gtm hist={2: 96, 2048: 2544, 610: 48} span_ms med=98.9 p10=98.7 p90=99.5
+
+== 4) OFF probes (acceptance 5): warm + verify_off if run ==
+  k108_warm        census_dir_new_files=[] server_log_p006_census_lines=0 workload_executed_completion_tokens=32 PASS(zero-output)
+  k108_verify_off  census_dir_new_files=[] server_log_p006_census_lines=0 workload_executed_completion_tokens=32 PASS(zero-output)
+
+== 5) perturbation ratio (acceptance 6) ==
+  108k-verify MEASURED: ON tps=7.148 wall=1012.1s | OFF tps=8.625 wall=663.2s | tps_OFF/tps_ON=1.207 | greedy identical=True
+  disclosure-only warm-vs-measure (same shape, warm has JIT+cold-load, census OFF but non-measurement):
+    warm tps=8.643 prompt_ms=659481 wall=663.1s | verify_on tps=7.148 prompt_ms=1007691 wall=1012.1s | content identical=True
+
+== 6) class-wise 108k data: per-round means over ALL in-window rows (device-level) ==
+  k108_verify_on dev0 nR=12 rows=1570 | count/round: mv_f16=643 lm_head=2 fa=20 idx_topk=49 gdn_conv=96 copy=724 small=1460 other=248
+         wb MB/round: mv_f16=51.29 lm_head=0.14 | host us/round: mv_f16=6136 lm_head=24 fa=1111 idx_topk=230 gdn_conv=421 copy=2396 small=2842 other=865
+  k108_verify_on dev1 nR=12 rows=1548 | count/round: mv_f16=592 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=658 small=1330 other=176
+         wb MB/round: mv_f16=41.24 lm_head=0.07 | host us/round: mv_f16=4202 lm_head=7 fa=3283 idx_topk=199 gdn_conv=406 copy=2373 small=2647 other=616
+  k108_decode_on dev0 nR=32 rows=4129 | count/round: mv_f16=592 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=226 small=1330 other=176
+         wb MB/round: mv_f16=13.48 lm_head=0.02 | host us/round: mv_f16=3787 lm_head=5 fa=847 idx_topk=200 gdn_conv=441 copy=702 small=2340 other=615
+  k108_decode_on dev1 nR=32 rows=4130 | count/round: mv_f16=592 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=226 small=1331 other=176
+         wb MB/round: mv_f16=19.89 lm_head=0.02 | host us/round: mv_f16=3186 lm_head=5 fa=10221 idx_topk=197 gdn_conv=406 copy=701 small=2442 other=593
+
+== 7) load / JIT evidence (acceptance 8-load, 9) ==
+  TL: 2026-12-18T13:41:10.767Z k108_warm jit_pre neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T13:41:10Z pagecache_kb=
+  TL: 2026-12-18T13:41:26.894Z k108_warm server_healthy variant=dflash load_s=16 pid=366250
+  TL: 2026-12-18T13:41:27.280Z k108_warm vram_postload OK used=35172904960 total=42748346368 pagecache_kb=
+  TL: 2026-12-18T13:52:35.630Z k108_warm jit_post neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T13:52:35Z pagecache_kb=
+  TL: 2026-12-18T13:52:37.424Z k108_verify_on jit_pre neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T13:52:37Z pagecache_kb=24440260
+  TL: 2026-12-18T13:52:53.558Z k108_verify_on server_healthy variant=dflash load_s=16 pid=371338
+  TL: 2026-12-18T13:52:53.716Z k108_verify_on vram_postload OK used=35247030272 total=42748346368 pagecache_kb=24440408
+  TL: 2026-12-18T14:09:51.250Z k108_verify_on jit_post neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:09:51Z pagecache_kb=24445532
+  TL: 2026-12-18T14:09:53.410Z k108_decode_on jit_pre neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:09:53Z pagecache_kb=24445564
+  TL: 2026-12-18T14:10:07.160Z k108_decode_on server_healthy variant=nospec load_s=14 pid=378473
+  TL: 2026-12-18T14:10:07.287Z k108_decode_on vram_postload OK used=32801202176 total=42748346368 pagecache_kb=24445732
+  TL: 2026-12-18T14:26:33.823Z k108_decode_on jit_post neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:26:33Z pagecache_kb=24451700
+  TL: 2026-12-18T14:42:26.151Z k108_verify_off jit_pre neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:42:26Z pagecache_kb=24451896
+  TL: 2026-12-18T14:42:42.278Z k108_verify_off server_healthy variant=dflash load_s=16 pid=386250
+  TL: 2026-12-18T14:42:42.410Z k108_verify_off vram_postload OK used=35172864000 total=42748346368 pagecache_kb=24451992
+  TL: 2026-12-18T14:53:51.127Z k108_verify_off jit_post neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:53:51Z pagecache_kb=24452788
+  k108_verify_on   | neo_cache_files=398 neo_cache_kb=731680 -> neo_cache_files=398 neo_cache_kb=731680 | prompt_ms=1007691 predicted_ms=4337 tps=7.148 | census_row_max_gap_ms=2528 top3=[2527, 1616, 1432]
+  k108_decode_on   | neo_cache_files=398 neo_cache_kb=731680 -> neo_cache_files=398 neo_cache_kb=731680 | prompt_ms=977298 predicted_ms=3089 tps=10.036 | census_row_max_gap_ms=1616 top3=[1615, 1419, 1228]
+  k108_warm        | neo_cache_files=398 neo_cache_kb=731680 -> neo_cache_files=398 neo_cache_kb=731680 | prompt_ms=659481 predicted_ms=3587 tps=8.643 | (census OFF)
+  k108_verify_off  | neo_cache_files=398 neo_cache_kb=731680 -> neo_cache_files=398 neo_cache_kb=731680 | prompt_ms=659591 predicted_ms=3594 tps=8.625 | (census OFF)
+
+== 8) VRAM measurement vs premise estimate (acceptance 8) ==
+  k108_verify_on   samples=206 (plateau window samples=3, skipped groups=0)
+    B60  total=23.9 GiB | idle=44 MiB post-load=20414.3 MiB plateau=21213.3 MiB peak=21225.8 MiB (peak free=3254.2 MiB)
+    A770 total=15.9 GiB | idle=15 MiB post-load=13195.4 MiB plateau=13858.1 MiB peak=13940.0 MiB (peak free=2348.0 MiB)
+    sum(both): idle=59 MiB post-load=33609.7 MiB plateau=35071.4 MiB peak=35165.8 MiB | growth(plateau-post_load)=1461.6 MiB | independent vram_postload.txt: OK used=35247030272 total=42748346368
+    arithmetic: prompt_tokens=109158 => request-phase growth=13.711 KiB/token | premise slope-class 43 KiB/tok predicts 4583.8 MiB if capacity were request-proportional (ratio 0.32x) | nominal 26.0 KiB/tok predicts 2771.6 MiB
+    NOTE load-time reserve (server log -lv 4, k108_warm): llama_kv_cache 'Meta() KV buffer size' 4160.00+1088.01 MiB, indexer KV 'size = 262144 cells', sched_reserve compute buffer 3245.12 MiB - ctx 262144-sized reserve is paid at LOAD time, so request-phase growth at 108k is workspace/FA/verify-graph, not KV.
+  k108_decode_on   samples=199 (plateau window samples=3, skipped groups=0)
+    B60  total=23.9 GiB | idle=44 MiB post-load=18086.5 MiB plateau=18541.0 MiB peak=18543.3 MiB (peak free=5936.7 MiB)
+    A770 total=15.9 GiB | idle=15 MiB post-load=13190.6 MiB plateau=13693.4 MiB peak=13776.6 MiB (peak free=2511.4 MiB)
+    sum(both): idle=59 MiB post-load=31277.2 MiB plateau=32234.4 MiB peak=32319.9 MiB | growth(plateau-post_load)=957.2 MiB | independent vram_postload.txt: OK used=32801202176 total=42748346368
+    arithmetic: prompt_tokens=109158 => request-phase growth=8.979 KiB/token | premise slope-class 43 KiB/tok predicts 4583.8 MiB if capacity were request-proportional (ratio 0.21x) | nominal 26.0 KiB/tok predicts 2771.6 MiB
+    NOTE load-time reserve (server log -lv 4, k108_warm): llama_kv_cache 'Meta() KV buffer size' 4160.00+1088.01 MiB, indexer KV 'size = 262144 cells', sched_reserve compute buffer 3245.12 MiB - ctx 262144-sized reserve is paid at LOAD time, so request-phase growth at 108k is workspace/FA/verify-graph, not KV.
+
+== 9) GPU time and longest silence (acceptance 7) ==
+  batch span: 2026-12-18T13:41:09.245Z .. 2026-12-18T14:53:51.344Z = 72.7 min wall
+  top timeline gaps (operator-visible silence):
+    1012.1 s after [k108_verify_on request_send npred=32] before [k108_verify_on request_done rc=0 wall_total_s=1012]
+    980.5 s after [k108_decode_on request_send npred=32] before [k108_decode_on request_done rc=0 wall_total_s=980]
+    952.8 s after [BATCH_DONE all-ok] before [k108_verify_off jit_pre neo_cache_files=398 neo_cache_kb=731]
+    663.3 s after [k108_verify_off request_send npred=32] before [k108_verify_off request_done rc=0 wall_total_s=663]
+  k108_verify_on   census row epoch max gap =   2527.9 ms | request wall = 1012 s (prompt_ms=1007691 predicted_ms=4337)
+  k108_decode_on   census row epoch max gap =   1616.0 ms | request wall = 980 s (prompt_ms=977298 predicted_ms=3089)
