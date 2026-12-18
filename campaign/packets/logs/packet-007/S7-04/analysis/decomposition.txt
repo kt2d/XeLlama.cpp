@@ -1,0 +1,361 @@
+== 0) header ==
+  S7-04 desk decomposition. All values below: census v2 ON (build 12988@54dfcb425, libllama
+  cecd3ee7..ed57ef), production shape per premise-sheet v1, greedy seed 1234, W1 (S7-02,
+  2026-12-18) + W2 (S7-03, 2026-12-18). dev0=B60 dev1=A770 (lspci-confirmed map).
+  Shares are % of ROUND SPAN (census-ON); prod-optimistic = share x ratio (direction: census ON
+  dilutes shares, so x-ratio is the optimistic/production side). Per-device only -- shares of
+  the two devices OVERLAP IN TIME and are NEVER summed (plan D4).
+
+== 1) per-arm condition tags ==
+  short_verify_on  ctx=short pass=verify | tok=64 prompt_ms=7837 | acceptance=0.77193 accepted=44/57 meanlen=3.32 | r(inflation)=1.343 [measured (S7-02 §5)]
+  short_decode_on  ctx=short pass=decode | tok=64 prompt_ms=6682 | nospec (plain decode) | r(inflation)=1.552 [measured (S7-02 §5)]
+  k40_verify_on    ctx=40k  pass=verify | tok=32 prompt_ms=299438 | acceptance=0.64516 accepted=20/31 meanlen=2.82 | r(inflation)=1.256 [measured (S7-02 §5)]
+  k40_decode_on    ctx=40k  pass=decode | tok=32 prompt_ms=288430 | nospec (plain decode) | r(inflation)=1.552 [PROXY = max measured 1.552 (no 40k-decode OFF probe; same-ctx verify=1.256)]
+  k108_verify_on   ctx=108k pass=verify | tok=32 prompt_ms=1007691 | acceptance=0.66667 accepted=20/30 meanlen=3.00 | r(inflation)=1.207 [measured (S7-03 §5)]
+  k108_decode_on   ctx=108k pass=decode | tok=32 prompt_ms=977298 | nospec (plain decode) | r(inflation)=1.552 [PROXY = max measured 1.552 (no 108k-decode OFF probe; same-ctx verify=1.207)]
+
+== 2) round raw-recount self-check (all arms x devices) ==
+  short_verify_on  dev0(B60) rounds=20 expect=20 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  short_verify_on  dev1(A770) rounds=20 expect=20 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  short_decode_on  dev0(B60) rounds=64 expect=64 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  short_decode_on  dev1(A770) rounds=64 expect=64 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  k40_verify_on    dev0(B60) rounds=12 expect=12 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  k40_verify_on    dev1(A770) rounds=12 expect=12 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  k40_decode_on    dev0(B60) rounds=32 expect=32 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  k40_decode_on    dev1(A770) rounds=32 expect=32 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  k108_verify_on   dev0(B60) rounds=12 expect=12 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  k108_verify_on   dev1(A770) rounds=12 expect=12 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  k108_decode_on   dev0(B60) rounds=32 expect=32 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  k108_decode_on   dev1(A770) rounds=32 expect=32 MATCH | cov(sum_class==n_computed in-window)=True cov_gap_allfile=0:True
+  ROUND/COVERAGE VERDICT: PASS (raw recount, all 12 arm-x-device combos)
+  NOTE k40 verify rounds=12 (completion 32 - accepted 20): S6-04's 11 is superseded (S7-02 revalidation,
+  acceptance arithmetic); 108k verify=12 same arithmetic (S7-03).
+
+== 3) round span + busy/gap split (busy = sum of census slice walls, gap = span - busy) ==
+  short_verify_on  dev0(B60) rounds=20 span med= 144.6 mean= 159.3 | busy=1191.8ms ( 37.4%) gap=1994.7ms ( 62.6%)
+  short_verify_on  dev1(A770) rounds=20 span med= 144.6 mean= 159.3 | busy=1444.4ms ( 45.3%) gap=1742.2ms ( 54.7%)
+  short_decode_on  dev0(B60) rounds=64 span med=  89.5 mean=  91.3 | busy=2883.0ms ( 49.3%) gap=2961.6ms ( 50.7%)
+  short_decode_on  dev1(A770) rounds=64 span med=  89.5 mean=  91.3 | busy=2373.4ms ( 40.6%) gap=3471.1ms ( 59.4%)
+  k40_verify_on    dev0(B60) rounds=12 span med= 231.6 mean= 257.5 | busy= 822.4ms ( 26.6%) gap=2267.6ms ( 73.4%)
+  k40_verify_on    dev1(A770) rounds=12 span med= 231.6 mean= 257.5 | busy=1794.2ms ( 58.1%) gap=1295.8ms ( 41.9%)
+  k40_decode_on    dev0(B60) rounds=32 span med=  93.6 mean= 100.1 | busy=1514.0ms ( 47.3%) gap=1689.3ms ( 52.7%)
+  k40_decode_on    dev1(A770) rounds=32 span med=  93.6 mean= 100.1 | busy=1375.2ms ( 42.9%) gap=1828.0ms ( 57.1%)
+  k108_verify_on   dev0(B60) rounds=12 span med= 390.2 mean= 396.1 | busy=1002.8ms ( 21.1%) gap=3750.8ms ( 78.9%)
+  k108_verify_on   dev1(A770) rounds=12 span med= 390.2 mean= 396.1 | busy=3238.4ms ( 68.1%) gap=1515.1ms ( 31.9%)
+  k108_decode_on   dev0(B60) rounds=32 span med=  98.9 mean= 110.2 | busy=1624.7ms ( 46.1%) gap=1900.6ms ( 53.9%)
+  k108_decode_on   dev1(A770) rounds=32 span med=  98.9 mean= 110.2 | busy=1599.8ms ( 45.4%) gap=1925.4ms ( 54.6%)
+  Busy% is PER DEVICE (both devices run CONCURRENTLY in every round): per-device shares are
+  presented separately and are NEVER summed (D4); a Σ across devices can exceed 100% and would
+  be meaningless. span (med/mean/R) is the common round span both devices see.
+  GAP is the host-side share UPPER bound (D4). It also contains census per-row fprintf+timer cost
+  (census-ON only) and any sampling time: -lv 4 per-token model/sample breakdown is NOT emitted by this
+  fork (grep of W1/W2 server logs: no per-token sample lines) -> sampling stays inside gap.
+
+== 4) slice-type wall shares (row_kind slice attribution; D4 drafter dish = D+Xres on B60) ==
+  types: G'=verify GDN island(48/round) G=decode GDN island F=FA-layer(16/round) T=7-node tail(64/round)
+         L=output projection(1/round) D=drafter slice(dev0-only, ~1/round) Xres=nc38 rows (B60 verify-only,
+         drafter-adjacent; op-level identity not resolvable from census -> charged to drafter dish, disclosed)
+         T = <=12-node per-layer tail (nc=7 mostly; 1 row per layer per round -> 64/round)
+  Slice wall = census per-row wall (entry+wait per census banner). Slice counts carry window-edge
+  contamination of <=~9 rows/arm (~0.2%) from partial rounds at the in-window span edges; anchors
+  and 48-alignment are exact (section 2).
+  short_verify_on  dev0(B60) G' n/R=48.0 wall/R= 12.72ms (  8.0%) | F n/R=15.9 wall/R=  7.04ms (  4.4%) | T n/R=63.9 wall/R= 31.41ms ( 19.7%) | L n/R= 0.9 wall/R=  1.38ms (  0.9%) | D n/R= 0.9 wall/R=  6.35ms (  4.0%) | Xres n/R= 0.9 wall/R=  0.69ms (  0.4%)
+  short_verify_on  dev1(A770) G' n/R=48.0 wall/R= 22.44ms ( 14.1%) | F n/R=15.9 wall/R= 13.96ms (  8.8%) | T n/R=63.9 wall/R= 33.48ms ( 21.0%) | L n/R= 0.9 wall/R=  2.34ms (  1.5%)
+  short_decode_on  dev0(B60) G n/R=48.0 wall/R= 10.29ms ( 11.3%) | F n/R=16.0 wall/R=  6.51ms (  7.1%) | T n/R=64.0 wall/R= 26.59ms ( 29.1%) | L n/R= 1.0 wall/R=  1.66ms (  1.8%)
+  short_decode_on  dev1(A770) G n/R=48.0 wall/R=  9.80ms ( 10.7%) | F n/R=16.0 wall/R=  8.30ms (  9.1%) | T n/R=64.0 wall/R= 17.94ms ( 19.6%) | L n/R= 1.0 wall/R=  1.05ms (  1.1%)
+  k40_verify_on    dev0(B60) G' n/R=48.0 wall/R= 12.58ms (  4.9%) | F n/R=15.9 wall/R= 17.12ms (  6.7%) | T n/R=63.8 wall/R= 30.18ms ( 11.7%) | L n/R= 0.9 wall/R=  1.34ms (  0.5%) | D n/R= 0.9 wall/R=  6.44ms (  2.5%) | Xres n/R= 0.9 wall/R=  0.87ms (  0.3%)
+  k40_verify_on    dev1(A770) G' n/R=48.0 wall/R= 22.13ms (  8.6%) | F n/R=15.9 wall/R= 92.19ms ( 35.8%) | T n/R=63.8 wall/R= 32.98ms ( 12.8%) | L n/R= 0.9 wall/R=  2.21ms (  0.9%)
+  k40_decode_on    dev0(B60) G n/R=48.0 wall/R= 10.17ms ( 10.2%) | F n/R=16.0 wall/R=  9.69ms (  9.7%) | T n/R=63.9 wall/R= 25.82ms ( 25.8%) | L n/R= 1.0 wall/R=  1.63ms (  1.6%)
+  k40_decode_on    dev1(A770) G n/R=48.0 wall/R=  9.93ms (  9.9%) | F n/R=16.0 wall/R= 13.88ms ( 13.9%) | T n/R=63.9 wall/R= 18.14ms ( 18.1%) | L n/R= 1.0 wall/R=  1.03ms (  1.0%)
+  k108_verify_on   dev0(B60) G' n/R=48.0 wall/R= 12.78ms (  3.2%) | F n/R=15.9 wall/R= 31.89ms (  8.1%) | T n/R=63.8 wall/R= 30.74ms (  7.8%) | L n/R= 0.9 wall/R=  1.36ms (  0.3%) | D n/R= 0.8 wall/R=  5.90ms (  1.5%) | Xres n/R= 0.9 wall/R=  0.90ms (  0.2%)
+  k108_verify_on   dev1(A770) G' n/R=48.0 wall/R= 21.64ms (  5.5%) | F n/R=15.9 wall/R=213.81ms ( 54.0%) | T n/R=63.8 wall/R= 32.21ms (  8.1%) | L n/R= 0.9 wall/R=  2.21ms (  0.6%)
+  k108_decode_on   dev0(B60) G n/R=48.0 wall/R= 10.20ms (  9.3%) | F n/R=16.0 wall/R= 13.10ms ( 11.9%) | T n/R=63.9 wall/R= 25.83ms ( 23.5%) | L n/R= 1.0 wall/R=  1.63ms (  1.5%)
+  k108_decode_on   dev1(A770) G n/R=48.0 wall/R=  9.94ms (  9.0%) | F n/R=16.0 wall/R= 20.87ms ( 18.9%) | T n/R=63.9 wall/R= 18.16ms ( 16.5%) | L n/R= 1.0 wall/R=  1.03ms (  0.9%)
+
+== 5) per-class per-round table (count / host launch us / operand-bytes MB / share of span) ==
+  short_verify_on  dev0(B60) span/R=  159.3ms cbytes= 96.26MB/R -> bytes/BW=468us + enqueue=3776us (0.13%)
+       mv_f16: n=647 host=5481us(3.44%) wb=54.88MB
+       lm_head: n=1 host=21us(0.01%) wb= 0.15MB
+       fa: n=20 host=304us(0.19%)
+       idx_topk: n=48 host=219us(0.14%)
+       gdn_conv: n=96 host=402us(0.25%)
+       copy: n=732 host=2316us(1.45%)
+       small: n=1473 host=2719us(1.71%)
+       other: n=254 host=825us(0.52%)
+  short_verify_on  dev1(A770) span/R=  159.3ms cbytes= 74.87MB/R -> bytes/BW=409us + enqueue=3760us (0.13%)
+       mv_f16: n=591 host=4016us(2.52%) wb=43.94MB
+       lm_head: n=0 host=7us(0.00%) wb= 0.07MB
+       fa: n=15 host=270us(0.17%)
+       idx_topk: n=47 host=193us(0.12%)
+       gdn_conv: n=96 host=388us(0.24%)
+       copy: n=657 host=2304us(1.45%)
+       small: n=1328 host=2495us(1.57%)
+       other: n=175 host=575us(0.36%)
+  short_decode_on  dev0(B60) span/R=   91.3ms cbytes= 88.25MB/R -> bytes/BW=429us + enqueue=1164us (0.03%)
+       mv_f16: n=591 host=3741us(4.10%) wb=12.90MB
+       lm_head: n=0 host=4us(0.00%) wb= 0.02MB
+       fa: n=15 host=210us(0.23%)
+       idx_topk: n=47 host=200us(0.22%)
+       gdn_conv: n=96 host=456us(0.50%)
+       copy: n=225 host=684us(0.75%)
+       small: n=1329 host=2267us(2.48%)
+       other: n=175 host=610us(0.67%)
+  short_decode_on  dev1(A770) span/R=   91.3ms cbytes= 68.64MB/R -> bytes/BW=375us + enqueue=1292us (0.03%)
+       mv_f16: n=591 host=3127us(3.42%) wb=11.51MB
+       lm_head: n=0 host=4us(0.00%) wb= 0.02MB
+       fa: n=15 host=212us(0.23%)
+       idx_topk: n=47 host=199us(0.22%)
+       gdn_conv: n=96 host=394us(0.43%)
+       copy: n=225 host=676us(0.74%)
+       small: n=1329 host=2376us(2.60%)
+       other: n=175 host=598us(0.65%)
+  k40_verify_on    dev0(B60) span/R=  257.5ms cbytes= 95.92MB/R -> bytes/BW=467us + enqueue=3762us (0.14%)
+       mv_f16: n=644 host=5926us(2.30%) wb=52.63MB
+       lm_head: n=1 host=14us(0.01%) wb= 0.15MB
+       fa: n=20 host=1051us(0.41%)
+       idx_topk: n=48 host=234us(0.09%)
+       gdn_conv: n=96 host=420us(0.16%)
+       copy: n=729 host=2430us(0.94%)
+       small: n=1467 host=2849us(1.11%)
+       other: n=251 host=859us(0.33%)
+  k40_verify_on    dev1(A770) span/R=  257.5ms cbytes= 74.61MB/R -> bytes/BW=407us + enqueue=3759us (0.13%)
+       mv_f16: n=590 host=4172us(1.62%) wb=42.11MB
+       lm_head: n=0 host=7us(0.00%) wb= 0.07MB
+       fa: n=15 host=3793us(1.47%)
+       idx_topk: n=47 host=198us(0.08%)
+       gdn_conv: n=96 host=401us(0.16%)
+       copy: n=657 host=2361us(0.92%)
+       small: n=1327 host=2640us(1.03%)
+       other: n=175 host=604us(0.23%)
+  k40_decode_on    dev0(B60) span/R=  100.1ms cbytes= 88.25MB/R -> bytes/BW=429us + enqueue=1164us (0.05%)
+       mv_f16: n=591 host=3802us(3.80%) wb=13.47MB
+       lm_head: n=0 host=5us(0.00%) wb= 0.02MB
+       fa: n=15 host=812us(0.81%)
+       idx_topk: n=47 host=197us(0.20%)
+       gdn_conv: n=96 host=446us(0.45%)
+       copy: n=225 host=704us(0.70%)
+       small: n=1329 host=2310us(2.31%)
+       other: n=175 host=601us(0.60%)
+  k40_decode_on    dev1(A770) span/R=  100.1ms cbytes= 68.64MB/R -> bytes/BW=375us + enqueue=1291us (0.05%)
+       mv_f16: n=591 host=3132us(3.13%) wb=12.02MB
+       lm_head: n=0 host=4us(0.00%) wb= 0.02MB
+       fa: n=15 host=1662us(1.66%)
+       idx_topk: n=47 host=194us(0.19%)
+       gdn_conv: n=96 host=412us(0.41%)
+       copy: n=225 host=695us(0.69%)
+       small: n=1329 host=2390us(2.39%)
+       other: n=175 host=586us(0.59%)
+  k108_verify_on   dev0(B60) span/R=  396.1ms cbytes= 95.66MB/R -> bytes/BW=465us + enqueue=3728us (0.09%)
+       mv_f16: n=640 host=6121us(1.55%) wb=51.23MB
+       lm_head: n=1 host=24us(0.01%) wb= 0.14MB
+       fa: n=20 host=1109us(0.28%)
+       idx_topk: n=48 host=229us(0.06%)
+       gdn_conv: n=96 host=421us(0.11%)
+       copy: n=723 host=2394us(0.60%)
+       small: n=1456 host=2834us(0.72%)
+       other: n=245 host=858us(0.22%)
+  k108_verify_on   dev1(A770) span/R=  396.1ms cbytes= 74.41MB/R -> bytes/BW=406us + enqueue=3759us (0.09%)
+       mv_f16: n=590 host=4194us(1.06%) wb=41.21MB
+       lm_head: n=0 host=7us(0.00%) wb= 0.07MB
+       fa: n=15 host=3280us(0.83%)
+       idx_topk: n=47 host=198us(0.05%)
+       gdn_conv: n=96 host=406us(0.10%)
+       copy: n=657 host=2370us(0.60%)
+       small: n=1327 host=2640us(0.67%)
+       other: n=175 host=612us(0.15%)
+  k108_decode_on   dev0(B60) span/R=  110.2ms cbytes= 88.25MB/R -> bytes/BW=429us + enqueue=1164us (0.05%)
+       mv_f16: n=591 host=3784us(3.44%) wb=13.47MB
+       lm_head: n=0 host=4us(0.00%) wb= 0.02MB
+       fa: n=15 host=846us(0.77%)
+       idx_topk: n=47 host=200us(0.18%)
+       gdn_conv: n=96 host=441us(0.40%)
+       copy: n=225 host=701us(0.64%)
+       small: n=1329 host=2338us(2.12%)
+       other: n=175 host=614us(0.56%)
+  k108_decode_on   dev1(A770) span/R=  110.2ms cbytes= 68.64MB/R -> bytes/BW=375us + enqueue=1291us (0.05%)
+       mv_f16: n=591 host=3177us(2.88%) wb=12.02MB
+       lm_head: n=0 host=4us(0.00%) wb= 0.02MB
+       fa: n=15 host=2509us(2.28%)
+       idx_topk: n=47 host=196us(0.18%)
+       gdn_conv: n=96 host=406us(0.37%)
+       copy: n=225 host=699us(0.63%)
+       small: n=1329 host=2438us(2.21%)
+       other: n=175 host=590us(0.54%)
+
+== 6) K-class desk bands and non-ablation components (share of span, census-ON; prod = x ratio) ==
+  desk band [L,U] in % of census-ON span; U_prod = U x r(arm); verdict uses max over ctx x device.
+  BAND ALGORITHMS (D4):
+   U (optimistic ceiling) = sum of slice walls of slice types whose rows contain class c
+     (slice-sum UB: assumes ablation of c removes the ENTIRE slice incl. co-resident classes).
+     error direction: OVERESTIMATES c (co-sliced classes charged in) -> safe for KEEP decisions.
+   L (lower bound) = class host-launch share host_us_c/span; copy also max(bytes/BW+enqueue);
+     mv also max(wb/BW). error direction: UNDERESTIMATES device time (launch + no contention).
+   U_prod = U x r(arm): census-ON inflates the span denominator (D4 error-direction ①);
+     x-ratio moves the band to the production/OPTIMISTIC side. r per arm in section 1.
+  (D/Xres slices excluded from per-class U and charged to DRAFTER; K1 U = target-logits L slices only.
+   K4=gdn_conv: U = GDN island slices G/G' (incl. the island's matvec/small/copy = K4-ablation dish).)
+  -- K-class lm_head
+     short_verify_on  dev0(B60) n/R=  1.9 | L= 0.01% U=  0.9% | U_prod=  1.2% (x1.343)
+     short_verify_on  dev1(A770) n/R=  0.9 | L= 0.00% U=  1.5% | U_prod=  2.0% (x1.343)
+     short_decode_on  dev0(B60) n/R=  1.0 | L= 0.00% U=  1.8% | U_prod=  2.8% (x1.552)
+     short_decode_on  dev1(A770) n/R=  1.0 | L= 0.00% U=  1.1% | U_prod=  1.8% (x1.552)
+     k40_verify_on    dev0(B60) n/R=  1.8 | L= 0.01% U=  0.5% | U_prod=  0.7% (x1.256)
+     k40_verify_on    dev1(A770) n/R=  0.9 | L= 0.00% U=  0.9% | U_prod=  1.1% (x1.256)
+     k40_decode_on    dev0(B60) n/R=  1.0 | L= 0.00% U=  1.6% | U_prod=  2.5% (x1.552)
+     k40_decode_on    dev1(A770) n/R=  1.0 | L= 0.00% U=  1.0% | U_prod=  1.6% (x1.552)
+     k108_verify_on   dev0(B60) n/R=  1.8 | L= 0.01% U=  0.3% | U_prod=  0.4% (x1.207)
+     k108_verify_on   dev1(A770) n/R=  0.9 | L= 0.00% U=  0.6% | U_prod=  0.7% (x1.207)
+     k108_decode_on   dev0(B60) n/R=  1.0 | L= 0.00% U=  1.5% | U_prod=  2.3% (x1.552)
+     k108_decode_on   dev1(A770) n/R=  1.0 | L= 0.00% U=  0.9% | U_prod=  1.4% (x1.552)
+     MAX over ctx x device: L=0.01% U_prod=2.8% -> BELOW 5% (exclude candidate)
+  -- K-class fa
+     short_verify_on  dev0(B60) n/R= 20.7 | L= 0.19% U=  4.4% | U_prod=  5.9% (x1.343)
+     short_verify_on  dev1(A770) n/R= 15.9 | L= 0.17% U=  8.8% | U_prod= 11.8% (x1.343)
+     short_decode_on  dev0(B60) n/R= 16.0 | L= 0.23% U=  7.1% | U_prod= 11.1% (x1.552)
+     short_decode_on  dev1(A770) n/R= 16.0 | L= 0.23% U=  9.1% | U_prod= 14.1% (x1.552)
+     k40_verify_on    dev0(B60) n/R= 20.5 | L= 0.41% U=  6.7% | U_prod=  8.4% (x1.256)
+     k40_verify_on    dev1(A770) n/R= 15.9 | L= 1.47% U= 35.8% | U_prod= 45.0% (x1.256)
+     k40_decode_on    dev0(B60) n/R= 16.0 | L= 0.81% U=  9.7% | U_prod= 15.0% (x1.552)
+     k40_decode_on    dev1(A770) n/R= 16.0 | L= 1.66% U= 13.9% | U_prod= 21.5% (x1.552)
+     k108_verify_on   dev0(B60) n/R= 20.1 | L= 0.28% U=  8.1% | U_prod=  9.7% (x1.207)
+     k108_verify_on   dev1(A770) n/R= 15.9 | L= 0.83% U= 54.0% | U_prod= 65.1% (x1.207)
+     k108_decode_on   dev0(B60) n/R= 16.0 | L= 0.77% U= 11.9% | U_prod= 18.5% (x1.552)
+     k108_decode_on   dev1(A770) n/R= 16.0 | L= 2.28% U= 18.9% | U_prod= 29.4% (x1.552)
+     MAX over ctx x device: L=2.28% U_prod=65.1% -> REACHABLE>=5% (keep for ablation)
+  -- K-class idx_topk
+     short_verify_on  dev0(B60) n/R= 48.8 | L= 0.14% U=  4.4% | U_prod=  5.9% (x1.343)
+     short_verify_on  dev1(A770) n/R= 47.9 | L= 0.12% U=  8.8% | U_prod= 11.8% (x1.343)
+     short_decode_on  dev0(B60) n/R= 48.0 | L= 0.22% U=  7.1% | U_prod= 11.1% (x1.552)
+     short_decode_on  dev1(A770) n/R= 48.0 | L= 0.22% U=  9.1% | U_prod= 14.1% (x1.552)
+     k40_verify_on    dev0(B60) n/R= 48.7 | L= 0.09% U=  6.7% | U_prod=  8.4% (x1.256)
+     k40_verify_on    dev1(A770) n/R= 47.8 | L= 0.08% U= 35.8% | U_prod= 45.0% (x1.256)
+     k40_decode_on    dev0(B60) n/R= 47.9 | L= 0.20% U=  9.7% | U_prod= 15.0% (x1.552)
+     k40_decode_on    dev1(A770) n/R= 47.9 | L= 0.19% U= 13.9% | U_prod= 21.5% (x1.552)
+     k108_verify_on   dev0(B60) n/R= 48.6 | L= 0.06% U=  8.1% | U_prod=  9.7% (x1.207)
+     k108_verify_on   dev1(A770) n/R= 47.8 | L= 0.05% U= 54.0% | U_prod= 65.1% (x1.207)
+     k108_decode_on   dev0(B60) n/R= 47.9 | L= 0.18% U= 11.9% | U_prod= 18.5% (x1.552)
+     k108_decode_on   dev1(A770) n/R= 47.9 | L= 0.18% U= 18.9% | U_prod= 29.4% (x1.552)
+     MAX over ctx x device: L=0.22% U_prod=65.1% -> REACHABLE>=5% (keep for ablation)
+  -- K-class gdn_conv
+     short_verify_on  dev0(B60) n/R= 96.0 | L= 0.25% U=  8.0% | U_prod= 10.7% (x1.343)
+     short_verify_on  dev1(A770) n/R= 96.0 | L= 0.24% U= 14.1% | U_prod= 18.9% (x1.343)
+     short_decode_on  dev0(B60) n/R= 96.0 | L= 0.50% U= 11.3% | U_prod= 17.5% (x1.552)
+     short_decode_on  dev1(A770) n/R= 96.0 | L= 0.43% U= 10.7% | U_prod= 16.6% (x1.552)
+     k40_verify_on    dev0(B60) n/R= 96.0 | L= 0.16% U=  4.9% | U_prod=  6.1% (x1.256)
+     k40_verify_on    dev1(A770) n/R= 96.0 | L= 0.16% U=  8.6% | U_prod= 10.8% (x1.256)
+     k40_decode_on    dev0(B60) n/R= 96.0 | L= 0.45% U= 10.2% | U_prod= 15.8% (x1.552)
+     k40_decode_on    dev1(A770) n/R= 96.0 | L= 0.41% U=  9.9% | U_prod= 15.4% (x1.552)
+     k108_verify_on   dev0(B60) n/R= 96.0 | L= 0.11% U=  3.2% | U_prod=  3.9% (x1.207)
+     k108_verify_on   dev1(A770) n/R= 96.0 | L= 0.10% U=  5.5% | U_prod=  6.6% (x1.207)
+     k108_decode_on   dev0(B60) n/R= 96.0 | L= 0.40% U=  9.3% | U_prod= 14.4% (x1.552)
+     k108_decode_on   dev1(A770) n/R= 96.0 | L= 0.37% U=  9.0% | U_prod= 14.0% (x1.552)
+     MAX over ctx x device: L=0.50% U_prod=18.9% -> REACHABLE>=5% (keep for ablation)
+  -- K-class copy
+     short_verify_on  dev0(B60) n/R=732.7 | L= 1.45% U= 32.6% | U_prod= 43.7% (x1.343)
+     short_verify_on  dev1(A770) n/R=657.6 | L= 1.45% U= 43.9% | U_prod= 58.9% (x1.343)
+     short_decode_on  dev0(B60) n/R=225.9 | L= 0.75% U= 47.5% | U_prod= 73.7% (x1.552)
+     short_decode_on  dev1(A770) n/R=225.9 | L= 0.74% U= 39.5% | U_prod= 61.2% (x1.552)
+     k40_verify_on    dev0(B60) n/R=729.8 | L= 0.94% U= 23.6% | U_prod= 29.6% (x1.256)
+     k40_verify_on    dev1(A770) n/R=657.4 | L= 0.92% U= 57.2% | U_prod= 71.9% (x1.256)
+     k40_decode_on    dev0(B60) n/R=225.8 | L= 0.70% U= 45.6% | U_prod= 70.8% (x1.552)
+     k40_decode_on    dev1(A770) n/R=225.8 | L= 0.69% U= 41.9% | U_prod= 65.0% (x1.552)
+     k108_verify_on   dev0(B60) n/R=723.2 | L= 0.60% U= 19.3% | U_prod= 23.3% (x1.207)
+     k108_verify_on   dev1(A770) n/R=657.4 | L= 0.60% U= 67.6% | U_prod= 81.6% (x1.207)
+     k108_decode_on   dev0(B60) n/R=225.8 | L= 0.64% U= 44.6% | U_prod= 69.2% (x1.552)
+     k108_decode_on   dev1(A770) n/R=225.8 | L= 0.63% U= 44.5% | U_prod= 69.0% (x1.552)
+     MAX over ctx x device: L=1.45% U_prod=81.6% -> REACHABLE>=5% (keep for ablation)
+  -- K-class small
+     short_verify_on  dev0(B60) n/R=1473.8 | L= 1.71% U= 33.4% | U_prod= 44.9% (x1.343)
+     short_verify_on  dev1(A770) n/R=1328.5 | L= 1.57% U= 45.3% | U_prod= 60.9% (x1.343)
+     short_decode_on  dev0(B60) n/R=1329.5 | L= 2.48% U= 49.3% | U_prod= 76.6% (x1.552)
+     short_decode_on  dev1(A770) n/R=1329.5 | L= 2.60% U= 40.6% | U_prod= 63.0% (x1.552)
+     k40_verify_on    dev0(B60) n/R=1467.8 | L= 1.11% U= 24.1% | U_prod= 30.3% (x1.256)
+     k40_verify_on    dev1(A770) n/R=1327.5 | L= 1.03% U= 58.1% | U_prod= 72.9% (x1.256)
+     k40_decode_on    dev0(B60) n/R=1329.1 | L= 2.31% U= 47.3% | U_prod= 73.4% (x1.552)
+     k40_decode_on    dev1(A770) n/R=1329.1 | L= 2.39% U= 42.9% | U_prod= 66.6% (x1.552)
+     k108_verify_on   dev0(B60) n/R=1456.0 | L= 0.72% U= 19.6% | U_prod= 23.7% (x1.207)
+     k108_verify_on   dev1(A770) n/R=1327.5 | L= 0.67% U= 68.1% | U_prod= 82.2% (x1.207)
+     k108_decode_on   dev0(B60) n/R=1329.1 | L= 2.12% U= 46.1% | U_prod= 71.5% (x1.552)
+     k108_decode_on   dev1(A770) n/R=1329.1 | L= 2.21% U= 45.4% | U_prod= 70.4% (x1.552)
+     MAX over ctx x device: L=2.60% U_prod=82.2% -> REACHABLE>=5% (keep for ablation)
+
+  -- non-ablation components (D4)
+     short_verify_on  dev0(B60) drafter(D+Xres)= 4.42% (U_prod= 5.93%) gap(host UB)= 62.6% matvec total: L(launch)=3.44% U(residual busy)= 33.6%
+     short_verify_on  dev1(A770) drafter(D+Xres)= 0.00% (U_prod= 0.00%) gap(host UB)= 54.7% matvec total: L(launch)=2.52% U(residual busy)= 41.8%
+     short_decode_on  dev0(B60) drafter(D+Xres)= 0.00% (U_prod= 0.00%) gap(host UB)= 50.7% matvec total: L(launch)=4.10% U(residual busy)= 45.1%
+     short_decode_on  dev1(A770) drafter(D+Xres)= 0.00% (U_prod= 0.00%) gap(host UB)= 59.4% matvec total: L(launch)=3.42% U(residual busy)= 36.4%
+     k40_verify_on    dev0(B60) drafter(D+Xres)= 2.84% (U_prod= 3.57%) gap(host UB)= 73.4% matvec total: L(launch)=2.30% U(residual busy)= 23.9%
+     k40_verify_on    dev1(A770) drafter(D+Xres)= 0.00% (U_prod= 0.00%) gap(host UB)= 41.9% matvec total: L(launch)=1.62% U(residual busy)= 54.4%
+     k40_decode_on    dev0(B60) drafter(D+Xres)= 0.00% (U_prod= 0.00%) gap(host UB)= 52.7% matvec total: L(launch)=3.80% U(residual busy)= 42.8%
+     k40_decode_on    dev1(A770) drafter(D+Xres)= 0.00% (U_prod= 0.00%) gap(host UB)= 57.1% matvec total: L(launch)=3.13% U(residual busy)= 37.6%
+     k108_verify_on   dev0(B60) drafter(D+Xres)= 1.72% (U_prod= 2.07%) gap(host UB)= 78.9% matvec total: L(launch)=1.55% U(residual busy)= 19.3%
+     k108_verify_on   dev1(A770) drafter(D+Xres)= 0.00% (U_prod= 0.00%) gap(host UB)= 31.9% matvec total: L(launch)=1.06% U(residual busy)= 65.9%
+     k108_decode_on   dev0(B60) drafter(D+Xres)= 0.00% (U_prod= 0.00%) gap(host UB)= 53.9% matvec total: L(launch)=3.44% U(residual busy)= 42.0%
+     k108_decode_on   dev1(A770) drafter(D+Xres)= 0.00% (U_prod= 0.00%) gap(host UB)= 54.6% matvec total: L(launch)=2.88% U(residual busy)= 39.7%
+
+== 7) residual (other) disclosure ==
+  short_verify_on  dev0 other= 254.3/round (rope= 78.0, non-rope=176.2) | by slice type: F:11/row  Xres:15/row  D:68/row
+  short_verify_on  dev1 other= 175.4/round (rope= 63.8, non-rope=111.7) | by slice type: F:11/row
+  short_decode_on  dev0 other= 175.8/round (rope= 63.9, non-rope=111.9) | by slice type: F:11/row
+  short_decode_on  dev1 other= 175.8/round (rope= 63.9, non-rope=111.9) | by slice type: F:11/row
+  k40_verify_on    dev0 other= 251.2/round (rope= 77.4, non-rope=173.8) | by slice type: F:11/row  Xres:15/row  D:68/row
+  k40_verify_on    dev1 other= 175.1/round (rope= 63.7, non-rope=111.4) | by slice type: F:11/row
+  k40_decode_on    dev0 other= 175.7/round (rope= 63.9, non-rope=111.8) | by slice type: F:11/row
+  k40_decode_on    dev1 other= 175.7/round (rope= 63.9, non-rope=111.8) | by slice type: F:11/row
+  k108_verify_on   dev0 other= 245.5/round (rope= 76.6, non-rope=168.9) | by slice type: F:11/row  Xres:15/row  D:68/row
+  k108_verify_on   dev1 other= 175.1/round (rope= 63.7, non-rope=111.4) | by slice type: F:11/row
+  k108_decode_on   dev0 other= 175.7/round (rope= 63.9, non-rope=111.8) | by slice type: F:11/row
+  k108_decode_on   dev1 other= 175.7/round (rope= 63.9, non-rope=111.8) | by slice type: F:11/row
+  op-level naming inside slices is not available from the census TSV (aggregated by class); the offline
+  universe map (S7-01 coverage.txt: 101 ops -> 11 classes) enumerates candidate members; ROPE is the only
+  per-op column (n_rope). Residual bucket is DISCLOSED, never dropped (D3).
+
+== 8) selection input for S7-05/06 (owner ruling: desk band can reach 5% + top candidates) ==
+  K1 lm_head (output projection) L_max= 0.01%  U_prod_max=  2.8%  BELOW 5% (exclude candidate)
+                           -> excluded by desk band -> NOT measured (owner confirmation item)
+  K2 FA body               L_max= 2.28%  U_prod_max= 65.1%  REACHABLE>=5% (keep for ablation)
+                           -> MEASURE: short all-ctx fixed by D5 + 40k/108k (context-dependent)
+  K3 indexer+top-k/mask    L_max= 0.22%  U_prod_max= 65.1%  REACHABLE>=5% (keep for ablation)
+                           -> MEASURE: short + 40k/108k (context-dependent)
+  K4 GDN body+conv+gate    L_max= 0.50%  U_prod_max= 18.9%  REACHABLE>=5% (keep for ablation)
+                           -> MEASURE: short only (ctx-independent per D5; 40k/108k by desk interpolation)
+  K5 copy group            L_max= 1.45%  U_prod_max= 81.6%  REACHABLE>=5% (keep for ablation)
+                           -> MEASURE: short only (ctx-independent per D5)
+  K6 norm/elementwise small ops L_max= 2.60%  U_prod_max= 82.2%  REACHABLE>=5% (keep for ablation)
+                           -> MEASURE: short only (ctx-independent per D5)
+  BAND-RESIDUAL / owner-wait list: NONE (K1 exclusion is unambiguous: U_prod_max=2.8% with proxy ratio, far below 5; K2-K6 kept on optimistic side; no band straddles the 5% gate)
+  Top candidates by U_prod (context,device of max):
+    K6 norm/elementwise small ops U_prod= 82.2% at k108_verify_on dev1(A770)
+    K5 copy group            U_prod= 81.6% at k108_verify_on dev1(A770)
+    K2 FA body               U_prod= 65.1% at k108_verify_on dev1(A770)
+    K3 indexer+top-k/mask    U_prod= 65.1% at k108_verify_on dev1(A770)
+    K4 GDN body+conv+gate    U_prod= 18.9% at short_verify_on dev1(A770)
+    K1 lm_head (output projection) U_prod=  2.8% at short_decode_on dev0(B60)
+  NOTE on K2/K3 U sharing: fa and idx_topk co-reside in F slices, so their slice-sum U is identical
+  at long ctx (U includes co-sliced FA/mv/small). The U is a KEEP-screen only; S7-06 measurement
+  splits them (idx_topk ablation keeps FA kernels and vice versa).
+  wb-semantics disclosure (used by mv/copy L floors): census wb sums 11.5-54.9 MB/round vs 16.67 GB
+  model bytes -> census operand-bytes does NOT capture full per-token weight streaming (mv_q4k/q6k
+  never fire; see section 9). Consequence: the wb/BW floor is a LOWER bound far below truth (error
+  direction: band floor too low / band wider; 5% judgements use the U side, unaffected).
+
+== 9) deviations & limitations declared by this desk step ==
+  D-1 k40 verify rounds=12 (not S6-04's 11): completion 32 - accepted 20 = 12; S7-02 revalidated;
+      raw recount section 2 MATCH on all 12 arm x device combos. Arithmetic-supported disclosure.
+  D-2 desk band algorithm for ablation classes = slice-sum upper bound (D4's measured formula
+      (span_base-span_abl)/span_base needs ablation runs -> not available at desk; the slice-sum
+      U preserves the same optimistic-side direction required by D4's 5% gate.
+  D-3 inflation ratio for k40_decode/k108_decode = PROXY max(measured)=1.552 (no same-arm OFF probe).
+      Direction: over-corrects toward production => keeps KEEP decisions conservative-safe.
+  D-4 sampling split attempt (D4: server log per-token -lv 4): this fork emits no per-token
+      model/sample breakdown in server.log (grep of all W1/W2 logs) -> sampling stays inside gap UB.
+  D-5 census wb (operand bytes) sums 11.5-54.9 MB/round vs 16.67 GB model: mv_q4k/mv_q6k never fire
+      (classifier reads MUL_MAT src[1]=f16 activations), and the recorded operand bytes do not sum to
+      per-token weight streaming. Band floors therefore use disclosed actual wb (lower), never model size.
+  D-6 Xres rows (nc=38, B60 verify-only, ~1/round): op-level identity unresolved; charged to the
+      drafter dish (they co-occur with the DFlash drafter pass); max share 2.84% of span -> cannot
+      flip any 5% gate alone. Disclosed rather than silently dropped.
+  D-7 window-edge contamination: in-window slice counts carry <=~9 partial-round rows/arm (~0.2%);
+      anchors/48-alignment exact (section 2). Does not move any band vs the 5% gate.
+  D-8 K2/K3 slice co-residence gives identical long-ctx U (screen only; S7-06 splits them).
+  D-9 GPU state: NONE used. Desk-only per plan S7-04 (no Arc/B60 slot touched; no push to remote).
