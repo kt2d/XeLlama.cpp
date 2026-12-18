@@ -1,0 +1,2 @@
+27dae0cf42d02a4f1885267cb963c081c63d876b024b558e3404471f7e4f4423  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate-configure.log
+5c5e7c0f10cbba8f74b8f89866be4b0104865ca955598852b392bb30fde39d1b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate-build.log
