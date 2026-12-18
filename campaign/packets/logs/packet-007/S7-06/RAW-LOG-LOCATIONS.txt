@@ -1,0 +1,4 @@
+note on raw server.log: raw (uncompressed) server logs and the live batch log remain on the Arc host
+at .packet002/p007-run/s706/ (repo .gitignore excludes *.log; server.log.gz committed per run under
+arc_evidence/runs/<arm>/; batch stdout saved as workspace_run_logs/batch.out) -- same practice as
+S7-02/S7-03 RAW-LOG-LOCATIONS.txt

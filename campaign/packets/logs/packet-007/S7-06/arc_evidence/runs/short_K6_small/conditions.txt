@@ -1,0 +1,19 @@
+== measurement conditions (premise-sheet v1 hard gate 3 + S7-02 reuse + CodeReview carry C5) ==
+run=short_K6_small date=2026-12-18T22:32:12Z
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf (variant=dflash, verify arm for every W3 run)
+bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/llama-server
+bin_identity=version: 1.1.0-dev (build 12989, commit 7eca679bb) libllama.so=sha256:922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731
+build_mode=JIT (owner-confirmed 2026-12-16; GGML_SYCL_DEVICE_ARCH unset)
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192 (-mg 0 omitted = default 0, same interpretation as packet-004 ARM_NOTES)
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0 ZES_ENABLE_SYSMAN=1
+P007_ABLATE=small  # C5 real value as exported to the server process (base arm: never set)
+expected_abl_mask=512 expected_abl_skip_class=small # C1 arm identity
+census=ON: GGML_SYCL_GRAPH_CENSUS=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/short_K6_small.tsv (non-empty value; wall=entry+wait per banner; 59-col TSV with abl_* tail)
+GGML_SYCL_ENABLE_GRAPH=unset->default0 (source ggml-sycl.cpp int g_ggml_sycl_enable_graph = 0; env read)
+verbosity=-lv 4 (same as S7-02 W1 declared deviation: per-token timing visibility)
+output_validity=INVALID BY DESIGN (ablation ON; MEASUREMENT ONLY - NEVER MERGE)
+fixture=/mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+dev_phys_map_note=TSV dev_phys rows are authoritative; sycl-ls level_zero:0=B60/level_zero:1=A770 and lspci 10:00.0 B60 / 06:00.0 A770 measured in phase0

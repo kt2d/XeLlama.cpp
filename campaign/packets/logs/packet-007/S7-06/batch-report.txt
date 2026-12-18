@@ -1,0 +1,101 @@
+packet-007 S7-06 -- GPU window W3 (ablation ceilings) -- batch report
+=====================================================================
+Host: Arc (192.168.0.31), run dir /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706
+Build: p007-ablate NEVER-MERGE, --version = 1.1.0-dev (build 12989, commit 7eca679bb)
+       + libllama.so sha256 922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731
+       (identity pair re-checked per run; never the llama-server sha alone)
+Window: 2026-12-18T22:17:38Z BATCH_START -> 2026-12-18T22:55:14Z BATCH_DONE
+        GPU wall = 37.6 min (estimate 30-45 min: WITHIN)
+All 9 arms: census-v2 ON (59-col TSV), verify (DFlash) production shape, greedy seed 1234,
+env8 premise-sheet v1, P007_ABLATE per run table (owner ruling 2026-12-18), same-window
+matched baseline. Ablation-arm model output INVALID BY DESIGN.
+
+-- Guards ------------------------------------------------------------------
+PRE-WINDOW (22:16:47Z, arc_evidence/guards/phase0-prewindow.txt): fail=0
+  llama-server.service inactive; pgrep llama-server=0; fuser 18099 empty;
+  L0 used 62,021,632 B (~62 MB idle, threshold 1 GiB); lz :gpu=2 (B60 10:00.0, A770 06:00.0);
+  bin identity MATCH pair; nest clone p007-ablate@7eca679bb dirty=0; fixtures MATCH
+  (short 57c39b38.., 40k 136579bd..); port 18099 free; P007_ABLATE unset in shell.
+PER-ARM: guards+bin+fixture re-checked before every run (batch.out lines).
+POST-WINDOW (22:59:22Z, arc_evidence/guards/phase0-postwindow.txt): fail=0; production
+service NEVER started by us; P007_ABLATE still unset in shell (ablation never lingers).
+
+-- Runs (9/9 executed; exit contract 0=ok 2=BAD-halt 3=C1-halt 4=R3-retreat) --
+run                start(Z)   end(Z)     rc  note
+short_base         22:17:39   22:18:12    0  acceptance 0.77193 (matches W1 canon), med span 144.71 ms
+short_K2_fa        22:18:13   22:18:51    0  C1 PASS-FIRING (fa=2427 skips, mask 32)
+short_K3_idx_topk  22:18:53   22:31:01    4  R3 RETREAT (see below)
+short_K4_gdn_conv  22:31:03   22:31:41    0  C1 PASS-FIRING (gdn_conv=12672, mask 128)
+short_K5_copy      22:31:43   22:32:11    4  R3 RETREAT (see below)
+short_K6_small     22:32:12   22:32:47    0  C1 PASS-FIRING (small=174280, mask 512)
+k40_base           22:32:48   22:38:12    0  med span 231.81 ms (request wall 302 s)
+k40_K2_fa          22:38:14   22:43:05    0  C1 PASS-FIRING (fa=1851, mask 32)
+k40_K3_idx_topk    22:43:06   22:55:14    4  R3 RETREAT (see below)
+No BAD (rc=2), no C1 halt (rc=3). BATCH_DONE with r3_retreats=[short_K3_idx_topk,
+short_K5_copy, k40_K3_idx_topk]; window continued per contract (R3 = per-arm, not halt).
+
+-- R3 retreats: ABLATION NOT POSSIBLE (plan R3: declared, never hacked through) --
+1) idx_topk (K3), BOTH contexts, REPRODUCIBLE:
+   server hangs during load-time graph build with mask=64: last log line in BOTH arms is
+   'sched_graph_realloc: graph reallocation: nodes = 677 (changed = 1)' then nothing;
+   killed at the 720 s harness load-wait cap (728 s wall each). No assert/UR in log.
+   Partial census shows mask + 96 skips (prepass rows) -> flag plumbing works; the hang is
+   in first-exec/realloc of the ablated graph. Hypothesis (unproven): a skipped idx_topk
+   dispatch leaves a sync wait unfufilled at graph first-run. K3 remains UNMEASURED.
+2) copy (K5), short (only context in run table):
+   loads healthy, mask=256 active, dies MID-REQUEST ~14 s in: garbage flows out of the
+   skipped copy nodes into scheduling -- server log: 'get_sub_batch: failed to add token
+   -2147483648 ... error -2' -> ggml_abort. Client saw RemoteDisconnected. Crash IS the
+   finding: copy-class ablation cannot reach steady-state decode end-to-end. K5 UNMEASURED.
+   (assert_scan.txt pattern missed 'ggml_abort' text -- recorded as harness lesson; the
+   crash line is preserved in server.log.gz and ablation_not_possible.txt tail50.)
+
+-- C-carry dispositions ------------------------------------------------------
+C1 firing signature: PASS on ALL 9 arms; recounted independently from raw TSV in
+   analysis/ceiling_w3.txt sec.2 (mask column, target-class skip>0, zero foreign skips,
+   cov_gap=0, sum(class)==n_computed, 59 cols; base arms all-zero + no banner). The 3 R3
+   arms' signatures are informational (partial files) and excluded from the verdict.
+C2 fuse diff: per-ROUND normalized (sec.5). K6_small shows a real F-02 component
+   (fuse_alpha -48/round, fuse_unary_mul -64/round: small-class nodes fed fused kernels)
+   -> its ceiling carries mixed-direction share. K2/K4 fuse deltas ~0 (+-0.03 noise).
+   NEW honest finding: base->arm per-round class deltas are IDENTICAL across all arms
+   (acceptance-path 77%->0% confounder, not ablation-class-specific) -> relative K2/K4/K6
+   spacing clean; absolute ceilings carry the common path term. Disclosed sec.9.
+C3 row_kind skip split: sec.6. K2/K4 skips 100% target-kind in-window; K6 splits
+   target 74k/other 14.7k (dev0) -> K6 ceiling = target+drafter combined (F-03 caveat).
+C4 base reproduction vs W1 (census2 build S7-02): short +0.098%/+0.092%, 40k +0.099%/
+   +0.098% (med spans 144.71 vs 144.57 / 231.81 vs 231.58 ms) -> within p006 day-cross
+   precedent band (+0.05..+0.27%). W1 baselines recomputed with THIS script reproduce the
+   published canon exactly -> round-selection method continuity verified.
+C5 conditions: every arm records P007_ABLATE real value + env8 (runs/*/conditions.txt;
+   sec.1 table; base arms '(unset)').
+
+-- Results headline (full tables: analysis/ceiling_w3.txt) --------------------
+ceiling_med (B60; A770 +-0.02pp; base nR short=20 40k=12):
+  fa@short      5.15%  -> MARGINAL band-edge (mean 10.96%, warm-up-trimmed mean 5.31%)
+  fa@40k       37.71%  -> clearly ABOVE 5%  (desk FA slice said 35.8%: strong agreement)
+  gdn_conv@short 3.71% -> below 5% (mean-trimmed 3.92%) but BAND-flagged mechanically by
+                          raw-mean straddle; screen said 18.9% -> big divergence, R4 input
+  small@short   4.90% -> BAND + MARGINAL band-edge; target+drafter combined ceiling
+  idx_topk, copy: NO-DATA (R3 ablation not possible)
+W4 firing inputs: K2/fa trend short->40k RISES +32.56pp -> W4 (108k fa) FIRING CONDITION
+MET via K2. K3: no measured trend (both R3) -> stays owner-wait.
+Band residuals to carry to R4/owner: gdn_conv@short (mech-band; 3.7% honest read BELOW),
+small@short (band, F-02 real component), fa@short (band-edge marginal).
+
+-- Timing / silence -----------------------------------------------------------
+Longest inter-event silence: 728 s (short_K3 load hang; also 728 s k40_K3) vs ~6 min
+planned max -> OVERRUN +2 min x2, caused by the two idx_topk R3 hangs (720 s cap), declared.
+40k healthy arms: 324 s / 291 s (k40_base / k40_K2_fa), within the ~5-6 min per-40k-run plan.
+
+-- Deviations / lessons ---------------------------------------------------------
+1) Longest-silence overrun declared above (R3 hang caps, not a stall of healthy work).
+2) First round span carries load warm-up (405-542 ms) on EVERY arm incl. base; with base
+   n=19 vs arm n=63 spans this, NOT the effect size, produces ceiling_mean >> ceiling_med;
+   symmetric drop-first sensitivity disclosed, medians remain the canon.
+3) C2 normalization had to move from raw in-window sums to per-round (3.2x rounds on
+   rejected-path arms) -- raw sums would have reported phantom F-02 signal of ±30k nodes.
+4) assert_scan pattern should include ggml_abort/abort (K5 evidence still captured).
+5) accept-line 'generated' counter = proposed DRAFT tokens (183/87), completion_tokens
+   nominal 64/32 -- no protocol anomaly.
+No changes to S7-05 code; no production service touched; ablation env never exported.

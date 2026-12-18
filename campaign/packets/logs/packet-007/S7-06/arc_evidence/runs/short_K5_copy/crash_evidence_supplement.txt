@@ -1,0 +1,6 @@
+== crash_evidence_supplement (short_K5_copy) -- extracted post-window from server.log.gz ==
+== (assert_scan.txt pattern missed the abort text; lesson recorded in batch-report) ==
+15:0.00.183.313 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+489:/mnt/nvme/XeLlama.cpp/.packet002/repo/common/common.cpp:2304: get_sub_batch: failed to add token -2147483648 at index 3 (error -2, n = 4)
+493:/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-base.so.1(ggml_abort+0x109) [0x73f94cb7b7e9]
+494:/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama-common.so.1(_ZN12common_batch13get_sub_batchEii+0x2fd) [0x73f94c0514cd]
