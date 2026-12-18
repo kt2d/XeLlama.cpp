@@ -1,0 +1,19 @@
+# workspace raw git capture (S6-01) — /workspaces/XeLlama.cpp, branch campaign-2026-12
+workspace shallow? true   # (explains why workspace-side rev-list counts are boundary artifacts)
+$ git rev-parse HEAD   # at dispatch, before tracking commit
+79ab8b248104ee353ba9d19885c6c218e90b613f
+$ git add campaign/packets/packet-006-gdn-replay-fusion.md && git commit -m 'campaign: track packet-006-gdn-replay-fusion.md'  # 1 file, path-scoped; precedent 4cce478a7
+$ git rev-parse HEAD   # tip after tracking commit
+0375491d301110ea68c8b908a1e9dd417811a67e
+$ git show --stat --format='%H %s' HEAD | head -4
+0375491d301110ea68c8b908a1e9dd417811a67e campaign: track packet-006-gdn-replay-fusion.md
+
+ campaign/packets/packet-006-gdn-replay-fusion.md | 83 ++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+$ git branch p006-gdn-fuse 79ab8b248104ee353ba9d19885c6c218e90b613f
+$ git rev-parse p006-gdn-fuse
+79ab8b248104ee353ba9d19885c6c218e90b613f
+$ git status --porcelain | grep -v '^??' | wc -l   # tracked dirty
+0
+$ git rev-list --count d957b22e2..HEAD   # bounded range (exact despite shallow), compared to Arc side = 11
+11
