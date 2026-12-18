@@ -65,6 +65,7 @@
 #include "ggml-impl.h"
 #include "ggml-backend-impl.h"
 #include "ggml-sycl/p007_census2_classify.hpp" // [TAG_P007_CENSUS2] census v2 op-class classifier (header-only)
+#include "ggml-sycl/p007_ablate.hpp"           // [TAG_P007_ABLATE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY: env-gated class ablation (header-only)
 
 #include "ggml-sycl/add-id.hpp"
 #include "ggml-sycl/backend.hpp"
@@ -6876,6 +6877,13 @@ namespace p006_census {
         uint64_t wb[p007_census2::CLS_COUNT]      = {}; // weight bytes ggml_nbytes(src[1]) — matmul classes only
         uint64_t host_us[p007_census2::CLS_COUNT] = {}; // host wall µs of dispatch iterations, attributed to the head-node class
         uint64_t n_rope = 0;                            // informational: ROPE count (a member of CLS_OTHER), for the residual disclosure
+
+        // ---- [TAG_P007_ABLATE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY ----------------
+        // Dispatch-level skip counters: one increment per node whose dispatch iteration was
+        // skipped because its class is in the P007_ABLATE mask. All zero unless the ablation is
+        // active AND skips happened during this call. n_cls stays the as-built prepass count
+        // (the firing signature is abl_skip_<cls> > 0 with the n_* columns unchanged).
+        uint64_t abl_skip[p007_census2::CLS_COUNT] = {};
     };
 
     // [TAG_P007_CENSUS2] count one node into the class profile (prepass: every node that was
@@ -6991,6 +6999,14 @@ namespace p006_census {
         }
     }
 
+    // [TAG_P007_ABLATE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY: record one dispatch-iteration
+    // skip (observational: counts while the census writes rows; no-op when the census is off).
+    inline void abl_skipped(run & r, int c) {
+        if (r.st != nullptr && c >= 0 && c < p007_census2::CLS_COUNT) {
+            r.abl_skip[c]++;
+        }
+    }
+
     inline void end(run & r, ggml_backend_sycl_context * sycl_ctx) try {
         if (r.st == nullptr) {
             return;
@@ -7022,7 +7038,10 @@ namespace p006_census {
                        "wb_mv_q4k\twb_mv_q6k\twb_mv_f16\twb_mv_other\twb_lm_head\t"
                        "host_us_mv_q4k\thost_us_mv_q6k\thost_us_mv_f16\thost_us_mv_other\thost_us_lm_head\t"
                        "host_us_fa\thost_us_idx_topk\thost_us_gdn_conv\thost_us_copy\thost_us_small\thost_us_other\t"
-                       "cov_gap\tn_rope\trow_kind\n", s.out);
+                       "cov_gap\tn_rope\trow_kind\t"
+                       // [TAG_P007_ABLATE] 6 columns appended (53 -> 59); the 53 above keep their
+                       // order and semantics byte-for-byte (v2 header is a byte-prefix of this one)
+                       "abl_mask\tabl_skip_fa\tabl_skip_idx_topk\tabl_skip_gdn_conv\tabl_skip_copy\tabl_skip_small\n", s.out);
         }
         std::string phys = (r.dev >= 0 && r.dev < GGML_SYCL_MAX_DEVICES) ? s.phys[r.dev] : std::string("unknown");
         sanitize(phys);
@@ -7048,7 +7067,9 @@ namespace p006_census {
                      "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t"
                      "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t"
                       "%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t"
-                     "%" PRId64 "\t%" PRIu64 "\t%s\n",
+                     "%" PRId64 "\t%" PRIu64 "\t%s\t"
+                     // [TAG_P007_ABLATE] measurement-only appended columns (mask bits + per-class skip counters)
+                     "%" PRIi32 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\n",
                      r.seq, r.epoch_ns, r.dev, r.dev_name.c_str(), phys.c_str(),
                      r.n_nodes_total, r.n_computed,
                      r.n_gdn, r.n_gdn_replay, r.n_ssm_conv, r.n_cpy, r.n_get_rows, r.n_cont, r.n_concat,
@@ -7074,7 +7095,12 @@ namespace p006_census {
                      r.host_us[p007_census2::CLS_IDX_TOPK], r.host_us[p007_census2::CLS_GDN_CONV],
                      r.host_us[p007_census2::CLS_COPY],     r.host_us[p007_census2::CLS_SMALL],
                      r.host_us[p007_census2::CLS_OTHER],
-                     p007_cov_gap, r.n_rope, row_kind);
+                     p007_cov_gap, r.n_rope, row_kind,
+                     // [TAG_P007_ABLATE] measurement-only columns: mask bits + per-class skip counters
+                     (int32_t) p007_ablate::get().bits,
+                     r.abl_skip[p007_census2::CLS_FA],      r.abl_skip[p007_census2::CLS_IDX_TOPK],
+                     r.abl_skip[p007_census2::CLS_GDN_CONV],
+                     r.abl_skip[p007_census2::CLS_COPY],    r.abl_skip[p007_census2::CLS_SMALL]);
         std::fflush(s.out);
         s.rows.fetch_add(1, std::memory_order_relaxed);
     } catch (...) {
@@ -7094,6 +7120,18 @@ static void ggml_backend_sycl_graph_compute_impl(ggml_backend_sycl_context * syc
             continue;
         }
         if ((node->flags & GGML_TENSOR_FLAG_COMPUTE) == 0) {
+            continue;
+        }
+        // [TAG_P007_ABLATE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY (plan 10_plan.md v1
+        // §D5, S7-04 selection + owner ruling 2026-12-18: K2..K6 only, K1 lm_head excluded).
+        // Skip the ENTIRE dispatch iteration (kernel launch + fusion matcher probes below) of
+        // nodes whose census class is selected by P007_ABLATE=<class csv>: dst stays stale, the
+        // model output is invalid by design. Class membership = p007_census2::class_of() (the
+        // single source of truth shared with the census). With P007_ABLATE unset/empty/invalid
+        // this is a single bool load per node: nothing is skipped, nothing is printed.
+        const int p007ab_cls = p007_ablate::skip_class(node);
+        if (p007ab_cls >= 0) {
+            p006_census::abl_skipped(p006c, p007ab_cls);
             continue;
         }
         // [TAG_P007_CENSUS2] per-iteration host launch timing, attributed to this head node's
