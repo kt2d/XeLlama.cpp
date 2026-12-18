@@ -1,0 +1,155 @@
+diff --git a/ggml/src/ggml-sycl/ggml-sycl.cpp b/ggml/src/ggml-sycl/ggml-sycl.cpp
+index 52903501b..1ae9ded6d 100644
+--- a/ggml/src/ggml-sycl/ggml-sycl.cpp
++++ b/ggml/src/ggml-sycl/ggml-sycl.cpp
+@@ -64,6 +64,7 @@
+ #include "ggml-sycl.h"
+ #include "ggml-impl.h"
+ #include "ggml-backend-impl.h"
++#include "ggml-sycl/p007_census2_classify.hpp" // [TAG_P007_CENSUS2] census v2 op-class classifier (header-only)
+ 
+ #include "ggml-sycl/add-id.hpp"
+ #include "ggml-sycl/backend.hpp"
+@@ -6869,6 +6870,55 @@ namespace p006_census {
+         uint64_t copy_bytes    = 0; // sum of ggml_nbytes(dst) over computed CPY nodes
+         int64_t  max_ne1       = 0; // ubatch-token proxy
+         int64_t  gdn_tokens_max = 0; // max GDN src[2]->ne[2] (n_tokens) in the split
++
++        // ---- [TAG_P007_CENSUS2] census v2 class profile (all zero while the census is inactive) ----
++        uint64_t n_cls[p007_census2::CLS_COUNT]   = {}; // per-op-class node counts (exactly one class per computed node)
++        uint64_t wb[p007_census2::CLS_COUNT]      = {}; // weight bytes ggml_nbytes(src[1]) — matmul classes only
++        uint64_t host_us[p007_census2::CLS_COUNT] = {}; // host wall µs of dispatch iterations, attributed to the head-node class
++        uint64_t n_rope = 0;                            // informational: ROPE count (a member of CLS_OTHER), for the residual disclosure
++    };
++
++    // [TAG_P007_CENSUS2] count one node into the class profile (prepass: every node that was
++    // counted into n_computed lands in exactly one class — partition by construction in
++    // p007_census2_classify.hpp; the end() row self-checks sum(n_cls) - n_computed as cov_gap).
++    inline void p007_count_node(run & r, const ggml_tensor * node) {
++        const int c = p007_census2::class_of(node);
++        r.n_cls[c]++;
++        if (p007_census2::class_counts_weight_bytes(c) && node->src[1] != nullptr) {
++            r.wb[c] += ggml_nbytes(node->src[1]);
++        }
++        if (node->op == GGML_OP_ROPE) {
++            r.n_rope++;
++        }
++    }
++
++    // [TAG_P007_CENSUS2] host launch timing: wall clock of ONE dispatch-loop iteration,
++    // attributed to the class of the loop head node. Known approximations (disclosed in
++    // p007_census2/README.md): the timed region also contains the fusion matcher probes of
++    // that iteration, and nodes consumed by a fusion (i += skip) are never visited again, so
++    // their host cost lands in the head node's class. Host time, not device time (the launches
++    // are async; plan §D3 item 2). Zero-cost when the census is inactive (st == nullptr).
++    struct launch_timer {
++        run * r = nullptr;
++        int   c = -1;
++        std::chrono::steady_clock::time_point t0;
++        launch_timer(run & rr, const ggml_tensor * node) {
++            if (rr.st == nullptr) {
++                return;
++            }
++            r = &rr;
++            c = p007_census2::class_of(node);
++            t0 = std::chrono::steady_clock::now();
++        }
++        launch_timer(const launch_timer &) = delete;
++        launch_timer & operator=(const launch_timer &) = delete;
++        ~launch_timer() {
++            if (r != nullptr) {
++                const long long dt = std::chrono::duration_cast<std::chrono::microseconds>(
++                    std::chrono::steady_clock::now() - t0).count();
++                r->host_us[c] += (uint64_t) (dt > 0 ? dt : 0);
++            }
++        }
+     };
+ 
+     inline long long now_ns() {
+@@ -6906,6 +6956,7 @@ namespace p006_census {
+                 continue;
+             }
+             r.n_computed++;
++            p007_count_node(r, node); // [TAG_P007_CENSUS2] exactly one class per computed node
+             if (node->ne[1] > r.max_ne1) {
+                 r.max_ne1 = node->ne[1];
+             }
+@@ -6964,14 +7015,40 @@ namespace p006_census {
+             std::fputs("seq\tepoch_ns\tdev_id\tdev_name\tdev_phys\tn_nodes_total\tn_computed\t"
+                        "n_gdn\tn_gdn_replay\tn_ssm_conv\tn_cpy\tn_get_rows\tn_cont\tn_concat\t"
+                        "copy_bytes\tmax_ne1\tgdn_tokens_max\twall_us\t"
+-                       "fuse_alpha\tfuse_convwin\tfuse_gdn_cache\tfuse_unary_mul\tlabel\n", s.out);
++                       "fuse_alpha\tfuse_convwin\tfuse_gdn_cache\tfuse_unary_mul\tlabel\t"
++                       // [TAG_P007_CENSUS2] v2 columns appended here (the 23 columns above: order and semantics unchanged)
++                       "n_mv_q4k\tn_mv_q6k\tn_mv_f16\tn_mv_other\tn_lm_head\tn_fa\tn_idx_topk\t"
++                       "n_gdn_conv\tn_copy\tn_small\tn_other\t"
++                       "wb_mv_q4k\twb_mv_q6k\twb_mv_f16\twb_mv_other\twb_lm_head\t"
++                       "host_us_mv_q4k\thost_us_mv_q6k\thost_us_mv_f16\thost_us_mv_other\thost_us_lm_head\t"
++                       "host_us_fa\thost_us_idx_topk\thost_us_gdn_conv\thost_us_copy\thost_us_small\thost_us_other\t"
++                       "cov_gap\tn_rope\trow_kind\n", s.out);
+         }
+         std::string phys = (r.dev >= 0 && r.dev < GGML_SYCL_MAX_DEVICES) ? s.phys[r.dev] : std::string("unknown");
+         sanitize(phys);
++        // [TAG_P007_CENSUS2] coverage self-check + provisional row_kind fingerprint (definition:
++        // p007_census2/README.md; S7-02 finalizes the drafter fingerprint from W1 data).
++        uint64_t p007_cls_total = 0;
++        for (int c = 0; c < p007_census2::CLS_COUNT; ++c) {
++            p007_cls_total += r.n_cls[c];
++        }
++        const int64_t p007_cov_gap = (int64_t) r.n_computed - (int64_t) p007_cls_total; // expected 0
++        const char * row_kind =
++            r.n_computed == 0                                                        ? "empty"  :
++            (r.n_gdn > 0 ||
++             r.n_cls[p007_census2::CLS_FA] > 0 ||
++             r.n_cls[p007_census2::CLS_IDX_TOPK] > 0 ||
++             r.n_cls[p007_census2::CLS_LM_HEAD] > 0)                                 ? "target" : "other";
+         std::fprintf(s.out,
+                      "%" PRIu64 "\t%lld\t%d\t%s\t%s\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t"
+                      "%" PRIu64 "\t%" PRId64 "\t%" PRId64 "\t%lld\t"
+-                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%s\n",
++                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%s\t"
++                     // [TAG_P007_CENSUS2] v2 columns (appended after label; see header above)
++                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t"
++                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t"
++                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t"
++                      "%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t"
++                     "%" PRId64 "\t%" PRIu64 "\t%s\n",
+                      r.seq, r.epoch_ns, r.dev, r.dev_name.c_str(), phys.c_str(),
+                      r.n_nodes_total, r.n_computed,
+                      r.n_gdn, r.n_gdn_replay, r.n_ssm_conv, r.n_cpy, r.n_get_rows, r.n_cont, r.n_concat,
+@@ -6980,7 +7057,24 @@ namespace p006_census {
+                      s.fuse[FUSE_CONVWIN].load(std::memory_order_relaxed)   - r.fuse_snap[FUSE_CONVWIN],
+                      s.fuse[FUSE_GDN_CACHE].load(std::memory_order_relaxed) - r.fuse_snap[FUSE_GDN_CACHE],
+                      s.fuse[FUSE_UNARY_MUL].load(std::memory_order_relaxed) - r.fuse_snap[FUSE_UNARY_MUL],
+-                     label);
++                     label,
++                     // [TAG_P007_CENSUS2] v2 values (order = the appended header)
++                     r.n_cls[p007_census2::CLS_MV_Q4K],   r.n_cls[p007_census2::CLS_MV_Q6K],
++                     r.n_cls[p007_census2::CLS_MV_F16],   r.n_cls[p007_census2::CLS_MV_OTHER],
++                     r.n_cls[p007_census2::CLS_LM_HEAD],  r.n_cls[p007_census2::CLS_FA],
++                     r.n_cls[p007_census2::CLS_IDX_TOPK], r.n_cls[p007_census2::CLS_GDN_CONV],
++                     r.n_cls[p007_census2::CLS_COPY],     r.n_cls[p007_census2::CLS_SMALL],
++                     r.n_cls[p007_census2::CLS_OTHER],
++                     r.wb[p007_census2::CLS_MV_Q4K],  r.wb[p007_census2::CLS_MV_Q6K],
++                     r.wb[p007_census2::CLS_MV_F16],  r.wb[p007_census2::CLS_MV_OTHER],
++                     r.wb[p007_census2::CLS_LM_HEAD],
++                     r.host_us[p007_census2::CLS_MV_Q4K],   r.host_us[p007_census2::CLS_MV_Q6K],
++                     r.host_us[p007_census2::CLS_MV_F16],   r.host_us[p007_census2::CLS_MV_OTHER],
++                     r.host_us[p007_census2::CLS_LM_HEAD],  r.host_us[p007_census2::CLS_FA],
++                     r.host_us[p007_census2::CLS_IDX_TOPK], r.host_us[p007_census2::CLS_GDN_CONV],
++                     r.host_us[p007_census2::CLS_COPY],     r.host_us[p007_census2::CLS_SMALL],
++                     r.host_us[p007_census2::CLS_OTHER],
++                     p007_cov_gap, r.n_rope, row_kind);
+         std::fflush(s.out);
+         s.rows.fetch_add(1, std::memory_order_relaxed);
+     } catch (...) {
+@@ -7002,6 +7096,9 @@ static void ggml_backend_sycl_graph_compute_impl(ggml_backend_sycl_context * syc
+         if ((node->flags & GGML_TENSOR_FLAG_COMPUTE) == 0) {
+             continue;
+         }
++        // [TAG_P007_CENSUS2] per-iteration host launch timing, attributed to this head node's
++        // class; no-op unless the census is enabled (p006_census::launch_timer).
++        p006_census::launch_timer p007lt(p006c, node);
+ 
+         // Run the window and cache updates at the convolution.
+         if (conv_window.concat == nullptr && node->op == GGML_OP_CONCAT &&

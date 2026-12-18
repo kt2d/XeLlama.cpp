@@ -1,0 +1,4 @@
+a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02  /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt
+6a50929324eacc47bb03126e9920c9d6ee5533baac70afc97b0d80afa2a75601  /mnt/nvme/XeLlama.cpp/.packet002/s701/scripts/s701_gen108k.py
+136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd  /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt
+tokens_108k=109158 counter=llama-tokenize(--show-count)

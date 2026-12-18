@@ -1,0 +1,40 @@
+[2026-12-18T11:47:09Z] start: bundle sha256: 9d4f9660ab8f01aafc64d1d83ccb4b189808975d638b886f29185690013e288d
+p007-s701.bundle: OK
+[2026-12-18T11:47:09Z] bundle verify exit=0
+/mnt/nvme/XeLlama.cpp/.packet002/s701/p007-s701.bundle is okay
+The bundle contains this ref:
+54dfcb425089ee7ff5104aa758c6c2d5db0596d3 refs/heads/p007-census2
+The bundle requires this ref:
+bba7cbd4ea63ca58dda87f36d586e4733f41b3ce 
+nest before: branch=p006-gdn-fuse HEAD=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce
+[2026-12-18T11:47:09Z] tracked dirty before: 0
+[2026-12-18T11:47:09Z] rev-list --count HEAD before: 12987 (receiving-side expectation baseline)
+[2026-12-18T11:47:09Z] fetch --no-tags exit=0
+From /mnt/nvme/XeLlama.cpp/.packet002/s701/p007-s701.bundle
+ * branch                p007-census2 -> FETCH_HEAD
+[2026-12-18T11:47:09Z] FETCH_HEAD=54dfcb425089ee7ff5104aa758c6c2d5db0596d3 (expect 54dfcb425089ee7ff5104aa758c6c2d5db0596d3)
+[2026-12-18T11:47:09Z] graft detector: bounded range count nest side = 1 (expect 1)
+[2026-12-18T11:47:09Z] is-ancestor BASE..PATCH: OK
+[2026-12-18T11:47:09Z] rev-list --count HEAD after: 12988 (delta 1, expect +1)
+[2026-12-18T11:47:09Z] === static census v2 gates (Arc side) ===
+[2026-12-18T11:47:09Z] census block lines: 299
+[2026-12-18T11:47:09Z] fopen in census block: 1 (expect 1 - v2 adds no file)
+[2026-12-18T11:47:09Z] getenv(GGML_SYCL_GRAPH_CENSUS): 1 (expect 1 - env unchanged)
+[2026-12-18T11:47:09Z] new env vars introduced: 0 (expect 0)
+[2026-12-18T11:47:09Z] FILE* members: 1 (expect 1)
+[2026-12-18T11:47:09Z] numstat (ggml-sycl.cpp): 100	3	ggml/src/ggml-sycl/ggml-sycl.cpp
+[2026-12-18T11:47:09Z] deleted lines (must be exactly the 3 TSV header/format/args tails):
+-                       "fuse_alpha\tfuse_convwin\tfuse_gdn_cache\tfuse_unary_mul\tlabel\n", s.out);
+-                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%s\n",
+-                     label);
+[2026-12-18T11:47:09Z] 23-col header preserved as v2 prefix: PASS
+[2026-12-18T11:47:10Z] v2 header column count from source literal: 53 (expect 53)
+[2026-12-18T11:47:10Z] bash -n on bundle scripts (Arc side):
+bash -n OK: /mnt/nvme/XeLlama.cpp/.packet002/s701/scripts/s701_fixture.sh
+bash -n OK: /mnt/nvme/XeLlama.cpp/.packet002/s701/scripts/s701_gates_workspace.sh
+bash -n OK: /mnt/nvme/XeLlama.cpp/.packet002/s701/scripts/s701_phase0.sh
+bash -n OK: /mnt/nvme/XeLlama.cpp/.packet002/s701/scripts/s701_phaseA.sh
+bash -n OK: /mnt/nvme/XeLlama.cpp/.packet002/s701/scripts/s701_phaseB.sh
+[2026-12-18T11:47:10Z] service state after: systemctl=inactive pgrep=0
+[2026-12-18T11:47:10Z] nest after: branch=p007-census2 HEAD=54dfcb425089ee7ff5104aa758c6c2d5db0596d3 tracked-dirty=0
+[2026-12-18T11:47:10Z] === PHASE A DONE (gates PASS) ===

@@ -1,0 +1,8 @@
+54dfcb425089ee7ff5104aa758c6c2d5db0596d3 Fri Dec 18 11:26:32 2026 +0000 S7-01: census v2 - purely additive op-class extension of the p006 SYCL graph census [measurement-only, NEVER MERGE]
+
+ ggml/src/ggml-sycl/ggml-sycl.cpp             | 103 ++++++++++++++++++-
+ ggml/src/ggml-sycl/p007_census2_classify.hpp | 100 +++++++++++++++++++
+ p007_census2/README.md                       |  97 ++++++++++++++++++
+ p007_census2/build_test.sh                   |  22 ++++
+ p007_census2/test_classify.cpp               | 144 +++++++++++++++++++++++++++
+ 5 files changed, 463 insertions(+), 3 deletions(-)

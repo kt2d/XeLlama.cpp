@@ -1,0 +1,7 @@
+058f19b64cdaf9ac2d7d6450fd655c30affcbe0e13a231b7bd33edfb7c9605ea  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/llama-server
+cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libllama.so
+cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libllama.so.1
+cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libllama.so.1.1.0
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so.1
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so.1.1.1

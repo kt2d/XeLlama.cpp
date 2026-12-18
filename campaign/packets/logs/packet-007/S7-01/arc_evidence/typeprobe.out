@@ -1,0 +1,8 @@
+Script started on 2026-12-18 20:45:11+09:00 [COMMAND="/mnt/nvme/XeLlama.cpp/.packet002/s701/dbg/tp" <not executed on terminal>]
+type 0 (f32): ok
+type 1 (f16): ok
+type 2 (q4_0): ok
+type 3 (q4_1): ok
+type 4 (REMOVED): Floating point exception (core dumped)
+
+Script done on 2026-12-18 20:45:12+09:00 [COMMAND_EXIT_CODE="136"]

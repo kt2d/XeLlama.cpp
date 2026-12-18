@@ -1,0 +1,86 @@
+[2026-12-18T11:21:09Z] === guards / service (production protection, read-only) ===
+svc_is_active=inactive
+pgrep_llama_server=0
+0
+fuser_devdri=[]
+l0_tool=present
+L0=OK used=62025728 total=42748346368
+[2026-12-18T11:21:09Z] === module enumeration (level_zero :gpu count + lspci BDF) ===
+[level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+[level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+lz_gpu_count=2
+06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T11:21:09Z] === nest clone: git state (no writes) ===
+branch=p006-gdn-fuse
+HEAD=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce
+tracked_dirty_lines=0
+untracked_top=11
+rev_list_count_HEAD=12987
+shallow_file_lines=3
+branch_p006-gdn-fuse=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce
+branch_p006-probe=8e27b0df467477a2b922ce679ad51f6657f92976
+branch_p007-census2=p007-census2
+missing
+branch_campaign-2026-12=8099914ec417b498418d52733aeb7e0165b5dc6e
+bba7cbd4e packet-006 S6-02: temporary graph census instrument [TAG_P006_CENSUS] + D3 microbench
+79ab8b248 campaign: premise sheet v1 record completion (indexer_k type, reserve ctx-slice)
+4cce478a7 campaign: track packet-005-xmx-intake.md
+[2026-12-18T11:21:09Z] === shared tree (read-only, expected untouched) ===
+shared_HEAD=79ab8b248104ee353ba9d19885c6c218e90b613f
+shared_branch=campaign-2026-12
+[2026-12-18T11:21:09Z] === build asset identities (standing practice: --version + libllama.so sha) ===
+-- p006base --
+3335f32d6e333ffad927b00f7989229e23b95dafbedf2d6021d37a30d0419916  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006base/bin/libllama.so.1
+3335f32d6e333ffad927b00f7989229e23b95dafbedf2d6021d37a30d0419916  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006base/bin/libllama.so.1.1.0
+-- p006census --
+062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libllama.so.1
+062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libllama.so.1.1.0
+-- p006probe --
+107d9b08bb5cb0822e9a966e0b19b0c2f27d443dd799c27b153a357f782dc701  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/bin/libllama.so.1
+107d9b08bb5cb0822e9a966e0b19b0c2f27d443dd799c27b153a357f782dc701  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/bin/libllama.so.1.1.0
+[2026-12-18T11:21:09Z] === retained assets (ledger: existence + key shas, no --version spam) ===
+bbase: present 3047c467a3999275...
+bafter: present d9874b058e0a98b0...
+bafter-p003: present 3321b51ee10c9da7...
+p004log: present 47e6b477117d02f1...
+p005base: present 0971fd3802711ab1...
+p005s1: present 98e6b9f4371653a7...
+p005s2: present 27670ff0a91916bc...
+p005s3: present 218cd5b2e4406199...
+/mnt/nvme/XeLlama.cpp/.packet002/repo/bafter/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/benches/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p005s1/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p006base/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p006_census/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/
+/mnt/nvme/XeLlama.cpp/.packet002/p004-run/:
+argvprobe
+orch_p004_replay.sh
+run
+run-p004-replay.sh
+selftest-tmp
+
+/mnt/nvme/XeLlama.cpp/.packet002/p005-run/:
+s510
+
+/mnt/nvme/XeLlama.cpp/.packet002/p006-run/:
+s604
+s605p
+s604_fixture: 136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd  /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt
+replay_runner: e7640305d9207feb...
+[2026-12-18T11:21:09Z] === models / disk / ports / tokenizer availability ===
+-rw-r--r-- 1 opencode users  2185950880 Dec 15 16:18 /mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf
+-rw-r--r-- 1 opencode users 16674185792 Dec 15 16:18 /mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+llama-tokenize
+llama.h_vocab_only_hits=1
+/dev/nvme0n1    234G  137G   85G  62% /mnt/nvme
+ports 18099/18088 free
+[2026-12-18T11:21:10Z] === PHASE 0 DONE (read-only survey) ===
