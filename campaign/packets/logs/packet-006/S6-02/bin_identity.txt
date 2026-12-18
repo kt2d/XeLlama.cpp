@@ -1,0 +1,36 @@
+# p006census bin identity (standing practice: --version + libllama.so sha256)
+
+- tree: p006-gdn-fuse @ bba7cbd4ea63ca58dda87f36d586e4733f41b3ce (parent 79ab8b248 = p006base tree)
+- build dir (Arc): /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census (fresh full build, JIT
+  GGML_SYCL_DEVICE_ARCH unset, SERVER=ON, cmake flags identical to p006base)
+- build exit 0 in 241 s (configure 3 s), errors 0, warnings 15,814 (see report.md §band note)
+
+## p006census (arm: census instrument)
+
+- `llama-server --version`: `version: 1.1.0-dev (build 12987, commit bba7cbd4e)` (full: version.txt)
+- **libllama.so sha256 (identity, .so/.so.1/.so.1.1.0 identical)**:
+  `062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4`
+- reference values (thin-driver rule):
+  - llama-server `5dc1d0da5aadf2cd1c8934a75ca31d849d0725f83227e82051fca1b9e0f38838`
+  - libggml-sycl.so.1/.1.1.1 `0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d`
+  - libllama-common.so.1.1.0 `9f1e951cf6b6932c86b4868cbdbebf378854deb1ab94ba86a249560ba5b5d8ff`
+  - full ledger: bin_identity_build.txt, ggml-sycl-shas.txt
+
+## p006base (arm A, S6-01) for comparison
+
+- `--version` build 12986, commit 79ab8b248
+- libllama.so sha256 `3335f32d6e333ffad927b00f7989229e23b95dafbedf2d6021d37a30d0419916`
+- libggml-sycl.so `0ae3bb5a3f19c04ccd0972bcf292b5810e172913dcbe0d192cd7a7e42b6f6815`
+- llama-server `bee0637e6d50fc51bca7893686347a1e00216fc526936e770dde77f68856bfd0`
+
+## census-vs-base bin diff explanation (all patch-derived; forensics: libllama-forensics.txt, libllama-strdiff.txt)
+
+| file | diff | explanation (evidence) |
+|---|---|---|
+| libggml-sycl.so | CHANGED | **the census code itself** — the only source file the patch compiles into this lib. Contains `GGML_SYCL_GRAPH_CENSUS` strings (strings-check: count 2) |
+| libllama.so | CHANGED | string diff = **only** the embedded RPATH (`.../repo/p006base/bin:` vs `.../repo/p006census/bin:`); .text/.rodata sizes and the dynamic symbol set are identical, no census/commit strings inside (strings-check 0/0). The +2-char RPATH shifts the first LOAD segment by 2 KiB, which is what cmp byte-diffs (53,338 bytes) reflect; total file size unchanged. No llama/ source is touched by the patch (census-patch.diff: 4 files, none under src/) |
+| libllama-common.so | CHANGED | same RPATH string **plus the build commit stamp `79ab8b248` → `bba7cbd4e`** (the only functional string change; standing practice puts the version stamp here) |
+| llama-server | CHANGED | thin driver: link against changed common lib + RPATH; informational only |
+
+Conclusion: no behavioral source change outside libggml-sycl (the census); every other difference
+is build-instance metadata (RPATH/commit stamp) whose origin is the patch commit itself.

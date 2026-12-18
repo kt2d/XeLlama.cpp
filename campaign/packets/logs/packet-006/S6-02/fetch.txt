@@ -1,0 +1,2 @@
+From /mnt/nvme/XeLlama.cpp/.packet002/s602/p006-s602.bundle
+ * branch                p006-gdn-fuse -> FETCH_HEAD

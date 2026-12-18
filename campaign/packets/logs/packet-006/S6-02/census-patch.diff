@@ -1,0 +1,323 @@
+commit bba7cbd4ea63ca58dda87f36d586e4733f41b3ce
+Author: tgym <kt.itsmybusiness@gmail.com>
+Date:   Fri Dec 18 03:01:15 2026 +0000
+
+    packet-006 S6-02: temporary graph census instrument [TAG_P006_CENSUS] + D3 microbench
+    
+    Census (ggml-sycl.cpp): env GGML_SYCL_GRAPH_CENSUS (unset/empty = OFF; value =
+    output TSV path). One TSV row per ggml_backend_sycl_graph_compute_impl() call =
+    one device split per graph run (ggml_backend_sched_compute_splits calls each
+    split on its own backend): per-op node counts (GATED_DELTA_NET incl. replay
+    src[6] marker / SSM_CONV / CPY / GET_ROWS / CONT / CONCAT + totals), copy bytes
+    (ggml_nbytes(dst) sum), ubatch proxies (max_ne1, gdn_tokens_max), wall us
+    (entry -> split-end device wait; skipped, and disclosed via banner, only under
+    GGML_SYCL_ENABLE_GRAPH non-zero), per-row firing deltas for the three campaign
+    fusings (alpha gate ADD+SOFTPLUS+MUL, conv window, GDN cache) plus the generic
+    UNARY+MUL branch (informative), and a convenience label (raw columns are
+    canonical for recounts). TSV file output, never the server log (lesson: that
+    path structurally drops ggml-init INFO).
+    
+    Default OFF structure (S6-03 review target): diff is purely additive (0 deleted
+    lines); with the env unset/empty the state init opens nothing and begin/fire/end
+    return on a null pointer: no file, clock, counter, wait, or stderr touched.
+    
+    p006_census/: D3 microbench (standalone SYCL: launch floor + copy bandwidth per
+    device, JIT build script, compile touches no GPU) and the TSV schema doc.
+    
+    Temporary arm instrumentation on p006-gdn-fuse only; not for merge.
+
+diff --git a/ggml/src/ggml-sycl/ggml-sycl.cpp b/ggml/src/ggml-sycl/ggml-sycl.cpp
+index 0e0b91810..52903501b 100644
+--- a/ggml/src/ggml-sycl/ggml-sycl.cpp
++++ b/ggml/src/ggml-sycl/ggml-sycl.cpp
+@@ -16,6 +16,9 @@
+ #include <atomic>
+ #include <thread>
+ #include <cctype>
++// [TAG_P006_CENSUS] packet-006 census instrumentation (wall clock + row-writer lock)
++#include <chrono>
++#include <mutex>
+ #include <cinttypes>
+ #include <cstddef>
+ #include <cstdint>
+@@ -6759,7 +6762,237 @@ static int ggml_sycl_try_gdn_cache_fusion(const ggml_cgraph * cgraph, int node_i
+     return skip;
+ }
+ 
++// ---------------------------------------------------------------------------
++// [TAG_P006_CENSUS] packet-006 S6-02 temporary graph census instrument. Remove with the arm.
++//
++// Enabled only when the environment variable GGML_SYCL_GRAPH_CENSUS holds a non-empty
++// value: the path of the output TSV. With the variable unset or empty nothing here ever
++// runs: no file is opened, no clock is read, no counter is touched, and the backend code
++// path is unchanged (S6-02 acceptance: zero output + unchanged path, reviewed as such).
++//
++// One row per ggml_backend_sycl_graph_compute_impl() call. ggml_backend_sched computes
++// every split on its own backend (ggml-backend.cpp ggml_backend_sched_compute_splits ->
++// backend->iface.graph_compute -> ggml_backend_sycl_graph_compute), so under -sm tensor
++// each device contributes one row per graph run: the per-device census D2 asks for.
++//
++// Output is a TSV file, never the server log (lesson: the server log path structurally
++// drops ggml-init INFO). Columns are documented in p006_census/README.md; everything a
++// later recount needs stays in the raw row. wall_us is entry -> device wait at the end
++// of the split; the wait is skipped when GGML_SYCL_ENABLE_GRAPH is non-zero, because a
++// recording command-graph queue cannot be waited on, and the init banner says so (that
++// mode would only measure enqueue time). Production uses the graph default (0).
++// ---------------------------------------------------------------------------
++namespace p006_census {
++
++    enum fuse_kind : int {
++        FUSE_ALPHA      = 0, // ADD + UNARY(SOFTPLUS) + MUL (the delta-net alpha gate)
++        FUSE_CONVWIN    = 1, // conv window fusion (ggml_sycl_ssm_conv_window fired)
++        FUSE_GDN_CACHE  = 2, // ggml_sycl_try_gdn_cache_fusion returned > 0
++        FUSE_UNARY_MUL  = 3, // generic UNARY + MUL fusion (informative: catches the alpha
++                             // gate's tail at one token, before the 3-op branch can)
++        FUSE_KINDS      = 4,
++    };
++
++    struct state {
++        bool             enabled  = false;
++        bool             do_wait  = false;
++        std::string      path;
++        std::mutex       mtx;                                        // guards out/rows
++        std::atomic<uint64_t> run_seq { 0 };                         // monotonic per-process row key
++        std::atomic<uint64_t> rows { 0 };                            // rows written by this process
++        std::atomic<uint64_t> fuse[FUSE_KINDS] = {};                 // cumulative firings
++        FILE *           out      = nullptr;
++        std::string      phys[GGML_SYCL_MAX_DEVICES];                // physical device names
++
++        // runs once, from the first census call (magic static). Unset/empty env returns
++        // with enabled=false and touches nothing else.
++        state() {
++            const char * v = std::getenv("GGML_SYCL_GRAPH_CENSUS");
++            if (v == nullptr || v[0] == '\0') {
++                return;
++            }
++            enabled = true;
++            do_wait = (g_ggml_sycl_enable_graph == 0);
++            path    = v;
++            for (int i = 0; i < GGML_SYCL_MAX_DEVICES; ++i) {
++                phys[i] = "unknown";
++            }
++            try {
++                for (int i = 0; i < ggml_sycl_info().device_count && i < GGML_SYCL_MAX_DEVICES; ++i) {
++                    phys[i] = dpct::get_device(i).get_info<sycl::info::device::name>();
++                }
++            } catch (...) {
++                // keep whatever was fetched; "unknown" is a valid TSV field
++            }
++            out = std::fopen(path.c_str(), "a");
++            if (out == nullptr) {
++                std::fprintf(stderr, "[P006_CENSUS] cannot open GGML_SYCL_GRAPH_CENSUS=%s, census off\n", path.c_str());
++                enabled = false;
++                return;
++            }
++            std::fprintf(stderr, "[P006_CENSUS] on: path=%s wall=%s\n", path.c_str(),
++                         do_wait ? "entry+wait" : "enqueue-only (GGML_SYCL_ENABLE_GRAPH set: no wait on a recording queue)");
++            std::fflush(stderr);
++        }
++        ~state() {
++            if (out != nullptr) {
++                std::fclose(out);
++            }
++        }
++    };
++
++    inline state & get() {
++        static state s;
++        return s;
++    }
++
++    // per-call snapshot; st == nullptr (default) means inactive
++    struct run {
++        state * st = nullptr;
++        // entry
++        long long  epoch_ns = 0;
++        uint64_t   seq      = 0;
++        int        dev      = -1;
++        std::string dev_name;
++        uint64_t   fuse_snap[FUSE_KINDS] = {};
++        std::chrono::steady_clock::time_point t0;
++        // graph prepass (as-built node census, independent of what fusion later skips)
++        int      n_nodes_total = 0;
++        int      n_computed    = 0;
++        int      n_gdn         = 0;
++        int      n_gdn_replay  = 0; // GATED_DELTA_NET with src[6] (rs_replay path)
++        int      n_ssm_conv    = 0;
++        int      n_cpy         = 0;
++        int      n_get_rows    = 0;
++        int      n_cont        = 0;
++        int      n_concat      = 0;
++        uint64_t copy_bytes    = 0; // sum of ggml_nbytes(dst) over computed CPY nodes
++        int64_t  max_ne1       = 0; // ubatch-token proxy
++        int64_t  gdn_tokens_max = 0; // max GDN src[2]->ne[2] (n_tokens) in the split
++    };
++
++    inline long long now_ns() {
++        return std::chrono::duration_cast<std::chrono::nanoseconds>(
++            std::chrono::system_clock::now().time_since_epoch()).count();
++    }
++
++    static void sanitize(std::string & s) {
++        for (char & c : s) {
++            if (c == '\t' || c == '\n' || c == '\r') {
++                c = ' ';
++            }
++        }
++    }
++
++    inline void begin(run & r, ggml_backend_sycl_context * sycl_ctx, const ggml_cgraph * cgraph) {
++        state & s = get();
++        if (!s.enabled) {
++            return;
++        }
++        r.st        = &s;
++        r.epoch_ns  = now_ns();
++        r.t0        = std::chrono::steady_clock::now();
++        r.seq       = s.run_seq.fetch_add(1, std::memory_order_relaxed);
++        r.dev       = sycl_ctx->device;
++        r.dev_name  = sycl_ctx->name;
++        sanitize(r.dev_name);
++        for (int k = 0; k < FUSE_KINDS; ++k) {
++            r.fuse_snap[k] = s.fuse[k].load(std::memory_order_relaxed);
++        }
++        r.n_nodes_total = cgraph->n_nodes;
++        for (int i = 0; i < cgraph->n_nodes; i++) {
++            const ggml_tensor * node = cgraph->nodes[i];
++            if (ggml_sycl_is_view_or_noop(node) || (node->flags & GGML_TENSOR_FLAG_COMPUTE) == 0) {
++                continue;
++            }
++            r.n_computed++;
++            if (node->ne[1] > r.max_ne1) {
++                r.max_ne1 = node->ne[1];
++            }
++            switch (node->op) {
++                case GGML_OP_GATED_DELTA_NET:
++                    r.n_gdn++;
++                    if (node->src[6] != nullptr) {
++                        r.n_gdn_replay++;
++                    }
++                    if (node->src[2] != nullptr && node->src[2]->ne[2] > r.gdn_tokens_max) {
++                        r.gdn_tokens_max = node->src[2]->ne[2];
++                    }
++                    break;
++                case GGML_OP_SSM_CONV:  r.n_ssm_conv++;  break;
++                case GGML_OP_CPY:
++                    r.n_cpy++;
++                    if (node->src[1] != nullptr) {
++                        r.copy_bytes += ggml_nbytes(node->src[1]); // dst footprint
++                    }
++                    break;
++                case GGML_OP_GET_ROWS:  r.n_get_rows++;  break;
++                case GGML_OP_CONT:      r.n_cont++;      break;
++                case GGML_OP_CONCAT:    r.n_concat++;    break;
++                default: break;
++            }
++        }
++    }
++
++    inline void fire(run & r, fuse_kind k) {
++        if (r.st != nullptr) {
++            r.st->fuse[k].fetch_add(1, std::memory_order_relaxed);
++        }
++    }
++
++    inline void end(run & r, ggml_backend_sycl_context * sycl_ctx) try {
++        if (r.st == nullptr) {
++            return;
++        }
++        state & s = *r.st;
++        if (s.do_wait) {
++            // D2 wall time: entry -> this split's device work drained. Census-on only.
++            (sycl_ctx->stream())->wait();
++        }
++        const long long wall_us = std::chrono::duration_cast<std::chrono::microseconds>(
++            std::chrono::steady_clock::now() - r.t0).count();
++        const char * label =
++            r.n_computed == 0      ? "empty"  :
++            r.n_gdn_replay > 0     ? "verify" : // rs_replay GDN present: DFlash verify round
++            r.max_ne1 <= 8         ? "decode" : // <= 8 ubatch tokens (decode / draft passes)
++                                     "prefill";
++        std::lock_guard<std::mutex> lock(s.mtx);
++        if (s.out == nullptr) {
++            return;
++        }
++        if (s.rows.load(std::memory_order_relaxed) == 0) {
++            std::fputs("seq\tepoch_ns\tdev_id\tdev_name\tdev_phys\tn_nodes_total\tn_computed\t"
++                       "n_gdn\tn_gdn_replay\tn_ssm_conv\tn_cpy\tn_get_rows\tn_cont\tn_concat\t"
++                       "copy_bytes\tmax_ne1\tgdn_tokens_max\twall_us\t"
++                       "fuse_alpha\tfuse_convwin\tfuse_gdn_cache\tfuse_unary_mul\tlabel\n", s.out);
++        }
++        std::string phys = (r.dev >= 0 && r.dev < GGML_SYCL_MAX_DEVICES) ? s.phys[r.dev] : std::string("unknown");
++        sanitize(phys);
++        std::fprintf(s.out,
++                     "%" PRIu64 "\t%lld\t%d\t%s\t%s\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t"
++                     "%" PRIu64 "\t%" PRId64 "\t%" PRId64 "\t%lld\t"
++                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%s\n",
++                     r.seq, r.epoch_ns, r.dev, r.dev_name.c_str(), phys.c_str(),
++                     r.n_nodes_total, r.n_computed,
++                     r.n_gdn, r.n_gdn_replay, r.n_ssm_conv, r.n_cpy, r.n_get_rows, r.n_cont, r.n_concat,
++                     r.copy_bytes, r.max_ne1, r.gdn_tokens_max, wall_us,
++                     s.fuse[FUSE_ALPHA].load(std::memory_order_relaxed)     - r.fuse_snap[FUSE_ALPHA],
++                     s.fuse[FUSE_CONVWIN].load(std::memory_order_relaxed)   - r.fuse_snap[FUSE_CONVWIN],
++                     s.fuse[FUSE_GDN_CACHE].load(std::memory_order_relaxed) - r.fuse_snap[FUSE_GDN_CACHE],
++                     s.fuse[FUSE_UNARY_MUL].load(std::memory_order_relaxed) - r.fuse_snap[FUSE_UNARY_MUL],
++                     label);
++        std::fflush(s.out);
++        s.rows.fetch_add(1, std::memory_order_relaxed);
++    } catch (...) {
++        // the census is observational: a failed wait or write must never take the server down
++    }
++
++} // namespace p006_census
++
+ static void ggml_backend_sycl_graph_compute_impl(ggml_backend_sycl_context * sycl_ctx, ggml_cgraph * cgraph) {
++    // [TAG_P006_CENSUS] temporary census (no-op unless GGML_SYCL_GRAPH_CENSUS is set)
++    p006_census::run p006c;
++    p006_census::begin(p006c, sycl_ctx, cgraph);
+     ggml_sycl_conv_window_match conv_window;
+     for (int i = 0; i < cgraph->n_nodes; i++) {
+         ggml_tensor * node = cgraph->nodes[i];
+@@ -6782,6 +7015,7 @@ static void ggml_backend_sycl_graph_compute_impl(ggml_backend_sycl_context * syc
+             }
+             if (node == conv_window.conv) {
+                 ggml_sycl_ssm_conv_window(*sycl_ctx, conv_window);
++                p006_census::fire(p006c, p006_census::FUSE_CONVWIN); // [TAG_P006_CENSUS]
+                 i           = conv_window.last_idx;
+                 conv_window = {};
+                 continue;
+@@ -6807,6 +7041,7 @@ static void ggml_backend_sycl_graph_compute_impl(ggml_backend_sycl_context * syc
+             const int gdn_nodes_to_skip = ggml_sycl_try_gdn_cache_fusion(cgraph, i, fused_state_cpy);
+             if (gdn_nodes_to_skip > 0) {
+                 ggml_sycl_op_gated_delta_net_fused_cache(*sycl_ctx, node, fused_state_cpy);
++                p006_census::fire(p006c, p006_census::FUSE_GDN_CACHE); // [TAG_P006_CENSUS]
+                 i += gdn_nodes_to_skip;
+                 continue;
+             }
+@@ -6846,6 +7081,7 @@ static void ggml_backend_sycl_graph_compute_impl(ggml_backend_sycl_context * syc
+         if (node->op == GGML_OP_UNARY &&
+             ggml_sycl_can_fuse(cgraph, i, { GGML_OP_UNARY, GGML_OP_MUL }, { ggml_get_unary_op(node) })) {
+             ggml_sycl_op_unary_mul_fused(*sycl_ctx, node, cgraph->nodes[i + 1]);
++            p006_census::fire(p006c, p006_census::FUSE_UNARY_MUL); // [TAG_P006_CENSUS]
+             i++;
+             continue;
+         }
+@@ -6856,6 +7092,9 @@ static void ggml_backend_sycl_graph_compute_impl(ggml_backend_sycl_context * syc
+             ggml_sycl_can_fuse(cgraph, i, { GGML_OP_ADD, GGML_OP_UNARY, GGML_OP_MUL },
+                                { ggml_get_unary_op(cgraph->nodes[i + 1]) })) {
+             ggml_sycl_op_add_unary_mul_fused(*sycl_ctx, node, cgraph->nodes[i + 1], cgraph->nodes[i + 2]);
++            if (ggml_get_unary_op(cgraph->nodes[i + 1]) == GGML_UNARY_OP_SOFTPLUS) {
++                p006_census::fire(p006c, p006_census::FUSE_ALPHA); // [TAG_P006_CENSUS] softplus alpha gate
++            }
+             i += 2;
+             continue;
+         }
+@@ -6896,6 +7135,8 @@ static void ggml_backend_sycl_graph_compute_impl(ggml_backend_sycl_context * syc
+         }
+         GGML_ASSERT(ok);
+     }
++    // [TAG_P006_CENSUS] write the census row for this split (no-op unless enabled)
++    p006_census::end(p006c, sycl_ctx);
+ }
+ 
+ #ifdef GGML_SYCL_GRAPH

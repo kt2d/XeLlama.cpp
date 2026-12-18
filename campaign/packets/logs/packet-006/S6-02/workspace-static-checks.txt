@@ -1,0 +1,22 @@
+# workspace-side static checks (run on p006-gdn-fuse @ census patch, same tree as Arc) 2026-12-18
+
+$ git diff --numstat 79ab8b248 HEAD -- ggml/src/ggml-sycl/ggml-sycl.cpp
+241	0	ggml/src/ggml-sycl/ggml-sycl.cpp
+
+$ sed -n "/^namespace p006_census {/,/^} \/\/ namespace p006_census$/p" ggml/src/ggml-sycl/ggml-sycl.cpp | wc -l
+206
+
+$ ...census block... | grep -c std::fopen
+1
+
+$ grep -c getenv(GGML_SYCL_GRAPH_CENSUS) file
+1
+
+$ git show --stat bba7cbd4e (patch 4 files, all additive)
+bba7cbd4ea63ca58dda87f36d586e4733f41b3ce parent=79ab8b248104ee353ba9d19885c6c218e90b613f
+packet-006 S6-02: temporary graph census instrument [TAG_P006_CENSUS] + D3 microbench
+ ggml/src/ggml-sycl/ggml-sycl.cpp | 241 +++++++++++++++++++++++++++++++++++++++
+ p006_census/README.md            | 112 ++++++++++++++++++
+ p006_census/build_microbench.sh  |  17 +++
+ p006_census/microbench_sycl.cpp  | 198 ++++++++++++++++++++++++++++++++
+ 4 files changed, 568 insertions(+)
