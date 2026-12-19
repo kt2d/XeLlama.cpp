@@ -1,0 +1,43 @@
+p008probe.bundle: OK
+fbb62f8f63a9b5c650653aea752402354de23fa3
+fatal: refusing to fetch into branch 'refs/heads/p008-probe' checked out at '/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe'
+[2026-12-19T07:06:16Z] worktree HEAD: fbb62f8f63a9b5c650653aea752402354de23fa3
+range count (expect 1): 1
+
+=== neo cache prebuild ===
+398
+731680	/home/opencode/.cache/neo_compiler_cache
+
+=== cmake configure (fresh, commit embedded) ===
+[2026-12-19T07:06:20Z] configure rc=0
+
+=== build -j8 ===
+[2026-12-19T07:10:22Z] build rc=0
+
+=== warning hygiene (corrected: instrument FILES, not build path) ===
+total warning lines (band ~15.8k): 15808
+probe-file warnings (expect 0): 0
+hook-file non-deprecated warnings: 39
+
+=== bin identity ===
+version: 1.1.0-dev (build 12989, commit fbb62f8f6)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+6880b78fe8a72c70a77ee961623562b2f96832001b73e5886fa133e38e402260  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/llama-server
+f92408eef76f9441b2c1f35439b77856471bd6a69d54bd223193c28ec8910ff1  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libllama.so.1.1.0
+b36616573959790b3b333c9c4e3a77bab1c091bfe98af2ba33798c2b6174d6cb  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-sycl.so.1.1.1
+
+=== neo cache postbuild (expect unchanged) ===
+398
+731680	/home/opencode/.cache/neo_compiler_cache
+
+=== probe binary build ===
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008_probe/probe/s802_probe.cpp: In function ‘int main()’:
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008_probe/probe/s802_probe.cpp:68:41: error: too few arguments to function ‘ggml_tensor* ggml_new_tensor_4d(ggml_context*, ggml_type, int64_t, int64_t, int64_t, int64_t)’
+   68 |     ggml_tensor * m = ggml_new_tensor_4d(ctx, GGML_TYPE_F16, N_KV, 1, 1);
+      |                       ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008_probe/probe/s802_probe.cpp:31:
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/ggml/include/ggml.h:693:35: note: declared here
+  693 |     GGML_API struct ggml_tensor * ggml_new_tensor_4d(
+      |                                   ^~~~~~~~~~~~~~~~~~
+probe compile FAILED
+[2026-12-19T07:10:23Z] PHASE_B2_DONE

@@ -1,0 +1,3 @@
+6880b78fe8a72c70a77ee961623562b2f96832001b73e5886fa133e38e402260  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/llama-server
+f92408eef76f9441b2c1f35439b77856471bd6a69d54bd223193c28ec8910ff1  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libllama.so.1.1.0
+b36616573959790b3b333c9c4e3a77bab1c091bfe98af2ba33798c2b6174d6cb  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-sycl.so.1.1.1

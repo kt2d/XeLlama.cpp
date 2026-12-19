@@ -1,0 +1,13 @@
+[P008_FA_PROBE] CONFIG ERROR: GGML_SYCL_FA_PROBE='3' is invalid (expected unset/empty/0/1/2). Refusing to start: measurement-only probe, fail-CLOSED. [MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/ggml/src/ggml-sycl/../ggml-sycl/p008_fa_probe.hpp:75: p008_fa_probe: invalid GGML_SYCL_FA_PROBE (fail-closed)
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-base.so.1(+0x138c8) [0x74fd7543d8c8]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-base.so.1(+0x138a5) [0x74fd7543d8a5]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-base.so.1(ggml_abort+0x109) [0x74fd7543c7e9]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-sycl.so.1(+0x21cd70) [0x74fd71c1cd70]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-sycl.so.1(ggml_backend_sycl_reg+0x47) [0x74fd71c1aaa7]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml.so.1(+0x5d2d) [0x74fd7555fd2d]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml.so.1(ggml_backend_dev_by_type+0x8a) [0x74fd7555cefa]
+/mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/s802_probe(+0x14b2) [0x6397706274b2]
+/usr/lib/x86_64-linux-gnu/libc.so.6(+0x2a641) [0x74fd74c2a641]
+/usr/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x88) [0x74fd74c2a758]
+/mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/s802_probe(+0x1385) [0x639770627385]

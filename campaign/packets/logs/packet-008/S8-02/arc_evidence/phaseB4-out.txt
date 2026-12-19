@@ -1,0 +1,36 @@
+p008probe.bundle: OK
+[2026-12-19T07:31:30Z] wt removed
+Deleted branch p008-probe (was 52738b28a).
+From /mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/p008probe.bundle
+ * [new branch]          p008-probe -> p008-probe
+[2026-12-19T07:31:31Z] is-ancestor OK; range=1
+HEAD is now at 9d4a7a986 [TAG_P008_PROBE] packet-008 S8-02 FA probe cols 54-64 on census v2 [MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY]
+[2026-12-19T07:31:31Z] worktree HEAD OK 9d4a7a986
+
+=== unit test ===
+[2026-12-19T07:31:33Z] unit rc=0 (detail in unit-test-out.txt)
+
+=== cmake configure + build (fresh) ===
+[2026-12-19T07:31:36Z] configure rc=0
+[2026-12-19T07:35:36Z] build rc=0
+
+=== warning triage ===
+total warnings (band ~15.8k): 15804
+probe-file warnings (expect 0): 0
+hook-file non-deprecated warning lines (uniq, expect pre-existing only):
+     39 fattn-dpas.cpp:419 [-Wignored-attributes]
+
+=== bin identity ===
+version: 1.1.0-dev (build 12989, commit 9d4a7a986)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+6880b78fe8a72c70a77ee961623562b2f96832001b73e5886fa133e38e402260  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/llama-server
+f92408eef76f9441b2c1f35439b77856471bd6a69d54bd223193c28ec8910ff1  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libllama.so.1.1.0
+b36616573959790b3b333c9c4e3a77bab1c091bfe98af2ba33798c2b6174d6cb  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-sycl.so.1.1.1
+
+=== neo cache (pre-run baseline) ===
+398
+731680	/home/opencode/.cache/neo_compiler_cache
+
+=== probe binary build ===
+probe built: /mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/s802_probe (LD_LIBRARY_PATH needs /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin and /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin)
+[2026-12-19T07:35:36Z] PHASE_B3_DONE

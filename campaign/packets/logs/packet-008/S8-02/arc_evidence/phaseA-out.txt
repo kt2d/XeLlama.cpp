@@ -1,0 +1,45 @@
+[2026-12-19T06:57:51Z] PRE: nest refs
+7eca679bb94f32ce10cc2a048a5bd41638aa1458
+54dfcb425089ee7ff5104aa758c6c2d5db0596d3
+[2026-12-19T06:57:51Z] PRE: worktrees
+/mnt/nvme/XeLlama.cpp/.packet002/repo 7eca679bb [p007-ablate]
+[2026-12-19T06:57:51Z] sha check
+p008probe.bundle: OK
+[2026-12-19T06:57:51Z] fetch bundle into nest repo
+From /mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/p008probe.bundle
+ * [new branch]          p008-probe -> p008-probe
+[2026-12-19T06:57:52Z] GRAFT detector
+[2026-12-19T06:57:52Z] is-ancestor census2: OK
+[2026-12-19T06:57:52Z] range count (expect 1): 1
+[2026-12-19T06:57:52Z] POST refs: p007-ablate=7eca679bb94f32ce10cc2a048a5bd41638aa1458 p007-census2=54dfcb425089ee7ff5104aa758c6c2d5db0596d3 (expect 7eca679bb... / 54dfcb425...)
+[2026-12-19T06:57:52Z] worktree add
+Preparing worktree (checking out 'p008-probe')
+HEAD is now at c4793dde7 [TAG_P008_PROBE] packet-008 S8-02 FA probe cols 54-64 on census v2 [MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY]
+c4793dde761a46872117e88a188bc76c14f4591d
+[2026-12-19T06:57:52Z] STATIC gates in worktree
+numstat: added=1016 deleted=2
+deleted-line detail (expect exactly 2 census \n tails):
+-                       "cov_gap\tn_rope\trow_kind\n", s.out);
+-                     "%" PRId64 "\t%" PRIu64 "\t%s\n",
+marker grep (files with NEVER MERGE or TAG_P008):
+  p008-probe:ggml/src/ggml-sycl/fattn-dpas.cpp
+  p008-probe:ggml/src/ggml-sycl/fattn-dpas.hpp
+  p008-probe:ggml/src/ggml-sycl/fattn-sparse.cpp
+  p008-probe:ggml/src/ggml-sycl/fattn.cpp
+  p008-probe:ggml/src/ggml-sycl/ggml-sycl.cpp
+  p008-probe:ggml/src/ggml-sycl/p008_fa_probe.hpp
+  p008-probe:ggml/src/ggml-sycl/p008_fa_probe_core.hpp
+  p008-probe:p008_probe/build_test.sh
+  p008-probe:p008_probe/probe/build_probe.sh
+  p008-probe:p008_probe/probe/s802_probe.cpp
+  p008-probe:p008_probe/test_fa_probe.cpp
+[2026-12-19T06:57:52Z] bash -n OK
+[2026-12-19T06:57:52Z] offline unit test (CPU-only, Arc g++):
+In file included from /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008_probe/test_fa_probe.cpp:13:
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/ggml/src/ggml-sycl/p008_fa_probe_core.hpp:47:10: fatal error: cinttypes.h: No such file or directory
+   47 | #include <cinttypes.h>
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+compile FAILED
+[2026-12-19T06:57:52Z] unit rc=3
+[2026-12-19T06:57:52Z] PHASE_A_DONE

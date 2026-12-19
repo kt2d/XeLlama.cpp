@@ -1,0 +1,42 @@
+guard: llama-server procs=0 (expect 0)
+
+=== neo cache prebuild ===
+398
+731680	/home/opencode/.cache/neo_compiler_cache
+
+=== cmake configure ===
+[2026-12-19T06:59:57Z] configure rc=0 (log 85 lines)
+
+=== build -j8 ===
+[2026-12-19T07:03:59Z] build rc=0
+
+=== warning hygiene ===
+total warning lines: 15819
+instrument-origin warnings (expect 0): 15336
+
+=== bin identity ===
+version: 1.1.0-dev (build 12989, commit fbb62f8f6)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+6880b78fe8a72c70a77ee961623562b2f96832001b73e5886fa133e38e402260  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/llama-server
+f92408eef76f9441b2c1f35439b77856471bd6a69d54bd223193c28ec8910ff1  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libllama.so
+f92408eef76f9441b2c1f35439b77856471bd6a69d54bd223193c28ec8910ff1  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libllama.so.1
+f92408eef76f9441b2c1f35439b77856471bd6a69d54bd223193c28ec8910ff1  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libllama.so.1.1.0
+b36616573959790b3b333c9c4e3a77bab1c091bfe98af2ba33798c2b6174d6cb  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-sycl.so
+b36616573959790b3b333c9c4e3a77bab1c091bfe98af2ba33798c2b6174d6cb  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-sycl.so.1
+b36616573959790b3b333c9c4e3a77bab1c091bfe98af2ba33798c2b6174d6cb  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-sycl.so.1.1.1
+a5da9cbdae9a4ddf53a8394b7eb1a63cac3bf3c831ae16621741f6257f8e3277  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml.so
+a5da9cbdae9a4ddf53a8394b7eb1a63cac3bf3c831ae16621741f6257f8e3277  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml.so.1
+a5da9cbdae9a4ddf53a8394b7eb1a63cac3bf3c831ae16621741f6257f8e3277  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml.so.1.1.1
+4dfa73bd2ec905ffd7b5dac06eebd0aec39b1f1fa655b444e6336dd4ad395b5a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-base.so
+4dfa73bd2ec905ffd7b5dac06eebd0aec39b1f1fa655b444e6336dd4ad395b5a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-base.so.1
+4dfa73bd2ec905ffd7b5dac06eebd0aec39b1f1fa655b444e6336dd4ad395b5a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/libggml-base.so.1.1.1
+
+=== neo cache postbuild (build must not add JIT entries: AOT off) ===
+398
+731680	/home/opencode/.cache/neo_compiler_cache
+
+=== probe binary build ===
+  693 |     GGML_API struct ggml_tensor * ggml_new_tensor_4d(
+      |                                   ^~~~~~~~~~~~~~~~~~
+probe compile FAILED
+[2026-12-19T07:04:00Z] PHASE_B_DONE
