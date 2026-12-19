@@ -1,0 +1,24 @@
+--- ../../../packet-002/S-05-run/run-topk-mask-v3.sh	2026-12-15 10:44:49.000000000 +0000
++++ run-p005-accuracy.sh	2026-12-17 14:25:48.261991623 +0000
+@@ -76,6 +76,13 @@
+ WORSE_LIMIT_PCT=${WORSE_LIMIT_PCT:-2.0}
+ SLOPE_WARN_KIB=${SLOPE_WARN_KIB:-1.0}
+ NEEDLE_CODE=KX-7391-QZ
++# S5-10 single documented delta vs canonical v3 (harness-diff-vs-v3.patch):
++# configurable llama-server verbosity. VERB=3 = canonical behavior (LVARG empty,
++# argv unchanged); VERB=4 adds "-lv 4" only (log surface only; no sampling/kernel
++# effect). Byte-identity of argv proven per-run by the fake-bin probe.
++VERB=${VERB:-3}
++LVARG=""
++[ "$VERB" = 4 ] && LVARG="-lv 4"
+ 
+ TOOLS=$OUT/tools
+ RUNDIR=$OUT/$ARM
+@@ -728,6 +735,7 @@
+         -ngl 99 -sm tensor -ts 6,4 \
+         -ctk q8_0 -ctv q4_0 -fa on -np 1 -t 6 \
+         -b 4096 -ub "$_ub" -c "$CTX" \
++        $LVARG \
+         --ctx-checkpoints 4 --checkpoint-min-step 8192 \
+         --jinja --host 127.0.0.1 --port "$PORT" \
+         > "$SRV_LOG" 2>&1 &

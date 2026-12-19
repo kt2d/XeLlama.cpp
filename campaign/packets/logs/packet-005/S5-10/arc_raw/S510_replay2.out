@@ -1,0 +1,109 @@
+[P004R] GGML_SYCL_DEVICE_ARCH before unset = [UNSET]; JIT (owner-confirmed 2026-12-16), explicit unset as defense
+[P004R] REPLAY2 (S4-07 series: the same replay twice, serial) start | UTC 2026-12-17T15:48:43Z
+[P004R] bin ok: /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/llama-server sha=0971fd3802711ab1453239a72d0ad4f08df87368b0f3c42aaf299c77aada8c65 | UTC 2026-12-17T15:48:43Z
+[P004R] harness on-host selftest before first use (S-09 operational rule; no GPU) | UTC 2026-12-17T15:48:43Z
+[arm] selftest (no GPU, no llama-server)
+fixtures written under /mnt/nvme/XeLlama.cpp/.packet002/p004-run/selftest-tmp/fixtures (code=KX-7391-QZ)
+total 1644
+-rw-rw-r-- 1 opencode opencode  43434 Dec 18 00:48 fb-append.txt
+-rw-rw-r-- 1 opencode opencode  14574 Dec 18 00:48 fb-short.txt
+-rw-rw-r-- 1 opencode opencode   2919 Dec 18 00:48 greedy-a.txt
+-rw-rw-r-- 1 opencode opencode  14574 Dec 18 00:48 greedy-b.txt
+-rw-rw-r-- 1 opencode opencode  43434 Dec 18 00:48 greedy-c.txt
+-rw-rw-r-- 1 opencode opencode 130056 Dec 18 00:48 needle-early-long.txt
+-rw-rw-r-- 1 opencode opencode  15726 Dec 18 00:48 needle-early-short.txt
+-rw-rw-r-- 1 opencode opencode 130056 Dec 18 00:48 needle-late-long.txt
+-rw-rw-r-- 1 opencode opencode 231280 Dec 18 00:48 session-step0.txt
+-rw-rw-r-- 1 opencode opencode 289259 Dec 18 00:48 session-step1.txt
+-rw-rw-r-- 1 opencode opencode 347051 Dec 18 00:48 session-step2.txt
+-rw-rw-r-- 1 opencode opencode 404843 Dec 18 00:48 session-step3.txt
+[PASS] accuracy: greedy corpus + needle 3 arms - both-arms agreement (anomaly arm judged by agreement, not must-PASS)
+    greedy-a: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    greedy-b: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    greedy-c: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    needle-early-long: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+    needle-early-short: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+    needle-late-long: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+[INFO] needle code presence:
+    needle-early-long: code baseline=True after=True
+    needle-early-short: code baseline=True after=True
+    needle-late-long: code baseline=True after=True
+[PASS] mechanism: CPU fallback lines baseline=3 -> after=0 (expect >0 -> 0); fused SYCL executions baseline=0 -> after=3 (expect 0 -> >0)
+    topk_hits baseline=5 after=12 (line-shape diagnostic only, never a gate input: matches -> false decision lines too)
+    sycl_op_calls baseline=1234 after=1234 (workload identity check)
+    op histograms: /mnt/nvme/XeLlama.cpp/.packet002/p004-run/selftest-tmp/tree/baseline/fallback/op_histogram.txt vs /mnt/nvme/XeLlama.cpp/.packet002/p004-run/selftest-tmp/tree/after/fallback/op_histogram.txt
+[PASS] speed: session total time 100.0s -> 101.0s (+1.00%, limit +2.0%)
+    includes initial prefill + >=2 incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+[PASS] capacity: VRAM slope unchanged within 1.0 KiB/token (expected unchanged; moved => sel-mask cut-out report)
+    ub2048: 42.60 -> 42.58 KiB/token  delta=-0.02
+
+compare exit: PASS (0 non-PASS gate(s))
+compare selftest exit=0 (expect 0)
+[PASS] gate3 session total time 100.0s -> 101.0s (+1.00%, limit +2.0%) n_requests=4/4
+    includes initial prefill + incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+gate3 PASS-side OK (100.0 -> 101.0 = +1.00% <= 2.0%)
+[FAIL] gate3 session total time 100.0s -> 101.0s (+1.00%, limit +0.5%) n_requests=4/4
+    includes initial prefill + incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+gate3 FAIL-side exit=1 (expect 1 = +1.00% > 0.5%)
+MOD drv=0 dev=0 mod=0 size=25669140480 free=25623130112 keep=1
+MOD drv=1 dev=0 mod=0 size=17079205888 free=17063190528 keep=1
+OK used=62025728 total=42748346368
+SELFTEST OK (tree left at /mnt/nvme/XeLlama.cpp/.packet002/p004-run/selftest-tmp)
+greedy-a.txt: OK
+greedy-b.txt: OK
+greedy-c.txt: OK
+needle-early-short.txt: OK
+needle-late-long.txt: OK
+needle-early-long.txt: OK
+session-step0.txt: OK
+session-step1.txt: OK
+session-step2.txt: OK
+session-step3.txt: OK
+[P004R] fixtures OK: 6 accuracy + 4 session == S-05 bundle bytes | UTC 2026-12-17T15:48:44Z
+[P004R] guards[replay_r1] OK: service=inactive pgrep=none fuser=empty L0_used=62025728 who=[] | UTC 2026-12-17T15:48:44Z
+[P004R] superseded previous replay_r1 run dir -> /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r1.superseded-20261217T154844Z (idempotency policy: fresh tree, old evidence kept) | UTC 2026-12-17T15:48:44Z
+[P004R] ==== replay_r1 replay START (production shape; env 8 vars incl. ZES; SESSION_APPENDS=3) | UTC 2026-12-17T15:48:44Z
+[replay_r1] === session phase (initial prefill + >=2 appends + decode) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r1/session/conditions.txt
+[replay_r1] starting server (production shape, ub=2048 debug=plain)
+[replay_r1] server healthy
+RES id=step0 wall=343.736 prompt_n=61961 cache_n=0 pred_n=128 tps=12.017381486381657 sha=126c8bf3ead7 lp=- code=-
+acc-snap step=step0 rate=0.60448 accepted=81 generated=134 meanlen=2.80
+RES id=step1 wall=117.758 prompt_n=77478 cache_n=59909 pred_n=27 tps=11.15693081415557 sha=4da1cb1772ae lp=- code=-
+acc-snap step=step1 rate=0.66667 accepted=18 generated=27 meanlen=3.00
+RES id=step2 wall=125.014 prompt_n=92958 cache_n=75426 pred_n=27 tps=12.676662702771752 sha=24aa68069837 lp=- code=-
+acc-snap step=step2 rate=0.95238 accepted=20 generated=21 meanlen=3.86
+RES id=step3 wall=134.052 prompt_n=108438 cache_n=90906 pred_n=27 tps=8.97784785103126 sha=bbcb3832e70c lp=- code=-
+acc-snap step=step3 rate=0.62963 accepted=17 generated=27 meanlen=2.89
+[replay_r1] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r1/session/session_summary.txt
+[replay_r1] cache_n column is the incremental-prefill (KV reuse) evidence; acceptance/mean len are per-step deltas
+[P004R] ==== replay_r1 replay END rc=0 | UTC 2026-12-17T16:01:00Z
+[P004R] post-check[replay_r1]: TOTAL_SESSION wall_s=720.560 n_requests=4 | UTC 2026-12-17T16:01:00Z
+[P004R] post-check[replay_r1]: raw齐 (requests/acceptance/conditions/checkpoint_events/fixture_shas; acc-snap rows=4, checkpoint_event_lines=1) | UTC 2026-12-17T16:01:00Z
+[P004R] guards[replay_r2] OK: service=inactive pgrep=none fuser=empty L0_used=62021632 who=[] | UTC 2026-12-17T16:01:20Z
+[P004R] superseded previous replay_r2 run dir -> /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r2.superseded-20261217T160120Z (idempotency policy: fresh tree, old evidence kept) | UTC 2026-12-17T16:01:20Z
+[P004R] ==== replay_r2 replay START (production shape; env 8 vars incl. ZES; SESSION_APPENDS=3) | UTC 2026-12-17T16:01:20Z
+[replay_r2] === session phase (initial prefill + >=2 appends + decode) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r2/session/conditions.txt
+[replay_r2] starting server (production shape, ub=2048 debug=plain)
+[replay_r2] server healthy
+RES id=step0 wall=342.584 prompt_n=61961 cache_n=0 pred_n=128 tps=12.449698805515117 sha=bbdc4739fcc6 lp=- code=-
+acc-snap step=step0 rate=0.63846 accepted=83 generated=130 meanlen=2.89
+RES id=step1 wall=117.553 prompt_n=77478 cache_n=59909 pred_n=27 tps=11.133201476262515 sha=4da1cb1772ae lp=- code=-
+acc-snap step=step1 rate=0.66667 accepted=18 generated=27 meanlen=3.00
+RES id=step2 wall=124.812 prompt_n=92958 cache_n=75426 pred_n=27 tps=12.687302401364763 sha=24aa68069837 lp=- code=-
+acc-snap step=step2 rate=0.95238 accepted=20 generated=21 meanlen=3.86
+RES id=step3 wall=133.854 prompt_n=108438 cache_n=90906 pred_n=27 tps=8.968745989935687 sha=bbcb3832e70c lp=- code=-
+acc-snap step=step3 rate=0.62963 accepted=17 generated=27 meanlen=2.89
+[replay_r2] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r2/session/session_summary.txt
+[replay_r2] cache_n column is the incremental-prefill (KV reuse) evidence; acceptance/mean len are per-step deltas
+[P004R] ==== replay_r2 replay END rc=0 | UTC 2026-12-17T16:13:36Z
+[P004R] post-check[replay_r2]: TOTAL_SESSION wall_s=718.803 n_requests=4 | UTC 2026-12-17T16:13:36Z
+[P004R] post-check[replay_r2]: raw齐 (requests/acceptance/conditions/checkpoint_events/fixture_shas; acc-snap rows=4, checkpoint_event_lines=1) | UTC 2026-12-17T16:13:36Z
+[arm] gate3 /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r1 vs /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r2 limit=2.0 (offline, no GPU)
+[PASS] gate3 session total time 720.6s -> 718.8s (-0.24%, limit +2.0%) n_requests=4/4
+    includes initial prefill + incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+[P004R] INFO gate3 replay_r1 vs replay_r2 rc=0 (informational ONLY - D5: output equality is not a gate; >=62k nondeterminism out of scope) | UTC 2026-12-17T16:13:36Z
+[P004R] REPLAY2 done: 2 runs complete + conditions + raw (work2 gate). Evidence: /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r{1,2}/session/ | UTC 2026-12-17T16:13:36Z

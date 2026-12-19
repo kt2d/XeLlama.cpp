@@ -1,0 +1,43 @@
+[2026-12-18T02:03:05Z] === shared tree git state BEFORE (READ-ONLY via --no-optional-locks) ===
+[2026-12-18T02:03:05Z] shared HEAD: 79ab8b248104ee353ba9d19885c6c218e90b613f
+[2026-12-18T02:03:05Z] shared branch: campaign-2026-12
+[2026-12-18T02:03:05Z] === guard: production llama-server (confirm only, NEVER touch) ===
+[2026-12-18T02:03:05Z] systemctl is-active llama-server: inactive
+[2026-12-18T02:03:05Z] pgrep llama-server count: 0
+[2026-12-18T02:03:05Z] === nest clone state BEFORE update ===
+[2026-12-18T02:03:05Z] nest HEAD before: 341a3e925489ee4b873edfcb99bf9adcd74bda04 (branch: p005-xmx)
+[2026-12-18T02:03:05Z] nest shallow? true
+[2026-12-18T02:03:05Z] nest rev-list count HEAD before: 12980
+refs/heads/campaign-2026-12 8099914ec
+refs/heads/campaign-2026-12-p003 431b7ccf4
+refs/heads/p004-capacity eb42a7239
+refs/heads/p005-xmx 341a3e925
+refs/heads/top-k-mask 9b26302a8
+[2026-12-18T02:03:05Z] tracked dirty lines BEFORE checkout (expect 0): 0
+[2026-12-18T02:03:05Z] build dirs present: /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log-build.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log-build-s412.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log-configure.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log-configure-s412.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base-build.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base-configure.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s1 /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s1-build.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s1-configure.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2 /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2-build-attempt1-linkfail.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2-build.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2-configure-attempt1.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2-configure.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3 /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3-build.log /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3-configure.log 
+[2026-12-18T02:03:05Z] === existing assets BEFORE ===
+3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed  /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server
+3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server
+d9874b058e0a98b001007f05bcc08953244a03f3bdd6949ae495e7fa233ba368  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter/bin/llama-server
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server
+0242b9656565a4e0cf9bfeaec594164b5e1aca0cfdfa8f2b124620f0e741579b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so.1
+0242b9656565a4e0cf9bfeaec594164b5e1aca0cfdfa8f2b124620f0e741579b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so.1.1.0
+e7640305d9207feb5ab9756715af7892b29fad497a0819a4bb230866d0baec37  /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run-p004-replay.sh
+b1fea5823ac42571857f7ba26f7f140f16d021953ec98d195890944967f51359  /mnt/nvme/XeLlama.cpp/.packet002/s09-control/run-topk-mask-v3.sh
+[2026-12-18T02:03:05Z] run dirs present: /mnt/nvme/XeLlama.cpp/.packet002/p003-run /mnt/nvme/XeLlama.cpp/.packet002/p004-run 
+[2026-12-18T02:03:05Z] === bundle verify + fetch --no-tags (one direction: workspace -> bundle -> nest clone) ===
+[2026-12-18T02:03:05Z] bundle sha256 expected: 75a061008c4ce36d29fc95783ab0df0a1c957bc6b65afb8dba22018b1db18cb4
+[2026-12-18T02:03:05Z] bundle sha256 actual:   75a061008c4ce36d29fc95783ab0df0a1c957bc6b65afb8dba22018b1db18cb4
+[2026-12-18T02:03:05Z] bundle verify exit=0
+0375491d301110ea68c8b908a1e9dd417811a67e refs/heads/campaign-2026-12
+The bundle requires this ref:
+d957b22e294f6140149890eea6c86565682c41bb 
+The bundle uses this hash algorithm: sha1
+[2026-12-18T02:03:05Z] fetch --no-tags exit=0
+From /mnt/nvme/XeLlama.cpp/.packet002/s601/p006-campaign-0375491d.bundle
+ * branch                campaign-2026-12 -> FETCH_HEAD
+[2026-12-18T02:03:05Z] FETCH_HEAD=0375491d301110ea68c8b908a1e9dd417811a67e
+[2026-12-18T02:03:05Z] === graft detector (lessons fact 4: after fetch check rev-list --count) ===
+[2026-12-18T02:03:05Z] rev-list --count FETCH_HEAD = 12987 (expect 356)
+[2026-12-18T02:03:05Z] shallow repo now: true (expect false)
+[2026-12-18T02:03:05Z] FATAL: history cut (graft/shallow). STOP. NO checkout done. Repair (--unshallow / full re-bundle) required.

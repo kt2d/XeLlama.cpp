@@ -1,0 +1,6 @@
+/mnt/nvme/XeLlama.cpp/.packet002/s501/p005-campaign-d957b22e2.bundle is okay
+The bundle contains this ref:
+d957b22e294f6140149890eea6c86565682c41bb refs/heads/campaign-2026-12
+The bundle requires this ref:
+431b7ccf488da084f5689ec07ee78adc39789754 
+The bundle uses this hash algorithm: sha1

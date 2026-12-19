@@ -1,0 +1,6 @@
+/mnt/nvme/XeLlama.cpp/.packet002/s701/p007-s701.bundle is okay
+The bundle contains this ref:
+54dfcb425089ee7ff5104aa758c6c2d5db0596d3 refs/heads/p007-census2
+The bundle requires this ref:
+bba7cbd4ea63ca58dda87f36d586e4733f41b3ce 
+The bundle uses this hash algorithm: sha1

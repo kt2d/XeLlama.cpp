@@ -1,0 +1,13 @@
+# registry w1-h1-131k-r16-20261212 created 2026-12-12T12:48:51Z
+2026-12-12T12:49:11Z registry leg=anchor_head_pp131 pid=71827 face=100/5 mono_start_ns=136525632299633
+2026-12-12T13:06:38Z registry leg=anchor_head_pp131 mono_end_ns=137573874356070 post_count=0 escalation=none
+2026-12-12T13:06:39Z registry leg=anchor_head_tg131 pid=73758 face=100/5 mono_start_ns=137573936861107
+2026-12-12T13:16:54Z registry leg=anchor_head_tg131 mono_end_ns=138189446994127 post_count=0 escalation=none
+2026-12-12T13:16:55Z registry leg=det-leg pid=75043 face=100/5 mono_start_ns=138189511450443
+2026-12-12T13:17:17Z registry leg=det-leg mono_end_ns=138212592651785 post_count=0 escalation=none
+2026-12-12T13:17:18Z registry leg=h1-run pid=75179 face=100/5 mono_start_ns=138212669190918
+2026-12-12T13:24:18Z registry leg=h1-run mono_end_ns=138633090399723 post_count=0 escalation=none
+2026-12-12T13:24:18Z registry leg=anchor_tail_pp131 pid=76005 face=100/5 mono_start_ns=138633162394749
+2026-12-12T13:41:46Z registry leg=anchor_tail_pp131 mono_end_ns=139681001150258 post_count=0 escalation=none
+2026-12-12T13:41:46Z registry leg=anchor_tail_tg131 pid=78027 face=100/5 mono_start_ns=139681064230662
+2026-12-12T13:52:01Z registry leg=anchor_tail_tg131 mono_end_ns=140296701309963 post_count=0 escalation=none

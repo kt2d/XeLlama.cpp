@@ -1,0 +1,13 @@
+== per-request summary (server timings via /completion, cache_prompt=false, temp 0, seed 1234) ==
+== (fixture shas: greedy-a=40k sha see conditions.txt; content_sha = generated-text identity) ==
+k40_decode_on     prompt_n=40087 pred_n=32 prompt_ms= 288406.4 predicted_ms=  2912.8 tps= 10.643 content_sha=d17ff43c0e7d
+k40_verify_off    prompt_n=40087 pred_n=32 prompt_ms= 203472.4 predicted_ms=  2249.3 tps= 13.782 content_sha=d17ff43c0e7d
+k40_verify_on     prompt_n=40087 pred_n=32 prompt_ms= 299455.4 predicted_ms=  2607.2 tps= 11.890 content_sha=d17ff43c0e7d
+short_decode_on   prompt_n=  761 pred_n=64 prompt_ms=   6674.5 predicted_ms=  5697.9 tps= 11.057 content_sha=ae691a6e9137
+short_verify_off  prompt_n=  761 pred_n=64 prompt_ms=   5972.8 predicted_ms=  2273.1 tps= 27.715 content_sha=ae691a6e9137
+short_verify_on   prompt_n=  761 pred_n=64 prompt_ms=   7798.9 predicted_ms=  3048.9 tps= 20.663 content_sha=ae691a6e9137
+
+note: 40k fixture actual prompt_n=40087 (generated s604-40k.txt sha256=136579bd...; 1335 filler lines).
+note: content sha identical across ON/OFF/decode arms of each shape (greedy determinism);
+      k40 draft acceptance differs ON(21/29) vs OFF(20/31) => acceptance path carries run-level
+      jitter (pre-existing; census is read-only). D9 accept-rate deltas: treat as +-noise.

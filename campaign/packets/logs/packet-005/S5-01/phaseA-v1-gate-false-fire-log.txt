@@ -1,0 +1,19 @@
+[2026-12-17T06:22:06Z] === shared tree git state BEFORE (READ-ONLY via --no-optional-locks) ===
+[2026-12-17T06:22:06Z] shared HEAD: 431b7ccf488da084f5689ec07ee78adc39789754
+[2026-12-17T06:22:06Z] shared branch: campaign-2026-12
+[2026-12-17T06:22:06Z] === guard: production llama-server (confirm only, NEVER touch) ===
+[2026-12-17T06:22:06Z] systemctl is-active llama-server: inactive
+[2026-12-17T06:22:06Z] pgrep llama-server count: 0
+[2026-12-17T06:22:06Z] === GPU enumeration (read-only; acceptance 5) ===
+[2026-12-17T06:22:07Z] sycl-ls exit=0
+[opencl:cpu][opencl:0] Intel(R) OpenCL, AMD Ryzen 5 5600 6-Core Processor               OpenCL 3.1 (Build 0) [2026.22.10.0.01_160000]
+[opencl:gpu][opencl:1] Intel(R) OpenCL Graphics, Intel(R) Arc(TM) Pro B60 Graphics OpenCL 3.0 NEO  [26.27.039122]
+[opencl:gpu][opencl:2] Intel(R) OpenCL Graphics, Intel(R) Arc(TM) A770 Graphics OpenCL 3.0 NEO  [26.27.039122]
+[level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+[level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+[2026-12-17T06:22:07Z] --- lspci module audit (read-only) ---
+06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-17T06:22:07Z] sycl-ls :gpu count: 4 (expect 2) | A770(06:00.0 DG2)=1 B60(10:00.0)=1
+[2026-12-17T06:22:07Z] FATAL: expected 2 modules (A770 06:00.0 DG2 + B60 10:00.0 Battlemage G21) NOT confirmed.
+[2026-12-17T06:22:07Z] STOP-AND-REPORT per acceptance 5 / Open Question 2. NO BUILD performed.

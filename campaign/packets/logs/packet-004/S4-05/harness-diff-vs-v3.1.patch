@@ -1,0 +1,219 @@
+--- campaign/run-topk-mask-v3.sh	2026-12-15 14:00:05.691766807 +0000
++++ campaign/run-p004-replay.sh	2026-12-16 12:09:24.014736416 +0000
+@@ -14,6 +14,44 @@
+ # 84104ed08f31768d9e609320cd179d75668620274b6492c8bb6529f8e1b338a0); this fix
+ # is for future harness reuse only and touches no evidence.
+ #
++# p004-replay (S4-05, 2026-12-16): copy of canonical v3.1 (sha256
++# b1fea5823ac42571857f7ba26f7f140f16d021953ec98d195890944967f51359) turned
++# into the STANDING session-replay harness for packet-004 work 2 (案E).
++# 10_plan.md v1 D2: the session mechanism is reused byte-identically; every
++# deviation from v3.1 is one documented hunk below and is reviewed as
++# packets/logs/packet-004/S4-05/harness-diff-vs-v3.1.patch. The canonical
++# campaign/run-topk-mask-v3.sh stays UNTOUCHED.
++#   R1 BUILD_MODE default -> "JIT (owner-confirmed 2026-12-16)"
++#      (premise-sheet v1 record completion; replaces the old "unconfirmed"
++#       wording - the follow-up the 10_plan v1 Planning Notes announced)
++#   R2 production env gains the 8th var ZES_ENABLE_SYSMAN=1 (D3) and the
++#      conditions header env= line echoes 8 vars + an env8_note naming the
++#      PROD-DIFF against the packet-003 series (env 7, ZES off)
++#   R3 phase_session additionally writes checkpoint_events.txt (grep of the
++#      server log; at production verbosity v=3 only WRN-visible checkpoint
++#      events appear, so the line count may legitimately be 0 - the config
++#      evidence is the conditions header) and fixture_shas.txt, then appends
++#      checkpoint_event_lines= to session_summary.txt
++#   R4 new offline command gate3 + $TOOLS/gate3.py: standalone session
++#      total-time interface. Contract (= v3.1 compare.py gate3, L622-645):
++#      input  TOTAL_SESSION wall_s=([\d.]+) n_requests=(\d+) lines in
++#             <OUT>/<ARM>/session/session_summary.txt
++#      output one [PASS|FAIL] verdict line (+ optional gate3_verdict.txt),
++#             exit 0 iff pct <= WORSE_LIMIT_PCT (default 2.0)
++#      Future packet gates consume either gate3.py directly or the summary
++#      line itself; determinism of outputs is NOT a gate here (D5 - sha
++#      equality/inequality is recorded raw only, see requests.jsonl
++#      content_sha256; >=62k run-to-run nondeterminism is out of scope).
++#   R5 selftest additionally exercises gate3 (PASS side and FAIL side)
++#   R6 usage + command dispatch for gate3
++# Everything else - phase_session body, ask.py/summarize.py acceptance
++# extraction, fixtures generation, compare.py, vram machinery - is
++# byte-identical to v3.1 (proof: the patch contains no hunk inside them;
++# argv byte-identity is probed by orch_p004_replay.sh selftest, not by eye).
++#
++# Reusable entry point: campaign/orch_p004_replay.sh (guards + bin sha check
++# + idempotent output dirs + replay2 = the same replay run twice).
++#
+ # This harness is run ONCE PER ARM (baseline / after) with BIN pointed at that
+ # arm's llama-server. Every phase writes under ONE log directory ($OUT), and
+ # `compare` (offline, no GPU) evaluates the cross-arm gates:
+@@ -84,7 +122,7 @@
+ FB_GREP=${FB_GREP:-top_k_mask|TOP_K_MASK}
+ VRAM_CMD=${VRAM_CMD:-}
+ L0_MAX_MOD=${L0_MAX_MOD:-28991029248}   # 27 GiB: keeps 24 GiB B60, drops 30 GiB host module
+-BUILD_MODE=${BUILD_MODE:-unconfirmed (JIT default; fill from S-01)}
++BUILD_MODE=${BUILD_MODE:-JIT (owner-confirmed 2026-12-16)}   # R1: premise-sheet v1 record completion (same wording as the reviewed packet-003 H1)
+ ARM_NOTES=${ARM_NOTES:-}
+ WORSE_LIMIT_PCT=${WORSE_LIMIT_PCT:-2.0}
+ SLOPE_WARN_KIB=${SLOPE_WARN_KIB:-1.0}
+@@ -107,7 +145,8 @@
+ }
+ trap cleanup EXIT INT TERM
+ 
+-# --- production env (premise-sheet v1; same 5 as v2 + LLAMA_DFLASH_DEV) ----
++# --- production env (R2/D3: production 8 vars per premise-sheet v1 record
++#     completion; was the 7 of v2 + LLAMA_DFLASH_DEV in v3.1) ----------------
+ export GGML_SYCL_SPARSE_FA=1
+ export GGML_SYCL_FA_DPAS_SG8=1
+ export GGML_SYCL_SPARSE_FA_PREFILL=32
+@@ -115,6 +154,11 @@
+ export GGML_SYCL_DPAS_GEMM=0
+ export LLAMA_SERVER_SLOTS_DEBUG=1
+ export LLAMA_DFLASH_DEV=${LLAMA_DFLASH_DEV:-0}
++# R2 8th var: production llama-server environ carries ZES_ENABLE_SYSMAN=1
++# (owner-confirmed 2026-12-16, sheet v1 record completion; packet-003 F-10:
++# llama_params_fit free-memory query is sysman-sensitive and this packet
++# measures allocation itself - D3 moves measurement onto the production set)
++export ZES_ENABLE_SYSMAN=${ZES_ENABLE_SYSMAN:-1}
+ 
+ # --- helpers on disk --------------------------------------------------------
+ write_tools() {
+@@ -691,6 +735,58 @@
+ sys.exit(1 if fails else 0)
+ PY_CMP
+ 
++    cat > "$TOOLS/gate3.py" <<'PY_G3'
++# gate3.py OUT ARM1 ARM2 [WORSE_LIMIT_PCT] [VERDICT_DIR]   (R4, packet-004)
++# Standalone session total-time gate - the interface future packets wire in.
++# Parsing and tolerance logic are identical to compare.py gate3 (canonical
++# v3.1 L622-645): input = the line
++#     TOTAL_SESSION wall_s=([\d.]+) n_requests=(\d+)
++# in <OUT>/<ARM>/session/session_summary.txt; output = one [PASS|FAIL] line
++# on stdout (also written to <VERDICT_DIR>/gate3_verdict.txt when given);
++# exit 0 iff pct <= WORSE_LIMIT_PCT (default 2.0, same as v3.1).
++# NOTE (D5): this measures session TOTAL TIME only. Output determinism is
++# not part of any gate in packet-004 (>=62k run-to-run nondeterminism is
++# out of scope; content shas are recorded raw in requests.jsonl).
++import os, re, sys
++out, a1, a2 = sys.argv[1], sys.argv[2], sys.argv[3]
++worse = float(sys.argv[4]) if len(sys.argv) > 4 else 2.0
++vdir = sys.argv[5] if len(sys.argv) > 5 else None
++
++def session_total(arm):
++    p = "%s/%s/session/session_summary.txt" % (out, arm)
++    if not os.path.exists(p):
++        return None
++    with open(p, encoding="utf-8") as f:
++        for line in f:
++            m = re.match(r"TOTAL_SESSION wall_s=([\d.]+) n_requests=(\d+)",
++                         line)
++            if m:
++                return float(m.group(1)), int(m.group(2))
++    return None
++
++t1, t2 = session_total(a1), session_total(a2)
++if not t1 or not t2:
++    text = "[FAIL] gate3 session total time: summary missing (%s=%s %s=%s)\n" \
++           % (a1, bool(t1), a2, bool(t2))
++    rc = 1
++else:
++    pct = (t2[0] - t1[0]) / t1[0] * 100.0
++    tag = "PASS" if pct <= worse else "FAIL"
++    rc = 0 if tag == "PASS" else 1
++    text = ("[%s] gate3 session total time %.1fs -> %.1fs (%+.2f%%, limit "
++            "%+.1f%%) n_requests=%d/%d\n"
++            "    includes initial prefill + incremental prefills + decode; "
++            "per-step table + acceptance/mean len in */session/"
++            "session_summary.txt (unnamed tok/s comparison is invalid per "
++            "premise-sheet)\n" % (tag, t1[0], t2[0], pct, worse, t1[1], t2[1]))
++if vdir:
++    os.makedirs(vdir, exist_ok=True)
++    with open(os.path.join(vdir, "gate3_verdict.txt"), "w") as f:
++        f.write(text)
++print(text, end="")
++sys.exit(rc)
++PY_G3
++
+     for p in "$TOOLS"/*.py; do
+         python3 -m py_compile "$p" || die "py_compile failed: $p"
+     done
+@@ -715,7 +811,8 @@
+         echo "kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub $_ub -c $CTX"
+         echo "-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192"
+         echo "dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)"
+-        echo "env=GGML_SYCL_SPARSE_FA=$GGML_SYCL_SPARSE_FA GGML_SYCL_FA_DPAS_SG8=$GGML_SYCL_FA_DPAS_SG8 GGML_SYCL_SPARSE_FA_PREFILL=$GGML_SYCL_SPARSE_FA_PREFILL GGML_SYCL_FA_ONEDNN=$GGML_SYCL_FA_ONEDNN GGML_SYCL_DPAS_GEMM=$GGML_SYCL_DPAS_GEMM LLAMA_SERVER_SLOTS_DEBUG=$LLAMA_SERVER_SLOTS_DEBUG LLAMA_DFLASH_DEV=$LLAMA_DFLASH_DEV"
++        echo "env=GGML_SYCL_SPARSE_FA=$GGML_SYCL_SPARSE_FA GGML_SYCL_FA_DPAS_SG8=$GGML_SYCL_FA_DPAS_SG8 GGML_SYCL_SPARSE_FA_PREFILL=$GGML_SYCL_SPARSE_FA_PREFILL GGML_SYCL_FA_ONEDNN=$GGML_SYCL_FA_ONEDNN GGML_SYCL_DPAS_GEMM=$GGML_SYCL_DPAS_GEMM LLAMA_SERVER_SLOTS_DEBUG=$LLAMA_SERVER_SLOTS_DEBUG LLAMA_DFLASH_DEV=$LLAMA_DFLASH_DEV ZES_ENABLE_SYSMAN=$ZES_ENABLE_SYSMAN"
++        echo "env8_note=(R2/D3) 8 production vars incl. ZES_ENABLE_SYSMAN (sheet v1 record completion, owner 2026-12-16). PROD-DIFF vs packet-003 series: those ran env 7 (ZES off in measurement windows; S3-06/S3-08 reservation)"
+     } > "$RUNDIR/$_extra/conditions.txt"
+     echo "conditions -> $RUNDIR/$_extra/conditions.txt"
+ }
+@@ -861,6 +958,17 @@
+     grep 'draft acceptance' "$SRV_LOG" > "$RUNDIR/session/acceptance_lines.txt" 2>/dev/null || true
+     python3 "$TOOLS/summarize.py" session "$REC" "$SNAP" \
+         "$RUNDIR/session/session_summary.txt"
++    # R3 (packet-004 work2 raw evidence, appended AFTER summarize so the
++    # TOTAL_SESSION line keeps its machine-readable shape at write time):
++    # checkpoint events at production verbosity (v=3) are only the WRN-level
++    # ones (create/evict traces are SRV/SLT_TRC and not emitted); capture
++    # whatever matches so the count itself is the raw fact (0 allowed - the
++    # --ctx-checkpoints 4 --checkpoint-min-step 8192 config is on conditions).
++    grep -in 'checkpoint' "$SRV_LOG" > "$RUNDIR/session/checkpoint_events.txt" 2>/dev/null || true
++    echo "checkpoint_event_lines=$(grep -c '' "$RUNDIR/session/checkpoint_events.txt" 2>/dev/null || echo 0)" \
++        >> "$RUNDIR/session/session_summary.txt"
++    ( cd "$OUT/fixtures" && sha256sum session-step*.txt ) \
++        > "$RUNDIR/session/fixture_shas.txt" 2>/dev/null || true
+     say "cache_n column is the incremental-prefill (KV reuse) evidence; acceptance/mean len are per-step deltas"
+ }
+ 
+@@ -956,6 +1064,19 @@
+         "$_base" "$_a1" "$_a2" "$_out" "$WORSE_LIMIT_PCT" "$SLOPE_WARN_KIB"
+ }
+ 
++cmd_gate3() {
++    # R4: session-total-time gate between two run dirs (offline, no GPU).
++    # Defaults match the standing replay2 pair; override BASE_OUT/AFTER_OUT/
++    # ARM1/ARM2/WORSE_LIMIT_PCT/CMP_OUT as needed. Exit 0 iff pct <= limit.
++    _base=${BASE_OUT:-$OUT}
++    _after=${AFTER_OUT:-$OUT}
++    _a1=${ARM1:-replay_r1}
++    _a2=${ARM2:-replay_r2}
++    _out=${CMP_OUT:-$OUT}
++    say "gate3 $_base/$_a1 vs $_after/$_a2 limit=$WORSE_LIMIT_PCT (offline, no GPU)"
++    python3 "$TOOLS/gate3.py" "$_base" "$_a1" "$_a2" "$WORSE_LIMIT_PCT" "$_out"
++}
++
+ cmd_selftest() {
+     say "selftest (no GPU, no llama-server)"
+     command -v python3 >/dev/null || die "python3 required"
+@@ -995,6 +1116,15 @@
+     _rc=$?
+     echo "compare selftest exit=$_rc (expect 0)"
+     [ "$_rc" -eq 0 ] || die "synthetic compare failed"
++    # R5: gate3 standalone interface, both sides of the tolerance line
++    python3 "$TOOLS/gate3.py" "$_tmp/tree" baseline after 2.0 \
++        "$_tmp/tree/gate3pass" || die "gate3 selftest PASS-side failed"
++    echo "gate3 PASS-side OK (100.0 -> 101.0 = +1.00% <= 2.0%)"
++    _rc=0
++    python3 "$TOOLS/gate3.py" "$_tmp/tree" baseline after 0.5 \
++        "$_tmp/tree/gate3fail" || _rc=$?
++    echo "gate3 FAIL-side exit=$_rc (expect 1 = +1.00% > 0.5%)"
++    [ "$_rc" -eq 1 ] || die "gate3 selftest FAIL-side failed (rc=$_rc)"
+     # sampler probe: allowed to fail off-host, but must fail cleanly
+     python3 "$TOOLS/l0_vram.py" || say "info: built-in L0 sampler unavailable here (expected off the Arc host; VRAM_CMD covers S-05)"
+     echo "SELFTEST OK (tree left at $_tmp)"
+@@ -1011,6 +1141,9 @@
+   vram      VRAM slope at ub 2048/1024/512 x probe lengths (R5 sampling)
+   all       accuracy -> fallback -> session -> vram (D5 order)
+   compare   offline both-arms gate verdict (BASE_OUT/AFTER_OUT/ARM1/ARM2)
++  gate3     offline session total-time gate, replay_r1 vs replay_r2 by
++            default (BASE_OUT/AFTER_OUT/ARM1/ARM2/WORSE_LIMIT_PCT/CMP_OUT);
++            machine-readable interface for future packet gates (R4)
+   selftest  static checks; never touches the GPU
+ USAGE
+ }
+@@ -1027,6 +1160,7 @@
+     vram)     preflight; phase_vram ;;
+     all)      preflight; phase_accuracy; phase_fallback; phase_session; phase_vram ;;
+     compare)  cmd_compare ;;
++    gate3)    cmd_gate3 ;;
+     selftest) cmd_selftest ;;
+     *) usage; die "unknown command: $CMD" ;;
+ esac

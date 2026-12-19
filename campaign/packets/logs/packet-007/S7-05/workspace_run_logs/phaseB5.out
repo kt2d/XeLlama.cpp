@@ -1,0 +1,64 @@
+[2026-12-18T17:45:09Z] start: branch=p007-ablate HEAD=7eca679bb94f32ce10cc2a048a5bd41638aa1458
+062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libllama.so.1
+062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libllama.so.1.1.0
+107d9b08bb5cb0822e9a966e0b19b0c2f27d443dd799c27b153a357f782dc701  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/bin/libllama.so.1
+107d9b08bb5cb0822e9a966e0b19b0c2f27d443dd799c27b153a357f782dc701  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/bin/libllama.so.1.1.0
+cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libllama.so.1
+cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libllama.so.1.1.0
+3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed  /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server
+[2026-12-18T17:45:10Z] JIT: GGML_SYCL_DEVICE_ARCH=[<unset>]
+[2026-12-18T17:45:10Z] configure p007ablate (same flags as p007census2) ...
+[2026-12-18T17:45:13Z] configure exit=0 in 3s
+CMAKE_BUILD_TYPE=Release
+-- GGML_SYCL_TARGET=INTEL
+[2026-12-18T17:45:13Z] build -j 8 (precedent full ~242s) ...
+[2026-12-18T17:49:15Z] BUILD exit=0 in 242s (acceptance: exit 0)
+[2026-12-18T17:49:15Z] build errors: 0 | warnings total: 15825
+[2026-12-18T17:49:15Z] instrument-origin warnings: 0 (expect 0)
+[2026-12-18T17:49:15Z] pre-existing ggml-sycl.cpp TU warning lines: 18 (noise; p007census2 band)
+[100%] Linking CXX executable ../bin/llama
+[100%] Built target llama-app
+[2026-12-18T17:49:15Z] === bin identity (standing practice: --version + libllama.so sha256) ===
+[2026-12-18T17:49:15Z] version exit=0
+version: 1.1.0-dev (build 12989, commit 7eca679bb)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+7f1ab31b0fa0e926d5a3fe2b025dfdbaac20024a00aa09029ffb3a4e0a1b8c74  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/llama-server
+922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama.so
+922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama.so.1
+922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama.so.1.1.0
+0ad3f4cd55ea34b94d1ec1874526f6d8c2066210769a28e29f183abe42c62dde  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-sycl.so
+0ad3f4cd55ea34b94d1ec1874526f6d8c2066210769a28e29f183abe42c62dde  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-sycl.so.1
+0ad3f4cd55ea34b94d1ec1874526f6d8c2066210769a28e29f183abe42c62dde  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-sycl.so.1.1.1
+[2026-12-18T17:49:15Z] === relation to p007census2 (measured, no preset identity) ===
+[2026-12-18T17:49:15Z] source proof: patch touches only ggml/src/ggml-sycl/ + p007_ablate/ -> src/ identical:
+  src/ diff lines (expect 0): 0
+[2026-12-18T17:49:15Z] libllama.so.1.1.0: differs census2=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef ablate=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 (expected: build-number/commit-sha embedding in build-info)
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so.1
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so.1.1.1
+0ad3f4cd55ea34b94d1ec1874526f6d8c2066210769a28e29f183abe42c62dde  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-sycl.so
+0ad3f4cd55ea34b94d1ec1874526f6d8c2066210769a28e29f183abe42c62dde  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-sycl.so.1
+0ad3f4cd55ea34b94d1ec1874526f6d8c2066210769a28e29f183abe42c62dde  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-sycl.so.1.1.1
+27dae0cf42d02a4f1885267cb963c081c63d876b024b558e3404471f7e4f4423  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate-configure.log
+5c5e7c0f10cbba8f74b8f89866be4b0104865ca955598852b392bb30fde39d1b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate-build.log
+[2026-12-18T17:49:16Z] === offline parser/state test on the build tree (CPU only, no GPU, no server) ===
+test exit=0; log: /mnt/nvme/XeLlama.cpp/.packet002/s705/test-ablate-buildtree.txt (8 lines)
+== p007_ablate parse table ==
+== process-state construction (child processes) ==
+child P007_ABLATE=<unset>              -> ACTIVE=0 BITS=0 CANONICAL=
+child P007_ABLATE=fa                   -> ACTIVE=1 BITS=32 CANONICAL=fa
+child P007_ABLATE=copy,small           -> ACTIVE=1 BITS=768 CANONICAL=copy,small
+child P007_ABLATE=lm_head              -> ACTIVE=0 BITS=0 CANONICAL=
+child P007_ABLATE=nonsense             -> ACTIVE=0 BITS=0 CANONICAL=
+PASS: p007_ablate parse + state semantics (unset OFF, fail-closed, K1 refused)
+[2026-12-18T17:49:16Z] test_ablate exit=0 (expect 0)
+[2026-12-18T17:49:16Z] === probe binary (dispatch-path probe; execution = phase C, GPU window) ===
+probe built: /mnt/nvme/XeLlama.cpp/.packet002/s705/s705_probe (LD_LIBRARY_PATH needs /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin)
+[2026-12-18T17:49:16Z] probe build exit=0 (expect 0)
+d2e4146712fc329820030e7a91ec0f5d6bd6b05e5db98fa47b28c7b223a22ec5  /mnt/nvme/XeLlama.cpp/.packet002/s705/s705_probe
+[2026-12-18T17:49:16Z] === post-state ===
+[2026-12-18T17:49:16Z] service: systemctl=inactive pgrep=0
+[2026-12-18T17:49:16Z] nest: branch=p007-ablate HEAD=7eca679bb94f32ce10cc2a048a5bd41638aa1458 tracked-dirty=0
+[2026-12-18T17:49:16Z] === PHASE B DONE ===
+PHASEB_RC=0

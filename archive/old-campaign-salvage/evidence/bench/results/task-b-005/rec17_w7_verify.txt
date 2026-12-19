@@ -1,0 +1,8 @@
+CRL3_VERIFY window=w7-262k-confirm-r16-20261212 legs=6 journal_lines=244 prepost=1 journal=0 accounting=1 face=1 containment=1 ladder_advances=0 overall=0
+  JFAIL: unparseable: 2026-12-13T01:35:17Z journal mono_ns=182492720000000 foreign=137460 [llama-bench] samplers
+  leg=anchor_head_pp131 face=100/5 acct=0.0576 esc=none
+  leg=anchor_head_tg131 face=100/5 acct=0.0379 esc=none
+  leg=arm_ts73 face=100/5 acct=0.0378 esc=none
+  leg=arm_ts64 face=100/5 acct=0.0379 esc=none
+  leg=arm_ts55 face=100/5 acct=0.0378 esc=none
+  leg=anchor_tail_pp131 face=100/5 acct=0.0386 esc=none

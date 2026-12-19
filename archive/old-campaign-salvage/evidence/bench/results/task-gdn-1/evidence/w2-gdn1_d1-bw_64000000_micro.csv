@@ -1,0 +1,6 @@
+H,mode,bwcopy,device,A770,T,2048,S,1,K,1,KDA,0,keep_rs,0,stateface,fused_cache,slot_stride,0,seed,20261214,warmup,5,reps,5,mix,0.4000,footprint,64000000,nflops,1024
+R,0,2344205.0
+R,1,892538.0
+R,2,887699.0
+R,3,886245.0
+R,4,884362.0

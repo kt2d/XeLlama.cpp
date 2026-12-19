@@ -1,0 +1,19 @@
+[2026-12-18T07:15:23Z] [S605P] superseded /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s605p/runs/probe -> /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s605p/runs/probe.superseded-20261218T071523Z
+[2026-12-18T07:15:23Z] [S605P] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T07:15:23Z] [S605P] modules OK: level_zero :gpu count=2
+[2026-12-18T07:15:23Z] [S605P] bin re-check MATCH: /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe libllama=107d9b08bb5cb0822e9a966e0b19b0c2f27d443dd799c27b153a357f782dc701
+    version: 1.1.0-dev (build 12988, commit 8e27b0df4)
+[2026-12-18T07:15:23Z] [S605P] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s605p/runs/probe/conditions.txt
+[2026-12-18T07:15:23Z] [S605P] ==== probe START (bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe)
+[2026-12-18T07:15:39Z] [S605P] server healthy load_s=16 pid=328164
+RES id=probe wall=11.484 prompt_n=761 cache_n=0 pred_n=64 tps=17.050026129841633 sha=88a0c0ad0c9e lp=- code=-
+[2026-12-18T07:15:51Z] [S605P] request rc=0 wall_total_s=12
+[2026-12-18T07:15:51Z] [S605P] server stopped; draining 5 s
+[2026-12-18T07:15:56Z] [S605P] census ON evidence: banner present rows=7017
+[2026-12-18T07:15:56Z] [S605P] acceptance last: 0.27.561.237 I slot print_timing: id  0 | task 0 | draft acceptance = 0.55714 (   39 accepted /    70 generated), mean l
+assert_or_UR=0
+dev0 gdn_replay_rows=1296 cpy_sum=1488
+dev1 gdn_replay_rows=1296 cpy_sum=1488
+[2026-12-18T07:15:56Z] [S605P] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T07:15:56Z] [S605P] modules OK: level_zero :gpu count=2
+[2026-12-18T07:15:56Z] [S605P] ==== probe END rc=0

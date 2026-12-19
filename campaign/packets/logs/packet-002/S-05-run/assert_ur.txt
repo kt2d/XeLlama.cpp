@@ -1,0 +1,13 @@
+[WIN 2026-12-15T12:34:31Z] assert/UR aggregation (all server logs):
+  run/after/accuracy/server.log: 0
+  run/after/fallback/server.log: 0
+  run/after/session/server.log: 0
+  run/after/vram/ub1024/server.log: 0
+  run/after/vram/ub2048/server.log: 0
+  run/after/vram/ub512/server.log: 0
+  run/baseline/accuracy/server.log: 0
+  run/baseline/fallback/server.log: 0
+  run/baseline/session/server.log: 0
+  run/baseline/vram/ub1024/server.log: 0
+  run/baseline/vram/ub2048/server.log: 0
+  run/baseline/vram/ub512/server.log: 0

@@ -1,0 +1,6 @@
+== C1 firing signature (arm=k108_base; expected abl_mask=0; class=NONE (base)) ==
+rows=17628 col_count_set=[59] all_abl_mask_as_expected=yes
+abl_skip_sums: fa=0 idx_topk=0 gdn_conv=0 copy=0 small=0
+cov_gap_nonzero_rows=0 sum_class_eq_n_computed_all_rows=True
+VERDICT: PASS-BASE
+three_point_check: banner='n/a(base)' | abl_mask_column==0 | run_table_token='base'

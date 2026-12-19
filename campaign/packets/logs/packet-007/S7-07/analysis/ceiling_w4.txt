@@ -1,0 +1,111 @@
+== 0) header / conditions ==
+  packet-007 S7-07 W4 (108k) ablation ceiling. bin identity: build 12989@7eca679bb + libllama.so
+  922346dfea..5731 (MEASUREMENT ONLY - NEVER MERGE; CodeReview pass #67 carries C1-C5 applied;
+  S7-06 lessons: per-round normalization, harness caps).
+  Firing basis (owner ruling 2026-12-18 cond.2): K2/fa share RISES with context -- S7-06 measured
+  fa ceiling short 5.15% -> 40k 37.71% (+32.56pp) -- condition MET (ceiling_w3.txt sec.8).
+  Run table: k108_warm (census OFF, NON-measurement JIT/load evidence for the NEW p007ablate bin;
+  zero-output probe) + k108_base + k108_K2_fa. K3 idx_topk NOT run: R3 retreat confirmed 2/2 in
+  S7-06 (died during LOAD; load precedes context scaling -> 108k retry would re-hash plan R3).
+  Fixture 108k sha a2324a90..ebcd02 (109,158 tok), verify (DFlash) production shape, greedy seed
+  1234, env8 premise-sheet v1; P007_ABLATE per arm in section 1 (C5).
+  ceiling_c = (span_base - span_arm)/span_base, span = round head->next head (census epoch_ns),
+  per device, NEVER summed across devices (plan D4). Both sides census-ON in the same window
+  (matched): census inflation cancels to first order; residual side stays CONSERVATIVE
+  (plan D4 error direction: ceiling undershoot). Implementation overhead NOT included:
+  real saving <= ceiling (optimistic-ceiling semantics).
+
+== 1) per-run condition tags (C5: P007_ABLATE real values) ==
+  k108_warm            ctx=108k  P007_ABLATE=(unset)   NON-measurement warmup (census OFF) | probe: new_files=[] banner_lines=0 ablate_lines=0 completion_tokens=32
+  k108_base            ctx=108k  P007_ABLATE=(unset)   expected_abl_mask=  0 rows= 17628 | acceptance=0.66667 accepted=20/30 meanlen=3.00
+  k108_K2_fa           ctx=108k  P007_ABLATE=fa        expected_abl_mask= 32 rows= 22828 | acceptance=0.00000 accepted=0/87 meanlen=1.00
+
+== 2) C1 firing-signature inspection (RECOUNTED from raw TSV, measured arms) ==
+  k108_base            PASS-BASE   mask_ok=True bad_rows=0 skip[all-zero-required]=0 foreign_skips={} cov_gap=0 cov_ok=True cols=[59] | in-run gate: VERDICT: PASS-BASE
+  k108_K2_fa           PASS-FIRING mask_ok=True bad_rows=0 skip[fa]=2939 foreign_skips={} cov_gap=0 cov_ok=True cols=[59] | in-run gate: VERDICT: PASS-FIRING
+                         abl_skip whole-file: fa=2939 idx_topk=0 gdn_conv=0 copy=0 small=0
+  C1 VERDICT: PASS all measured arms (no non-firing arm)
+
+== 3) C4 base reproduction vs S7-03 (census2 build 12988@54dfcb425, W2 k108_verify_on) ==
+  (OFF-completely-inactive field confirmation at production shape + day-cross drift disclosure;
+   p006 precedent +0.05..0.27%. Content identity: greedy content_sha256 recorded by ask.py.)
+  W2 k108_verify_on   recomputed here: dev0(B60) med=390.18ms nR=12 dev1(A770) med=390.18ms nR=12
+  content_sha256 W2 k108_verify_on  = a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72
+  content_sha256 warm               = a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72
+  content_sha256 base               = a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72
+  content identical warm==base==W2 (ablate bin, P007_ABLATE unset, behaves as census2 build): yes
+  [fa arm output INVALID BY DESIGN -> expected to differ; not compared]
+  W4 k108_base  dev0(B60) med= 390.12ms vs W2 med= 390.18ms -> divergence -0.016%  rounds 12
+  W4 k108_base  dev1(A770) med= 390.15ms vs W2 med= 390.18ms -> divergence -0.009%  rounds 12
+
+== 4) ceiling table (span-ratio, per device; median primary; acceptance alongside) ==
+  [108k] base arm rounds/spans (per device): dev0: nR=12 spans=11 med=390.12ms mean=421.18ms dev1: nR=12 spans=11 med=390.15ms mean=421.18ms
+    k108_K2_fa           dev0(B60) med  390.12 ->  155.29 ms  ceiling_med= 60.19%  ceiling_mean= 60.21%  [arm p10/p90=154.8/181.3 nR=32 acc=0.000/0:87 mlen=1.00]
+                           sensitivity (drop first span BOTH sides symmetrically): ceiling_med= 60.18%  ceiling_mean= 59.79%
+    k108_K2_fa           dev1(A770) med  390.15 ->  155.29 ms  ceiling_med= 60.20%  ceiling_mean= 60.21%  [arm p10/p90=154.7/181.4 nR=32 acc=0.000/0:87 mlen=1.00]
+                           sensitivity (drop first span BOTH sides symmetrically): ceiling_med= 60.18%  ceiling_mean= 59.79%
+  NOTES: (i) med/mean span ratio is the plan D4 canon; the sensitivity line is disclosed, NOT
+  the headline (first span carries load warm-up on every arm incl. base; n-asymmetry base 11 vs
+  arm spans inflates ceiling_mean; same disclosure pattern as ceiling_w3 sec.4).
+  (ii) base 108k verify = 12 rounds (completion 32 - accepted 20, S7-03 revalidated); ablated
+  arm collapses to acceptance 0 -> 1 token/round -> 32 rounds (instrument reading, not production).
+== 5) C2 fuse-column + class-count diff vs base, NORMALIZED PER ROUND (S7-06 lesson) ==
+  (Raw sums scale with round count (base 12 rounds vs ablated ~32), so the C2 test is per-round:
+   identical graph => per-round sums must match up to acceptance-path rounding.)
+    k108_K2_fa           dev0 rows/round 130.4->130.8 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.05  CLS_DELTA/round {'mv_f16': 6.41, 'lm_head': 0.16, 'fa': 0.57, 'idx_topk': 0.26, 'copy': 8.59, 'small': 16.88, 'other': 8.44}
+                           -> tiny path-term-scale fuse residual (0.05/round; W3 K2 pattern +0.03..+0.05, real F-02 (K6) was tens) -> NOT F-02; class deltas are the accept->reject path term
+    k108_K2_fa           dev1 rows/round 128.7->128.9 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.05  CLS_DELTA/round {'mv_f16': 0.83, 'lm_head': 0.05, 'fa': 0.05, 'idx_topk': 0.16, 'copy': 0.36, 'small': 1.56, 'other': 0.57}
+                           -> tiny path-term-scale fuse residual (0.05/round; W3 K2 pattern +0.03..+0.05, real F-02 (K6) was tens) -> NOT F-02; class deltas are the accept->reject path term
+  Second check (structural, row-level): per-row class means on GDN rows must equal base's.
+    k108_K2_fa           dev0 GDN-row per-row class means equal to base: True
+    k108_K2_fa           dev1 GDN-row per-row class means equal to base: True
+== 6) C3 row_kind skip attribution (in-window target-class skips, by census row_kind) ==
+    k108_K2_fa           dev0(B60) in-window abl_skip_fa: total=661 other=0 target=661  | whole-file=2939
+    k108_K2_fa           dev1(A770) in-window abl_skip_fa: total=511 other=0 target=511  | whole-file=2939
+  The ceiling therefore reads as 'target+drafter combined optimistic ceiling' (F-03/C3):
+  the drafter graph also loses fa nodes; same reading as K2 in ceiling_w3 sec.6.
+== 7) 5% line classification (fa @ 108k) ==
+  Rule (plan + S7-06 canon): median-primary; values list = [med,mean] x [dev0,dev1]. If the
+  MEDIAN pair straddles or sits within 0.5pp of the 5% line, flag MARGINAL (band edge) even
+  when the mechanical min>=5 rule says ABOVE -- span noise at base n=11 is ~+-1pp on medians.
+    fa        @ 108k : values=['60.19', '60.21', '60.20', '60.21'] -> clearly ABOVE 5%
+  BAND-RESIDUAL candidates (this window): NONE (attribution: W4 adds none; S7-06 residuals unchanged)
+
+== 8) fa trend 3 points + desk cross-check (the W4 question: fa ceiling vs the 5% line at 108k) ==
+  Recomputed FROM RAW from S7-06 bundle (short/40k) and this window (108k); never summed across
+  devices. Desk cross-check (S7-04): FA slice WALL share A770 verify 8.8 -> 35.8 -> 54.0%
+  (short/40k/108k). K3 idx_topk: NO-DATA (R3, both ctx, S7-06) -> NOT run in W4; desk-only share.
+    fa dev0(B60) ceiling:  short= 5.15% ->  40k=37.71% ->  108k=60.19%
+    fa dev1(A770) ceiling:  short= 5.15% ->  40k=37.70% ->  108k=60.20%
+    trend verdict (arithmetic, no judgement here): fa ceiling 40k -> 108k RISES further
+    (dev1/A770 delta +22.49pp; dev0/B60 delta +22.49pp) --
+    context-monotonicity compare with the desk FA slice-wall curve 8.8 -> 35.8 -> 54.0%.
+  Cross-reading (disclosed, no judgement in this script): desk slice-wall 54.0% (A770, census
+  attribution) vs measured span-ratio ceiling: same magnitude/direction only if the numbers below
+  line up; per S7-06, span-ratio is the conservative operative metric (co-slice/fusion over-
+  attribution lives in the desk number, ceiling semantics = plan D4).
+
+== 9) disclosures / deviations ==
+  - W4 scope = the concrete question 'fa@108k ceiling vs the 5% line' (owner firing ruling).
+    K3 idx_topk deliberately NOT retried (plan R3: died during LOAD 2/2 in S7-06; load precedes
+    context scaling; retrying would re-hash R3 absent an owner order). K3 stays NO-DATA/desk.
+  - k108_warm is NON-measurement (census OFF, JIT/load evidence for the new p007ablate bin at
+    108k + zero-output probe). It is NOT in any ceiling arithmetic.
+  - Ablated arm model output invalid by design; acceptance values are instrument readings, not
+    production values (README/S7-05; owner ruling). Acceptance collapse -> 32 rounds (1 tok/
+    round) vs base 12; per-round normalization applied (C2, S7-06 lesson 2).
+  - ACCEPTANCE-PATH CONFOUNDER (S7-06 disclosure carried): per-round class deltas base->arm are
+    carried by the accept->reject work-path change, NOT by the ablated class alone; absolute
+    ceilings vs base carry this common term (same-direction at every ctx; verify-pass shape
+    identical -- GDN per-row fingerprint check in section 5).
+  - Position lag (plan D4): <= npred/ctx = 32/109158 = 0.03% at 108k -- negligible.
+  - Census-ON matched (both sides same window): inflation cancels to first order; residual
+    direction conservative (undershoot). Co-dispatch leak / F-02 / F-03 semantics per S7-05
+    README + CodeReview #67 (sections 5-6 quantify per arm).
+  - Final-round shape: spans head-to-head between existing round heads; no trailing partial
+    round used (p006 lesson).
+  - Harness caps DECLARED before the window (S7-06 lesson 5, no infinite waits): census-ON row
+    stall 600 s kill / silence alert 1800 s / hard kill 2700 s / load wait 24 min.
+  - Day-cross drift vs S7-03 (W2, census2 build): reported in section 3 with p006 precedent
+    band +0.05..0.27%; base arm also content_sha256-identical to W2 -> ablate bin with
+    P007_ABLATE unset is behaviorally the census2 build (OFF-completely-inactive field closure).

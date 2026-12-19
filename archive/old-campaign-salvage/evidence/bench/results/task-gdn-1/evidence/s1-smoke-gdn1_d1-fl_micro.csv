@@ -1,0 +1,2 @@
+H,mode,flops,device,A770,T,2048,S,1,K,1,KDA,0,keep_rs,0,stateface,fused_cache,slot_stride,0,seed,20261214,warmup,5,reps,1,mix,0.4000,footprint,0,nflops,1024
+R,0,24674946.0

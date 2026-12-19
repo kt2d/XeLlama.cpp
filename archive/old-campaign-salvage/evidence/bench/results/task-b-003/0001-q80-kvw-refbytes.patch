@@ -1,0 +1,92 @@
+diff --git a/ggml/src/ggml-cpu/ops.cpp b/ggml/src/ggml-cpu/ops.cpp
+index 26b4a01c9..cc0d8d9ef 100644
+--- a/ggml/src/ggml-cpu/ops.cpp
++++ b/ggml/src/ggml-cpu/ops.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include "ggml-cpu.h"
+ #include "ggml-impl.h"
++#include "ggml-quants.h" // xellama-patch P1a: quantize_row_q8_0_ref
+ #include "binary-ops.h"
+ #include "simd-gemm.h"
+ #include "ggml.h"
+@@ -11,6 +12,7 @@
+ #include <algorithm>
+ #include <cfloat>
+ #include <cmath>
++#include <cstdlib> // xellama-patch P1a: getenv
+ 
+ // ggml_compute_forward_dup
+ 
+@@ -5627,6 +5629,23 @@ void ggml_compute_forward_get_rows(
+     //}
+ }
+ 
++// xellama-patch P1a (CPU lane): under XELLAMA_KVW_Q8_0=1, q8_0 SET_ROWS writes
++// use quantize_row_q8_0_ref (authoritative *_ref byte face, P-B4-2). Knob OFF
++// (default) = vanilla trait face, unchanged (45_ Â§2.3). q5_1/others untouched.
++static bool xell_kvw_q8_0_enabled_cpu() {
++    static const bool enabled = [] {
++        const char * v = std::getenv("XELLAMA_KVW_Q8_0");
++        const bool on = v && v[0] == '1';
++        GGML_LOG_INFO("xellama-patch setrows-kvw cpu pin ab789a246 knob=%s\n",
++                     on ? "on" : "off");
++        return on;
++    }();
++    return enabled;
++}
++static void xell_quantize_row_q8_0_ref_from_float(const float * x, void * y, int64_t n) {
++    quantize_row_q8_0_ref(x, (block_q8_0 *) y, n);
++}
++
+ template<typename src_t, typename idx_t>
+ static void ggml_compute_forward_set_rows_impl(
+         const ggml_compute_params * params,
+@@ -5659,7 +5678,11 @@ static void ggml_compute_forward_set_rows_impl(
+ 
+     const size_t rs = ggml_row_size(src0->type, nc);
+ 
+-    ggml_from_float_t const from_float = ggml_get_type_traits_cpu(dst->type)->from_float;
++    // xellama-patch P1a: knob branch on the q8_0 write face only
++    ggml_from_float_t const from_float =
++        (dst->type == GGML_TYPE_Q8_0 && xell_kvw_q8_0_enabled_cpu())
++            ? xell_quantize_row_q8_0_ref_from_float
++            : ggml_get_type_traits_cpu(dst->type)->from_float;
+ 
+     for (int64_t i03 = 0; i03 < ne03; ++i03) {
+         for (int64_t i02 = 0; i02 < ne02; ++i02) {
+diff --git a/ggml/src/ggml-sycl/set_rows.cpp b/ggml/src/ggml-sycl/set_rows.cpp
+index c73ad8dc2..0d57f60c2 100644
+--- a/ggml/src/ggml-sycl/set_rows.cpp
++++ b/ggml/src/ggml-sycl/set_rows.cpp
+@@ -1,5 +1,6 @@
+ #include "set_rows.hpp"
+ #include "cpy.hpp"
++#include "xell_kvw.hpp" // xellama-patch P1a
+ 
+ #include "ggml-quants.h"
+ 
+@@ -356,10 +357,19 @@ static void set_rows_sycl(ggml_backend_sycl_context & ctx, const ggml_tensor * s
+             break;
+ #endif
+         case GGML_TYPE_Q8_0:
+-            set_rows_sycl_q<TIn, TIdx, block_q8_0, QK8_0, cpy_blck_f32_q8_0>(
+-                src0_d, src1_d, (block_q8_0 *) dst->data, ne00, ne01, ne02, ne03,
+-                ne10, ne11, ne12, ne13, nb00, nb01,
+-                nb02, nb03, nb10, nb11, nb12, nb13, nb1, nb2, nb3, stream);
++            // xellama-patch P1a: knob ON -> ref-bytes kernel (xell_set_rows_q8_0);
++            // knob OFF (default) -> vanilla pin path, unchanged (45_ Â§2.3/Â§4.1).
++            if (xell_kvw::q8_0_enabled()) {
++                xell_set_rows_q8_0<TIn, TIdx>(
++                    src0_d, src1_d, (block_q8_0 *) dst->data, ne00, ne01, ne02, ne03,
++                    ne10, ne11, ne12, ne13, nb00, nb01,
++                    nb02, nb03, nb10, nb11, nb12, nb13, nb1, nb2, nb3, stream);
++            } else {
++                set_rows_sycl_q<TIn, TIdx, block_q8_0, QK8_0, cpy_blck_f32_q8_0>(
++                    src0_d, src1_d, (block_q8_0 *) dst->data, ne00, ne01, ne02, ne03,
++                    ne10, ne11, ne12, ne13, nb00, nb01,
++                    nb02, nb03, nb10, nb11, nb12, nb13, nb1, nb2, nb3, stream);
++            }
+             break;
+         case GGML_TYPE_Q1_0:
+             set_rows_sycl_q<TIn, TIdx, block_q1_0, QK1_0, cpy_blck_f32_q1_0>(

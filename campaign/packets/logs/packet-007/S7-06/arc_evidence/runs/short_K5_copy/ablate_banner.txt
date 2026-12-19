@@ -1,0 +1,1 @@
+p007_ablate_banner=[P007_ABLATE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY: ablation ON mask=copy (kernel launches of these op-classes are SKIPPED; dst stale; model output invalid by design)

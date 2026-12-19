@@ -1,0 +1,6 @@
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so.1
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so.1.1.1
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so.1
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so.1.1.1

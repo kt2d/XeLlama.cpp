@@ -1,0 +1,18 @@
+# p005s2 build attempt 1 (pre-trait-fix) link-failure excerpt; full logs preserved on Arc:
+#   p005s2-build-attempt1-linkfail.log + p005s2-configure-attempt1.log (repo root; sha256 below)
+21adc93892671894f87cf94c83f5a2ca522fc791d9b520dd86f0787a5b46b1f5  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2-build-attempt1-linkfail.log
+caa8ccc17600ee7b6875e86196d5246084ba6486840b2c90c070585dd8331ba0  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s2-configure-attempt1.log
+undefined-reference raw count: 56
+# per dropped block type (each 8 refs = {half,bf16} x {NW8,NW16} x 2 link stages):
+      8 grouped_gemm_esimd<block_mxfp4,
+      8 grouped_gemm_esimd<block_nvfp4,
+      8 grouped_gemm_esimd<block_q1_0,
+      8 grouped_gemm_esimd<block_q2_0,
+      8 grouped_gemm_esimd<block_q4_1,
+      8 grouped_gemm_esimd<block_q5_0,
+      8 grouped_gemm_esimd<block_q5_1,
+# sample raw lines (3):
+/usr/bin/x86_64-linux-gnu-ld.bfd: ../../bin/libggml-sycl.so.1.1.1: undefined reference to `bool ggml_sycl_grouped_gemm_esimd<block_q4_1, sycl::_V1::detail::half
+/usr/bin/x86_64-linux-gnu-ld.bfd: ../../bin/libggml-sycl.so.1.1.1: undefined reference to `bool ggml_sycl_grouped_gemm_esimd<block_q2_0, sycl::_V1::ext::oneapi:
+/usr/bin/x86_64-linux-gnu-ld.bfd: ../../bin/libggml-sycl.so.1.1.1: undefined reference to `bool ggml_sycl_grouped_gemm_esimd<block_nvfp4, sycl::_V1::ext::oneapi
+# first error line number in full log: 279982

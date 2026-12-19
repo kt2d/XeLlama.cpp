@@ -1,0 +1,55 @@
+From eb42a7239d008da28fba765d02efdce7a0aa2e99 Mon Sep 17 00:00:00 2001
+From: tgym <kt.itsmybusiness@gmail.com>
+Date: Thu, 17 Dec 2026 01:29:02 +0000
+Subject: [PATCH] S4-12 packet-004: make LLAMA_RESERVE_TENSOR_LOG require a
+ non-empty value (comment/impl drift fix)
+
+Owner call (2026-12-16): the patch comment documented 'set env to a non-empty
+value' but the implementation used getenv(...) != nullptr, so an empty string
+also enabled the log (same fact as S4-02 advisory F-01). Fix the implementation
+to honor the documented contract: the log is enabled only when the env var is
+set to a non-empty value; an empty string keeps it disabled (off).
+
+Behavior delta is limited to 'env set but empty', which no measurement in this
+packet ever used (S4-03/07/11 set non-empty values per F-01); the measured
+series stays tied to 0adf435ae. Observability only: allocation logic remains
+zero-diff (R3), default off unchanged. Not merged (merge is owner-only, D6).
+---
+ src/llama-context.cpp | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index 0408ca4b9..bf8e183ac 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -767,11 +767,15 @@ void llama_context::sched_new(const sched_params & params) {
+ 
+ // [TAG_P004_RESERVE_TENSOR_LOG] packet-004 work 1: optional per-tensor breakdown log for the reserved
+ // worst-case pp graph. Observability only - enabled by setting env LLAMA_RESERVE_TENSOR_LOG to a
+-// non-empty value. Default off: no new log lines, allocation logic untouched, behavior unchanged.
++// non-empty value (an empty string keeps the log disabled). Default off: no new log lines,
++// allocation logic untouched, behavior unchanged.
+ // Enumerates node tensors (the ggml-alloc compute-buffer occupants) via public accessors only;
+ // struct ggml_cgraph is an incomplete type outside ggml internals, so leaf tensors are not listed.
+ static void llama_log_reserve_tensors(const ggml_cgraph * gf) {
+-    static const bool enable = getenv("LLAMA_RESERVE_TENSOR_LOG") != nullptr;
++    static const bool enable = []() {
++        const char * LLAMA_RESERVE_TENSOR_LOG = getenv("LLAMA_RESERVE_TENSOR_LOG");
++        return LLAMA_RESERVE_TENSOR_LOG != nullptr && LLAMA_RESERVE_TENSOR_LOG[0] != '\0';
++    }();
+     if (!enable || !gf) {
+         return;
+     }
+@@ -929,7 +933,8 @@ void llama_context::sched_reserve() {
+             throw std::runtime_error("failed to allocate compute pp buffers");
+         }
+ 
+-        // [TAG_P004_RESERVE_TENSOR_LOG] observability only - no-op unless LLAMA_RESERVE_TENSOR_LOG is set
++        // [TAG_P004_RESERVE_TENSOR_LOG] observability only - no-op unless LLAMA_RESERVE_TENSOR_LOG
++        // is set to a non-empty value
+         llama_log_reserve_tensors(gf);
+     }
+ 
+-- 
+2.34.1
+

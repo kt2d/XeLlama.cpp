@@ -1,0 +1,6 @@
+banner=[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/k40_K2_fa.tsv wall=entry+wait
+tsv=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/k40_K2_fa.tsv
+rows=13854
+cols=59
+rows_including_header=13855
+sha256:c8719dbb0db8b399caccac2a27f9b39f1d0f727cbfebaf5c5ad3a8fd0a108d7a  /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/k40_K2_fa.tsv

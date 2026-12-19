@@ -1,0 +1,41 @@
+[S09] orchestrator start (UTC) 2026-12-15T14:43:49Z host=ryzen-5600
+[S09] GGML_SYCL_DEVICE_ARCH before unset = [UNSET]
+[S09] llama-server.service = inactive (must be inactive; not touched by this run)
+[S09] ==== ctrl1 session phase START (UTC) 2026-12-15T14:43:50Z ====
+[S09] pre-ctrl1 GPU sampler: OK used=62021632 total=42748346368
+[ctrl1] === session phase (initial prefill + >=2 appends + decode) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s09-control/run/ctrl1/session/conditions.txt
+[ctrl1] starting server (production shape, ub=2048 debug=plain)
+[ctrl1] server healthy
+RES id=step0 wall=350.576 prompt_n=61961 cache_n=0 pred_n=128 tps=12.140371371092437 sha=126c8bf3ead7 lp=- code=-
+acc-snap step=step0 rate=0.62595 accepted=82 generated=131 meanlen=2.86
+RES id=step1 wall=120.965 prompt_n=77478 cache_n=59909 pred_n=27 tps=11.01059473303966 sha=4da1cb1772ae lp=- code=-
+acc-snap step=step1 rate=0.66667 accepted=18 generated=27 meanlen=3.00
+RES id=step2 wall=128.658 prompt_n=92958 cache_n=75426 pred_n=27 tps=12.600134724517437 sha=24aa68069837 lp=- code=-
+acc-snap step=step2 rate=0.95238 accepted=20 generated=21 meanlen=3.86
+RES id=step3 wall=138.165 prompt_n=108438 cache_n=90906 pred_n=27 tps=8.895217417930501 sha=bbcb3832e70c lp=- code=-
+acc-snap step=step3 rate=0.62963 accepted=17 generated=27 meanlen=2.89
+[ctrl1] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/s09-control/run/ctrl1/session/session_summary.txt
+[ctrl1] cache_n column is the incremental-prefill (KV reuse) evidence; acceptance/mean len are per-step deltas
+[S09] ==== ctrl1 session phase END rc=0 (UTC) 2026-12-15T14:56:26Z ====
+[S09] ==== ctrl2 session phase START (UTC) 2026-12-15T14:56:46Z ====
+[S09] pre-ctrl2 GPU sampler: OK used=62017536 total=42748346368
+[ctrl2] === session phase (initial prefill + >=2 appends + decode) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s09-control/run/ctrl2/session/conditions.txt
+[ctrl2] starting server (production shape, ub=2048 debug=plain)
+[ctrl2] server healthy
+RES id=step0 wall=349.336 prompt_n=61961 cache_n=0 pred_n=128 tps=12.398534590837619 sha=ca3ec80bb864 lp=- code=-
+acc-snap step=step0 rate=0.64844 accepted=83 generated=128 meanlen=2.93
+RES id=step1 wall=120.432 prompt_n=77478 cache_n=59909 pred_n=27 tps=12.368177820146716 sha=1dc83889fff0 lp=- code=-
+acc-snap step=step1 rate=0.75000 accepted=18 generated=24 meanlen=3.25
+RES id=step2 wall=128.387 prompt_n=92958 cache_n=75426 pred_n=27 tps=12.582725369920029 sha=24aa68069837 lp=- code=-
+acc-snap step=step2 rate=0.95238 accepted=20 generated=21 meanlen=3.86
+RES id=step3 wall=137.558 prompt_n=108438 cache_n=90906 pred_n=27 tps=9.994280196564429 sha=f95bc86d61fc lp=- code=-
+acc-snap step=step3 rate=0.79167 accepted=19 generated=24 meanlen=3.38
+[ctrl2] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/s09-control/run/ctrl2/session/session_summary.txt
+[ctrl2] cache_n column is the incremental-prefill (KV reuse) evidence; acceptance/mean len are per-step deltas
+[S09] ==== ctrl2 session phase END rc=0 (UTC) 2026-12-15T15:09:18Z ====
+[S09] post-loop GPU sampler: OK used=62021632 total=42748346368
+[S09] all done (UTC) 2026-12-15T15:09:39Z

@@ -1,0 +1,29 @@
+# p003-summary.txt 切断分の再収集（同一セッション・Arc 機、2026-12-16T00:03Z 頃）
+
+背景: build_arm_p003.sh の終端 `source /opt/intel/oneapi/setvars.sh` がパイプラインの
+シェルを停止させ、それ以降の 3 行（--version / du / ALL DONE）が p003-summary.txt に
+入らなかった。ビルド本体（configure exit=0・build exit=0 in 241s・errors 0・nm 31・
+sha256 群）は切断前に記録済み。以下は同一セッションで個別に再実行した結果。
+
+```
+$ . /opt/intel/oneapi/setvars.sh >/dev/null 2>&1
+$ cd /home/opencode   # git ツリー外（S-09 の F-05 衛生踏襲）
+$ /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server --version
+version: 1.1.0-dev (build 12949, commit 431b7ccf4)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+rc=0
+
+$ /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server --version
+version: 1.1.0-dev (build 12943, commit 714a139ec)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+
+$ du -sh /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003
+252M    /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003
+```
+
+参考（このセッションで読んだ S-09-control/bbase_version.txt）:
+
+```
+version: 1.1.0-dev (build 12943, commit 714a139ec)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+```

@@ -1,0 +1,90 @@
+== linkage / provenance checks (s412) ==
+-- ldd llama-server | grep llama:
+	libllama-server-impl.so => /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama-server-impl.so (0x0000729ccb400000)
+	libllama-common.so.1 => /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama-common.so.1 (0x0000729ccae00000)
+	libllama.so.1 => /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so.1 (0x0000729cca600000)
+	libsvml.so => not found
+	libirng.so => not found
+	libimf.so => not found
+	libintlc.so.5 => not found
+	libsvml.so => not found
+	libirng.so => not found
+	libimf.so => not found
+	libintlc.so.5 => not found
+	libsvml.so => not found
+	libirng.so => not found
+	libimf.so => not found
+	libintlc.so.5 => not found
+	libsvml.so => not found
+	libirng.so => not found
+	libimf.so => not found
+	libintlc.so.5 => not found
+	libsvml.so => not found
+	libirng.so => not found
+	libimf.so => not found
+	libintlc.so.5 => not found
+	libiomp5.so => not found
+	libsvml.so => not found
+	libirng.so => not found
+	libimf.so => not found
+	libintlc.so.5 => not found
+	libdnnl.so.3 => not found
+	libsycl.so.9 => not found
+	libtbb.so.12 => not found
+	libiomp5.so => not found
+	libimf.so => not found
+	libsvml.so => not found
+	libirng.so => not found
+	libintlc.so.5 => not found
+	libiomp5.so => not found
+	libsvml.so => not found
+	libirng.so => not found
+	libimf.so => not found
+	libintlc.so.5 => not found
+	libsycl.so.9 => not found
+-- commit strings in libllama.so:
+-- commit string in llama-server binary:
+0
+-- build tail -30:
+[ 92%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-schema.cpp.o
+[ 93%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-slot-sched.cpp.o
+[ 93%] Building CXX object tools/llama-bench/CMakeFiles/llama-bench.dir/main.cpp.o
+[ 94%] Linking CXX executable ../../bin/llama-bench
+[ 94%] Built target llama-bench
+[ 94%] Linking CXX static library libserver-context.a
+[ 94%] Built target server-context
+[ 95%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models.cpp.o
+[ 96%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server.cpp.o
+[ 96%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-connect.cpp.o
+[ 96%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-http.cpp.o
+[ 96%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models-sched.cpp.o
+[ 96%] Linking CXX shared library ../../bin/libllama-server-impl.so
+[ 96%] Built target llama-server-impl
+[ 96%] Building CXX object tools/server/CMakeFiles/llama-server.dir/main.cpp.o
+[ 96%] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli.cpp.o
+[ 97%] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli-client.cpp.o
+[ 97%] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli-context.cpp.o
+[ 97%] Linking CXX executable ../../bin/llama-server
+[ 97%] Built target llama-server
+[ 97%] Linking CXX shared library ../../bin/libllama-cli-impl.so
+[ 97%] Built target llama-cli-impl
+[ 97%] Building CXX object app/CMakeFiles/llama-app.dir/download.cpp.o
+[ 98%] Building CXX object tools/cli/CMakeFiles/llama-cli.dir/main.cpp.o
+[ 98%] Building CXX object app/CMakeFiles/llama-app.dir/__/license.cpp.o
+[ 99%] Building CXX object app/CMakeFiles/llama-app.dir/llama.cpp.o
+[ 99%] Linking CXX executable ../../bin/llama-cli
+[ 99%] Built target llama-cli
+[100%] Linking CXX executable ../bin/llama
+[100%] Built target llama-app
+-- commit/build string search in p004log libs (s412) --
+libllama.so.1.1.0:  [count=0]
+libllama-common.so.1: eb42a7239  [count=1]
+libllama-server-impl.so:  [count=0]
+llama-server:  [count=0]
+-- sha256 of all versioned libs --
+0242b9656565a4e0cf9bfeaec594164b5e1aca0cfdfa8f2b124620f0e741579b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so.1.1.0
+a52ac6b534b7ebc5e4631a22664d8775cff76a5731d4b73807aa6b9864895eff  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama-common.so.1
+a52ac6b534b7ebc5e4631a22664d8775cff76a5731d4b73807aa6b9864895eff  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama-common.so.1.1.0
+9cb2afceefa6d5b8ab3a099bddf913d52f52ca8c06617e4bd47eb3f415638497  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama-server-impl.so
+16cba0b0b34585985182c190b992c0e75bf40178b612b9ec2b8eabbc4d1c74d3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libggml-sycl.so.1.1.1
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server

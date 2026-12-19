@@ -1,0 +1,57 @@
+[2026-12-17T06:24:07Z] === shared tree git state BEFORE (READ-ONLY via --no-optional-locks) ===
+[2026-12-17T06:24:07Z] shared HEAD: 431b7ccf488da084f5689ec07ee78adc39789754
+[2026-12-17T06:24:07Z] shared branch: campaign-2026-12
+[2026-12-17T06:24:07Z] === guard: production llama-server (confirm only, NEVER touch) ===
+[2026-12-17T06:24:07Z] systemctl is-active llama-server: inactive
+[2026-12-17T06:24:07Z] pgrep llama-server count: 0
+[2026-12-17T06:24:07Z] === GPU enumeration (read-only; acceptance 5) ===
+[2026-12-17T06:24:09Z] sycl-ls exit=0
+[opencl:cpu][opencl:0] Intel(R) OpenCL, AMD Ryzen 5 5600 6-Core Processor               OpenCL 3.1 (Build 0) [2026.22.10.0.01_160000]
+[opencl:gpu][opencl:1] Intel(R) OpenCL Graphics, Intel(R) Arc(TM) Pro B60 Graphics OpenCL 3.0 NEO  [26.27.039122]
+[opencl:gpu][opencl:2] Intel(R) OpenCL Graphics, Intel(R) Arc(TM) A770 Graphics OpenCL 3.0 NEO  [26.27.039122]
+[level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+[level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+[2026-12-17T06:24:09Z] --- lspci module audit (read-only) ---
+06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-17T06:24:09Z] level_zero :gpu count: 2 (expect 2) | lspci A770(06:00.0 DG2)=1 B60(10:00.0)=1 | sycl-ls A770=1 B60=1
+[2026-12-17T06:24:09Z] GPU enumeration PASS: both modules present.
+[2026-12-17T06:24:09Z] === existing assets BEFORE (acceptance 6) ===
+3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed  /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server
+3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server
+d9874b058e0a98b001007f05bcc08953244a03f3bdd6949ae495e7fa233ba368  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter/bin/llama-server
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server
+0242b9656565a4e0cf9bfeaec594164b5e1aca0cfdfa8f2b124620f0e741579b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so.1
+0242b9656565a4e0cf9bfeaec594164b5e1aca0cfdfa8f2b124620f0e741579b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so.1.1.0
+b1fea5823ac42571857f7ba26f7f140f16d021953ec98d195890944967f51359  /mnt/nvme/XeLlama.cpp/.packet002/s09-control/run-topk-mask-v3.sh
+[2026-12-17T06:24:09Z] run dirs present: /mnt/nvme/XeLlama.cpp/.packet002/p003-run /mnt/nvme/XeLlama.cpp/.packet002/p004-run 
+[2026-12-17T06:24:09Z] === bundle verify + fetch (one direction: workspace -> bundle -> nest clone) ===
+[2026-12-17T06:24:09Z] bundle sha256 expected: da96b62757857a3e5d49a26805e40e5480594377b687a87e7f1144251251ca86
+[2026-12-17T06:24:09Z] bundle sha256 actual:   da96b62757857a3e5d49a26805e40e5480594377b687a87e7f1144251251ca86
+[2026-12-17T06:24:09Z] nest HEAD before: eb42a7239d008da28fba765d02efdce7a0aa2e99 (branch: )
+[2026-12-17T06:24:09Z] nest refs:
+refs/heads/campaign-2026-12 8099914ec
+refs/heads/campaign-2026-12-p003 431b7ccf4
+refs/heads/p004-capacity eb42a7239
+refs/heads/top-k-mask 9b26302a8
+[2026-12-17T06:24:09Z] bundle verify exit=0
+d957b22e294f6140149890eea6c86565682c41bb refs/heads/campaign-2026-12
+The bundle requires this ref:
+431b7ccf488da084f5689ec07ee78adc39789754 
+The bundle uses this hash algorithm: sha1
+[2026-12-17T06:24:09Z] fetch exit=0
+From /mnt/nvme/XeLlama.cpp/.packet002/s501/p005-campaign-d957b22e2.bundle
+ * branch                campaign-2026-12 -> FETCH_HEAD
+[2026-12-17T06:24:09Z] FETCH_HEAD=d957b22e294f6140149890eea6c86565682c41bb
+[2026-12-17T06:24:09Z] === checkout (acceptance 1) ===
+[2026-12-17T06:24:09Z] checkout exit=0
+Previous HEAD position was eb42a7239 S4-12 packet-004: make LLAMA_RESERVE_TENSOR_LOG require a non-empty value (comment/impl drift fix)
+HEAD is now at d957b22e2 Merge branch 'p004-capacity' into campaign-2026-12
+[2026-12-17T06:24:09Z] HEAD now: d957b22e294f6140149890eea6c86565682c41bb
+[2026-12-17T06:24:09Z] tracked dirty lines (expect 0): 0
+[2026-12-17T06:24:09Z] === cut working branch p005-xmx (acceptance 2, D6) ===
+[2026-12-17T06:24:09Z] branch cut exit=0
+Switched to a new branch 'p005-xmx'
+[2026-12-17T06:24:09Z] BRANCH now: p005-xmx @ d957b22e294f6140149890eea6c86565682c41bb
+[2026-12-17T06:24:09Z] git log -1: d957b22e294f6140149890eea6c86565682c41bb Merge branch 'p004-capacity' into campaign-2026-12
+[2026-12-17T06:24:09Z] === PHASE A DONE (proceed to Phase B build) ===

@@ -1,0 +1,5 @@
+=== guards pre-run 2026-12-16T20:01:54Z ===
+[P004R] GGML_SYCL_DEVICE_ARCH before unset = [UNSET]; JIT (owner-confirmed 2026-12-16), explicit unset as defense
+[P004R] guards[manual-check] OK: service=inactive pgrep=none fuser=empty L0_used=62021632 who=[] | UTC 2026-12-16T20:01:55Z
+[P004R] guards-check PASS (read-only; nothing started)
+guards-check rc=0

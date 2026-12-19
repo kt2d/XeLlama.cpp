@@ -1,0 +1,6 @@
+3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed  /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server
+3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server
+d9874b058e0a98b001007f05bcc08953244a03f3bdd6949ae495e7fa233ba368  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter/bin/llama-server
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server
+0242b9656565a4e0cf9bfeaec594164b5e1aca0cfdfa8f2b124620f0e741579b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so.1
+0242b9656565a4e0cf9bfeaec594164b5e1aca0cfdfa8f2b124620f0e741579b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so.1.1.0

@@ -1,0 +1,13 @@
+== measurement conditions (premise-sheet v1 hard gate 3) ==
+arm=p004log-breakdown phase=vram/breakdown-ub2048 ub=2048
+date=2026-12-16T14:13:11Z
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf
+bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server bin_sha=47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554
+build_mode=JIT (owner-confirmed 2026-12-16) notes=load-only run for reserve breakdown (no probes; sched_reserve happens at context-creation/load). Purpose: LLAMA_RESERVE_TENSOR_LOG breakdown lines
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0 ZES_ENABLE_SYSMAN=1
+env_observability=LLAMA_RESERVE_TENSOR_LOG=1 (non-empty, F-01)
+deviation=SINGLE named deviation vs production argv: -lv 4 (log-threshold-only; llama-lib INFO->TRACE(4) mapping in common_log_default_callback requires thold>=4; allocation zero-diff). Everything else byte-copied from run-p004-replay.sh start_server.

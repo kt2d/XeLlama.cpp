@@ -1,0 +1,10 @@
+H,mode,gdn,device,B60,T,1,S,1,K,1,KDA,0,keep_rs,0,stateface,fused_cache,slot_stride,0,seed,20261214,warmup,3,reps,9,mix,0.4000,footprint,0,nflops,1024
+R,0,32430.0
+R,1,35096.0
+R,2,30587.0
+R,3,30798.0
+R,4,30617.0
+R,5,30497.0
+R,6,31008.0
+R,7,30487.0
+R,8,30508.0

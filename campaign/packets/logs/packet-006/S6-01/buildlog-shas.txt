@@ -1,0 +1,2 @@
+eb817f0936a2fc52f74eb36ddebb812806db0b2ca4623f5d7828150193104791  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006base-configure.log
+dd05a4f7c0553c9ce81f514582855ee278858273ff134041684b09b402c88d56  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006base-build.log

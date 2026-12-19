@@ -1,0 +1,7 @@
+# warning mix, p005s1-build.log (final rebuild)
+total: 15755
+in esimd.hpp: 710
+in xmx-compat.hpp: 0
+in mmvq.cpp: 3
+in common.hpp: 840
+# p005base-build.log (S5-01 baseline) in esimd.hpp for comparison: 771

@@ -1,0 +1,12 @@
+== measurement conditions (premise-sheet v1 hard gate 3) ==
+arm=p004log-s411 phase=breakdown/f01_ub128 ub=128 ctx=262144
+date=2026-12-17T00:14:37Z
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf
+bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server bin_sha=47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554
+build_mode=JIT (owner-confirmed 2026-12-16) notes=S4-11 additional measurement (owner ruling 2026-12-16) arm E = F-01 third ub point; bin=p004log@0adf435ae; production shape + -lv 4 only; load-only (no probes; sched_reserve happens at context-creation/load); deviation=SINGLE named vs production argv: -lv 4 (observability-only). ub=1 attempt failed at load (raw: breakdown/f01_ub1_FAILED); ub128 is the designed alternative of the owner ruling. Purpose: cb(ub) third point + breakdown
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 128 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0 ZES_ENABLE_SYSMAN=1
+env_observability=LLAMA_RESERVE_TENSOR_LOG=1 (non-empty, S4-02 F-01)

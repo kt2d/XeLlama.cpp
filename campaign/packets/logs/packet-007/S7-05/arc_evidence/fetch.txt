@@ -1,0 +1,2 @@
+From /mnt/nvme/XeLlama.cpp/.packet002/s705/p007-s705.bundle
+ * branch                p007-ablate -> FETCH_HEAD

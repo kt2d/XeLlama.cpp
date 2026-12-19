@@ -1,0 +1,4 @@
+6.06.641.592 I slot print_timing: id  0 | task 0 | draft acceptance = 0.62595 (   82 accepted /   131 generated), mean len =  2.86
+8.07.664.108 I slot print_timing: id  0 | task 63 | draft acceptance = 0.66667 (   18 accepted /    27 generated), mean len =  3.00
+10.16.379.436 I slot print_timing: id  0 | task 79 | draft acceptance = 0.95238 (   20 accepted /    21 generated), mean len =  3.86
+12.34.602.473 I slot print_timing: id  0 | task 93 | draft acceptance = 0.62963 (   17 accepted /    27 generated), mean len =  2.89

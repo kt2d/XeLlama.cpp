@@ -1,0 +1,1 @@
+workload: fb-short (pp ~2k + 24 tok) then fb-append (pp ~6k + 24 tok), cache_prompt=false, GGML_SYCL_DEBUG=1

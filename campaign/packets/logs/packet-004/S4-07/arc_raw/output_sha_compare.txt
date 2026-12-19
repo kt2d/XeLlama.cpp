@@ -1,0 +1,7 @@
+# raw record only (D5): content_sha256 per step, r1 vs r2. sha equality is NOT a gate.
+# >=62k run-to-run nondeterminism is out of packet-004 scope (10_plan v1 D5/R5).
+step	content_sha_r1	content_sha_r2	equal	completion_tokens_r1/r2	needle_found_r1/r2
+step0	bbdc4739fcc6d2ce27fe481b6c003d41452ca5d50d481ee2ef2e5e7b788f350e	ca3ec80bb8647237bd0b350fef90f7a3c60cc4ec01df2fea793537d3501f4d39	NO	128/128	None/None
+step1	4da1cb1772ae6cfaf77f8f4f309a86e80353258a664edafa9c3079e36abc2e9c	4da1cb1772ae6cfaf77f8f4f309a86e80353258a664edafa9c3079e36abc2e9c	YES	27/27	None/None
+step2	24aa68069837476e5cc2a01a8405bbe1cd6198c21a9ed0586d824eb942a656f2	24aa68069837476e5cc2a01a8405bbe1cd6198c21a9ed0586d824eb942a656f2	YES	27/27	None/None
+step3	bbcb3832e70c8ab843bbe600a79506763a865e67bb8de0c0991b52f953b8ba73	f95bc86d61fc5f440a2e63039e51f68d7a653e0760eb015b2a7b98e3b3f3f24f	NO	27/27	None/None

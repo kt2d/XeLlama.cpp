@@ -1,0 +1,54 @@
+# S4-01 bin identity / R4 recheck (Arc ryzen-5600 /mnt/nvme/XeLlama.cpp/.packet002, 2026-12-16)
+
+## R4 recheck at S4-01 start and after build (both times identical = no drift, PASS)
+
+- /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server
+  sha256 3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed
+  == packet-003 S3-01 record -> baseline arm unchanged
+- /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server
+  sha256 3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f
+  == packet-003 S3-01 record ("bafter 3321b51e..." recheck per R4) -> after arm for S4-07 unchanged
+- /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter/bin/llama-server (packet-002 arm, reference only)
+  sha256 d9874b058e0a98b001007f05bcc08953244a03f3bdd6949ae495e7fa233ba368 unchanged
+- harness v3.1 .packet002/s09-control/run-topk-mask-v3.sh
+  sha256 b1fea5823ac42571857f7ba26f7f140f16d021953ec98d195890944967f51359 == canonical
+
+## p004log arm (this step's new build; p004-capacity @0adf435ae + LLAMA_RESERVE_TENSOR_LOG patch)
+
+- path: /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server
+- sha256: 47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554
+- --version: version: 1.1.0-dev (build 12963, commit 0adf435ae) / built with IntelLLVM 2026.2.0 for Linux x86_64
+  -> binary directly derived from the p004-capacity tree (commit string embedded)
+  -> build number 12963 (= bafter-p003's 12949 + 14 commits) comes from cmake/build-info.cmake
+     `git rev-list --count HEAD`, not from a product-code change (431b7ccf4..5b9d26fc6 top-level diff
+     is 125/125 campaign/ files; src/ diff is only the log patch)
+- bin/libggml-sycl.so.1.1.1 sha256: 16cba0b0b34585985182c190b992c0e75bf40178b612b9ec2b8eabbc4d1c74d3
+  (differs from bafter-p003's 23613cd2... only via embedded build-dir paths; no ggml source diff in range)
+- patch presence: strings bin/libllama.so | grep -c LLAMA_RESERVE_TENSOR_LOG = 1; default OFF => no output
+- build mode: JIT (owner-confirmed 2026-12-16), GGML_SYCL_DEVICE_ARCH unset before/after ([<unset>] in summary)
+- source: nest clone .packet002/repo fetched from workspace bundle
+  (/mnt/nvme/XeLlama.cpp/.packet002/s401/p004-capacity-0adf435ae.bundle,
+  sha256 92417226af8acca632de3d4f793b28123228869cbe879d36892dec4f130b2290, identical workspace-side and Arc-side),
+  checked out detached at 0adf435ae (HEAD recorded in p004-summary.txt)
+- config: Release, GGML_SYCL=ON, icx/icpx (oneAPI 2026.2.0), UI/TESTS/EXAMPLES=OFF, LLAMA_BUILD_SERVER=ON, -j 8
+  configure exit 0 (3s); build exit 0 (240s); errors 0; warnings 15821 (pre-existing noise band 15,819-15,828)
+- intermediate sha note: one incremental build attempt before the clean rebuild produced
+  llama-server sha ea1bed9f4f32306662ba2b94a8f3ea98c090c43f9b577582e142a58d741c6233; superseded by the
+  from-scratch build (47e6b477...) recorded above. Neither is merged anywhere.
+
+## nest clone git state after S4-01 (legitimate work product; S4-03 builds on it)
+
+- HEAD: 431b7ccf4... (detached, pre-S4-01) -> 0adf435ae9795fbd725f1ae4fe9fb4d578f93cad (detached)
+- new local ref: p004-capacity = 0adf435ae... ; existing campaign-2026-12-p003 = 431b7ccf4 untouched
+- new untracked dir: p004log/ (build dir, 251M); bbase/ bafter/ bafter-p003/ untouched (sha above re-verified)
+- shared tree /mnt/nvme/XeLlama.cpp: .git/HEAD + refs/heads/campaign-2026-12 = 431b7ccf4 unchanged
+  (zero git writes to the shared tree; fetch direction workspace -> bundle -> nest clone only)
+
+## S4-03 handoff
+
+```
+arm=p004log  bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server  bin_sha=47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554
+arm=bafter   bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server  bin_sha=3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f
+build_mode=JIT (owner-confirmed 2026-12-16)
+reserve breakdown env: LLAMA_RESERVE_TENSOR_LOG=1 (patched binary only; default off)
+```

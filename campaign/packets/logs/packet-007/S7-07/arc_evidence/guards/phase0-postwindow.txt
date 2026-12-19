@@ -1,0 +1,38 @@
+[2026-12-19T00:39:03Z] === guards (production protection, read-only; production llama-server must be INACTIVE) ===
+svc_is_active=inactive
+pgrep_llama_server=0
+fuser_devdri=[]
+L0=OK used=62021632 total=42748346368
+[2026-12-19T00:39:03Z] === modules (level_zero :gpu count + lspci BDF) ===
+[level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+[level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+lz_gpu_count=2
+06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-19T00:39:04Z] === bin identity (p007ablate NEVER MERGE instrument: --version + libllama.so sha) ===
+version: 1.1.0-dev (build 12989, commit 7eca679bb)
+libllama_sha=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 expect=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731
+version_match=yes
+0ad3f4cd55ea34b94d1ec1874526f6d8c2066210769a28e29f183abe42c62dde  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-sycl.so
+server_sha=7f1ab31b0fa0e926d5a3fe2b025dfdbaac20024a00aa09029ffb3a4e0a1b8c74  # informational only; identity = --version + libllama.so
+[2026-12-19T00:39:04Z] === nest clone git state (no writes) ===
+branch=p007-ablate
+HEAD=7eca679bb94f32ce10cc2a048a5bd41638aa1458
+tracked_dirty_lines=0
+branch_p007-census2=54dfcb425089ee7ff5104aa758c6c2d5db0596d3
+branch_p007-ablate=7eca679bb94f32ce10cc2a048a5bd41638aa1458
+branch_p006-gdn-fuse=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce
+[2026-12-19T00:39:04Z] === fixture 108k + ask.py ===
+a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02  /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt
+  expect s701-108k   = a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02
+ask.py (s707/tools, copied from s706):
+189320e8cc42bb45d4c13071b98f28b365a4dff073813006e5696c0ae379cdec  /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707/tools/ask.py
+  expect ask.py      = 189320e8cc42bb45d4c13071b98f28b365a4dff073813006e5696c0ae379cdec
+[2026-12-19T00:39:04Z] === ports / disk / s707 dirs ===
+port 18099 free
+/dev/nvme0n1    234G  138G   85G  63% /mnt/nvme
+buff_cache_kb=24883864
+census_dir_files_before=2
+env_check: P007_ABLATE_current_shell=<unset correct>
+neo JIT cache: 398 files / 731680 kB (S7-03 steady: 398 / 731680)
+[2026-12-19T00:39:04Z] === PHASE 0 VERDICT fail=0 ===

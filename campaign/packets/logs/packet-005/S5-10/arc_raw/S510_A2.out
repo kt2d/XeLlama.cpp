@@ -1,0 +1,57 @@
+[S510-A2_stage1] bin re-check MATCH: p005s1 (build 12978@d54627ec7 (stage1, S5-04)) libllama=398088a0682fe6677d3e8a01586e752af58e5d0e6763e9f7e8364f03caecb037
+greedy-a.txt: OK
+greedy-b.txt: OK
+greedy-c.txt: OK
+needle-early-short.txt: OK
+needle-late-long.txt: OK
+needle-early-long.txt: OK
+[S510-A2_stage1] fixtures verified == S-05 bundle bytes
+[S510-A2_stage1] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[S510-A2_stage1] modules: level_zero :gpu count=2 (expect 2)
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[S510-A2_stage1] ==== A2_stage1 accuracy START (bin=p005s1 VERB=4, production shape, env8, ub=2048 ctx=262144)
+[A2_stage1] === accuracy phase (greedy corpus + needle 3 arms; D5: first) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/A2_stage1/accuracy/conditions.txt
+[A2_stage1] starting server (production shape, ub=2048 debug=plain)
+[A2_stage1] server healthy
+RES id=greedy-a wall=136.864 prompt_n=773 cache_n=0 pred_n=56 tps=27.445945210907116 sha=c1a52bcedcb2 lp=- code=-
+RES id=greedy-b wall=23.174 prompt_n=3818 cache_n=0 pred_n=59 tps=24.8121442612291 sha=397f53c79c5c lp=- code=-
+RES id=greedy-c wall=62.508 prompt_n=11358 cache_n=0 pred_n=58 tps=21.755085823813573 sha=8b2ffda911cc lp=- code=-
+RES id=needle-early-short wall=39.103 prompt_n=4119 cache_n=0 pred_n=10 tps=24.47188316579157 sha=473020b79dea lp=- code=True
+RES id=needle-late-long wall=180.339 prompt_n=33989 cache_n=0 pred_n=10 tps=16.16480921034907 sha=473020b79dea lp=- code=True
+RES id=needle-early-long wall=226.537 prompt_n=33989 cache_n=0 pred_n=10 tps=16.12909006842318 sha=473020b79dea lp=- code=True
+[A2_stage1] server stopped
+accuracy summary -> /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/A2_stage1/accuracy/summary.txt
+assert/UR error lines: 0
+[A2_stage1] needle early-long is the known anomaly zone: judged by BOTH-ARMS AGREEMENT in compare, not must-PASS (R1)
+[S510-A2_stage1] ==== A2_stage1 accuracy END rc=0
+[S510-A2_stage1] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[S510-A2_stage1] modules: level_zero :gpu count=2 (expect 2)
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[S510-A2_stage1] requests.jsonl lines: 6
+[S510-A2_stage1] --- summary.txt ---
+RESULT id=greedy-a sha=c1a52bcedcb2ca2e11594b981c114a8890151475c653c8bfcd426e2c038117fd lp=- code=None wall=136.864 prompt_n=773 pred_n=56
+RESULT id=greedy-b sha=397f53c79c5c10c07f74dbcad4d2b072be6f2917891f5204c1689770ce8940a0 lp=- code=None wall=23.174 prompt_n=3818 pred_n=59
+RESULT id=greedy-c sha=8b2ffda911cc7e6abae75941417a2846bced1a724f31ba75410dd4c987348b31 lp=- code=None wall=62.508 prompt_n=11358 pred_n=58
+RESULT id=needle-early-short sha=473020b79dea052d594f1fe397260a3b04e843f5f41f789210d5db4a8c412bab lp=- code=True wall=39.103 prompt_n=4119 pred_n=10
+RESULT id=needle-late-long sha=473020b79dea052d594f1fe397260a3b04e843f5f41f789210d5db4a8c412bab lp=- code=True wall=180.339 prompt_n=33989 pred_n=10
+RESULT id=needle-early-long sha=473020b79dea052d594f1fe397260a3b04e843f5f41f789210d5db4a8c412bab lp=- code=True wall=226.537 prompt_n=33989 pred_n=10
+assert/UR error lines: 0
+[S510-A2_stage1] --- assert/UR scan ---
+0
+0
+[S510-A2_stage1] --- indexer_k evidence (free capture) ---
+0
+indexer_k mentions: 0
+[S510-A2_stage1] --- LIGHTNING_INDEXER INFO lines (CR-07-03: expect 0 / 7 / 255 at default env) ---
+[S510-A2_stage1] arm done. sha256:
+    9e3f4c5eb2a9c1569fc5bc4c33792edb0a2fb9c642711a60f9f5c013e6f6a912  requests.jsonl
+    f287aaec960af7af299af5f5288f013b18bd17f49a0f29a75adde4a4273bcc7f  summary.txt
+    897db38f8b73558a516b3e5474dfe080c2b4d3d2abc1fd9d978827d5f0c26eda  conditions.txt
+    8430c4e04be2473d9d317ad2bfe79350baa3102e15b90fb119b8c29b1d57f140  server.log.gz

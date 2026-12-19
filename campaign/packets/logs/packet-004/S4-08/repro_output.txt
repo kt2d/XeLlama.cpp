@@ -1,0 +1,163 @@
+######## GATE 1 (work-1: attribution numeric, reproducible) ########
+-- 1.1 analyze_s404.py re-run must be byte-identical to committed analysis_output.txt
+PASS G1.1-zerodiff: 0
+    ctx-intercept = 1078.45 MiB = 4.2127 KiB/token   <== ub-independent
+    both-GPU-slices upper bound 2x      = 2156.91 MiB = 8.4254 KiB/token
+    STORAGE-holding (non-alias) ctx-scaling nominal = 6978.8 MiB = 27.26 KiB/token nominal
+    sheet linear fit slope k=0.0033064 KiB/1K-tok-per-ub ; intercept C=35.9500 KiB/token
+    reserve ctx-intercept interval [4.21, 8.43] KiB/token  CONTAINS 5.70-5.90 -> attribution closes inside the interval.
+    out-of-reserve ub-independent ctx-scaling device allocation = 0.00 KiB/token
+-- 1.2 raw anchors for the constants hardcoded in analyze_s404.py (F-06#1): cb / unaccounted
+PASS G1.2-cb2048: 3245.12
+PASS G1.2-cb512: 1620.12
+PASS G1.2-unacct2048: 16070
+PASS G1.2-unacct512: 14445
+PASS G1.2-indexerKV-MiB: 1088.01
+G1.2-indexerKV-KiB/token: 4.2500 (sheet 4.25)
+-- 1.3 sheet LSQ re-derivation (42.6/39.7/37.4 -> C -> unexplained)
+G1.3: C=35.9500  C-26.00-4.25=5.7000 (report 5.7000)
+-- 1.4 slope recompute from probes.jsonl (slope.py, S4-03 ④) + same-instrument bbase (S-05 committed)
+PASS G1.4-slope-ub2048: slope_kib_per_token=17.0740 n=3 r2=0.675401 intercept_bytes=36423385684
+PASS G1.4-slope-ub512: slope_kib_per_token=1.0302 n=3 r2=0.674940 intercept_bytes=32532987938
+    ../packet-002/S-05-run/run/baseline/vram/ub2048/slope.txt:slope_kib_per_token=17.0736 n=3 r2=0.675408 intercept_bytes=39023204386
+    ../packet-002/S-05-run/run/baseline/vram/ub512/slope.txt:slope_kib_per_token=1.0299 n=3 r2=0.675178 intercept_bytes=33024852216
+    ../packet-002/S-05-run/run/after/vram/ub2048/slope.txt:slope_kib_per_token=17.0740 n=3 r2=0.675408 intercept_bytes=36423379981
+    ../packet-002/S-05-run/run/after/vram/ub512/slope.txt:slope_kib_per_token=1.0304 n=3 r2=0.675297 intercept_bytes=32532991644
+    ub2048 patched=17.0740 same_instrument_bbase=17.0736 dev=0.0004 absdev=0.0004 tol=1.0 sheet_ref=42.6 dev_vs_sheet=-25.5260
+    ub512 patched=1.0302 same_instrument_bbase=1.0299 dev=0.0003 absdev=0.0003 tol=1.0 sheet_ref=37.4 dev_vs_sheet=-36.3698
+G1.4-R3-dev: ub2048 0.0004 ub512 0.0003 (tol 1.0 -> non-fire)
+-- 1.5 breakdown parse integrity (S4-03 ③b/③c): node counts, blocks, ub-compare, GET_ROWS x16
+PASS G1.5-nodes2048: 8497
+PASS G1.5-nodes512: 8497
+PASS G1.5-AB-arms-zero: 0 0
+G1.5-blocks ub2048: [(7115, 7115, 213743.49), (691, 691, 3404.58), (691, 691, 3404.58)]
+G1.5-blocks ub512: [(7115, 7115, 87087.61), (691, 691, 3404.58), (691, 691, 3404.58)]
+PASS G1.5-moving3084: 3084
+PASS G1.5-top-delta: 805306368
+PASS G1.5-getrows16: 16
+######## GATE 2 (work-2: replay re-runnable + conditions + raw) ########
+-- 2.1 two runs rc=0 + TOTAL_SESSION mechanical regex
+PASS G2.1-rc2: 2
+PASS G2.1-ts-regex: 2
+    TOTAL_SESSION wall_s=719.493 n_requests=4
+    TOTAL_SESSION wall_s=718.087 n_requests=4
+-- 2.2 raw completeness both runs (requests/acceptance+meanlen/checkpoint/fixtures)
+PASS G2.2-req4-replay_r1: 4
+PASS G2.2-acc4-replay_r1: 4
+PASS G2.2-ckpt1-replay_r1: 1
+PASS G2.2-fixturesha4-replay_r1: 4
+PASS G2.2-req4-replay_r2: 4
+PASS G2.2-acc4-replay_r2: 4
+PASS G2.2-ckpt1-replay_r2: 1
+PASS G2.2-fixturesha4-replay_r2: 4
+   fixtures recorded in r1 == committed S-05 fixture bytes:
+PASS G2.2-fixturematch: 4/4 identical
+-- 2.3 conditions header: r1 vs r2 differ ONLY at arm/date/run-id (corrected path, F-06#3)
+PASS G2.3-condiff: 6
+    < arm=replay_r1 phase=session ub=2048
+    < date=2026-12-16T20:02:12Z
+    > arm=replay_r2 phase=session ub=2048
+    > date=2026-12-16T20:14:48Z
+    < build_mode=JIT (owner-confirmed 2026-12-16) notes=bin=bafter-p003@431b7ccf4 (sha 3321b51
+    > build_mode=JIT (owner-confirmed 2026-12-16) notes=bin=bafter-p003@431b7ccf4 (sha 3321b51
+-- 2.4 idempotency: supersede implemented + exercised (MARKER dummies, disclosed)
+PASS G2.4-supersede-impl: present
+PASS G2.4-superseded-lines: 2
+PASS G2.4-marker-dummy: 2
+   gate lines (S4-07 report ⑤; line numbers in S4-07_replay2.out):
+    64:[P004R] superseded previous replay_r1 run dir -> /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r1.superseded-20261216T200211Z (idempotency policy: fresh tree, old evidence kept) | UTC 2026-12-16T20:02:11Z
+    83:[P004R] post-check[replay_r1]: raw齐 (requests/acceptance/conditions/checkpoint_events/fixture_shas; acc-snap rows=4, checkpoint_event_lines=1) | UTC 2026-12-16T20:14:28Z
+    85:[P004R] superseded previous replay_r2 run dir -> /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r2.superseded-20261216T201448Z (idempotency policy: fresh tree, old evidence kept) | UTC 2026-12-16T20:14:48Z
+    104:[P004R] post-check[replay_r2]: raw齐 (requests/acceptance/conditions/checkpoint_events/fixture_shas; acc-snap rows=4, checkpoint_event_lines=1) | UTC 2026-12-16T20:27:03Z
+    108:[P004R] INFO gate3 replay_r1 vs replay_r2 rc=0 (informational ONLY - D5: output equality is not a gate; >=62k nondeterminism out of scope) | UTC 2026-12-16T20:27:03Z
+    109:[P004R] REPLAY2 done: 2 runs complete + conditions + raw (work2 gate). Evidence: /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run/replay_r{1,2}/session/ | UTC 2026-12-16T20:27:03Z
+    [PASS] gate3 session total time 719.5s -> 718.1s (-0.20%, limit +2.0%) n_requests=4/4
+        includes initial prefill + incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+######## GATE 3 (hard gate 3: production shape; named deviations) ########
+PASS G3-env8-S4-03/arc_raw/run/p004log/vram/ub2048/conditions.txt: 8
+PASS G3-jit-noarch-S4-03/arc_raw/run/p004log/vram/ub2048/conditions.txt: 0
+PASS G3-zes-S4-03/arc_raw/run/p004log/vram/ub2048/conditions.txt: present
+PASS G3-kv-S4-03/arc_raw/run/p004log/vram/ub2048/conditions.txt: present
+PASS G3-split-S4-03/arc_raw/run/p004log/vram/ub2048/conditions.txt: present
+PASS G3-b-S4-03/arc_raw/run/p004log/vram/ub2048/conditions.txt: present
+PASS G3-ctx-S4-03/arc_raw/run/p004log/vram/ub2048/conditions.txt: present
+PASS G3-ckpt-S4-03/arc_raw/run/p004log/vram/ub2048/conditions.txt: present
+PASS G3-dflash-S4-03/arc_raw/run/p004log/vram/ub2048/conditions.txt: present
+PASS G3-jitmode-S4-03/arc_raw/run/p004log/vram/ub2048/conditions.txt: present
+PASS G3-env8-S4-03/arc_raw/run/p004log/vram/ub512/conditions.txt: 8
+PASS G3-jit-noarch-S4-03/arc_raw/run/p004log/vram/ub512/conditions.txt: 0
+PASS G3-zes-S4-03/arc_raw/run/p004log/vram/ub512/conditions.txt: present
+PASS G3-kv-S4-03/arc_raw/run/p004log/vram/ub512/conditions.txt: present
+PASS G3-split-S4-03/arc_raw/run/p004log/vram/ub512/conditions.txt: present
+PASS G3-b-S4-03/arc_raw/run/p004log/vram/ub512/conditions.txt: present
+PASS G3-ctx-S4-03/arc_raw/run/p004log/vram/ub512/conditions.txt: present
+PASS G3-ckpt-S4-03/arc_raw/run/p004log/vram/ub512/conditions.txt: present
+PASS G3-dflash-S4-03/arc_raw/run/p004log/vram/ub512/conditions.txt: present
+PASS G3-jitmode-S4-03/arc_raw/run/p004log/vram/ub512/conditions.txt: present
+PASS G3-env8-S4-03/arc_raw/breakdown/ub2048/conditions.txt: 8
+PASS G3-jit-noarch-S4-03/arc_raw/breakdown/ub2048/conditions.txt: 0
+PASS G3-zes-S4-03/arc_raw/breakdown/ub2048/conditions.txt: present
+PASS G3-kv-S4-03/arc_raw/breakdown/ub2048/conditions.txt: present
+PASS G3-split-S4-03/arc_raw/breakdown/ub2048/conditions.txt: present
+PASS G3-b-S4-03/arc_raw/breakdown/ub2048/conditions.txt: present
+PASS G3-ctx-S4-03/arc_raw/breakdown/ub2048/conditions.txt: present
+PASS G3-ckpt-S4-03/arc_raw/breakdown/ub2048/conditions.txt: present
+PASS G3-dflash-S4-03/arc_raw/breakdown/ub2048/conditions.txt: present
+PASS G3-jitmode-S4-03/arc_raw/breakdown/ub2048/conditions.txt: present
+PASS G3-env8-S4-03/arc_raw/breakdown/ub512/conditions.txt: 8
+PASS G3-jit-noarch-S4-03/arc_raw/breakdown/ub512/conditions.txt: 0
+PASS G3-zes-S4-03/arc_raw/breakdown/ub512/conditions.txt: present
+PASS G3-kv-S4-03/arc_raw/breakdown/ub512/conditions.txt: present
+PASS G3-split-S4-03/arc_raw/breakdown/ub512/conditions.txt: present
+PASS G3-b-S4-03/arc_raw/breakdown/ub512/conditions.txt: present
+PASS G3-ctx-S4-03/arc_raw/breakdown/ub512/conditions.txt: present
+PASS G3-ckpt-S4-03/arc_raw/breakdown/ub512/conditions.txt: present
+PASS G3-dflash-S4-03/arc_raw/breakdown/ub512/conditions.txt: present
+PASS G3-jitmode-S4-03/arc_raw/breakdown/ub512/conditions.txt: present
+PASS G3-env8-S4-07/arc_raw/replay_r1/conditions.txt: 8
+PASS G3-jit-noarch-S4-07/arc_raw/replay_r1/conditions.txt: 0
+PASS G3-zes-S4-07/arc_raw/replay_r1/conditions.txt: present
+PASS G3-kv-S4-07/arc_raw/replay_r1/conditions.txt: present
+PASS G3-split-S4-07/arc_raw/replay_r1/conditions.txt: present
+PASS G3-b-S4-07/arc_raw/replay_r1/conditions.txt: present
+PASS G3-ctx-S4-07/arc_raw/replay_r1/conditions.txt: present
+PASS G3-ckpt-S4-07/arc_raw/replay_r1/conditions.txt: present
+PASS G3-dflash-S4-07/arc_raw/replay_r1/conditions.txt: present
+PASS G3-jitmode-S4-07/arc_raw/replay_r1/conditions.txt: present
+PASS G3-env8-S4-07/arc_raw/replay_r2/conditions.txt: 8
+PASS G3-jit-noarch-S4-07/arc_raw/replay_r2/conditions.txt: 0
+PASS G3-zes-S4-07/arc_raw/replay_r2/conditions.txt: present
+PASS G3-kv-S4-07/arc_raw/replay_r2/conditions.txt: present
+PASS G3-split-S4-07/arc_raw/replay_r2/conditions.txt: present
+PASS G3-b-S4-07/arc_raw/replay_r2/conditions.txt: present
+PASS G3-ctx-S4-07/arc_raw/replay_r2/conditions.txt: present
+PASS G3-ckpt-S4-07/arc_raw/replay_r2/conditions.txt: present
+PASS G3-dflash-S4-07/arc_raw/replay_r2/conditions.txt: present
+PASS G3-jitmode-S4-07/arc_raw/replay_r2/conditions.txt: present
+   ub per arm (production=2048; ub512 = plan D7 two-point design):
+    arm=p004log phase=vram/ub2048 ub=2048
+    arm=p004log phase=vram/ub512 ub=512
+    arm=p004log-breakdown phase=vram/breakdown-ub2048 ub=2048
+    arm=p004log-breakdown phase=vram/breakdown-ub512 ub=512
+    arm=replay_r1 phase=session ub=2048
+    arm=replay_r2 phase=session ub=2048
+   named deviations: -lv 4 (C/D only) / -mg 0 omission (all arms, no-op, in notes) / observability env (A-D):
+    deviation=SINGLE named deviation vs production argv: -lv 4 (log-threshold-only; llama-lib INFO->TRACE(4) mapping in comm
+    deviation=SINGLE named deviation vs production argv: -lv 4 (log-threshold-only; llama-lib INFO->TRACE(4) mapping in comm
+PASS G3-mg-argv-absent: 0
+PASS G3-lv4-in-argvCD: 2
+PASS G3-argvCD-onlydiff: 0
+######## INTEGRITY: EVIDENCE_SHA256 manifests (committed bytes) ########
+PASS G0-manifest-S4-03: 0/60
+PASS G0-manifest-S4-04: 0/12
+PASS G0-manifest-S4-05: 0/10
+PASS G0-manifest-S4-07: 0/26
+######## cross-generation consistency (D5 context, raw-only) ########
+replay r2 step3 content_sha vs packet-003 S-09 known-reproduced sha f95bc86d61fc:
+    step3	bbcb3832e70c8ab843bbe600a79506763a865e67bb8de0c0991b52f953b8ba73	f95bc86d61fc5f440a2e63039e51f68d7a653e0760eb015b2
+README instrument ruling (deviation-A root, S-05 README:53-55):
+      Instrument note: absolute slopes (17.07/10.81/1.03, r2≈0.68, 3 probes,
+      2-GPU split) are **not comparable** to the premise-sheet 42.6/39.7/37.4
+      (single-B60 discrimination run); only the between-arm identity is claimed.
+
+S4-08 REPRO: ALL CHECKS PASS

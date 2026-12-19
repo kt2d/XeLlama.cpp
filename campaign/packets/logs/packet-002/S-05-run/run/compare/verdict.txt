@@ -1,0 +1,22 @@
+[PASS] accuracy: greedy corpus + needle 3 arms - both-arms agreement (anomaly arm judged by agreement, not must-PASS)
+    greedy-a: AGREE sha1=c1a52bcedcb2.. sha2=c1a52bcedcb2.. -
+    greedy-b: AGREE sha1=397f53c79c5c.. sha2=397f53c79c5c.. -
+    greedy-c: AGREE sha1=8b2ffda911cc.. sha2=8b2ffda911cc.. -
+    needle-early-long: AGREE sha1=473020b79dea.. sha2=473020b79dea.. -
+    needle-early-short: AGREE sha1=473020b79dea.. sha2=473020b79dea.. -
+    needle-late-long: AGREE sha1=473020b79dea.. sha2=473020b79dea.. -
+[INFO] needle code presence:
+    needle-early-long: code baseline=True after=True
+    needle-early-short: code baseline=True after=True
+    needle-late-long: code baseline=True after=True
+[FAIL] mechanism: SYCL top_k_mask op executions baseline=320 -> after=3328 (baseline 0 = CPU fallback; after >0 = fused kernel)
+    sycl_op_calls baseline=298788 after=260516 (workload identity check)
+    op histograms: /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline/fallback/op_histogram.txt vs /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/after/fallback/op_histogram.txt
+[PASS] speed: session total time 739.6s -> 718.8s (-2.82%, limit +2.0%)
+    includes initial prefill + >=2 incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+[PASS] capacity: VRAM slope unchanged within 1.0 KiB/token (expected unchanged; moved => sel-mask cut-out report)
+    ub1024: 10.81 -> 10.81 KiB/token  delta=-0.00
+    ub2048: 17.07 -> 17.07 KiB/token  delta=+0.00
+    ub512: 1.03 -> 1.03 KiB/token  delta=+0.00
+
+compare exit: REVIEW (1 non-PASS gate(s))

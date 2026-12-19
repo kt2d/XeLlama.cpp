@@ -1,0 +1,20 @@
+--- upstream d6affb538 numstat ---
+4	1	docs/backend/SYCL.md
+10	1	ggml/src/ggml-sycl/common.hpp
+20	316	ggml/src/ggml-sycl/fused-gemm.cpp
+4	25	ggml/src/ggml-sycl/fused-gemm.hpp
+9	0	ggml/src/ggml-sycl/ggml-sycl.cpp
+419	13	ggml/src/ggml-sycl/lightning-indexer.cpp
+338	0	ggml/src/ggml-sycl/xmx.hpp
+60	5	tests/test-backend-ops.cpp
+--- applied e2a32859139e80a43042838fe6f9cc8f7fdb6062..HEAD numstat ---
+4	1	docs/backend/SYCL.md
+10	1	ggml/src/ggml-sycl/common.hpp
+20	316	ggml/src/ggml-sycl/fused-gemm.cpp
+4	25	ggml/src/ggml-sycl/fused-gemm.hpp
+9	0	ggml/src/ggml-sycl/ggml-sycl.cpp
+419	13	ggml/src/ggml-sycl/lightning-indexer.cpp
+338	0	ggml/src/ggml-sycl/xmx.hpp
+60	5	tests/test-backend-ops.cpp
+--- stat tail ---
+ 8 files changed, 864 insertions(+), 361 deletions(-)

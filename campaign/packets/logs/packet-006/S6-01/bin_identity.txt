@@ -1,0 +1,30 @@
+# S6-01 p006base bin identity (condition header + standing practice: --version + libllama.so sha256)
+
+## condition header
+arm=p006base  date=2026-12-18  host=ryzen-5600 (Arc machine, 192.168.0.31)
+tree=nest clone /mnt/nvme/XeLlama.cpp/.packet002/repo  branch=p006-gdn-fuse  commit=79ab8b248 (working branch cut from the packet base == campaign-2026-12 tip at dispatch; D1/D4 arm A "tip only")
+build_mode=JIT (GGML_SYCL_DEVICE_ARCH unset, recorded [<unset>] before configure)
+config=Release, GGML_SYCL=ON, icx/icpx (IntelLLVM 2026.2.0), cmake 4.3.4, UI/TESTS/EXAMPLES=OFF, LLAMA_BUILD_SERVER=ON, -j 8
+configure exit 0 (3s); FULL build exit 0 (242s); errors 0; warnings 15825 (pre-existing noise band ~15,819-15,828)
+raw logs (Arc): .packet002/repo/p006base-configure.log sha256 eb817f0936a2fc52f74eb36ddebb812806db0b2ca4623f5d7828150193104791
+                .packet002/repo/p006base-build.log    sha256 dd05a4f7c0553c9ce81f514582855ee278858273ff134041684b09b402c88d56
+
+## identity (acceptance)
+--version: version: 1.1.0-dev (build 12986, commit 79ab8b248) / built with IntelLLVM 2026.2.0 for Linux x86_64
+  -> binary directly derived from the p006-gdn-fuse tree (commit string embedded).
+  -> build number 12986 == git rev-list --count @79ab8b248 measured on the nest clone,
+     corroborating complete in-scope history (see graft detector, phaseA2-log.txt).
+libllama.so sha256 (canonical identity per standing practice, owner ruling 2026-12-17):
+  3335f32d6e333ffad927b00f7989229e23b95dafbedf2d6021d37a30d0419916  (libllama.so = .so.1 = .so.1.1.0)
+reference-only shas (thin-driver rule; NOT used for identity):
+  llama-server   bee0637e6d50fc51bca7893686347a1e00216fc526936e770dde77f68856bfd0
+  libggml-sycl   0ae3bb5a3f19c04ccd0972bcf292b5810e172913dcbe0d192cd7a7e42b6f6815 (= .so.1 = .so.1.1.1)
+
+## GPU untouched during S6-01
+compile/link + llama-server --version once (cwd=/home/opencode). No server run, no inference.
+production llama-server: systemctl inactive + pgrep 0 measured before AND after (phaseA-v1-gate-false-fire-log.txt / phaseB-log.txt).
+
+## S6-11 / S6-12 handoff (arm A = p006base; replay entry remains `bash orch_p004_replay.sh replay2` only)
+arm=p006base  bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p006base/bin/llama-server  bin_sha=bee0637e6d50fc51bca7893686347a1e00216fc526936e770dde77f68856bfd0
+arm=p006base  libllama_sha=3335f32d6e333ffad927b00f7989229e23b95dafbedf2d6021d37a30d0419916  version=build 12986 @ 79ab8b248
+build_mode=JIT

@@ -1,0 +1,169 @@
+===== FILE: ggml/src/ggml-sycl/esimd.hpp =====
+614-}
+615-
+616-// transposed 2D block load of NT rows, dword (kd, n) lands at [kd * NT + n]
+617-// 2D block loads need rows of at least 64 bytes, shorter rows (SR) are read row by row
+618:<<<<<<< HEAD
+619-template <int W, bool SR, int NT = XMX_ROWS>
+620-ESIMD_INLINE simd<uint32_t, W * NT> xmx_load_t(const void * base, unsigned pitch, unsigned h, int x, int y) {
+621-=======
+622-// HW: the architecture the kernel is built for (ggml_sycl_xmx::xe2)
+623-template <typename HW, int W, bool SR>
+624-ESIMD_INLINE simd<uint32_t, W * XMX_ROWS> xmx_load_t(const void * base, unsigned pitch, unsigned h, int x, int y) {
+625->>>>>>> e07f2c6cb (sycl: XMX enablement 1/4 - XMX Compat layer (#32728))
+626-    using namespace sycl::ext::intel::esimd;
+627-    namespace xmx = ggml_sycl_xmx::esimd;
+628-    if constexpr (SR) {
+629-        simd<uint32_t, W * NT> r;
+630-        for (int n = 0; n < NT; ++n) {
+631-            const unsigned row          = y + n < (int) h ? y + n : h;
+632-            const char *   p            = (const char *) base + (size_t) row * (pitch + 1);
+633-            r.template select<W, NT>(n) = block_load<uint32_t, W>((const uint32_t *) p + x);
+634-        }
+635-        return r;
+636-    } else {
+637:<<<<<<< HEAD
+638-        return load_2d<uint32_t, W, NT, 1, true, false>((const uint32_t *) base, pitch, h, pitch, x, y);
+639-=======
+640-        return xmx::load_2d<HW, uint32_t, W, XMX_ROWS, 1, true, false>((const uint32_t *) base, pitch, h, pitch, x, y);
+641->>>>>>> e07f2c6cb (sycl: XMX enablement 1/4 - XMX Compat layer (#32728))
+642-    }
+643-}
+644-
+645-// per byte (q - zero) as int8 for q in 0..127, no borrow between bytes
+646-ESIMD_INLINE simd<uint32_t, 128> xmx_bytes_sub(simd<uint32_t, 128> x, uint32_t zero_x4) {
+647-    return ((x | 0x80808080u) - zero_x4) ^ 0x80808080u;
+648-}
+649-
+650-// How the scales of a quant type enter the DPAS epilogue of a group of 32 (see xmx_group)
+651-enum class xmx_scale_kind {
+652-    split,  // two scales per group, one per 16 wide half: the weights are masked to one half for each DPAS
+653-    min,    // one scale and one min per group: a second DPAS sums the activations for the min term
+654-    min16,  // a scale and a min per 16 wide half: the scales are folded into the DPAS operands
+655-    plain,  // one scale per group
+656-};
+657-
+658-// What every quant type states about itself. nc_wide is the tile width from which it takes the large register file.
+659-// nt is the DPAS tile height: 16 on Xe2, the sg8 family (Xe1) instantiates 8.
+660-template <bool SR, int NC_WIDE, xmx_scale_kind KIND, int NT = XMX_ROWS> struct xmx_traits_base {
+661-    static constexpr bool short_rows = SR;
+--
+885-        xmx_row_scales<8, NT> d;  // dall * scale of each group
+886-        xmx_row_scales<8, NT> m;  // dmin * min of each group
+887-    };
+888-
+889:<<<<<<< HEAD
+890-    static ESIMD_INLINE scales_t load_scales(const ctx & c, int sb, const simd<uint32_t, NT> & rows) {
+891-=======
+892-    template <typename HW>
+893-    static ESIMD_INLINE scales_t load_scales(const ctx & c, int sb, const simd<uint32_t, 16> & rows) {
+894->>>>>>> e07f2c6cb (sycl: XMX enablement 1/4 - XMX Compat layer (#32728))
+895-        using namespace sycl::ext::intel::esimd;
+896-        scales_t           s;
+897-        simd<uint32_t, NT> bi = rows * c.bpr + sb;
+898-        simd<uint32_t, NT> w0, w1, w2;
+899-        xmx_load_sc12<NT>(c.sc, bi, w0, w1, w2);
+900-        simd<float, NT> d, dmin;
+901-        xmx_load_dm<NT>(c.dm, bi, d, dmin);
+902-#pragma unroll
+903-        for (int j = 0; j < 8; ++j) {
+904-            const int          jj = j % 4;
+905-            simd<uint32_t, NT> sc, m;
+906-            if (j < 4) {
+907-                sc = (w0 >> (8 * jj)) & 63u;
+908-                m  = (w1 >> (8 * jj)) & 63u;
+909-            } else {
+910-                sc = ((w2 >> (8 * jj)) & 0xFu) | (((w0 >> (8 * jj + 6)) & 3u) << 4);
+911-                m  = ((w2 >> (8 * jj + 4)) & 0xFu) | (((w1 >> (8 * jj + 6)) & 3u) << 4);
+912-            }
+913-            s.d.v[j] = convert<float>(simd<int, NT>(sc)) * d;
+--
+921-    };
+922-
+923-    template <typename HW> static ESIMD_INLINE part_t load_part(const ctx & c, int sb, int part) {
+924-        part_t p;
+925:<<<<<<< HEAD
+926-        p.a = xmx_load_t<8, SR, NT>(c.qs, c.pq, c.h, sb * 32 + part * 16, c.row0);
+927-        p.b = xmx_load_t<8, SR, NT>(c.qs, c.pq, c.h, sb * 32 + part * 16 + 8, c.row0);
+928-        if constexpr (QH) {
+929-            p.h = xmx_load_t<8, SR, NT>(c.qh, c.ph, c.h, sb * 8, c.row0);
+930-=======
+931-        p.a = xmx_load_t<HW, 8, SR>(c.qs, c.pq, c.h, sb * 32 + part * 16, c.row0);
+932-        p.b = xmx_load_t<HW, 8, SR>(c.qs, c.pq, c.h, sb * 32 + part * 16 + 8, c.row0);
+933-        if constexpr (QH) {
+934-            p.h = xmx_load_t<HW, 8, SR>(c.qh, c.ph, c.h, sb * 8, c.row0);
+935->>>>>>> e07f2c6cb (sycl: XMX enablement 1/4 - XMX Compat layer (#32728))
+936-        }
+937-        return p;
+938-    }
+939-
+940-    static ESIMD_INLINE simd<uint32_t, 8 * NT> unpack(const part_t & p, int g, int part) {
+941-        simd<uint32_t, 8 * NT> qs = (g < 2) ? p.a : p.b;
+942-        simd<uint32_t, 8 * NT> x  = (qs >> (4 * (g & 1))) & 0x0F0F0F0Fu;
+943-        if constexpr (QH) {
+944-            x |= ((p.h >> (4 * part + g)) & 0x01010101u) << 4;
+945-        }
+946-        return x;
+947-    }
+948-};
+949-
+--
+1388-    const size_t n_tiles = (nrows + T::nt - 1) / T::nt;
+1389-    const int    bpr     = ncols / QK_K;
+1390-    const int    rounds  = (bpr + KS_MAX - 1) / KS_MAX;
+1391-    const int    ks      = (bpr + rounds - 1) / rounds;
+1392:<<<<<<< HEAD
+1393-    if constexpr (T::nt == XMX_ROWS) {
+1394-        xmx_mul_mat_submit<T, NC, KS_MAX, FUSED, xmx_grf<T, NC, FUSED>()>(vx, vg, vy, dst, ncols, nrows, ncv,
+1395-                                                                          stride_y_bytes, ldd, glu_op, ks, n_tiles,
+1396-                                                                          stream);
+1397-    } else if (g_ggml_sycl_xmx_sg8_grf == 256) {
+1398-        // sg8 discriminator (GGML_SYCL_XMX_SG8_GRF): the stage 1 kernel wedged on Xe1 at GRF 128,
+1399-        // this arm tests the large register file without a rebuild
+1400-        xmx_mul_mat_submit<T, NC, KS_MAX, FUSED, 256>(vx, vg, vy, dst, ncols, nrows, ncv, stride_y_bytes, ldd,
+1401-                                                      glu_op, ks, n_tiles, stream);
+1402-    } else {
+1403-        xmx_mul_mat_submit<T, NC, KS_MAX, FUSED, xmx_grf<T, NC, FUSED>()>(vx, vg, vy, dst, ncols, nrows, ncv,
+1404-                                                                          stride_y_bytes, ldd, glu_op, ks, n_tiles,
+1405-                                                                          stream);
+1406-    }
+1407-=======
+1408-    stream->submit([&](sycl::handler & cgh) {
+1409-        cgh.parallel_for(sycl::nd_range<1>(sycl::range<1>(n_tiles * ks), sycl::range<1>(ks)),
+1410-                         sycl::ext::oneapi::experimental::properties{
+1411-                             sycl::ext::intel::experimental::grf_size<xmx_grf<T, NC, FUSED>()> },
+1412-                         [=](sycl::nd_item<1> it) [[intel::sycl_explicit_simd]] {
+1413-                             xmx_mul_mat<HW, T, NC, KS_MAX, FUSED>(vx, vg, vy, dst, ncols, nrows, ncv, stride_y_bytes,
+1414-                                                                   ldd, glu_op, (int) it.get_group(0),
+1415-                                                                   (int) it.get_local_id(0), ks);
+1416-                         });
+===== FILE: ggml/src/ggml-sycl/ggml-sycl.cpp =====
+85-#include "ggml-sycl/fill.hpp"
+86-#include "ggml-sycl/cumsum.hpp"
+87-#include "ggml-sycl/diag.hpp"
+88-#include "ggml-sycl/gated_delta_net.hpp"
+89:<<<<<<< HEAD
+90-#include "ggml-sycl/top-k-mask.hpp"
+91-=======
+92-#include "ggml-sycl/pool.hpp"
+93-#include "ggml-sycl/xmx-compat.hpp"
+94-#include "ggml-sycl/cross_entropy_loss.hpp"
+95->>>>>>> e07f2c6cb (sycl: XMX enablement 1/4 - XMX Compat layer (#32728))
+96-
+97-#define MEM_SIZE_2M	0x00200000
+98-#define MEM_SIZE_1G	0x40000000
+99-
+100-static bool g_sycl_loaded = false;
+101-int g_ggml_sycl_debug = 0;
+102-int g_ggml_sycl_dev_debug = 0;
+103-int g_ggml_sycl_fa_tile_debug = 0;
+104-int g_ggml_sycl_enable_optimize = 1;
+105-int g_ggml_sycl_enable_graph = 0;
+106-int g_ggml_sycl_enable_dnn = 1;
+107-int g_ggml_sycl_fa_onednn = 1;
+108-int g_ggml_sycl_fa_onednn_max_kv = 0;
+109-int g_ggml_sycl_enable_mkl_fa = 1;
+110-int g_ggml_sycl_fa_dpas = 1;
+111-int g_ggml_sycl_fa_dpas_sg8 = 0;
+112-int g_ggml_sycl_dpas_gemm = 1;
+113-int g_ggml_sycl_xmx_sg8 = 0;

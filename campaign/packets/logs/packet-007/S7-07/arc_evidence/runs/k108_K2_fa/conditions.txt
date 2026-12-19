@@ -1,0 +1,21 @@
+== measurement conditions (premise-sheet v1 hard gate 3 + S7-03 108k procedure + CodeReview carry C5) ==
+run=k108_K2_fa date=2026-12-19T00:23:30Z
+run_purpose=measurement K2 fa ablation arm (optimistic ceiling of FA class at 108k; output INVALID BY DESIGN)
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf (variant=dflash, verify arm for every W4 run)
+bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/llama-server
+bin_identity=version: 1.1.0-dev (build 12989, commit 7eca679bb) libllama.so=sha256:922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731
+build_mode=JIT (owner-confirmed 2026-12-16; GGML_SYCL_DEVICE_ARCH unset)
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192 (-mg 0 omitted = default 0, same interpretation as packet-004 ARM_NOTES)
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0 ZES_ENABLE_SYSMAN=1
+P007_ABLATE=fa  # C5 real value as exported to the server process (base/warm arm: never set)
+expected_abl_mask=32 expected_abl_skip_class=fa # C1 arm identity
+census=ON: GGML_SYCL_GRAPH_CENSUS=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707/census/k108_K2_fa.tsv (non-empty value; wall=entry+wait per banner; 59-col TSV with abl_* tail)
+GGML_SYCL_ENABLE_GRAPH=unset->default0 (source ggml-sycl.cpp int g_ggml_sycl_enable_graph = 0; env read)
+verbosity=-lv 4 (same as S7-02/S7-03 declared deviation: per-token timing visibility)
+output_validity=INVALID BY DESIGN (ablation ON; MEASUREMENT ONLY - NEVER MERGE)
+fixture=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt sha256=a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02
+dev_phys_map_note=TSV dev_phys rows are authoritative; sycl-ls level_zero:0=B60/level_zero:1=A770 and lspci 10:00.0 B60 / 06:00.0 A770 measured in phase0
+abort_rules=census-ON stall 600s kill / silence alert 1800s / hard kill 2700s (S7-03 W2 measured 108k census-ON walls: verify 1012 s / decode 980 s; prefill-dominated)

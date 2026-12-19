@@ -1,0 +1,11 @@
+libllama.so.1.1.0: commitstamp_bba7cbd4e=0 censusenv=0 build12987=0
+libllama-common.so.1.1.0: commitstamp_bba7cbd4e=1 censusenv=0 build12987=0
+libggml-sycl.so.1.1.1: commitstamp_bba7cbd4e=0 censusenv=2 build12987=1
+llama-server: commitstamp_bba7cbd4e=0 censusenv=0 build12987=0
+toolchain: Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+microbench build exit=0 out=/mnt/nvme/XeLlama.cpp/.packet002/s602/microbench_sycl
+-rwxrwxr-x 1 opencode opencode 98768 Dec 18 12:06 /mnt/nvme/XeLlama.cpp/.packet002/s602/microbench_sycl
+toolchain: Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+microbench build exit=0 out=/mnt/nvme/XeLlama.cpp/.packet002/s602/microbench_sycl
+-rwxrwxr-x 1 opencode opencode 98768 Dec 18 12:06 /mnt/nvme/XeLlama.cpp/.packet002/s602/microbench_sycl
+/mnt/nvme/XeLlama.cpp/.packet002/s602/microbench_sycl: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, not stripped

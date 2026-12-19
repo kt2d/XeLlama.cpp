@@ -1,0 +1,34 @@
+# stage3 tip 341a3e925489ee4b873edfcb99bf9adcd74bda04 | p005s3/bin/libggml-sycl.so
+## CR-05-01 fixed survival probe mul_mat_vec_q_xmx (stage1=stage2=6, expect 6):
+6
+## sg8 launcher must stay GONE (expect 0):
+0
+## mmvq op survival (expect >=1):
+1
+## fattn sg8 symbols survival (F-11(b), stage1=stage2=48, expect 48):
+48
+## grouped_gemm continuation counter (review 4.4: stage2 baseline 6127; 31313 relocates the
+##   combo machinery into xmx.hpp but adds NO .cpp - if moved, TU-addition triage below):
+stage3:    6127
+stage2:    6127
+baseline:  4409
+## CR-05-02 TU probe: compile_commands.json -DGGML_SYCL_SUPPORT_XMX count (stage2=65;
+##   31313 adds xmx.hpp HEADER ONLY -> expect 65; if >65 then TU additions explain nm movement):
+65
+## dmmv esimd reorder instantiation (continuity, stage2=982):
+982
+## #31313 presence: lightning_indexer op + new kernels (stage2 -> stage3):
+  op:        1
+  f32 base:  15 | stage2: 15
+  fast/vec:  3 | stage2: 0
+## xmx.hpp registry relocation visible in symbols (combo visitors/picker; expect >0 both):
+14
+## nm -C | grep -ci xmx: stage3 / stage2 / stage1 / baseline (informational band):
+9752
+4700
+4220
+1980
+## D9 effect of stage3 includes on the 1-TU 2-width structure (expect xe2 TU still absent):
+  fused-gemm-esimd-xe2.cpp absent
+  _ESIMD_NW hits in ggml/src/ggml-sycl/: 0
+  W8 word hits in ggml/src/ggml-sycl/: 0

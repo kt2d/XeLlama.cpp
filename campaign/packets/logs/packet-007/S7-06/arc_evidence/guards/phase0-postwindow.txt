@@ -1,0 +1,41 @@
+[2026-12-18T22:59:22Z] === guards (production protection, read-only; production llama-server must be INACTIVE) ===
+svc_is_active=inactive
+pgrep_llama_server=0
+fuser_devdri=[]
+L0=OK used=62021632 total=42748346368
+[2026-12-18T22:59:22Z] === modules (level_zero :gpu count + lspci BDF) ===
+[level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+[level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+lz_gpu_count=2
+06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T22:59:22Z] === bin identity (p007ablate NEVER MERGE instrument: --version + libllama.so sha) ===
+version: 1.1.0-dev (build 12989, commit 7eca679bb)
+libllama_sha=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 expect=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731
+version_match=yes
+0ad3f4cd55ea34b94d1ec1874526f6d8c2066210769a28e29f183abe42c62dde  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-sycl.so
+server_sha=7f1ab31b0fa0e926d5a3fe2b025dfdbaac20024a00aa09029ffb3a4e0a1b8c74  # informational only; identity = --version + libllama.so
+[2026-12-18T22:59:22Z] === nest clone git state (no writes) ===
+branch=p007-ablate
+HEAD=7eca679bb94f32ce10cc2a048a5bd41638aa1458
+tracked_dirty_lines=0
+branch_p007-census2=54dfcb425089ee7ff5104aa758c6c2d5db0596d3
+branch_p007-ablate=7eca679bb94f32ce10cc2a048a5bd41638aa1458
+branch_p006-gdn-fuse=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce
+[2026-12-18T22:59:22Z] === fixtures + ask.py ===
+fixture /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt
+57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626  /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt
+fixture /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt
+136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd  /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt
+  expect greedy-a    = 57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+  expect s604-40k    = 136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd
+ask.py (copied to s706/tools):
+189320e8cc42bb45d4c13071b98f28b365a4dff073813006e5696c0ae379cdec  /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/tools/ask.py
+  expect ask.py      = 189320e8cc42bb45d4c13071b98f28b365a4dff073813006e5696c0ae379cdec
+[2026-12-18T22:59:22Z] === ports / disk / s706 dirs ===
+port 18099 free
+/dev/nvme0n1    234G  138G   85G  63% /mnt/nvme
+s706 dirs ready
+census_dir_files_before=9
+env_check: P007_ABLATE_current_shell=<unset correct>
+[2026-12-18T22:59:22Z] === PHASE 0 VERDICT fail=0 ===

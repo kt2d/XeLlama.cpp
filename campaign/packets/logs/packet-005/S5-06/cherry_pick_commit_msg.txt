@@ -1,0 +1,6 @@
+e2a32859139e80a43042838fe6f9cc8f7fdb6062
+sycl: XMX enablement 2/4 - Complete type support (#32730)
+Co-authored-by: Titaniumtown <titaniumtown@proton.me>
+Co-authored-by: cwriter <cwriter@localhost>
+(cherry picked from commit 6e782a1e679bc9dcc1d9ea65b0f97baa97666008)
+

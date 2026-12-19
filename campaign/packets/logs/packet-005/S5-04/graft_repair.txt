@@ -1,0 +1,8 @@
+# S5-04 graft incident: measured state AFTER repair (2026-12-17, post phase B2)
+is-shallow-repository: true  (remaining boundaries belong to the deleted refs/research chain only)
+rev-list --count HEAD:       12978   (must be 12978 = 12976 + 2)
+rev-list --count d957b22e2:  12976   (must be 12976, S5-01 parity)
+boundaries on HEAD chain:    0  (must be 0)
+fsck errors (excl. dangling):
+(none above = clean)
+origin: /mnt/nvme/XeLlama.cpp (full history; fetch --unshallow origin took 7s local)

@@ -1,0 +1,54 @@
+== R3 retreat: ablation not possible for this arm (plan 10_plan.md v1 R3; never hack through) ==
+class=idx_topk reason: server exited during load (ablation arm)
+assert_scan=assert_or_UR=0
+server_log_tail50:
+0.13.793.937 I load_tensors: offloading output layer to GPU
+0.13.793.941 I load_tensors: offloading 4 repeating layers to GPU
+0.13.793.941 I load_tensors: offloaded 6/6 layers to GPU
+0.13.793.946 I load_tensors:        SYCL0 model buffer size =  2074.24 MiB
+0.13.967.752 I llama_context: constructing llama_context
+0.13.967.758 I llama_context: n_seq_max             = 1
+0.13.967.758 I llama_context: n_ctx                 = 262144
+0.13.967.759 I llama_context: n_ctx_seq             = 262144
+0.13.967.759 I llama_context: n_batch               = 4096
+0.13.967.759 I llama_context: n_ubatch              = 256
+0.13.967.760 I llama_context: causal_attn           = 0
+0.13.967.761 I llama_context: flash_attn            = enabled
+0.13.967.761 I llama_context: kv_unified            = false
+0.13.967.766 I llama_context: freq_base             = 10000000.0
+0.13.967.767 I llama_context: freq_scale            = 1
+0.13.967.768 I llama_context: n_rs_seq              = 0
+0.13.967.769 I llama_context: rs_replay             = false
+0.13.967.769 I llama_context: n_outputs_max         = 4096
+0.13.967.770 I llama_context: n_outputs_max_per_seq = 4
+0.13.968.260 I llama_context:  SYCL_Host  output buffer size =     0.95 MiB
+0.13.968.268 I llama_kv_cache_iswa: creating non-SWA KV cache, size = 262144 cells
+0.13.969.277 I llama_kv_cache: size =    0.00 MiB (262144 cells,   0 layers,  1/1 seqs), K (f16):    0.00 MiB, V (f16):    0.00 MiB
+0.13.969.279 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 0
+0.13.969.280 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 0
+0.13.969.281 I llama_kv_cache_iswa: creating     SWA KV cache, size = 2304 cells
+0.13.970.288 I llama_kv_cache:      SYCL0 KV buffer size =    45.00 MiB
+0.13.970.292 I llama_kv_cache: size =   45.00 MiB (  2304 cells,   5 layers,  1/1 seqs), K (f16):   22.50 MiB, V (f16):   22.50 MiB
+0.13.970.293 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+0.13.970.293 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+0.13.970.297 I sched_reserve: reserving ...
+0.13.970.463 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+0.13.970.639 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+0.13.970.753 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+0.13.970.856 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+0.13.972.000 I sched_reserve:      SYCL0 compute buffer size =   274.90 MiB
+0.13.972.003 I sched_reserve:  SYCL_Host compute buffer size =     6.13 MiB
+0.13.972.006 I sched_reserve: graph (pp bs=256, tg bs=1): nodes = 691 / 471, splits = 2 / 2, input objects = 3 / 3, input tensors = 5 / 5
+0.13.972.007 I sched_reserve: reserve took 1.71 ms, sched copies = 1
+0.13.972.482 I cmn  common_conte: the context supports bounded partial sequence removal
+0.13.972.485 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+0.13.972.511 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+0.13.972.513 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00
+0.13.972.514 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248070, n_extract=5
+0.13.972.543 I init: DFlash target features via host copies
+0.13.976.026 I sched_reserve: reserving ...
+0.13.977.040 I sched_reserve:      SYCL0 compute buffer size =   274.90 MiB
+0.13.977.043 I sched_reserve:  SYCL_Host compute buffer size =     6.13 MiB
+0.13.977.046 I sched_reserve: graph (pp bs=256, tg bs=1): nodes = 691 / 471, splits = 2 / 2, input objects = 3 / 3, input tensors = 5 / 5
+0.13.977.047 I sched_reserve: reserve took 1.01 ms, sched copies = 1
+0.13.994.674 I sched_graph_realloc: graph reallocation: nodes = 677 (changed = 1), splits = 2, n_same = 0, n_diff = 1

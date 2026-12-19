@@ -1,0 +1,27 @@
+191:0.01.134.334 I load_tensors:   CPU_Mapped model buffer size =   682.03 MiB
+192:0.01.134.335 I load_tensors:       Meta() model buffer size =  8870.63 MiB
+213:0.06.925.691 I llama_context:        CPU  output buffer size =     0.95 MiB
+214:0.07.001.768 I llama_kv_cache:     Meta() KV buffer size =  4160.00 MiB
+218:0.07.002.345 I init_rotation:     Meta() rotation buffer size =     4.25 MiB
+219:0.07.010.754 I llama_memory_recurrent:     Meta() RS buffer size =    91.80 MiB
+221:0.07.010.765 I operator(): creating indexer KV cache, size = 262144 cells
+222:0.07.037.720 I llama_kv_cache:     Meta() KV buffer size =  1088.01 MiB
+226:0.07.038.298 I init_rotation:     Meta() rotation buffer size =     4.00 MiB
+227:0.07.043.185 I sched_reserve: reserving ...
+7351:0.07.082.629 I sched_reserve:     Meta() compute buffer size =  1205.87 MiB
+7352:0.07.082.629 I sched_reserve:        CPU compute buffer size =    29.78 MiB
+7353:0.07.082.631 I sched_reserve: graph: nodes = 7115, splits = 2, input objects = 5, input tensors = 19
+7354:0.07.082.632 I sched_reserve: reserve took 39.44 ms, sched copies = 1
+7501:0.13.489.354 I load_tensors:        SYCL0 model buffer size =  2074.24 MiB
+7517:0.13.663.120 I llama_context:  SYCL_Host  output buffer size =     0.95 MiB
+7523:0.13.665.129 I llama_kv_cache:      SYCL0 KV buffer size =    45.00 MiB
+7527:0.13.665.145 I sched_reserve: reserving ...
+8225:0.13.667.729 I sched_reserve:      SYCL0 compute buffer size =   274.90 MiB
+8226:0.13.667.730 I sched_reserve:  SYCL_Host compute buffer size =     6.13 MiB
+8227:0.13.667.733 I sched_reserve: graph (pp bs=256, tg bs=1): nodes = 691 / 471, splits = 2 / 2, input objects = 3 / 3, input tensors = 5 / 5
+8228:0.13.667.733 I sched_reserve: reserve took 2.59 ms, sched copies = 1
+8235:0.13.672.048 I sched_reserve: reserving ...
+8929:0.13.674.740 I sched_reserve:      SYCL0 compute buffer size =   274.90 MiB
+8930:0.13.674.740 I sched_reserve:  SYCL_Host compute buffer size =     6.13 MiB
+8931:0.13.674.743 I sched_reserve: graph (pp bs=256, tg bs=1): nodes = 691 / 471, splits = 2 / 2, input objects = 3 / 3, input tensors = 5 / 5
+8932:0.13.674.743 I sched_reserve: reserve took 2.69 ms, sched copies = 1

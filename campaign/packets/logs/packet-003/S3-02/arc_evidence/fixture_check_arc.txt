@@ -1,0 +1,9 @@
+[P003] GGML_SYCL_DEVICE_ARCH before unset = [UNSET]; JIT (owner-confirmed 2026-12-16), explicit unset as defense
+greedy-a.txt: OK
+greedy-b.txt: OK
+greedy-c.txt: OK
+needle-early-short.txt: OK
+needle-late-long.txt: OK
+needle-early-long.txt: OK
+session-step0.txt: OK
+[P003] fixtures OK: 6 accuracy + session-step0 == S-05 bundle bytes | UTC 2026-12-16T01:02:02Z

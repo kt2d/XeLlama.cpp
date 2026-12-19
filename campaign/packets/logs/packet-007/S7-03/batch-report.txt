@@ -1,0 +1,92 @@
+[2026-12-18T13:41:10Z] [S703] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T13:41:10Z] [S703] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-18T13:41:10Z] [S703] bin re-check MATCH: p007census2 libllama=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+    version: 1.1.0-dev (build 12988, commit 54dfcb425)
+[2026-12-18T13:41:10Z] [S703] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt sha256=a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02
+[2026-12-18T13:41:10Z] [S703] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s703/runs/k108_warm/conditions.txt
+[2026-12-18T13:41:10Z] [S703] jit before: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T13:41:10Z
+[2026-12-18T13:41:10Z] [S703] page cache before load: buff/cache= kB
+[2026-12-18T13:41:10Z] [S703] ==== k108_warm START variant=dflash census=0 npred=32
+[2026-12-18T13:41:10.782Z] TL k108_warm start variant=dflash census=0 npred=32 fixture_sha=a2324a90c3bbe5f2
+[2026-12-18T13:41:10Z] [S703] vram poller started pid=366243 -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s703/runs/k108_warm/vram_poll.tsv
+[2026-12-18T13:41:26Z] [S703] server healthy (variant=dflash) load_s=16 pid=366250
+[2026-12-18T13:41:26.898Z] TL k108_warm server_healthy variant=dflash load_s=16 pid=366250
+[2026-12-18T13:41:26Z] [S703] vram post-load: OK used=35172904960 total=42748346368
+[2026-12-18T13:41:27.401Z] TL k108_warm request_send npred=32
+RES id=k108_warm wall=663.128 prompt_n=109158 cache_n=0 pred_n=32 tps=8.642914636162567 sha=a2433232ff18 lp=- code=-
+[2026-12-18T13:52:30.217Z] TL k108_warm request_done rc=0 wall_total_s=663
+[2026-12-18T13:52:30Z] [S703] request rc=0 wall_total_s=663
+[2026-12-18T13:52:30Z] [S703] server stopped; draining 5 s
+[2026-12-18T13:52:35Z] [S703] vram poller stopped
+[2026-12-18T13:52:35Z] [S703] jit after: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T13:52:35Z
+[2026-12-18T13:52:35Z] [S703] census OFF probe: new_files=[] banner_lines=0 completion_tokens=32
+[2026-12-18T13:52:35Z] [S703] acceptance lines: 1 (last: 11.19.346.959 I slot print_timing: id  0 | task 0 | draft acceptance = 0.66667 (   20 accepted /    30 generated), mean )
+assert_or_UR=0
+[2026-12-18T13:52:35Z] [S703] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T13:52:35.852Z] TL k108_warm end rc=0
+[2026-12-18T13:52:35Z] [S703] ==== k108_warm END rc=0
+[2026-12-18T13:52:37Z] [S703] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T13:52:37Z] [S703] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-18T13:52:37Z] [S703] bin re-check MATCH: p007census2 libllama=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+    version: 1.1.0-dev (build 12988, commit 54dfcb425)
+[2026-12-18T13:52:37Z] [S703] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt sha256=a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02
+[2026-12-18T13:52:37Z] [S703] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s703/runs/k108_verify_on/conditions.txt
+[2026-12-18T13:52:37Z] [S703] jit before: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T13:52:37Z
+[2026-12-18T13:52:37Z] [S703] page cache before load: buff/cache=24440260 kB
+[2026-12-18T13:52:37Z] [S703] ==== k108_verify_on START variant=dflash census=1 npred=32
+[2026-12-18T13:52:37.440Z] TL k108_verify_on start variant=dflash census=1 npred=32 fixture_sha=a2324a90c3bbe5f2
+[2026-12-18T13:52:37Z] [S703] vram poller started pid=371331 -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s703/runs/k108_verify_on/vram_poll.tsv
+[2026-12-18T13:52:53Z] [S703] server healthy (variant=dflash) load_s=16 pid=371338
+[2026-12-18T13:52:53.562Z] TL k108_verify_on server_healthy variant=dflash load_s=16 pid=371338
+[2026-12-18T13:52:53Z] [S703] vram post-load: OK used=35247030272 total=42748346368
+[2026-12-18T13:52:53.727Z] TL k108_verify_on request_send npred=32
+RES id=k108_verify_on wall=1012.087 prompt_n=109158 cache_n=0 pred_n=32 tps=7.1484754492528575 sha=a2433232ff18 lp=- code=-
+[2026-12-18T14:09:45.864Z] TL k108_verify_on request_done rc=0 wall_total_s=1012
+[2026-12-18T14:09:45Z] [S703] request rc=0 wall_total_s=1012
+[2026-12-18T14:09:46Z] [S703] server stopped; draining 5 s
+[2026-12-18T14:09:51Z] [S703] vram poller stopped
+[2026-12-18T14:09:51Z] [S703] jit after: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:09:51Z
+[2026-12-18T14:09:51Z] [S703] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s703/census/k108_verify_on.tsv wall=entry+wait' rows=17628 cols=53
+[2026-12-18T14:09:51Z] [S703] acceptance lines: 1 (last: 17.08.339.908 I slot print_timing: id  0 | task 0 | draft acceptance = 0.66667 (   20 accepted /    30 generated), mean )
+assert_or_UR=0
+[2026-12-18T14:09:51Z] [S703] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T14:09:51.468Z] TL k108_verify_on end rc=0
+[2026-12-18T14:09:51Z] [S703] ==== k108_verify_on END rc=0
+[2026-12-18T14:09:52Z] [S703] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T14:09:52Z] [S703] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-18T14:09:52Z] [S703] bin re-check MATCH: p007census2 libllama=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+    version: 1.1.0-dev (build 12988, commit 54dfcb425)
+[2026-12-18T14:09:52Z] [S703] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt sha256=a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02
+[2026-12-18T14:09:53Z] [S703] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s703/runs/k108_decode_on/conditions.txt
+[2026-12-18T14:09:53Z] [S703] jit before: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:09:53Z
+[2026-12-18T14:09:53Z] [S703] page cache before load: buff/cache=24445564 kB
+[2026-12-18T14:09:53Z] [S703] ==== k108_decode_on START variant=nospec census=1 npred=32
+[2026-12-18T14:09:53.570Z] TL k108_decode_on start variant=nospec census=1 npred=32 fixture_sha=a2324a90c3bbe5f2
+[2026-12-18T14:09:53Z] [S703] vram poller started pid=378466 -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s703/runs/k108_decode_on/vram_poll.tsv
+[2026-12-18T14:10:07Z] [S703] server healthy (variant=nospec) load_s=14 pid=378473
+[2026-12-18T14:10:07.163Z] TL k108_decode_on server_healthy variant=nospec load_s=14 pid=378473
+[2026-12-18T14:10:07Z] [S703] vram post-load: OK used=32801202176 total=42748346368
+[2026-12-18T14:10:07.299Z] TL k108_decode_on request_send npred=32
+RES id=k108_decode_on wall=980.447 prompt_n=109158 cache_n=0 pred_n=32 tps=10.03577592249014 sha=a2433232ff18 lp=- code=-
+[2026-12-18T14:26:27.820Z] TL k108_decode_on request_done rc=0 wall_total_s=980
+[2026-12-18T14:26:27Z] [S703] request rc=0 wall_total_s=980
+[2026-12-18T14:26:28Z] [S703] server stopped; draining 5 s
+[2026-12-18T14:26:33Z] [S703] vram poller stopped
+[2026-12-18T14:26:33Z] [S703] jit after: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:26:33Z
+[2026-12-18T14:26:33Z] [S703] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s703/census/k108_decode_on.tsv wall=entry+wait' rows=22596 cols=53
+assert_or_UR=0
+[2026-12-18T14:26:33Z] [S703] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T14:26:33.329Z] TL k108_decode_on end rc=0
+[2026-12-18T14:26:33Z] [S703] ==== k108_decode_on END rc=0

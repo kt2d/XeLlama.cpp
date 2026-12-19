@@ -1,0 +1,29 @@
+[2026-12-15T23:57:44Z] === toolchain ===
+cmake version 4.3.4
+Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+[2026-12-15T23:57:44Z] GGML_SYCL_DEVICE_ARCH before unset: [<unset>]
+[2026-12-15T23:57:44Z] JIT (owner-confirmed 2026-12-16): GGML_SYCL_DEVICE_ARCH=[<unset>]
+[2026-12-15T23:57:44Z] === checkout 431b7ccf4 (detached; build dir bafter-p003 NEW; bbase/bafter untouched) ===
+Previous HEAD position was 9b26302a8 sycl : Implement top_k mask (#33697)
+HEAD is now at 431b7ccf4 append build-arms.sh as a log
+[2026-12-15T23:57:45Z] HEAD now: 431b7ccf488da084f5689ec07ee78adc39789754
+grep: warning: ? at start of expression
+grep: warning: ? at start of expression
+[2026-12-15T23:57:45Z] worktree dirty lines (excluding build dirs): 0
+[2026-12-15T23:57:45Z] diff 9b26302a8..431b7ccf4 in ggml/ llama/: 0 line(s) (expect 0)
+ 134 files changed, 30493 insertions(+)
+[2026-12-15T23:57:45Z] configure: cmake -S . -B bafter-p003 -DCMAKE_BUILD_TYPE=Release -DGGML_SYCL=ON -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icpx -DLLAMA_BUILD_UI=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON
+[2026-12-15T23:57:47Z] configure exit=0 in 2s
+-- GGML_SYCL_TARGET=INTEL
+[2026-12-15T23:57:47Z] build -j 8 ...
+[2026-12-16T00:01:48Z] build exit=0 in 241s
+[2026-12-16T00:01:48Z] build errors: 0 | warnings total: 15821
+[2026-12-16T00:01:48Z] last build lines:
+[ 99%] Built target llama-cli
+[100%] Linking CXX executable ../bin/llama
+[100%] Built target llama-app
+[2026-12-16T00:01:48Z] nm -C bin/libggml-sycl.so | grep -c top_k_mask: 31
+[2026-12-16T00:01:48Z] sha256 (after arm):
+3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server
+23613cd299c97484c009bb67f28670610481659a31b7949bc6ac532d0931e902  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/libggml-sycl.so.1
+23613cd299c97484c009bb67f28670610481659a31b7949bc6ac532d0931e902  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/libggml-sycl.so.1.1.1
