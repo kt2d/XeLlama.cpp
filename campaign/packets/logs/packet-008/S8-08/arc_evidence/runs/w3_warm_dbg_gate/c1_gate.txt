@@ -1,0 +1,15 @@
+rows=8655 fa_rows(q!=-1)=1068 nonFA_bit4sentinel=4858
+FATAL branch=-1:0 []
+FATAL FArow anom!=0:0 []
+FATAL nonFA anom outside{0,16}:0 []
+FATAL sparse&branch-illegal(gate):0 []
+FATAL gate sparse&(q,b)-pair-illegal:0 []
+FATAL branch_out_of_range(-1..9):0
+FATAL base-arm gate-leak(sparse&1<q<32):0 []
+FATAL gate-arm ride-beyond-qmax(sparse&4<q<32):0 []
+WARN sparse&!(eff<n_kv):0 []
+WARN sparse&eff!=PAD-table(q):0 []
+WARN sparse&cap!=2051:0 []
+C4(gate) mask_cols_nonzero_rows:0 []
+GATE_VERDICT: PASS
+gate_rc=0 mode=gate

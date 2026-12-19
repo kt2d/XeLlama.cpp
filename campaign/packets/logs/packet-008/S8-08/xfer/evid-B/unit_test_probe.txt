@@ -1,0 +1,53 @@
+[CASE] PASS parse: unset -> OFF
+[CASE] PASS parse: empty -> OFF
+[CASE] PASS parse: '0' -> OFF
+[CASE] PASS parse: '1' -> level 1
+[CASE] PASS parse: '2' -> level 2
+[CASE] PASS parse: '3' invalid (fail-closed input)
+[CASE] PASS parse: '01' invalid
+[CASE] PASS parse: ' 1' invalid (no trimming)
+[CASE] PASS parse: '1 ' invalid
+[CASE] PASS parse: '-1' invalid
+[CASE] PASS parse: 'on' invalid
+[CASE] PASS parse: '1,2' invalid
+[CASE] PASS digest: deterministic
+[CASE] PASS digest: D matters
+[CASE] PASS digest: q_heads matters
+[CASE] PASS digest: kv_heads matters
+[CASE] PASS digest: K type matters
+[CASE] PASS digest: V type matters
+[CASE] PASS digest: has_mask matters
+[CASE] PASS digest: causal matters
+[CASE] PASS digest: n_stream matters
+[CASE] PASS half: +0
+[CASE] PASS half: -0 == 0
+[CASE] PASS half: 1.0
+[CASE] PASS half: -1.0
+[CASE] PASS half: -inf is huge-negative
+[CASE] PASS half: +inf is huge-positive
+[CASE] PASS half: NaN fails self-equality
+[CASE] PASS agg: same branch kept
+[CASE] PASS agg: n_kv/eff take max
+[CASE] PASS agg: q_rows/cap take min
+[CASE] PASS agg: clean run has no anomalies
+[CASE] PASS agg: prefill label never sets bit4
+[CASE] PASS agg: branch mix -> -1
+[CASE] PASS agg: bit0 branch mixed
+[CASE] PASS agg: bit1 shape mixed
+[CASE] PASS agg: first digest kept on mix
+[CASE] PASS agg: sparse decode fields
+[CASE] PASS agg: sparse n_kv vs eff
+[CASE] PASS agg: sparse eff<n_kv is NOT an anomaly
+[CASE] PASS agg: bit2 eff > n_kv
+[CASE] PASS agg: bit3 sparse cap<=0
+[CASE] PASS agg: bit4 decode q_rows=5
+[CASE] PASS agg: bit4 not for q_rows=4
+[CASE] PASS agg: bit4 verify without FA calls
+[CASE] PASS agg: prefill without FA calls ok
+[CASE] PASS agg: default row values for a run without FA
+[CASE] PASS append_row: 11 tab-separated fields
+[CASE] PASS append_row: starts with tab (byte-suffix)
+[CASE] PASS append_row: ends with \n
+[CASE] PASS append_row: branch -1 printed first
+[CASE] PASS append_row: digest as 16 lowercase hex
+TEST_FA_PROBE_OK

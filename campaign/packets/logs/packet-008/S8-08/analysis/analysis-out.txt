@@ -1,0 +1,103 @@
+== 0) header ==
+  S8-08 desk. Bin p008-fa-meas build 12990@d29ab46d5 (probe lineage 9d4a7a986 + S8-07
+  gate cherry-pick fa6f0e67f). ALL arms: env8 + census ON + probe L1 ON; arms differ ONLY
+  in GGML_SYCL_SPARSE_FA_QMAX. Greedy seed 1234. dev0=B60 dev1=A770. Shares per-device, never summed.
+
+== 1) per-arm facts (raw requests.jsonl + acceptance; C5 dump-line env values) ==
+  w3_warm_dbg_gate     tok=40087/32 wall=  302.3s prompt_ms=   300114 tps=14.146 sha=d17ff43c0e7d.. | acceptance=0.64516 accepted=20/31 meanlen=2.82
+  w3_k40_dbg_base      tok=40087/32 wall=  303.3s prompt_ms=   300444 tps=11.055 sha=d17ff43c0e7d.. | acceptance=0.64516 accepted=20/31 meanlen=2.82
+  w3_k40_base          tok=40087/32 wall=  303.0s prompt_ms=   300150 tps=10.935 sha=d17ff43c0e7d.. | acceptance=0.64516 accepted=20/31 meanlen=2.82
+  w3_k40_gate          tok=40087/32 wall=  301.8s prompt_ms=   299626 tps=14.544 sha=d17ff43c0e7d.. | acceptance=0.64516 accepted=20/31 meanlen=2.82
+  w3_short_base        tok=761/64 wall=   10.8s prompt_ms=     7771 tps=20.552 sha=ae691a6e9137.. | acceptance=0.77193 accepted=44/57 meanlen=3.32
+  w3_short_gate        tok=761/64 wall=   10.9s prompt_ms=     7793 tps=20.524 sha=ae691a6e9137.. | acceptance=0.77193 accepted=44/57 meanlen=3.32
+  w3_needle_gate       w3_needle_gate-needle-early-short tok=4119 found=True wall=32.0s
+  w3_needle_gate       w3_needle_gate-needle-late-long tok=33989 found=True wall=265.7s
+  w3_needle_gate       w3_needle_gate-needle-early-long tok=33989 found=True wall=311.8s
+  acceptance identity w3_k40_base vs w3_k40_gate: 20/31 2.82 vs 20/31 2.82 -> IDENTICAL
+  acceptance identity w3_short_base vs w3_short_gate: 44/57 3.32 vs 44/57 3.32 -> IDENTICAL
+
+== 2) raw TSV recount (rows/cols) [counts from raw files] ==
+  w3_warm_dbg_gate     rows=8655   cols=64 raw-vs-evidence=MATCH
+  w3_k40_dbg_base      rows=8655   cols=64 raw-vs-evidence=MATCH
+  w3_k40_base          rows=8655   cols=64 raw-vs-evidence=MATCH
+  w3_k40_gate          rows=8655   cols=64 raw-vs-evidence=MATCH
+  w3_short_base        rows=5717   cols=64 raw-vs-evidence=MATCH
+  w3_short_gate        rows=5717   cols=64 raw-vs-evidence=MATCH
+  w3_needle_gate       rows=13131  cols=64 raw-vs-evidence=MATCH
+
+== 3) C1/C4 desk recount (R1 scoping; + gate-mode checks: base-leak / ride-beyond-qmax) ==
+  w3_warm_dbg_gate     desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+  w3_k40_dbg_base      desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+  w3_k40_base          desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+  w3_k40_gate          desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+  w3_short_base        desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+  w3_short_gate        desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+  w3_needle_gate       desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+
+== 4) ride table (probe cols 54-64 in-round+pre histogram; firing evidence per CR carry 5) ==
+  w3_warm_dbg_gate:
+    sparse q=2   eff=4608   cap=2051  x32   
+    sparse q=4   eff=8704   cap=2051  x352  
+  w3_k40_dbg_base:
+  w3_k40_base:
+  w3_k40_gate:
+    sparse q=2   eff=4608   cap=2051  x32   
+    sparse q=4   eff=8704   cap=2051  x352  
+  w3_short_base:
+  w3_short_gate:
+  w3_needle_gate:
+    sparse q=4   eff=8704   cap=2051  x256  
+
+== 5) greedy content sha genealogy (accuracy point 2; D5-2 exact-match discipline) ==
+  w3_k40_base          sha=d17ff43c0e7de9f1.. vs genealogy d17ff43c0e7de9f1.. -> MATCH
+  w3_k40_gate          sha=d17ff43c0e7de9f1.. vs genealogy d17ff43c0e7de9f1.. -> MATCH
+  w3_k40_dbg_base      sha=d17ff43c0e7de9f1.. vs genealogy d17ff43c0e7de9f1.. -> MATCH
+  w3_warm_dbg_gate     sha=d17ff43c0e7de9f1.. vs genealogy d17ff43c0e7de9f1.. -> MATCH
+  w3_short_base        sha=ae691a6e91373963.. vs genealogy ae691a6e91373963.. -> MATCH
+  w3_short_gate        sha=ae691a6e91373963.. vs genealogy ae691a6e91373963.. -> MATCH
+
+== 6) needle arms (accuracy point 3; anomaly band = early-long with total > 28,672) ==
+  w3_needle_gate-needle-early-short tok=4119    found=True  [control]
+  w3_needle_gate-needle-late-long tok=33989   found=True  [control]
+  w3_needle_gate-needle-early-long tok=33989   found=True  [ANOMALY-BAND]
+  NEEDLE_VERDICT: PASS (3/3 found)
+
+== 7) DEBUG arms: OVERFLOW=0 + q coverage + selection-count identity (accuracy point 1, CR-S807-03) ==
+  w3_warm_dbg_gate     lines=384 OVERFLOW=0 q-histogram={'2': 32, '4': 352} q1_seq=0
+  w3_k40_dbg_base      lines=0 OVERFLOW=0 q-histogram={} q1_seq=0
+  q=1 (n_kv,h_cnt) cross-arm identity: VACUOUS (no q=1 decode rides in this corpus -- 40k verify had no fully-rejected rounds in W1 lineage; q=1 machinery evidence = W2 108k canon + 62,500-check unit table + env-off non-interference desk argument)
+
+== 8) matched reduction (D3 algorithm; median-primary; sensitivity line; per-round) ==
+  40k dev0(B60) base: n=11 med=  232.27 mean=  266.16 p10=  231.61 p90=  259.81
+   dev0(   ) gate: n=11 med=  168.92 mean=  201.31 p10=  168.60 p90=  196.39
+   dev0(   ) reduction med=+27.274% (sens line [drop 1st+last]=+27.325% | mean-driven=+24.363%)
+  40k gate verdict dev0: PASS (median-primary, invariant-on-sens-line)
+  40k dev1(A770) base: n=11 med=  232.27 mean=  266.15 p10=  231.60 p90=  259.81
+   dev1(   ) gate: n=11 med=  168.92 mean=  201.31 p10=  168.60 p90=  196.51
+   dev1(   ) reduction med=+27.275% (sens line [drop 1st+last]=+27.324% | mean-driven=+24.361%)
+  40k gate verdict dev1: PASS (median-primary, invariant-on-sens-line)
+  short dev0(B60) base: n=19 med=  145.09 mean=  161.60 p10=  144.42 p90=  165.45
+   dev0(   ) gate: n=19 med=  144.78 mean=  161.78 p10=  144.55 p90=  165.62
+   dev0(   ) reduction med=+0.218% (sens line [drop 1st+last]=+0.218% | mean-driven=-0.114%)
+  short dev1(A770) base: n=19 med=  145.09 mean=  161.59 p10=  144.41 p90=  165.53
+   dev1(   ) gate: n=19 med=  144.78 mean=  161.77 p10=  144.54 p90=  165.71
+   dev1(   ) reduction med=+0.215% (sens line [drop 1st+last]=+0.215% | mean-driven=-0.113%)
+  short dev0 gate-vs-base = +0.218% (worsening >=2% -> 計上) -> ok
+  short dev1 gate-vs-base = +0.215% (worsening >=2% -> 計上) -> ok
+
+== 9) JIT per arm (warm absorbs declared +1; later arms strict steady) ==
+  steady file: files=398 kb=731680 set_by=w3_warm_dbg_gate
+  w3_warm_dbg_gate     before=[neo_cache_files=398 neo_cache_kb=731680] after=[neo_cache_files=398 neo_cache_kb=731680] SAME
+  w3_k40_dbg_base      before=[neo_cache_files=398 neo_cache_kb=731680] after=[neo_cache_files=398 neo_cache_kb=731680] SAME
+  w3_k40_base          before=[neo_cache_files=398 neo_cache_kb=731680] after=[neo_cache_files=398 neo_cache_kb=731680] SAME
+  w3_k40_gate          before=[neo_cache_files=398 neo_cache_kb=731680] after=[neo_cache_files=398 neo_cache_kb=731680] SAME
+  w3_short_base        before=[neo_cache_files=398 neo_cache_kb=731680] after=[neo_cache_files=398 neo_cache_kb=731680] SAME
+  w3_short_gate        before=[neo_cache_files=398 neo_cache_kb=731680] after=[neo_cache_files=398 neo_cache_kb=731680] SAME
+  w3_needle_gate       before=[neo_cache_files=398 neo_cache_kb=731680] after=[neo_cache_files=398 neo_cache_kb=731680] SAME
+
+== 10) W3 actual elapsed + longest silence (timeline recompute) ==
+  W3 elapsed (batch_start->batch_done, last complete batch): 33.5 min
+  longest silence: 5.2 min between [w3_needle_gate needle-late-long done rc=0] and [w3_needle_gate needle-early-long done rc=0]
+
+== FAIL summary ==
+  none

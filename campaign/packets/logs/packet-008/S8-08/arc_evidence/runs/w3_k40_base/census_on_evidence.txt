@@ -1,0 +1,5 @@
+banner_lines_p006=1 banner_lines_p008=1
+tsv=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s808/census/w3_k40_base.tsv
+rows=8655
+cols=64
+sha256:9f8129cba5b17161c06cf123ecb14ba8e78c8ad3627f4470d8dbda5c508fed97  /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s808/census/w3_k40_base.tsv

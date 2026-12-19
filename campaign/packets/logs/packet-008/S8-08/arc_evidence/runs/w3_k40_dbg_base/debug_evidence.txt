@@ -1,0 +1,6 @@
+debug_lines_FA_SPARSE_decode=0 ([FA-SPARSE] only; PF lines below)
+debug_lines_FA_SPARSE_PF=0
+OVERFLOW_markers=0 (expect 0; CR-S807-03: only runtime mechanical guard h_cnt>n_kv_g; decode+PF counted)
+-- per-q stats on decode lines (q= ride row count; q=2..4 = new gate rides; h_cnt = true selected/gathered count):
+-- q=1 (n_kv h_cnt) call sequence (for cross-arm selection-count comparison):
+q1_seq_lines=0

@@ -1,0 +1,5 @@
+banner_lines_p006=1 banner_lines_p008=1
+tsv=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s808/census/w3_warm_dbg_gate.tsv
+rows=8655
+cols=64
+sha256:a4c37e0ac02330f384dc7116c4e9db9b1bdb3902e885ebd2d777e51650828da1  /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s808/census/w3_warm_dbg_gate.tsv

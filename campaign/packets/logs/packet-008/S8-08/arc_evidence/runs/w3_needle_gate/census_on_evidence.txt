@@ -1,0 +1,5 @@
+banner_lines_p006=1 banner_lines_p008=1
+tsv=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s808/census/w3_needle_gate.tsv
+rows=13131
+cols=64
+sha256:a54e79182254d706804c3ad7e9a31bcc072963cf3d57531e37b2aab435d4e519  /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s808/census/w3_needle_gate.tsv

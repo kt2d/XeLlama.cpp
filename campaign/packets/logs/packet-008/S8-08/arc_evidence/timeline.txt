@@ -1,0 +1,62 @@
+2026-12-19T18:41:00.415Z phase0 done (W3 pre-window checks green)
+2026-12-19T18:41:14.376Z BATCH batch_start
+2026-12-19T18:41:16.172Z w3_warm_dbg_gate start variant=dflash qmax=4 debug=1 npred=32 fixture_sha=136579bd7f13aca8
+2026-12-19T18:41:32.326Z w3_warm_dbg_gate server_healthy variant=dflash load_s=16 pid=529357
+2026-12-19T18:54:26.127Z BATCH batch_start
+2026-12-19T18:54:28.302Z w3_warm_dbg_gate start variant=dflash qmax=4 debug=1 npred=32 fixture_sha=136579bd7f13aca8
+2026-12-19T18:54:44.422Z w3_warm_dbg_gate server_healthy variant=dflash load_s=16 pid=531735
+2026-12-19T18:54:44.554Z w3_warm_dbg_gate vram_postload OK used=35242393600 total=42748346368 pagecache_kb=23894888
+2026-12-19T18:54:44.563Z w3_warm_dbg_gate request_send npred=32
+2026-12-19T18:59:46.395Z w3_warm_dbg_gate request_done rc=0 wall_total_s=302
+2026-12-19T18:59:51.765Z w3_warm_dbg_gate JIT_WARM_NO_DELTA [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T18:59:51Z] (declared +1 not seen: union kernel already cached?)
+2026-12-19T18:59:51.876Z w3_warm_dbg_gate C1_C4_GATE_STOP rc=41
+2026-12-19T19:18:05.834Z BATCH batch_start
+2026-12-19T19:18:07.152Z w3_warm_dbg_gate start variant=dflash qmax=4 debug=1 npred=32 fixture_sha=136579bd7f13aca8
+2026-12-19T19:18:23.271Z w3_warm_dbg_gate server_healthy variant=dflash load_s=16 pid=533633
+2026-12-19T19:18:23.401Z w3_warm_dbg_gate vram_postload OK used=35242373120 total=42748346368 pagecache_kb=23892848
+2026-12-19T19:18:23.410Z w3_warm_dbg_gate request_send npred=32
+2026-12-19T19:23:25.796Z w3_warm_dbg_gate request_done rc=0 wall_total_s=302
+2026-12-19T19:23:31.162Z w3_warm_dbg_gate JIT_WARM_NO_DELTA [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T19:23:31Z] (declared +1 not seen: union kernel already cached?)
+2026-12-19T19:23:31.276Z w3_warm_dbg_gate ride_coverage q2=OK q4=OK q3=0
+2026-12-19T19:23:31.540Z w3_warm_dbg_gate end rc=0
+2026-12-19T19:23:33.456Z w3_k40_dbg_base start variant=dflash qmax=0 debug=1 npred=32 fixture_sha=136579bd7f13aca8
+2026-12-19T19:23:49.573Z w3_k40_dbg_base server_healthy variant=dflash load_s=16 pid=534871
+2026-12-19T19:23:49.710Z w3_k40_dbg_base vram_postload OK used=35242381312 total=42748346368 pagecache_kb=23887652
+2026-12-19T19:23:49.720Z w3_k40_dbg_base request_send npred=32
+2026-12-19T19:28:53.473Z w3_k40_dbg_base request_done rc=0 wall_total_s=304
+2026-12-19T19:28:58.793Z w3_k40_dbg_base end rc=0
+2026-12-19T19:29:00.762Z w3_k40_base start variant=dflash qmax=0 debug=0 npred=32 fixture_sha=136579bd7f13aca8
+2026-12-19T19:29:16.879Z w3_k40_base server_healthy variant=dflash load_s=16 pid=536241
+2026-12-19T19:29:17.140Z w3_k40_base vram_postload OK used=35242373120 total=42748346368 pagecache_kb=23869868
+2026-12-19T19:29:17.220Z w3_k40_base request_send npred=32
+2026-12-19T19:34:20.860Z w3_k40_base request_done rc=0 wall_total_s=303
+2026-12-19T19:34:25.757Z w3_k40_base end rc=0
+2026-12-19T19:34:27.679Z w3_k40_gate start variant=dflash qmax=4 debug=0 npred=32 fixture_sha=136579bd7f13aca8
+2026-12-19T19:34:43.798Z w3_k40_gate server_healthy variant=dflash load_s=16 pid=537450
+2026-12-19T19:34:43.928Z w3_k40_gate vram_postload OK used=35242373120 total=42748346368 pagecache_kb=23865840
+2026-12-19T19:34:43.937Z w3_k40_gate request_send npred=32
+2026-12-19T19:39:45.774Z w3_k40_gate request_done rc=0 wall_total_s=302
+2026-12-19T19:39:51.472Z w3_k40_gate end rc=0
+2026-12-19T19:39:51.523Z BATCH sha exact-match (D5-2): base==gate==d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8
+2026-12-19T19:39:53.417Z w3_short_base start variant=dflash qmax=0 debug=0 npred=64 fixture_sha=57c39b389001a01e
+2026-12-19T19:40:09.535Z w3_short_base server_healthy variant=dflash load_s=16 pid=538658
+2026-12-19T19:40:09.670Z w3_short_base vram_postload OK used=35242377216 total=42748346368 pagecache_kb=23868436
+2026-12-19T19:40:09.679Z w3_short_base request_send npred=64
+2026-12-19T19:40:20.575Z w3_short_base request_done rc=0 wall_total_s=11
+2026-12-19T19:40:26.214Z w3_short_base end rc=0
+2026-12-19T19:40:28.130Z w3_short_gate start variant=dflash qmax=4 debug=0 npred=64 fixture_sha=57c39b389001a01e
+2026-12-19T19:40:44.249Z w3_short_gate server_healthy variant=dflash load_s=16 pid=539711
+2026-12-19T19:40:44.386Z w3_short_gate vram_postload OK used=35242377216 total=42748346368 pagecache_kb=23869900
+2026-12-19T19:40:44.395Z w3_short_gate request_send npred=64
+2026-12-19T19:40:55.317Z w3_short_gate request_done rc=0 wall_total_s=11
+2026-12-19T19:41:00.956Z w3_short_gate end rc=0
+2026-12-19T19:41:02.902Z w3_needle_gate start variant=dflash qmax=4 debug=0 npred=24 fixture_sha=early-short=1ac3
+2026-12-19T19:41:19.210Z w3_needle_gate server_healthy variant=dflash load_s=17 pid=540767
+2026-12-19T19:41:19.151Z w3_needle_gate vram_postload OK used=35242385408 total=42748346368 pagecache_kb=23871528
+2026-12-19T19:41:19.160Z w3_needle_gate request_send npred=24
+2026-12-19T19:41:51.178Z w3_needle_gate needle-early-short done rc=0
+2026-12-19T19:46:16.973Z w3_needle_gate needle-late-long done rc=0
+2026-12-19T19:51:28.845Z w3_needle_gate needle-early-long done rc=0
+2026-12-19T19:51:28.853Z w3_needle_gate request_done rc=0 wall_total_s=609
+2026-12-19T19:51:34.731Z w3_needle_gate end rc=0
+2026-12-19T19:51:34.746Z BATCH batch_done

@@ -1,0 +1,77 @@
+
+=== guard + sha check ===
+guard: llama-server procs=0 (expect 0)
+s808fameas.bundle: OK
+
+=== fetch bundle (p008-fa-meas) into nest repo ===
+From /mnt/nvme/XeLlama.cpp/.packet002/xfer-s808/s808fameas.bundle
+ * [new branch]          p008-fa-meas -> p008-fa-meas
+
+=== GRAFT detectors ===
+[2026-12-19T17:56:37Z] p008-fa-meas tip: d29ab46d5f72546c16ba4ea5a015961713e28783 (expect d29ab46d5f72546c16ba4ea5a015961713e28783)
+[2026-12-19T17:56:37Z] parent: 9d4a7a986a5dcfbc334a77ac1388774228f931f0 (expect 9d4a7a986...)
+[2026-12-19T17:56:37Z] range count 9d4a7a986..p008-fa-meas (expect 1): 1
+[2026-12-19T17:56:37Z] probe README MEASUREMENT ONLY marker: OK
+
+=== worktree add ===
+Preparing worktree (checking out 'p008-fa-meas')
+HEAD is now at d29ab46 [TAG_P008_PROBE][MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY] packet-008 S8-08 meas branch = p008-fa gate ON TOP OF p008-probe (F-9 one-liner realization)
+d29ab46d5 [TAG_P008_PROBE][MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY] packet-008 S8-08 meas branch = p008-fa gate ON TOP OF p008-probe (F-9 one-liner realization)
+
+=== CPU unit test (exact production header, g++ -std=c++17) ===
+test exit=0; log: /mnt/nvme/XeLlama.cpp/.packet002/xfer-s808/evid-B/unit_test.txt (6 lines)
+[CASE] parse_qmax done (pass=20 fail=0)
+[CASE] qmax==1 historical equivalence done (pass=1044 fail=0)
+[CASE] relaxed gate done (pass=1121 fail=0)
+[CASE] gather width done (pass=6407 fail=0)
+[CASE] combined firing table done (pass=62500 fail=0)
+TEST_S807_GATE_OK: 62500 checks, 0 failures
+[2026-12-19T17:56:38Z] unit test rc=0 (expect 0)
+test exit=0; log: /mnt/nvme/XeLlama.cpp/.packet002/xfer-s808/evid-B/unit_test_probe.txt (53 lines)
+[CASE] PASS append_row: 11 tab-separated fields
+[CASE] PASS append_row: starts with tab (byte-suffix)
+[CASE] PASS append_row: ends with \n
+[CASE] PASS append_row: branch -1 printed first
+[CASE] PASS append_row: digest as 16 lowercase hex
+TEST_FA_PROBE_OK
+[2026-12-19T17:56:38Z] probe unit test rc=0
+
+=== neo cache prebuild ===
+398
+731680	/home/opencode/.cache/neo_compiler_cache
+
+=== cmake configure (fresh) ===
+[2026-12-19T17:56:42Z] configure rc=0
+
+=== build -j8 ===
+[2026-12-19T18:00:46Z] build rc=0
+
+=== warning hygiene (changed files) ===
+   66 | #define __SYCL_DEPRECATED(message) [[depreca/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cppt:e687d:(17m:e sswarning: ag'parallel_for' is deprecated: To specify properties, use a launch configuration object of type launch_config or a kernel functor with a get(sycl::ext::oneapi::experimental::properties_tag) member function instead. [-Wdeprecated-declarations]e
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cpp:687:17: warning: 'parallel_for<sycl::detail::auto_name, (lambda at /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cpp:419:21), sycl::ext::oneapi::experimental::properties<sycl::ext::oneapi::experimental::detail::properties_type_list<sycl::ext::oneapi::experimental::property_value<sycl::ext::intel::experimental::grf_size_key, std::integral_constant<unsigned int, 256>>>>, 3>' is deprecated: To specify properties, use a launch configuration object of type launch_config or a kernel functor with a get(sycl::ext::oneapi::experimental::properties_tag) member function instead. [-Wdeprecated-declarations]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cpp:687:17: warning: 'parallel_for' is deprecated: To specify properties, use a launch configuration object of type launch_config or a kernel functor with a get(sycl::ext::oneapi::experimental::properties_tag) member function instead. [-Wdeprecated-declarations]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cpp:687:17: warning: 'parallel_for<sycl::detail::auto_name, (lambda at /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cpp:419:21), sycl::ext::oneapi::experimental::properties<sycl::ext::oneapi::experimental::detail::properties_type_list<sycl::ext::oneapi::experimental::property_value<sycl::ext::intel::experimental::grf_size_key, std::integral_constant<unsigned int, 256>>>>, 3>' is deprecated: To specify properties, use a launch configuration object of type launch_config or a kernel functor with a get(sycl::ext::oneapi::experimental::properties_tag) member function instead. [-Wdeprecated-declarations]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cpp:687:17: warning: 'parallel_for' is deprecated: To specify properties, use a launch configuration object of type launch_config or a kernel functor with a get(sycl::ext::oneapi::experimental::properties_tag) member function instead. [-Wdeprecated-declarations]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cpp:687:17: warning: 'parallel_for<sycl::detail::auto_name, (lambda at /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cpp:419:21), sycl::ext::oneapi::experimental::properties<sycl::ext::oneapi::experimental::detail::properties_type_list<sycl::ext::oneapi::experimental::property_value<sycl::ext::intel::experimental::grf_size_key, std::integral_constant<unsigned int, 256>>>>, 3>' is deprecated: To specify properties, use a launch configuration object of type launch_config or a kernel functor with a get(sycl::ext::oneapi::experimental::properties_tag) member function instead. [-Wdeprecated-declarations]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cpp:687:17: warning: 'parallel_for' is deprecated: To specify properties, use a launch configuration object of type launch_config or a kernel functor with a get(sycl::ext::oneapi::experimental::properties_tag) member function instead. [-Wdeprecated-declarations]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cpp:687:17: warning: 'parallel_for<sycl::detail::auto_name, (lambda at /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/ggml/src/ggml-sycl/fattn-dpas.cpp:419:21), sycl::ext::oneapi::experimental::properties<sycl::ext::oneapi::experimental::detail::properties_type_list<sycl::ext::oneapi::experimental::property_value<sycl::ext::intel::experimental::grf_size_key, std::integral_constant<unsigned int, 256>>>>, 3>' is deprecated: To specify properties, use a launch configuration object of type launch_config or a kernel functor with a get(sycl::ext::oneapi::experimental::properties_tag) member function instead. [-Wdeprecated-declarations]
+new-file warnings (expect 0): 0
+
+=== bin identity ===
+version: 1.1.0-dev (build 12990, commit d29ab46d5)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+f4bb1f5e62a34ef1296818060ec94835738c255b987d6b44e963685348b32784  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/llama-server
+a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama.so
+a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama.so.1
+a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama.so.1.1.0
+303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libggml-sycl.so
+303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libggml-sycl.so.1
+303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libggml-sycl.so.1.1.1
+e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama-common.so
+e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama-common.so.1
+e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama-common.so.1.1.0
+
+=== neo cache postbuild (expect unchanged) ===
+398
+731680	/home/opencode/.cache/neo_compiler_cache
+[2026-12-19T18:00:47Z] PHASE-AB-DONE FAIL=0
