@@ -1,0 +1,21 @@
+[2026-12-19T09:15:51Z] [S803] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-19T09:15:51Z] [S803] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-19T09:15:51Z] [S803] bin re-check MATCH: p008-probe libllama=f92408eef76f9441b2c1f35439b77856471bd6a69d54bd223193c28ec8910ff1 server=6880b78fe8a72c70a77ee961623562b2f96832001b73e5886fa133e38e402260 sycl=b36616573959790b3b333c9c4e3a77bab1c091bfe98af2ba33798c2b6174d6cb | version: 1.1.0-dev (build 12989, commit 9d4a7a986)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-19T09:15:51Z] [S803] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+[2026-12-19T09:15:51Z] [S803] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s803/runs/w1_short_verify_on/conditions.txt
+[2026-12-19T09:15:51Z] [S803] ==== w1_short_verify_on START variant=dflash probe=1 census=1 npred=64 fa_disp=0
+[2026-12-19T09:15:51.650Z] TL w1_short_verify_on start variant=dflash probe=1 census=1 npred=64 fixture_sha=57c39b389001a01e
+[2026-12-19T09:16:07Z] [S803] server healthy (variant=dflash) load_s=16 pid=477169
+[2026-12-19T09:16:07.767Z] TL w1_short_verify_on server_healthy variant=dflash load_s=16 pid=477169
+[2026-12-19T09:16:07.776Z] TL w1_short_verify_on request_send npred=64
+RES id=w1_short_verify_on wall=10.875 prompt_n=761 cache_n=0 pred_n=64 tps=20.611729971941873 sha=ae691a6e9137 lp=- code=-
+[2026-12-19T09:16:18.702Z] TL w1_short_verify_on request_done rc=0 wall_total_s=11
+[2026-12-19T09:16:18Z] [S803] request rc=0 wall_total_s=11
+[2026-12-19T09:16:18Z] [S803] server stopped; draining 5 s
+[2026-12-19T09:16:23Z] [S803] census ON evidence: rows=5717 cols=64 p006lines=1 p008lines=1
+[2026-12-19T09:16:23.785Z] TL w1_short_verify_on C1_C4_GATE_STOP rc=41
+[S803][BAD] w1_short_verify_on: C1/C4 in-run gate STOP (see /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s803/runs/w1_short_verify_on/c1_gate.txt) -- batch must not proceed

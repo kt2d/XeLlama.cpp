@@ -1,0 +1,11 @@
+2026-12-19T09:35:51.678Z up el=0s tsv_rows=260 tsv_age_s=1 free_mb=28463
+2026-12-19T09:36:21.704Z up el=30s tsv_rows=824 tsv_age_s=0 free_mb=27672
+2026-12-19T09:36:51.729Z up el=60s tsv_rows=1408 tsv_age_s=0 free_mb=27684
+2026-12-19T09:37:21.754Z up el=90s tsv_rows=1970 tsv_age_s=0 free_mb=27677
+2026-12-19T09:37:51.780Z up el=120s tsv_rows=2514 tsv_age_s=0 free_mb=27676
+2026-12-19T09:38:21.805Z up el=150s tsv_rows=3041 tsv_age_s=0 free_mb=27674
+2026-12-19T09:38:51.830Z up el=180s tsv_rows=3553 tsv_age_s=0 free_mb=27667
+2026-12-19T09:39:21.856Z up el=210s tsv_rows=4051 tsv_age_s=0 free_mb=27659
+2026-12-19T09:39:51.882Z up el=240s tsv_rows=4538 tsv_age_s=0 free_mb=27657
+2026-12-19T09:40:21.908Z up el=270s tsv_rows=5012 tsv_age_s=0 free_mb=27657
+2026-12-19T09:40:51.933Z up el=300s tsv_rows=6363 tsv_age_s=0 free_mb=27204

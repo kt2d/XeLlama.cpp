@@ -1,0 +1,5 @@
+2026-12-19T09:13:10.492Z BATCH_START runs='w1_short_verify_on w1_short_decode_on w1_k40_verify_on w1_k40_decode_on w1_k40_base_off w1_short_censoff w1_short_verify_l2'
+2026-12-19T09:13:12.219Z w1_short_verify_on start variant=dflash probe=1 census=1 npred=64 fixture_sha=57c39b389001a01e
+2026-12-19T09:13:28.337Z w1_short_verify_on server_healthy variant=dflash load_s=16 pid=476316
+2026-12-19T09:13:28.345Z BATCH_ARMRC run=w1_short_verify_on rc=1
+2026-12-19T09:13:28.349Z BATCH_ABORT at=w1_short_verify_on rc=1

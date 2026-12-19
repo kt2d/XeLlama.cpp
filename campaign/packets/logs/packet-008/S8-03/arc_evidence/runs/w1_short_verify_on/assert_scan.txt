@@ -1,0 +1,2 @@
+assert_or_UR=0
+note: scan re-run on desk 2026-12-19 (arm-1 batch aborted pre-scan after v1-gate STOP; identical pattern to s803_run.sh:170)

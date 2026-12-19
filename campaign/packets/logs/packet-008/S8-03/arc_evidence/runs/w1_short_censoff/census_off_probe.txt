@@ -1,0 +1,8 @@
+probe: census OFF + probe unset (both env unset)
+census_dir=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s803/census
+census_dir_new_files=[]
+server_log_p006_census_lines=0 server_log_p008_probe_lines=0
+workload_executed_completion_tokens=64
+content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630
+s7_genealogy_base_expect=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630 (source: packet-007 S7-02 short_* runs/requests.jsonl, seed 1234, npred 64)
+BASE_GREEDY_VERDICT: MATCH

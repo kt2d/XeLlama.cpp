@@ -1,0 +1,26 @@
+== measurement conditions (premise-sheet v1 + S8-01 fa_dispatch + S7-02 reuse) ==
+run=w1_short_decode_on date=2026-12-19T09:35:01Z
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf (variant=nospec)
+bin=/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/bin/llama-server
+bin_identity=version: 1.1.0-dev (build 12989, commit 9d4a7a986)|built with IntelLLVM 2026.2.0 for Linux x86_64| libllama.so=sha256:f92408eef76f9441b2c1f35439b77856471bd6a69d54bd223193c28ec8910ff1 libggml-sycl.so=sha256:b36616573959790b3b333c9c4e3a77bab1c091bfe98af2ba33798c2b6174d6cb llama-server=sha256:6880b78fe8a72c70a77ee961623562b2f96832001b73e5886fa133e38e402260
+build_mode=JIT (owner-confirmed 2026-12-16; GGML_SYCL_DEVICE_ARCH unset)
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192 (-mg 0 omitted = default 0, same interpretation as packet-004 ARM_NOTES)
+dflash=NONE (normal decode arm)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0 ZES_ENABLE_SYSMAN=1
+env8_note=source DEFAULT GGML_SYCL_SPARSE_FA=0 (ggml-sycl.cpp:517); firing depends on this explicit =1 (CR carry C5, S8-01 correction)
+fa_probe=ACTUAL GGML_SYCL_FA_PROBE=unset [level 1 MEASURED arm]
+census=ACTUAL GGML_SYCL_GRAPH_CENSUS=unset [census ON: GGML_SYCL_GRAPH_CENSUS=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s803/census/w1_short_decode_on.tsv]
+mkl_fa_debug=ACTUAL GGML_SYCL_MKL_FA_DEBUG=unset (cross-check arm only; C5 cap 1 arm)
+GGML_SYCL_ENABLE_GRAPH=unset->default0 (source ggml-sycl.cpp int g_ggml_sycl_enable_graph = 0; env read)
+verbosity=-lv 4 (same declared deviation as S7-02/S7-03: per-token timing visibility)
+fixture=/mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+dev_phys_map_note=TSV dev_phys rows are authoritative; sycl-ls level_zero:0=B60/level_zero:1=A770 and lspci 10:00.0 B60 / 06:00.0 A770 measured in phase0 log
+# CORRECTION (desk, 2026-12-19, S8-03): s803_run.sh v1 wrote conditions BEFORE exporting the
+# three probe env vars, so the ACTUAL lines above misreport unset. TRUE per-arm values below,
+# corroborated by firing evidence in this bundle (64-col TSV vs 53-col; fa_disp_lines=1728;
+# OFF arms silent + census_off_probe.txt / new_files=[]).
+fa_probe=TRUE GGML_SYCL_FA_PROBE=1
+census=TRUE GGML_SYCL_GRAPH_CENSUS=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s803/census/w1_short_decode_on.tsv
+mkl_fa_debug=TRUE GGML_SYCL_MKL_FA_DEBUG=unset
