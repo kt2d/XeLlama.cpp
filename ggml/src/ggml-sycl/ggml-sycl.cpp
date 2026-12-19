@@ -67,6 +67,7 @@
 #include "ggml-sycl/common.hpp"
 #include "ggml-sycl/element_wise.hpp"
 #include "ggml-sycl/fattn-dpas.hpp"
+#include "ggml-sycl/fattn-sparse-gate.hpp"
 #include "ggml-sycl/fwht.hpp"
 #include "ggml-sycl/fused-gemm.hpp"
 #include "ggml-sycl/gemm.hpp"
@@ -175,6 +176,7 @@ int g_ggml_sycl_enable_sparse_fa = 0;
 int g_ggml_sycl_debug_sparse_fa = 0;
 int g_ggml_sycl_sparse_fa_margin = 256;
 int g_ggml_sycl_sparse_fa_prefill = 0;
+int g_ggml_sycl_sparse_fa_qmax = SPARSE_FA_QMAX_DEFAULT;  // S8-07: 1 = today's exact gate
 int g_ggml_sycl_graph_eviction_timeout = 10;
 
 #if GGML_SYCL_DNNL
@@ -518,6 +520,23 @@ static void ggml_check_sycl() try {
         g_ggml_sycl_debug_sparse_fa = ggml_sycl_get_env("GGML_SYCL_SPARSE_FA_DEBUG", 0);
         g_ggml_sycl_sparse_fa_margin = ggml_sycl_get_env("GGML_SYCL_SPARSE_FA_MARGIN", 256);
         g_ggml_sycl_sparse_fa_prefill = ggml_sycl_get_env("GGML_SYCL_SPARSE_FA_PREFILL", 0);
+        // S8-07 multi-row sparse FA cap: unset/empty -> 1 (today's exact gate).
+        // Invalid values REFUSE TO START (fail-CLOSED, S8-02 acceptance-4
+        // precedent) - never clamp a typo into a silent behavior change.
+        {
+            const char * env_sparse_fa_qmax = getenv("GGML_SYCL_SPARSE_FA_QMAX");
+            const int    sparse_fa_qmax_val = sparse_fa_parse_qmax(env_sparse_fa_qmax);
+            if (sparse_fa_qmax_val < 0) {
+                fprintf(stderr,
+                        "[SPARSE_FA_QMAX] CONFIG ERROR: invalid GGML_SYCL_SPARSE_FA_QMAX='%s' "
+                        "(expected an integer in %d..%d) - refusing to start (fail-CLOSED)\n",
+                        env_sparse_fa_qmax != nullptr ? env_sparse_fa_qmax : "",
+                        SPARSE_FA_QMAX_MIN, SPARSE_FA_QMAX_LIMIT);
+                std::fflush(stderr);
+                GGML_ABORT("ggml-sycl: invalid GGML_SYCL_SPARSE_FA_QMAX (fail-CLOSED, S8-07)");
+            }
+            g_ggml_sycl_sparse_fa_qmax = sparse_fa_qmax_val;
+        }
 
         GGML_SYCL_DEBUG("[SYCL] call ggml_check_sycl\n");
 
@@ -663,6 +682,7 @@ static void ggml_check_sycl() try {
         GGML_LOG_INFO("  GGML_SYCL_SPARSE_FA_DEBUG: %d\n", g_ggml_sycl_debug_sparse_fa);
         GGML_LOG_INFO("  GGML_SYCL_SPARSE_FA_MARGIN: %d\n", g_ggml_sycl_sparse_fa_margin);
         GGML_LOG_INFO("  GGML_SYCL_SPARSE_FA_PREFILL: %d\n", g_ggml_sycl_sparse_fa_prefill);
+        GGML_LOG_INFO("  GGML_SYCL_SPARSE_FA_QMAX: %d\n", g_ggml_sycl_sparse_fa_qmax);
 
 /* NOT REMOVE, keep it for next optimize for XMX.
 #if defined(GGML_SYCL_SUPPORT_XMX) && !defined(GGML_SYCL_FORCE_MMQ)
