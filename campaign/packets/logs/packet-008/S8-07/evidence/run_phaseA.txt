@@ -1,0 +1,58 @@
+# S8-07 Phase A (Arc) console log - transcript of
+#   bash /mnt/nvme/XeLlama.cpp/.packet002/xfer-s807/s807_phaseA_arc.sh
+# (first attempt with the pre-fix tip 58e7e9d23 failed on the unit-test
+#  compile: missing #include <initializer_list>; fixed in 8a1ab2662 and
+#  re-run clean. Failure excerpt kept below the clean run.)
+
+===== CLEAN RUN (p008-fa @ 8a1ab2662) =====
+
+=== sha check ===
+p008fa.bundle: OK
+
+=== PRE: nest refs ===
+8099914ec417b498418d52733aeb7e0165b5dc6e
+9d4a7a986a5dcfbc334a77ac1388774228f931f0
+/mnt/nvme/XeLlama.cpp/.packet002/repo         7eca679bb [p007-ablate]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe 9d4a7a986 [p008-probe]
+
+=== fetch bundle (p008-fa) into nest repo ===
+From /mnt/nvme/XeLlama.cpp/.packet002/xfer-s807/p008fa.bundle
+ * [new branch]          p008-fa    -> p008-fa
+
+=== GRAFT detectors ===
+[2026-12-19T16:06:29Z] is-ancestor 6b470bb6e: OK
+[2026-12-19T16:06:29Z] range count 8099914ec..p008-fa (expect 68): 68
+[2026-12-19T16:06:29Z] p008-fa tip: 8a1ab2662c4da414be9c095a56a93507a0d2f75f (expect 8a1ab2662c4da414be9c095a56a93507a0d2f75f)
+
+=== worktree add ===
+Preparing worktree (checking out 'p008-fa')
+HEAD is now at 8a1ab2662 packet-008 S8-07 impl [NEVER MERGE ...]
+
+=== CPU unit test (exact production header, g++ -std=c++17 -Wall -Wextra) ===
+test exit=0; log: /mnt/nvme/XeLlama.cpp/.packet002/xfer-s807/evid-A/unit_test.txt (6 lines)
+[CASE] parse_qmax done (pass=20 fail=0)
+[CASE] qmax==1 historical equivalence done (pass=1044 fail=0)
+[CASE] relaxed gate done (pass=1121 fail=0)
+[CASE] gather width done (pass=6407 fail=0)
+[CASE] combined firing table done (pass=62500 fail=0)
+TEST_S807_GATE_OK: 62500 checks, 0 failures
+[2026-12-19T16:06:30Z] unit test rc=0
+
+=== static non-interference greps ===
+190:    const int     gate   = sparse_fa_q_gate(q_rows, sparse_fa_qmax(), mask->ne[1],
+179:int g_ggml_sycl_sparse_fa_qmax = SPARSE_FA_QMAX_DEFAULT;  // S8-07: 1 = today's exact gate
+538:            g_ggml_sycl_sparse_fa_qmax = sparse_fa_qmax_val;
+685:        GGML_LOG_INFO("  GGML_SYCL_SPARSE_FA_QMAX: %d\n", g_ggml_sycl_sparse_fa_qmax);
+ggml/src/ggml-sycl/fattn-sparse-gate.hpp
+ggml/src/ggml-sycl/fattn-sparse.cpp
+ggml/src/ggml-sycl/ggml-sycl.cpp
+p008_fa/README.md
+p008_fa/build_test.sh
+p008_fa/test_s807_gate.cpp
+[2026-12-19T16:06:30Z] changed files: 6 (expect 6)
+[2026-12-19T16:06:30Z] PHASE-A-DONE rc=0
+
+===== FIRST ATTEMPT FAILURE (pre-amend tip 58e7e9d23, kept for provenance) =====
+test_s807_gate.cpp:82:34: error: deducing from brace-enclosed initializer list requires '#include <initializer_list>'
+   82 |             for (int od : { 0, 1 }) {
+compile FAILED  ->  workspace fix + amend -> 8a1ab2662 (no code-path change)

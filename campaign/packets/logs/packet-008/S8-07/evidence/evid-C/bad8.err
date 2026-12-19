@@ -1,0 +1,13 @@
+[SPARSE_FA_QMAX] CONFIG ERROR: invalid GGML_SYCL_SPARSE_FA_QMAX='02' (expected an integer in 1..8) - refusing to start (fail-CLOSED)
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fa/ggml/src/ggml-sycl/ggml-sycl.cpp:536: ggml-sycl: invalid GGML_SYCL_SPARSE_FA_QMAX (fail-CLOSED, S8-07)
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fa/p008fa/bin/libggml-base.so.1(+0x138c8) [0x7d84c5eac8c8]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fa/p008fa/bin/libggml-base.so.1(+0x138a5) [0x7d84c5eac8a5]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fa/p008fa/bin/libggml-base.so.1(ggml_abort+0x109) [0x7d84c5eab7e9]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fa/p008fa/bin/libggml-sycl.so.1(+0x21cd7a) [0x7d84c2c1cd7a]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fa/p008fa/bin/libggml-sycl.so.1(ggml_backend_sycl_reg+0x47) [0x7d84c2c1aa07]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fa/p008fa/bin/libggml.so.1(+0x5d2d) [0x7d84c5fced2d]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fa/p008fa/bin/libggml.so.1(ggml_backend_dev_by_type+0x8a) [0x7d84c5fcbefa]
+/mnt/nvme/XeLlama.cpp/.packet002/xfer-s807/s807_smoke(+0x11bb) [0x5fe7fb1f21bb]
+/usr/lib/x86_64-linux-gnu/libc.so.6(+0x2a641) [0x7d84c5c2a641]
+/usr/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x88) [0x7d84c5c2a758]
+/mnt/nvme/XeLlama.cpp/.packet002/xfer-s807/s807_smoke(+0x10e5) [0x5fe7fb1f20e5]

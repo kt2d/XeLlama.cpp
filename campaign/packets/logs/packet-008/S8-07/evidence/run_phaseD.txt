@@ -1,0 +1,48 @@
+# S8-07 Phase D (supplemental dispatch) — owner-ruling weave amendment chain
+# Date: 2026-12-19. Trigger: owner ruling (same-day, sessions) — S8-06C accepted,
+# option 3 maintained; F-01/F-02/F-03/F-06/F-07 = BINDING. F-01 D5 policy is now
+# OWNER-FINAL (the "採否は TASK 申告" option set closed):
+#   * bit-identical NOT design-guaranteed -> risk location recorded DECLARATIVELY
+#     (TASK report + gate-site code comment)
+#   * no-tolerance + sha exact-match discipline KEPT
+#   * sha mismatch != immediate NO-GO and != immediate accept -> adjudicated by
+#     the pre-registered S8-08 base-replay control (F-02) = canonical triage.
+
+Workspace (p008-fa):
+ 1. p008_fa/README.md sec.3 rewritten to "D5 stance — OWNER-FINAL (2026-12-19
+    ruling; S8-06C F-01 binding)" with the 3-point policy above.
+ 2. README sec.5 item 1 titled "sha-mismatch control (canonical triage,
+    owner-final 2026-12-19)" (procedure unchanged: in-window same-binary
+    base(QMAX-unset)-replay x1; inside base sha set = instrument-noise report,
+    never auto-pass; outside = true mismatch -> stop).
+ 3. ggml/src/ggml-sycl/fattn-sparse.cpp gate site: RISK RECORD comment added
+    (gather permutation summation order -> not bit-guaranteed; no tolerance;
+    exact-sha discipline; mismatch ONLY via README sec.5-1 control).
+ 4. git commit --amend (message D5 section updated to owner-final wording):
+    tip 8a1ab2662c4da414be9c095a56a93507a0d2f75f -> fa6f0e67fee5cc83670b77a8fb6fecf1fa4e9714
+    (git status --porcelain clean-checked before amend; scope: 2 doc/comment
+    hunks, zero behavior change).
+
+Arc (nest .packet002):
+ 5. delta bundle 8099914ec-basis re-sent (prereq 6b470bb6e, verified sha);
+    worktree checkout --detach -> fetch +refs/heads/p008-fa (forced update
+    8a1ab2662...fa6f0e67f) -> checkout -B p008-fa; unit test re-run:
+    TEST_S807_GATE_OK 62,500 checks / 0 failures on the amended tree.
+ 6. phase B re-run (fresh cmake configure + build -j8): rc=0,
+    build 13008 @ commit fa6f0e67f, warnings 15,828 total / 0 new-file /
+    0 changed-file, NEO cache 398/731680 invariant, smoke rebuilt OK.
+ 7. phase C re-run on the amended build: FAILCOUNT=0 (OFF probe PASS x2 +
+    dump "QMAX: 1" x1 + identical stdout; ON 2/4 dumps; fail-CLOSED 5/5
+    rc=134 + CONFIG ERROR). See run_phaseB.log / run_phaseC.log (final).
+
+Identity investigation during 6: llama-server and libllama.so shas were
+byte-identical between the two S8-07 builds while --version differed. Root
+cause found and recorded: llama_commit()/LLAMA_BUILD_NUMBER constants live in
+libllama-common.so (aefe831a...), not libllama.so; the amended delta (comment
++ README) provably cannot change libllama.so, and the code-affecting artifact
+between builds is libggml-sycl.so (e09d16c6... -> f3205655..., expected since
+fattn-sparse.cpp recompiled). Bin-identity evidence extended with
+libllama-common.so + libggml-sycl.so shas (bin_identity_build.txt +
+bin_identity_addendum.txt). No acceptance rule change; identity 2-point
+(--version + libllama.so) still holds — the version string distinguishes the
+commits.

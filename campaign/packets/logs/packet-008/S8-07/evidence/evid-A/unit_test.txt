@@ -1,0 +1,6 @@
+[CASE] parse_qmax done (pass=20 fail=0)
+[CASE] qmax==1 historical equivalence done (pass=1044 fail=0)
+[CASE] relaxed gate done (pass=1121 fail=0)
+[CASE] gather width done (pass=6407 fail=0)
+[CASE] combined firing table done (pass=62500 fail=0)
+TEST_S807_GATE_OK: 62500 checks, 0 failures

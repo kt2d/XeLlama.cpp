@@ -1,0 +1,38 @@
+# S8-07 Phase C (Arc) console log - FINAL amended-build run (binary fa6f0e67f)
+# smoke = backend-registry init only (us-level, NO graph/model/server).
+# (An earlier run at 16:16Z on tip 8a1ab2662 produced the same arm results and
+# was superseded; FAILCOUNT=0 both times.)
+
+guard: llama-server procs=0 (expect 0)
+
+=== ARM 1+2: env default OFF probe x2 (QMAX unset) ===
+off1: rc=0; dump "GGML_SYCL_SPARSE_FA_QMAX: 1" (1 line); no CONFIG ERROR
+off2: rc=0; dump "GGML_SYCL_SPARSE_FA_QMAX: 1" (1 line); no CONFIG ERROR
+off1 stdout == off2 stdout: identical
+neo 398/731680 before == after (both arms)
+
+=== ARM 3+4: valid ON values (2, 4) parse + dump ===
+on2: rc=0; dump "GGML_SYCL_SPARSE_FA_QMAX: 2"
+on4: rc=0; dump "GGML_SYCL_SPARSE_FA_QMAX: 4"
+
+=== ARM 5-9: fail-CLOSED invalid values ===
+bad5  QMAX=0    rc=134  [SPARSE_FA_QMAX] CONFIG ERROR: invalid ...'0' (expected an integer in 1..8) - refusing to start (fail-CLOSED)
+bad6  QMAX=9    rc=134  ... invalid ...'9' ...
+bad7  QMAX=abc  rc=134  ... invalid ...'abc' ...
+bad8  QMAX=02   rc=134  ... invalid ...'02' ...
+bad9  QMAX=" 2" rc=134  ... invalid ...' 2' ...
+(no SMOKE_OK on any bad arm; abort precedes any device use)
+
+=== summary ===
+FAILCOUNT=0
+[2026-12-19T16:36:00Z] PHASE-C-PASS
+
+# acceptance mapping:
+#  (1) probe half: off1/off2 rc=0 + dump "QMAX: 1" (x1 line) + identical stdout
+#      + CONFIG ERROR absent = env default OFF probe PASS x2.
+#      The content_sha256 base-equality half of acceptance (1) is a GPU
+#      greedy-run artifact -> pre-registered to S8-08 W3 (dispatch forbids GPU
+#      measurement runs in S8-07; p008_fa/README.md sec.2 point 5 + sec.5).
+#  fail-CLOSED: 5/5 invalid values abort with rc=134 BEFORE SMOKE_OK, banner
+#      names the env and the valid range; never a silent clamp.
+#  NEO cache invariant 398 files / 731,680 kB across ALL arms (no kernel ran).
