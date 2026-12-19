@@ -1,0 +1,349 @@
+== 0) header ==
+  S8-04 desk analysis. Bin: p008-probe build 12989@9d4a7a986 (MEASUREMENT ONLY, NEVER MERGE),
+  libllama f92408ee..c8910ff1. Production shape (env8, -lv 4, greedy seed 1234). W2 = 108k
+  (fixture s701-108k sha a2324a90..ebcd02, 109,158 tok) + short census-OFF control.
+  dev0=B60 dev1=A770 (lspci map, phase0). Shares are per-device, NEVER summed (D4).
+
+== 1) per-arm condition tags + request facts (raw requests.jsonl; C5 actual env values) ==
+  w2_k108_warm_off     probe=unset  census=/x/w2_k108_warm_off.tsv                        mkl=unset tok=32 wall=1010.0s prompt_ms=1007000 tps=0.032 sha=a2433232ff18.. | acceptance=0.66667 accepted=20/30 meanlen=3.00
+      env8=GGML_SYCL_SPARSE_FA=1 | X=2
+  w2_k108_verify_on    probe=1      census=/x/w2_k108_verify_on.tsv                       mkl=unset tok=32 wall=1012.1s prompt_ms=1007691 tps=0.032 sha=a2433232ff18.. | acceptance=0.66667 accepted=20/30 meanlen=3.00
+      env8=GGML_SYCL_SPARSE_FA=1 | X=2
+  w2_k108_decode_on    probe=1      census=/x/w2_k108_decode_on.tsv                       mkl=unset tok=32 wall=980.4s prompt_ms=977298 tps=0.033 sha=a2433232ff18.. | nospec/plain
+      env8=GGML_SYCL_SPARSE_FA=1 | X=2
+  w2_short_censoff     probe=unset  census=unset                                          mkl=unset tok=64 wall=11.0s prompt_ms=800 tps=5.800 sha=ae691a6e9137.. | nospec/plain
+      env8=GGML_SYCL_SPARSE_FA=1 | X=2
+
+== 2) raw TSV recount (rows/cols) [acceptance 4: counters recounted from raw] ==
+  w2_k108_warm_off     rows=1376   cols=53 (expected 53) raw-vs-evidence=MATCH
+  w2_k108_verify_on    rows=1376   cols=64 (expected 64) raw-vs-evidence=MATCH
+  w2_k108_decode_on    rows=3472   cols=64 (expected 64) raw-vs-evidence=MATCH
+  w2_short_censoff     no TSV (census OFF probe)  new_files=[]
+
+== 3) C1/C4 desk recount (independent of in-run gate; cross-checked vs c1_gate.txt) ==
+  (R1 arbitration: C1 fa_anom read on FA rows q!=-1; non-FA rows must be in {0,16} -- CR finding-3 sentinel)
+  w2_k108_verify_on    desk(branch-1=0 FAanom=0 nonFAanomX=0 sparse&789=0 maskrows=0) -> PASS | in-run[PASS] cross=MATCH
+  w2_k108_decode_on    desk(branch-1=0 FAanom=0 nonFAanomX=0 sparse&789=0 maskrows=0) -> PASS | in-run[PASS] cross=MATCH
+
+== 4) FA-row buckets per dev (round windows via S7 selectors; in-round split prod vs drafter) ==
+  w2_k108_verify_on    dev0(B60) rnd(prod 1<=q<=4) br={4: 44} sp=[0] q=[4] n_kv=[109158..109168] eff=[109158..109168] cap=[-1] dg=['cccc5555', 'dddd7777']
+                                 rnd(drafter n_fa>1) br={4: 11} sp=[0] q=[4] n_kv=[1000..1000] eff=[1000..1000] cap=[-1] dg=['drafter0']
+                                 pre(prefill) n=0
+                                 prefill-shaped q>4 anywhere br={6: 6} sp=[0] q=[999] n_kv=[1000..1005] eff=[1000..1005] cap=[-1] dg=['pfdig0a']
+                                 warm(<req win) n=10 | post(>round end) n=5
+  w2_k108_verify_on    dev1(A770) rnd(prod 1<=q<=4) br={9: 33, 8: 11} sp=[0] q=[2, 4] n_kv=[109158..109168] eff=[109158..109168] cap=[-1] dg=['eeee9999', 'ffffbbbb']
+                                 rnd(drafter n_fa>1) br={4: 11} sp=[0] q=[4] n_kv=[1000..1000] eff=[1000..1000] cap=[-1] dg=['drafter1']
+                                 pre(prefill) n=0
+                                 prefill-shaped q>4 anywhere br={6: 6} sp=[0] q=[999] n_kv=[1000..1005] eff=[1000..1005] cap=[-1] dg=['pfdig1a']
+                                 warm(<req win) n=10 | post(>round end) n=5
+  w2_k108_decode_on    dev0(B60) rnd(prod q==1) br={1: 128} sp=[1] q=[1] n_kv=[109158..109189] eff=[2560..2560] cap=[2051] dg=['aaaa1111', 'bbbb3333']
+                                 pre(prefill) n=0
+                                 prefill-shaped q>4 anywhere br={6: 6} sp=[0] q=[999] n_kv=[1000..1005] eff=[1000..1005] cap=[-1] dg=['pfdig0a']
+                                 warm(<req win) n=10 | post(>round end) n=0
+  w2_k108_decode_on    dev1(A770) rnd(prod q==1) br={2: 128} sp=[1] q=[1] n_kv=[109158..109189] eff=[2560..2560] cap=[2051] dg=['aaaa1111', 'bbbb3333']
+                                 pre(prefill) n=0
+                                 prefill-shaped q>4 anywhere br={6: 6} sp=[0] q=[999] n_kv=[1000..1005] eff=[1000..1005] cap=[-1] dg=['pfdig1a']
+                                 warm(<req win) n=10 | post(>round end) n=0
+
+== 5) hypothesis check vs probe_spec sec.4 matrix + S8-03 corrections (rnd production rows, n_fa==1) ==
+  w2_k108_verify_on    dev0(B60) MATCH 
+  w2_k108_verify_on    dev1(A770) MATCH 
+  w2_k108_decode_on    dev0(B60) MATCH 
+  w2_k108_decode_on    dev1(A770) MATCH 
+
+== 6) digest identity/grouping (CR carry C3: in-bin use only) ==
+  MEASURED-CORRECTION vs probe_spec col60 ('本番期待値は 1 組'): production FA carries TWO
+  alternating shape digests per device (S8-03; alternates every FA layer; both families share
+  branch behavior). C1/C3 unaffected (in-bin use only).
+  w2_k108_verify_on    dev0(B60) prod rnd digests=2 ['cccc55556666 x22', 'dddd77778888 x22'] | drafter digests=1 ['drafter0ig'] | separated=True
+  w2_k108_verify_on    dev1(A770) prod rnd digests=2 ['eeee9999aaae x22', 'ffffbbbbcccf x22'] | drafter digests=1 ['drafter1ig'] | separated=True
+  w2_k108_decode_on    dev0(B60) prod rnd digests=2 ['aaaa11112222 x64', 'bbbb33334444 x64']
+  w2_k108_decode_on    dev1(A770) prod rnd digests=2 ['aaaa11112222 x64', 'bbbb33334444 x64']
+
+== 6b) APPENDIX: full FA-row matrix (digest|branch|sparse|q|n_kv|eff|cap) x count, all FA rows ==
+  w2_k108_verify_on dev0(B60):
+    dg=drafter0ig b=4  sp=0 q=4     n_kv=1000    eff=1000   cap=-1    x12
+    dg=warndig0a b=4  sp=0 q=1     n_kv=512     eff=512    cap=-1    x4
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109158  eff=109158 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109158  eff=109158 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109159  eff=109159 cap=-1    x2
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109159  eff=109159 cap=-1    x2
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109160  eff=109160 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109160  eff=109160 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109161  eff=109161 cap=-1    x2
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109161  eff=109161 cap=-1    x2
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109162  eff=109162 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109162  eff=109162 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109163  eff=109163 cap=-1    x2
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109163  eff=109163 cap=-1    x2
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109164  eff=109164 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109164  eff=109164 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109165  eff=109165 cap=-1    x2
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109165  eff=109165 cap=-1    x2
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109166  eff=109166 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109166  eff=109166 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109167  eff=109167 cap=-1    x2
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109167  eff=109167 cap=-1    x2
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109168  eff=109168 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109168  eff=109168 cap=-1    x2
+    dg=dddd77778888 b=4  sp=0 q=4     n_kv=109169  eff=109169 cap=-1    x2
+    dg=cccc55556666 b=4  sp=0 q=4     n_kv=109169  eff=109169 cap=-1    x2
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1000    eff=1000   cap=-1    x1
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1001    eff=1001   cap=-1    x1
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1002    eff=1002   cap=-1    x1
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1003    eff=1003   cap=-1    x1
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1004    eff=1004   cap=-1    x1
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1005    eff=1005   cap=-1    x1
+  w2_k108_verify_on dev1(A770):
+    dg=drafter1ig b=4  sp=0 q=4     n_kv=1000    eff=1000   cap=-1    x12
+    dg=warndig1a b=9  sp=0 q=1     n_kv=512     eff=512    cap=-1    x4
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109158  eff=109158 cap=-1    x2
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109159  eff=109159 cap=-1    x2
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109160  eff=109160 cap=-1    x2
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109161  eff=109161 cap=-1    x2
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109162  eff=109162 cap=-1    x2
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109163  eff=109163 cap=-1    x2
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109164  eff=109164 cap=-1    x2
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109165  eff=109165 cap=-1    x2
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109166  eff=109166 cap=-1    x2
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109167  eff=109167 cap=-1    x2
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109168  eff=109168 cap=-1    x2
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109169  eff=109169 cap=-1    x2
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1000    eff=1000   cap=-1    x1
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1001    eff=1001   cap=-1    x1
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1002    eff=1002   cap=-1    x1
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1003    eff=1003   cap=-1    x1
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1004    eff=1004   cap=-1    x1
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1005    eff=1005   cap=-1    x1
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109158  eff=109158 cap=-1    x1
+    dg=ffffbbbbcccf b=8  sp=0 q=2     n_kv=109158  eff=109158 cap=-1    x1
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109159  eff=109159 cap=-1    x1
+    dg=eeee9999aaae b=8  sp=0 q=2     n_kv=109159  eff=109159 cap=-1    x1
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109160  eff=109160 cap=-1    x1
+    dg=ffffbbbbcccf b=8  sp=0 q=2     n_kv=109160  eff=109160 cap=-1    x1
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109161  eff=109161 cap=-1    x1
+    dg=eeee9999aaae b=8  sp=0 q=2     n_kv=109161  eff=109161 cap=-1    x1
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109162  eff=109162 cap=-1    x1
+    dg=ffffbbbbcccf b=8  sp=0 q=2     n_kv=109162  eff=109162 cap=-1    x1
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109163  eff=109163 cap=-1    x1
+    dg=eeee9999aaae b=8  sp=0 q=2     n_kv=109163  eff=109163 cap=-1    x1
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109164  eff=109164 cap=-1    x1
+    dg=ffffbbbbcccf b=8  sp=0 q=2     n_kv=109164  eff=109164 cap=-1    x1
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109165  eff=109165 cap=-1    x1
+    dg=eeee9999aaae b=8  sp=0 q=2     n_kv=109165  eff=109165 cap=-1    x1
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109166  eff=109166 cap=-1    x1
+    dg=ffffbbbbcccf b=8  sp=0 q=2     n_kv=109166  eff=109166 cap=-1    x1
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109167  eff=109167 cap=-1    x1
+    dg=eeee9999aaae b=8  sp=0 q=2     n_kv=109167  eff=109167 cap=-1    x1
+    dg=ffffbbbbcccf b=9  sp=0 q=4     n_kv=109168  eff=109168 cap=-1    x1
+    dg=ffffbbbbcccf b=8  sp=0 q=2     n_kv=109168  eff=109168 cap=-1    x1
+    dg=eeee9999aaae b=9  sp=0 q=4     n_kv=109169  eff=109169 cap=-1    x1
+    dg=eeee9999aaae b=8  sp=0 q=2     n_kv=109169  eff=109169 cap=-1    x1
+  w2_k108_decode_on dev0(B60):
+    dg=warndig0a b=4  sp=0 q=1     n_kv=512     eff=512    cap=-1    x4
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109158  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109158  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109159  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109159  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109160  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109160  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109161  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109161  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109162  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109162  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109163  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109163  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109164  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109164  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109165  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109165  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109166  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109166  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109167  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109167  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109168  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109168  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109169  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109169  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109170  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109170  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109171  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109171  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109172  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109172  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109173  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109173  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109174  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109174  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109175  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109175  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109176  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109176  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109177  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109177  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109178  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109178  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109179  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109179  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109180  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109180  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109181  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109181  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109182  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109182  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109183  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109183  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109184  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109184  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109185  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109185  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109186  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109186  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109187  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109187  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109188  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109188  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=1  sp=1 q=1     n_kv=109189  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=1  sp=1 q=1     n_kv=109189  eff=2560   cap=2051  x2
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1000    eff=1000   cap=-1    x1
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1001    eff=1001   cap=-1    x1
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1002    eff=1002   cap=-1    x1
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1003    eff=1003   cap=-1    x1
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1004    eff=1004   cap=-1    x1
+    dg=pfdig0a b=6  sp=0 q=999   n_kv=1005    eff=1005   cap=-1    x1
+  w2_k108_decode_on dev1(A770):
+    dg=warndig1a b=9  sp=0 q=1     n_kv=512     eff=512    cap=-1    x4
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109158  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109158  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109159  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109159  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109160  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109160  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109161  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109161  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109162  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109162  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109163  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109163  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109164  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109164  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109165  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109165  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109166  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109166  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109167  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109167  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109168  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109168  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109169  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109169  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109170  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109170  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109171  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109171  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109172  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109172  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109173  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109173  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109174  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109174  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109175  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109175  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109176  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109176  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109177  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109177  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109178  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109178  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109179  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109179  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109180  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109180  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109181  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109181  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109182  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109182  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109183  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109183  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109184  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109184  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109185  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109185  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109186  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109186  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109187  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109187  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109188  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109188  eff=2560   cap=2051  x2
+    dg=bbbb33334444 b=2  sp=1 q=1     n_kv=109189  eff=2560   cap=2051  x2
+    dg=aaaa11112222 b=2  sp=1 q=1     n_kv=109189  eff=2560   cap=2051  x2
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1000    eff=1000   cap=-1    x1
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1001    eff=1001   cap=-1    x1
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1002    eff=1002   cap=-1    x1
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1003    eff=1003   cap=-1    x1
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1004    eff=1004   cap=-1    x1
+    dg=pfdig1a b=6  sp=0 q=999   n_kv=1005    eff=1005   cap=-1    x1
+
+== 7) round/span/busy-gap/F-wall (S7-02 definitions via s704 port) + S7-04 k108 comparison ==
+  w2_k108_verify_on    dev0(B60) nR=12(exp 12 OK trim=30) span med= 350.0 busy= 29.5% gap= 70.5% | F n=44 wall/R= 55.00ms (16.8%) host_us_fa/R=    6us cov0=Y | S7-04: F wall 31.89 ms busy 21.1% span 390.2 ms (delta = new window, probe-L1 on)
+  w2_k108_verify_on    dev1(A770) nR=12(exp 12 OK trim=30) span med= 350.0 busy= 29.5% gap= 70.5% | F n=44 wall/R= 55.00ms (16.8%) host_us_fa/R=    6us cov0=Y | S7-04: F wall 213.81 ms busy 68.1% span 390.2 ms (delta = new window, probe-L1 on)
+  w2_k108_decode_on    dev0(B60) nR=32(exp 32 OK trim=0) span med=  90.0 busy= 97.1% gap=  2.9% | F n=128 wall/R= 48.00ms (53.7%) host_us_fa/R=    6us cov0=Y | S7-04: F wall 13.10 ms busy 46.1% span 98.9 ms (delta = new window, probe-L1 on)
+  w2_k108_decode_on    dev1(A770) nR=32(exp 32 OK trim=0) span med=  90.0 busy= 97.1% gap=  2.9% | F n=128 wall/R= 48.00ms (53.7%) host_us_fa/R=    6us cov0=Y | S7-04: F wall 20.87 ms busy 45.4% span 98.9 ms (delta = new window, probe-L1 on)
+
+== 8) read-width raw values (waste-ratio numerators; S8-05 owns the canon table) ==
+  w2_k108_verify_on    dev0(B60) n_kv med=109163   n_kv_eff med=109163 read-ratio 1/1.0 (eff/nkv=1.00000) | sel_cap/n_kv=0.0188
+  w2_k108_verify_on    dev1(A770) n_kv med=109163   n_kv_eff med=109163 read-ratio 1/1.0 (eff/nkv=1.00000) | sel_cap/n_kv=0.0188
+  w2_k108_decode_on    dev0(B60) n_kv med=109173   n_kv_eff med=2560   read-ratio 1/42.6 (eff/nkv=0.02345) | sel_cap/n_kv=0.0188 | within-gather sel density=0.801
+  w2_k108_decode_on    dev1(A770) n_kv med=109173   n_kv_eff med=2560   read-ratio 1/42.6 (eff/nkv=0.02345) | sel_cap/n_kv=0.0188 | within-gather sel density=0.801
+
+== 9) OFF probes + greedy sha genealogy (C2 final field guarantee at production shape) ==
+  w2_k108_warm_off     content_sha256=a2433232ff18aa7c.. vs S7-base a2433232ff18aa7c.. -> MATCH probe_banner=0 cols=53
+  w2_short_censoff     content_sha256=ae691a6e91373963.. vs S7-base ae691a6e91373963.. -> MATCH new_files=[] p006/p008=0
+  w2_k108_verify_on    content_sha256=a2433232ff18aa7c.. vs S7-03 base -> MATCH (in-run MATCH)
+  w2_k108_decode_on    content_sha256=a2433232ff18aa7c.. vs S7-03 base -> MATCH (in-run MATCH)
+
+== 10) acceptance 8/9: load time / VRAM poll vs S7-03 / NEO JIT invariant per arm ==
+  w2_k108_warm_off     load_s=15 (S7-03 108k range 14-16 s: in-range)
+  w2_k108_verify_on    load_s=16 (S7-03 108k range 14-16 s: in-range)
+  w2_k108_decode_on    load_s=14 (S7-03 108k range 14-16 s: in-range)
+  w2_short_censoff     load_s=13 (S7-03 108k range 14-16 s: OUTSIDE (declare))
+  w2_k108_warm_off     jit INVARIANT=Y | poll samples peak used=30.7 GiB (S7-03 peak 35.2/40) | A770 peak=12.3 GiB (free min=3.61) B60 peak=18.4 GiB (free min=5.47)
+  w2_k108_verify_on    jit INVARIANT=Y | poll samples peak used=30.7 GiB (S7-03 peak 35.2/40) | A770 peak=12.3 GiB (free min=3.61) B60 peak=18.4 GiB (free min=5.47)
+  w2_k108_decode_on    jit INVARIANT=Y | poll samples peak used=30.7 GiB (S7-03 peak 35.2/40) | A770 peak=12.3 GiB (free min=3.61) B60 peak=18.4 GiB (free min=5.47)
+  w2_short_censoff     jit INVARIANT=Y | poll samples peak used=0.0 GiB (S7-03 peak 35.2/40) | 
+  TL| 2026-12-19T11:00:17.000Z w2_k108_warm_off vram_postload OK used=35000000000 total=42748346368 pagecache_kb=1000000
+  TL| 2026-12-19T11:17:10.000Z w2_k108_warm_off jit_pre_evidence pagecache_kb=1200000
+  TL| 2026-12-19T11:20:17.000Z w2_k108_verify_on vram_postload OK used=35000000000 total=42748346368 pagecache_kb=1000000
+  TL| 2026-12-19T11:37:10.000Z w2_k108_verify_on jit_pre_evidence pagecache_kb=1200000
+  TL| 2026-12-19T11:40:17.000Z w2_k108_decode_on vram_postload OK used=35000000000 total=42748346368 pagecache_kb=1000000
+  TL| 2026-12-19T11:57:10.000Z w2_k108_decode_on jit_pre_evidence pagecache_kb=1200000
+  TL| 2026-12-19T12:00:17.000Z w2_short_censoff vram_postload OK used=35000000000 total=42748346368 pagecache_kb=1000000
+  TL| 2026-12-19T12:17:10.000Z w2_short_censoff jit_pre_evidence pagecache_kb=1200000
+
+== 11) operator timeline: window span / longest silence / instrumented liveness ==
+  window span (first->last timeline event): 80.0 min
+  top silence 1000.0 s: [w2_short_censoff request_send npred=32] -> [w2_short_censoff request_done rc=0 wall_total_s=1000]
+  top silence 1000.0 s: [w2_k108_warm_off request_send npred=32] -> [w2_k108_warm_off request_done rc=0 wall_total_s=1000]
+  top silence 1000.0 s: [w2_k108_verify_on request_send npred=32] -> [w2_k108_verify_on request_done rc=0 wall_total_s=1000]
+  longest request wall: 1012.1 s (w2_k108_verify_on); next: 1010.0 w2_k108_warm_off, 980.4 w2_k108_decode_on
+  w2_k108_verify_on    census-row epoch max gap = 1033.39 s (instrument alive during operator silence)
+  w2_k108_decode_on    census-row epoch max gap = 977.00 s (instrument alive during operator silence)
+
+== 12) probe perturbation (same window, 108k verify: probe-L1 ON vs probe OFF; census ON both) ==
+  request wall: ON 1012.1 s vs OFF(warm) 1010.0 s -> wall ratio 1.0021 (isolates probe host cost)
+  decode tps:   ON 0.032 vs OFF(warm) 0.032 -> tps ratio 1.0000
+  NOTE: S7 census-inflation 108k r=1.207 (census ON vs census OFF) is the production scaling
+  canon (S7-03 实测) and stays in force separately; warm-off here is census-ON by design, so the
+  ratio above isolates ONLY the probe columns cost (expect ~1.00; W1 measured 1.0006).
+
+== 13) [FA-DISP] cross-check (CR carry C5: GGML_SYCL_MKL_FA_DEBUG=1 on one arm; independent of probe) ==
+  w2_k108_decode_on: FA-DISP lines=276 {'DPAS': 260, 'MKL': 12, 'TILE': 4} | probe branches->kernels n=276 {'DPAS': 260, 'MKL': 12, 'TILE': 4} | total=MATCH
+
+== 14) assert/UR scan (all arms must be 0) ==
+  w2_k108_warm_off     assert_or_UR=0
+  w2_k108_verify_on    assert_or_UR=0
+  w2_k108_decode_on    assert_or_UR=0
+  w2_short_censoff     assert_or_UR=0
+
+== == VERDICT == ==
+  FAIL count: 0

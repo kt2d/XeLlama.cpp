@@ -1,0 +1,5 @@
+banner_lines_p006=1 banner_lines_p008=0
+tsv=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s804/census/w2_k108_warm_off.tsv
+rows=17628
+cols=53
+sha256:6ae66ace79f618ba8a43b255f97b3a9d9038a689ce3747ad2d19c106ee7908c9  /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s804/census/w2_k108_warm_off.tsv

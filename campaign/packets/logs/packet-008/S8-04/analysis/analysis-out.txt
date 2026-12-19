@@ -1,0 +1,590 @@
+== 0) header ==
+  S8-04 desk analysis. Bin: p008-probe build 12989@9d4a7a986 (MEASUREMENT ONLY, NEVER MERGE),
+  libllama f92408ee..c8910ff1. Production shape (env8, -lv 4, greedy seed 1234). W2 = 108k
+  (fixture s701-108k sha a2324a90..ebcd02, 109,158 tok) + short census-OFF control.
+  dev0=B60 dev1=A770 (lspci map, phase0). Shares are per-device, NEVER summed (D4).
+
+== 1) per-arm condition tags + request facts (raw requests.jsonl; C5 actual env values) ==
+  w2_k108_warm_off     probe=unset  census=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s804 mkl=unset tok=32 wall=1009.1s prompt_ms=1004663 tps=7.159 sha=a2433232ff18.. | acceptance=0.66667 accepted=20/30 meanlen=3.00
+      env8=GGML_SYCL_SPARSE_FA=1 | GGML_SYCL_FA_DPAS_SG8=1 | GGML_SYCL_SPARSE_FA_PREFILL=32 | GGML_SYCL_FA_ONEDNN=0 | GGML_SYCL_DPAS_GEMM=0 | LLAMA_SERVER_SLOTS_DEBUG=1 | LLAMA_DFLASH_DEV=0 | ZES_ENABLE_SYSMAN=1
+  w2_k108_verify_on    probe=1      census=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s804 mkl=unset tok=32 wall=1009.3s prompt_ms=1004971 tps=7.188 sha=a2433232ff18.. | acceptance=0.66667 accepted=20/30 meanlen=3.00
+      env8=GGML_SYCL_SPARSE_FA=1 | GGML_SYCL_FA_DPAS_SG8=1 | GGML_SYCL_SPARSE_FA_PREFILL=32 | GGML_SYCL_FA_ONEDNN=0 | GGML_SYCL_DPAS_GEMM=0 | LLAMA_SERVER_SLOTS_DEBUG=1 | LLAMA_DFLASH_DEV=0 | ZES_ENABLE_SYSMAN=1
+  w2_k108_decode_on    probe=1      census=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s804 mkl=1     tok=32 wall=981.1s prompt_ms=977998 tps=10.035 sha=a2433232ff18.. | nospec/plain
+      env8=GGML_SYCL_SPARSE_FA=1 | GGML_SYCL_FA_DPAS_SG8=1 | GGML_SYCL_SPARSE_FA_PREFILL=32 | GGML_SYCL_FA_ONEDNN=0 | GGML_SYCL_DPAS_GEMM=0 | LLAMA_SERVER_SLOTS_DEBUG=1 | LLAMA_DFLASH_DEV=0 | ZES_ENABLE_SYSMAN=1
+  w2_short_censoff     probe=unset  census=unset                                          mkl=unset tok=64 wall=8.3s prompt_ms=5984 tps=27.622 sha=ae691a6e9137.. | acceptance=0.77193 accepted=44/57 meanlen=3.32
+      env8=GGML_SYCL_SPARSE_FA=1 | GGML_SYCL_FA_DPAS_SG8=1 | GGML_SYCL_SPARSE_FA_PREFILL=32 | GGML_SYCL_FA_ONEDNN=0 | GGML_SYCL_DPAS_GEMM=0 | LLAMA_SERVER_SLOTS_DEBUG=1 | LLAMA_DFLASH_DEV=0 | ZES_ENABLE_SYSMAN=1
+
+== 2) raw TSV recount (rows/cols) [acceptance 4: counters recounted from raw] ==
+  w2_k108_warm_off     rows=17628  cols=53 (expected 53) raw-vs-evidence=MATCH
+  w2_k108_verify_on    rows=17628  cols=64 (expected 64) raw-vs-evidence=MATCH
+  w2_k108_decode_on    rows=22596  cols=64 (expected 64) raw-vs-evidence=MATCH
+  w2_short_censoff     no TSV (census OFF probe)  new_files=[]
+
+== 3) C1/C4 desk recount (independent of in-run gate; cross-checked vs c1_gate.txt) ==
+  (R1 arbitration: C1 fa_anom read on FA rows q!=-1; non-FA rows must be in {0,16} -- CR finding-3 sentinel)
+  w2_k108_verify_on    desk(branch-1=0 FAanom=0 nonFAanomX=0 sparse&789=0 maskrows=0) -> PASS | in-run[PASS] cross=MATCH
+  w2_k108_decode_on    desk(branch-1=0 FAanom=0 nonFAanomX=0 sparse&789=0 maskrows=0) -> PASS | in-run[PASS] cross=MATCH
+
+== 4) FA-row buckets per dev (round windows via S7 selectors; in-round split prod vs drafter) ==
+  w2_k108_verify_on    dev0(B60) rnd(prod 1<=q<=4) br={4: 176, 1: 15} sp=[0, 1] q=[1, 4] n_kv=[109312..109312] eff=[2560..109312] cap=[2051] dg=['1eb5c447', '496657d3']
+                                 rnd(drafter n_fa>1) br={9: 10} sp=[0] q=[4] n_kv=[2304..2304] eff=[2304..2304] cap=[0] dg=['47886386']
+                                 pre(prefill) n=0
+                                 prefill-shaped q>4 anywhere br={6: 864} sp=[0] q=[610, 2048] n_kv=[2048..109312] eff=[2048..109312] cap=[2051] dg=['1eb5c447', '496657d3']
+                                 warm(<req win) n=881 | post(>round end) n=1
+  w2_k108_verify_on    dev1(A770) rnd(prod 1<=q<=4) br={9: 176, 2: 15} sp=[0, 1] q=[1, 4] n_kv=[109312..109312] eff=[2560..109312] cap=[2051] dg=['1eb5c447', 'f6d39b26']
+                                 pre(prefill) n=0
+                                 prefill-shaped q>4 anywhere br={6: 864} sp=[0] q=[610, 2048] n_kv=[2048..109312] eff=[2048..109312] cap=[2051] dg=['1eb5c447', 'f6d39b26']
+                                 warm(<req win) n=880 | post(>round end) n=1
+  w2_k108_decode_on    dev0(B60) rnd(prod q==1) br={1: 495} sp=[1] q=[1] n_kv=[109312..109312] eff=[2560..2560] cap=[2051] dg=['1eb5c447', '496657d3']
+                                 rnd(prefill-boundary q outside prod rule) br={4: 16} sp=[0] q=[4] n_kv=[109312..109312] eff=[109312..109312] cap=[2051] dg=['1eb5c447', '496657d3']
+                                 pre(prefill) n=0
+                                 prefill-shaped q>4 anywhere br={6: 864} sp=[0] q=[610, 2048] n_kv=[2048..109312] eff=[2048..109312] cap=[2051] dg=['1eb5c447', '496657d3']
+                                 warm(<req win) n=896 | post(>round end) n=1
+  w2_k108_decode_on    dev1(A770) rnd(prod q==1) br={2: 495} sp=[1] q=[1] n_kv=[109312..109312] eff=[2560..2560] cap=[2051] dg=['1eb5c447', 'f6d39b26']
+                                 rnd(prefill-boundary q outside prod rule) br={9: 16} sp=[0] q=[4] n_kv=[109312..109312] eff=[109312..109312] cap=[2051] dg=['1eb5c447', 'f6d39b26']
+                                 pre(prefill) br={6: 1} sp=[0] q=[2048] n_kv=[109312..109312] eff=[109312..109312] cap=[2051] dg=['f6d39b26']
+                                 prefill-shaped q>4 anywhere br={6: 864} sp=[0] q=[610, 2048] n_kv=[2048..109312] eff=[2048..109312] cap=[2051] dg=['1eb5c447', 'f6d39b26']
+                                 warm(<req win) n=895 | post(>round end) n=1
+
+== 5) hypothesis check vs probe_spec sec.4 matrix + S8-03 corrections (rnd production rows, n_fa==1) ==
+  w2_k108_verify_on    dev0(B60) MATCH 
+  w2_k108_verify_on    dev1(A770) MATCH 
+  w2_k108_decode_on    dev0(B60) MATCH 
+  w2_k108_decode_on    dev1(A770) MATCH 
+
+== 6) digest identity/grouping (CR carry C3: in-bin use only) ==
+  MEASURED-CORRECTION vs probe_spec col60 ('本番期待値は 1 組'): production FA carries TWO
+  alternating shape digests per device (S8-03; alternates every FA layer; both families share
+  branch behavior). C1/C3 unaffected (in-bin use only).
+  w2_k108_verify_on    dev0(B60) prod rnd digests=2 ['1eb5c447bb31 x96', '496657d35f8a x95'] | drafter digests=1 ['478863865c4e'] | separated=True
+  w2_k108_verify_on    dev1(A770) prod rnd digests=2 ['1eb5c447bb31 x96', 'f6d39b264e10 x95']
+  w2_k108_decode_on    dev0(B60) prod rnd digests=2 ['1eb5c447bb31 x248', '496657d35f8a x247']
+  w2_k108_decode_on    dev1(A770) prod rnd digests=2 ['1eb5c447bb31 x248', 'f6d39b264e10 x247']
+
+== 6b) APPENDIX: full FA-row matrix (digest|branch|sparse|q|n_kv|eff|cap) x count, all FA rows ==
+  w2_k108_verify_on dev0(B60):
+    dg=1eb5c447bb31 b=4  sp=0 q=4     n_kv=109312  eff=109312 cap=2051  x88
+    dg=496657d35f8a b=4  sp=0 q=4     n_kv=109312  eff=109312 cap=2051  x88
+    dg=478863865c4e b=9  sp=0 q=4     n_kv=2304    eff=2304   cap=0     x10
+    dg=1eb5c447bb31 b=4  sp=0 q=2     n_kv=256     eff=256    cap=259   x8
+    dg=496657d35f8a b=4  sp=0 q=2     n_kv=256     eff=256    cap=259   x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=2048    eff=2048   cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=2048    eff=2048   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=4096    eff=4096   cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=4096    eff=4096   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=6144    eff=6144   cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=6144    eff=6144   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=8192    eff=8192   cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=8192    eff=8192   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=10240   eff=10240  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=10240   eff=10240  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=12288   eff=12288  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=12288   eff=12288  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=14336   eff=14336  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=14336   eff=14336  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=16384   eff=16384  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=16384   eff=16384  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=18432   eff=18432  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=18432   eff=18432  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=20480   eff=20480  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=20480   eff=20480  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=22528   eff=22528  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=22528   eff=22528  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=24576   eff=24576  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=24576   eff=24576  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=26624   eff=26624  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=26624   eff=26624  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=28672   eff=28672  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=28672   eff=28672  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=30720   eff=30720  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=30720   eff=30720  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=32768   eff=32768  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=32768   eff=32768  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=34816   eff=34816  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=34816   eff=34816  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=36864   eff=36864  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=36864   eff=36864  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=38912   eff=38912  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=38912   eff=38912  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=40960   eff=40960  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=40960   eff=40960  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=43008   eff=43008  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=43008   eff=43008  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=45056   eff=45056  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=45056   eff=45056  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=47104   eff=47104  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=47104   eff=47104  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=49152   eff=49152  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=49152   eff=49152  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=51200   eff=51200  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=51200   eff=51200  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=53248   eff=53248  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=53248   eff=53248  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=55296   eff=55296  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=55296   eff=55296  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=57344   eff=57344  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=57344   eff=57344  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=59392   eff=59392  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=59392   eff=59392  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=61440   eff=61440  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=61440   eff=61440  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=63488   eff=63488  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=63488   eff=63488  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=65536   eff=65536  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=65536   eff=65536  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=67584   eff=67584  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=67584   eff=67584  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=69632   eff=69632  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=69632   eff=69632  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=71680   eff=71680  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=71680   eff=71680  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=73728   eff=73728  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=73728   eff=73728  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=75776   eff=75776  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=75776   eff=75776  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=77824   eff=77824  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=77824   eff=77824  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=79872   eff=79872  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=79872   eff=79872  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=81920   eff=81920  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=81920   eff=81920  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=83968   eff=83968  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=83968   eff=83968  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=86016   eff=86016  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=86016   eff=86016  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=88064   eff=88064  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=88064   eff=88064  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=90112   eff=90112  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=90112   eff=90112  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=92160   eff=92160  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=92160   eff=92160  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=94208   eff=94208  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=94208   eff=94208  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=96256   eff=96256  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=96256   eff=96256  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=98304   eff=98304  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=98304   eff=98304  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=100352  eff=100352 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=100352  eff=100352 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=102400  eff=102400 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=102400  eff=102400 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=104448  eff=104448 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=104448  eff=104448 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=106496  eff=106496 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=106496  eff=106496 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=610   n_kv=107264  eff=107264 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=610   n_kv=107264  eff=107264 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=109312  eff=109312 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=109312  eff=109312 cap=2051  x8
+    dg=1eb5c447bb31 b=1  sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x8
+    dg=496657d35f8a b=1  sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x8
+    dg=478863865c4e b=9  sp=0 q=2     n_kv=256     eff=256    cap=0     x1
+  w2_k108_verify_on dev1(A770):
+    dg=1eb5c447bb31 b=9  sp=0 q=4     n_kv=109312  eff=109312 cap=2051  x88
+    dg=f6d39b264e10 b=9  sp=0 q=4     n_kv=109312  eff=109312 cap=2051  x88
+    dg=1eb5c447bb31 b=8  sp=0 q=2     n_kv=256     eff=256    cap=259   x8
+    dg=f6d39b264e10 b=8  sp=0 q=2     n_kv=256     eff=256    cap=259   x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=2048    eff=2048   cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=2048    eff=2048   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=4096    eff=4096   cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=4096    eff=4096   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=6144    eff=6144   cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=6144    eff=6144   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=8192    eff=8192   cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=8192    eff=8192   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=10240   eff=10240  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=10240   eff=10240  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=12288   eff=12288  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=12288   eff=12288  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=14336   eff=14336  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=14336   eff=14336  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=16384   eff=16384  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=16384   eff=16384  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=18432   eff=18432  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=18432   eff=18432  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=20480   eff=20480  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=20480   eff=20480  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=22528   eff=22528  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=22528   eff=22528  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=24576   eff=24576  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=24576   eff=24576  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=26624   eff=26624  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=26624   eff=26624  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=28672   eff=28672  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=28672   eff=28672  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=30720   eff=30720  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=30720   eff=30720  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=32768   eff=32768  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=32768   eff=32768  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=34816   eff=34816  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=34816   eff=34816  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=36864   eff=36864  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=36864   eff=36864  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=38912   eff=38912  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=38912   eff=38912  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=40960   eff=40960  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=40960   eff=40960  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=43008   eff=43008  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=43008   eff=43008  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=45056   eff=45056  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=45056   eff=45056  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=47104   eff=47104  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=47104   eff=47104  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=49152   eff=49152  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=49152   eff=49152  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=51200   eff=51200  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=51200   eff=51200  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=53248   eff=53248  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=53248   eff=53248  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=55296   eff=55296  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=55296   eff=55296  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=57344   eff=57344  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=57344   eff=57344  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=59392   eff=59392  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=59392   eff=59392  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=61440   eff=61440  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=61440   eff=61440  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=63488   eff=63488  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=63488   eff=63488  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=65536   eff=65536  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=65536   eff=65536  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=67584   eff=67584  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=67584   eff=67584  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=69632   eff=69632  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=69632   eff=69632  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=71680   eff=71680  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=71680   eff=71680  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=73728   eff=73728  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=73728   eff=73728  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=75776   eff=75776  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=75776   eff=75776  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=77824   eff=77824  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=77824   eff=77824  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=79872   eff=79872  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=79872   eff=79872  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=81920   eff=81920  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=81920   eff=81920  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=83968   eff=83968  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=83968   eff=83968  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=86016   eff=86016  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=86016   eff=86016  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=88064   eff=88064  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=88064   eff=88064  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=90112   eff=90112  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=90112   eff=90112  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=92160   eff=92160  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=92160   eff=92160  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=94208   eff=94208  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=94208   eff=94208  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=96256   eff=96256  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=96256   eff=96256  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=98304   eff=98304  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=98304   eff=98304  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=100352  eff=100352 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=100352  eff=100352 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=102400  eff=102400 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=102400  eff=102400 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=104448  eff=104448 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=104448  eff=104448 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=106496  eff=106496 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=106496  eff=106496 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=610   n_kv=107264  eff=107264 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=610   n_kv=107264  eff=107264 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=109312  eff=109312 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=109312  eff=109312 cap=2051  x8
+    dg=1eb5c447bb31 b=2  sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x8
+    dg=f6d39b264e10 b=2  sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x8
+  w2_k108_decode_on dev0(B60):
+    dg=1eb5c447bb31 b=1  sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x248
+    dg=496657d35f8a b=1  sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x248
+    dg=1eb5c447bb31 b=4  sp=0 q=2     n_kv=256     eff=256    cap=259   x16
+    dg=496657d35f8a b=4  sp=0 q=2     n_kv=256     eff=256    cap=259   x16
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=2048    eff=2048   cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=2048    eff=2048   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=4096    eff=4096   cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=4096    eff=4096   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=6144    eff=6144   cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=6144    eff=6144   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=8192    eff=8192   cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=8192    eff=8192   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=10240   eff=10240  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=10240   eff=10240  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=12288   eff=12288  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=12288   eff=12288  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=14336   eff=14336  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=14336   eff=14336  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=16384   eff=16384  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=16384   eff=16384  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=18432   eff=18432  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=18432   eff=18432  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=20480   eff=20480  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=20480   eff=20480  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=22528   eff=22528  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=22528   eff=22528  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=24576   eff=24576  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=24576   eff=24576  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=26624   eff=26624  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=26624   eff=26624  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=28672   eff=28672  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=28672   eff=28672  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=30720   eff=30720  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=30720   eff=30720  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=32768   eff=32768  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=32768   eff=32768  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=34816   eff=34816  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=34816   eff=34816  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=36864   eff=36864  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=36864   eff=36864  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=38912   eff=38912  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=38912   eff=38912  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=40960   eff=40960  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=40960   eff=40960  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=43008   eff=43008  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=43008   eff=43008  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=45056   eff=45056  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=45056   eff=45056  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=47104   eff=47104  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=47104   eff=47104  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=49152   eff=49152  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=49152   eff=49152  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=51200   eff=51200  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=51200   eff=51200  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=53248   eff=53248  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=53248   eff=53248  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=55296   eff=55296  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=55296   eff=55296  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=57344   eff=57344  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=57344   eff=57344  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=59392   eff=59392  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=59392   eff=59392  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=61440   eff=61440  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=61440   eff=61440  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=63488   eff=63488  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=63488   eff=63488  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=65536   eff=65536  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=65536   eff=65536  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=67584   eff=67584  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=67584   eff=67584  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=69632   eff=69632  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=69632   eff=69632  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=71680   eff=71680  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=71680   eff=71680  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=73728   eff=73728  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=73728   eff=73728  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=75776   eff=75776  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=75776   eff=75776  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=77824   eff=77824  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=77824   eff=77824  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=79872   eff=79872  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=79872   eff=79872  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=81920   eff=81920  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=81920   eff=81920  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=83968   eff=83968  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=83968   eff=83968  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=86016   eff=86016  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=86016   eff=86016  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=88064   eff=88064  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=88064   eff=88064  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=90112   eff=90112  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=90112   eff=90112  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=92160   eff=92160  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=92160   eff=92160  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=94208   eff=94208  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=94208   eff=94208  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=96256   eff=96256  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=96256   eff=96256  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=98304   eff=98304  cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=98304   eff=98304  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=100352  eff=100352 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=100352  eff=100352 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=102400  eff=102400 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=102400  eff=102400 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=104448  eff=104448 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=104448  eff=104448 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=106496  eff=106496 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=106496  eff=106496 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=610   n_kv=107264  eff=107264 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=610   n_kv=107264  eff=107264 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=109312  eff=109312 cap=2051  x8
+    dg=496657d35f8a b=6  sp=0 q=2048  n_kv=109312  eff=109312 cap=2051  x8
+    dg=1eb5c447bb31 b=4  sp=0 q=4     n_kv=109312  eff=109312 cap=2051  x8
+    dg=496657d35f8a b=4  sp=0 q=4     n_kv=109312  eff=109312 cap=2051  x8
+  w2_k108_decode_on dev1(A770):
+    dg=1eb5c447bb31 b=2  sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x248
+    dg=f6d39b264e10 b=2  sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x248
+    dg=1eb5c447bb31 b=8  sp=0 q=2     n_kv=256     eff=256    cap=259   x16
+    dg=f6d39b264e10 b=8  sp=0 q=2     n_kv=256     eff=256    cap=259   x16
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=2048    eff=2048   cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=2048    eff=2048   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=4096    eff=4096   cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=4096    eff=4096   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=6144    eff=6144   cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=6144    eff=6144   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=8192    eff=8192   cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=8192    eff=8192   cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=10240   eff=10240  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=10240   eff=10240  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=12288   eff=12288  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=12288   eff=12288  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=14336   eff=14336  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=14336   eff=14336  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=16384   eff=16384  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=16384   eff=16384  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=18432   eff=18432  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=18432   eff=18432  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=20480   eff=20480  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=20480   eff=20480  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=22528   eff=22528  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=22528   eff=22528  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=24576   eff=24576  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=24576   eff=24576  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=26624   eff=26624  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=26624   eff=26624  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=28672   eff=28672  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=28672   eff=28672  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=30720   eff=30720  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=30720   eff=30720  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=32768   eff=32768  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=32768   eff=32768  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=34816   eff=34816  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=34816   eff=34816  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=36864   eff=36864  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=36864   eff=36864  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=38912   eff=38912  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=38912   eff=38912  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=40960   eff=40960  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=40960   eff=40960  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=43008   eff=43008  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=43008   eff=43008  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=45056   eff=45056  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=45056   eff=45056  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=47104   eff=47104  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=47104   eff=47104  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=49152   eff=49152  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=49152   eff=49152  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=51200   eff=51200  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=51200   eff=51200  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=53248   eff=53248  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=53248   eff=53248  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=55296   eff=55296  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=55296   eff=55296  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=57344   eff=57344  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=57344   eff=57344  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=59392   eff=59392  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=59392   eff=59392  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=61440   eff=61440  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=61440   eff=61440  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=63488   eff=63488  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=63488   eff=63488  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=65536   eff=65536  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=65536   eff=65536  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=67584   eff=67584  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=67584   eff=67584  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=69632   eff=69632  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=69632   eff=69632  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=71680   eff=71680  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=71680   eff=71680  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=73728   eff=73728  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=73728   eff=73728  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=75776   eff=75776  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=75776   eff=75776  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=77824   eff=77824  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=77824   eff=77824  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=79872   eff=79872  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=79872   eff=79872  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=81920   eff=81920  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=81920   eff=81920  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=83968   eff=83968  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=83968   eff=83968  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=86016   eff=86016  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=86016   eff=86016  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=88064   eff=88064  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=88064   eff=88064  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=90112   eff=90112  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=90112   eff=90112  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=92160   eff=92160  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=92160   eff=92160  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=94208   eff=94208  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=94208   eff=94208  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=96256   eff=96256  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=96256   eff=96256  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=98304   eff=98304  cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=98304   eff=98304  cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=100352  eff=100352 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=100352  eff=100352 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=102400  eff=102400 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=102400  eff=102400 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=104448  eff=104448 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=104448  eff=104448 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=106496  eff=106496 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=106496  eff=106496 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=610   n_kv=107264  eff=107264 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=610   n_kv=107264  eff=107264 cap=2051  x8
+    dg=1eb5c447bb31 b=6  sp=0 q=2048  n_kv=109312  eff=109312 cap=2051  x8
+    dg=f6d39b264e10 b=6  sp=0 q=2048  n_kv=109312  eff=109312 cap=2051  x8
+    dg=1eb5c447bb31 b=9  sp=0 q=4     n_kv=109312  eff=109312 cap=2051  x8
+    dg=f6d39b264e10 b=9  sp=0 q=4     n_kv=109312  eff=109312 cap=2051  x8
+
+== 7) round/span/busy-gap/F-wall (S7-02 definitions via s704 port) + S7-04 k108 comparison ==
+  w2_k108_verify_on    dev0(B60) nR=12(exp 12 OK trim=0) span med= 389.6 busy= 21.1% gap= 78.9% | F n=191 wall/R= 31.91ms ( 8.1%) host_us_fa/R=    1us cov0=Y | S7-04: F wall 31.89 ms busy 21.1% span 390.2 ms (delta = new window, probe-L1 on)
+  w2_k108_verify_on    dev1(A770) nR=12(exp 12 OK trim=0) span med= 389.7 busy= 68.5% gap= 31.5% | F n=191 wall/R=213.78ms (54.2%) host_us_fa/R=    3us cov0=Y | S7-04: F wall 213.81 ms busy 68.1% span 390.2 ms (delta = new window, probe-L1 on)
+  w2_k108_decode_on    dev0(B60) nR=32(exp 32 OK trim=0) span med=  98.9 busy= 46.4% gap= 53.6% | F n=511 wall/R= 13.07ms (12.0%) host_us_fa/R=    1us cov0=Y | S7-04: F wall 13.10 ms busy 46.1% span 98.9 ms (delta = new window, probe-L1 on)
+  w2_k108_decode_on    dev1(A770) nR=32(exp 32 OK trim=0) span med=  98.9 busy= 45.0% gap= 55.0% | F n=511 wall/R= 20.05ms (18.3%) host_us_fa/R=    2us cov0=Y | S7-04: F wall 20.87 ms busy 45.4% span 98.9 ms (delta = new window, probe-L1 on)
+
+== 8) read-width raw values (waste-ratio numerators; S8-05 owns the canon table) ==
+  w2_k108_verify_on    dev0(B60) n_kv med=109312   n_kv_eff med=109312 read-ratio 1/1.0 (eff/nkv=1.00000) | sel_cap/n_kv=0.0188
+  w2_k108_verify_on    dev1(A770) n_kv med=109312   n_kv_eff med=109312 read-ratio 1/1.0 (eff/nkv=1.00000) | sel_cap/n_kv=0.0188
+  w2_k108_decode_on    dev0(B60) n_kv med=109312   n_kv_eff med=2560   read-ratio 1/42.7 (eff/nkv=0.02342) | sel_cap/n_kv=0.0188 | within-gather sel density=0.801
+  w2_k108_decode_on    dev1(A770) n_kv med=109312   n_kv_eff med=2560   read-ratio 1/42.7 (eff/nkv=0.02342) | sel_cap/n_kv=0.0188 | within-gather sel density=0.801
+
+== 9) OFF probes + greedy sha genealogy (C2 final field guarantee at production shape) ==
+  w2_k108_warm_off     content_sha256=a2433232ff18aa7c.. vs S7-base a2433232ff18aa7c.. -> MATCH probe_banner=0 cols=53
+  w2_short_censoff     content_sha256=ae691a6e91373963.. vs S7-base ae691a6e91373963.. -> MATCH new_files=[] p006/p008=0
+  w2_k108_verify_on    content_sha256=a2433232ff18aa7c.. vs S7-03 base -> MATCH (in-run MATCH)
+  w2_k108_decode_on    content_sha256=a2433232ff18aa7c.. vs S7-03 base -> MATCH (in-run MATCH)
+
+== 10) acceptance 8/9: load time / VRAM poll vs S7-03 / NEO JIT invariant per arm ==
+  w2_k108_warm_off     load_s=16 (S7-03 108k range 14-16 s: in-range)
+  w2_k108_verify_on    load_s=16 (S7-03 108k range 14-16 s: in-range)
+  w2_k108_decode_on    load_s=14 (S7-03 108k range 14-16 s: in-range)
+  w2_short_censoff     load_s=14 (S7-03 108k range 14-16 s: in-range)
+  w2_k108_warm_off     jit INVARIANT=Y | poll samples peak used=34.3 GiB (S7-03 peak 35.2/40) | A770 peak=13.6 GiB (free min=2.29) B60 peak=20.7 GiB (free min=3.18)
+  w2_k108_verify_on    jit INVARIANT=Y | poll samples peak used=34.3 GiB (S7-03 peak 35.2/40) | A770 peak=13.6 GiB (free min=2.29) B60 peak=20.7 GiB (free min=3.18)
+  w2_k108_decode_on    jit INVARIANT=Y | poll samples peak used=31.5 GiB (S7-03 peak 35.2/40) | A770 peak=13.4 GiB (free min=2.53) B60 peak=18.1 GiB (free min=5.82)
+  w2_short_censoff     jit INVARIANT=Y | poll samples peak used=34.0 GiB (S7-03 peak 35.2/40) | A770 peak=13.3 GiB (free min=2.63) B60 peak=20.8 GiB (free min=3.15)
+  TL| 2026-12-19T11:27:15.301Z w2_k108_warm_off vram_postload OK used=35242364928 total=42748346368 pagecache_kb=25270124
+  TL| 2026-12-19T11:44:09.778Z w2_k108_warm_off jit_pre_evidence pagecache_kb=25275196
+  TL| 2026-12-19T11:44:27.951Z w2_k108_verify_on vram_postload OK used=35242373120 total=42748346368 pagecache_kb=25275400
+  TL| 2026-12-19T12:01:22.724Z w2_k108_verify_on jit_pre_evidence pagecache_kb=25283236
+  TL| 2026-12-19T12:01:38.917Z w2_k108_decode_on vram_postload OK used=32796532736 total=42748346368 pagecache_kb=25283468
+  TL| 2026-12-19T12:18:05.387Z w2_k108_decode_on jit_pre_evidence pagecache_kb=25291016
+  TL| 2026-12-19T12:18:21.653Z w2_short_censoff vram_postload OK used=35168247808 total=42748346368 pagecache_kb=25291228
+  TL| 2026-12-19T12:18:35.266Z w2_short_censoff jit_pre_evidence pagecache_kb=25291256
+
+== 11) operator timeline: window span / longest silence / instrumented liveness ==
+  window span (first->last timeline event): 51.6 min
+  top silence 1009.4 s: [w2_k108_verify_on request_send npred=32] -> [w2_k108_verify_on request_done rc=0 wall_total_s=1010]
+  top silence 1009.1 s: [w2_k108_warm_off request_send npred=32] -> [w2_k108_warm_off request_done rc=0 wall_total_s=1009]
+  top silence 981.2 s: [w2_k108_decode_on request_send npred=32] -> [w2_k108_decode_on request_done rc=0 wall_total_s=982]
+  longest request wall: 1009.3 s (w2_k108_verify_on); next: 1009.1 w2_k108_warm_off, 981.1 w2_k108_decode_on
+  w2_k108_verify_on    census-row epoch max gap = 2.54 s (instrument alive during operator silence)
+  w2_k108_decode_on    census-row epoch max gap = 1.61 s (instrument alive during operator silence)
+
+== 12) probe perturbation (same window, 108k verify: probe-L1 ON vs probe OFF; census ON both) ==
+  request wall: ON 1009.3 s vs OFF(warm) 1009.1 s -> wall ratio 1.0003 (isolates probe host cost)
+  decode tps:   ON 7.188 vs OFF(warm) 7.159 -> tps ratio 1.0040
+  NOTE: S7 census-inflation 108k r=1.207 (census ON vs census OFF) is the production scaling
+  canon (S7-03 实测) and stays in force separately; warm-off here is census-ON by design, so the
+  ratio above isolates ONLY the probe columns cost (expect ~1.00; W1 measured 1.0006).
+
+== 13) [FA-DISP] cross-check (CR carry C5: GGML_SYCL_MKL_FA_DEBUG=1 on one arm; independent of probe) ==
+  w2_k108_decode_on: FA-DISP lines=2816 {'DPAS': 1040, 'MKL': 1728, 'TILE': 16, 'VEC': 32} | probe branches->kernels n=2816 {'DPAS': 1040, 'VEC': 32, 'MKL': 1728, 'TILE': 16} | total=MATCH
+
+== 14) assert/UR scan (all arms must be 0) ==
+  w2_k108_warm_off     assert_or_UR=0
+  w2_k108_verify_on    assert_or_UR=0
+  w2_k108_decode_on    assert_or_UR=0
+  w2_short_censoff     assert_or_UR=0
+
+== == VERDICT == ==
+  FAIL count: 0

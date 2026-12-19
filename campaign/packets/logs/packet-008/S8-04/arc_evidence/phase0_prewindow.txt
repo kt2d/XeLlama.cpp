@@ -1,0 +1,45 @@
+[2026-12-19T11:26:40Z] === guards (production protection, read-only) ===
+svc_is_active=inactive
+pgrep_llama_server=0
+fuser_devdri=[]
+L0=OK used=62017536 total=42748346368
+[2026-12-19T11:26:40Z] === modules (level_zero :gpu count + lspci BDF) ===
+[level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+[level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+lz_gpu_count=2
+06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-19T11:26:41Z] === bin identity (p008-probe: --version + 3 sha256) ===
+version: 1.1.0-dev (build 12989, commit 9d4a7a986)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+libllama_sha=f92408eef76f9441b2c1f35439b77856471bd6a69d54bd223193c28ec8910ff1 expect=f92408eef76f9441b2c1f35439b77856471bd6a69d54bd223193c28ec8910ff1
+libggml_sycl_sha=b36616573959790b3b333c9c4e3a77bab1c091bfe98af2ba33798c2b6174d6cb expect=b36616573959790b3b333c9c4e3a77bab1c091bfe98af2ba33798c2b6174d6cb
+llama_server_sha=6880b78fe8a72c70a77ee961623562b2f96832001b73e5886fa133e38e402260 expect=6880b78fe8a72c70a77ee961623562b2f96832001b73e5886fa133e38e402260
+[2026-12-19T11:26:41Z] === nest clone git state (no writes) ===
+branch=p007-ablate
+HEAD=7eca679bb94f32ce10cc2a048a5bd41638aa1458
+tracked_dirty_lines=0
+branch_p008-probe=9d4a7a986a5dcfbc334a77ac1388774228f931f0
+branch_p007-census2=54dfcb425089ee7ff5104aa758c6c2d5db0596d3
+branch_p007-ablate=7eca679bb94f32ce10cc2a048a5bd41638aa1458
+worktree_HEAD=9d4a7a986a5dcfbc334a77ac1388774228f931f0
+worktree_status=?? p008probe/;
+[2026-12-19T11:26:41Z] === fixtures (108k is the W2 subject) + ask.py ===
+a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02  /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt
+57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626  /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt
+  expect s701-108k = a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02 (109,158 tok)
+  expect greedy-a  = 57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+397906 /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt
+189320e8cc42bb45d4c13071b98f28b365a4dff073813006e5696c0ae379cdec  /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/tools/ask.py
+  expect ask.py   = 189320e8cc42bb45d4c13071b98f28b365a4dff073813006e5696c0ae379cdec
+[2026-12-19T11:26:41Z] === NEO JIT cache snapshot (D1 host-only invariant; expect 398 files / 731680 kB) ===
+jit_files=398
+jit_kb=731680
+[2026-12-19T11:26:41Z] === ports / disk / dirs ===
+port 18099 free
+/dev/nvme0n1    234G  139G   84G  63% /mnt/nvme
+ask.py copied from p006-run/s604/tools
+s804_tools_ask.py=189320e8cc42bb45d4c13071b98f28b365a4dff073813006e5696c0ae379cdec
+census_dir_files_=prewindow=0
+[2026-12-19T11:26:41Z] === PHASE 0 (prewindow) VERDICT fail=0 ===
+PHASE0-RC=0

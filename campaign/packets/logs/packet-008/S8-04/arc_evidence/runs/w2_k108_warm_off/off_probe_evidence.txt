@@ -1,0 +1,1 @@
+purpose=OFF-probe control @108k (warm non-measured; 53-col + zero banner) + perturbation denominator
