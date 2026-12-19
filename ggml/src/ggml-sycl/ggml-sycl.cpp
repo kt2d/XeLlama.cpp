@@ -65,6 +65,7 @@
 #include "ggml-impl.h"
 #include "ggml-backend-impl.h"
 #include "ggml-sycl/p007_census2_classify.hpp" // [TAG_P007_CENSUS2] census v2 op-class classifier (header-only)
+#include "ggml-sycl/p008_fa_probe.hpp"         // [TAG_P008_PROBE] packet-008 FA probe glue (header-only) [MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY]
 
 #include "ggml-sycl/add-id.hpp"
 #include "ggml-sycl/backend.hpp"
@@ -508,6 +509,13 @@ static void ggml_check_sycl() try {
 #else
         g_ggml_sycl_enable_flash_attention = 0;
 #endif
+
+        // [TAG_P008_PROBE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY.
+        // Validate GGML_SYCL_FA_PROBE here (once per process, before any graph runs).
+        // Invalid value -> CONFIG ERROR banner + GGML_ABORT (fail-CLOSED, S8-02 ④). A
+        // valid OFF (unset/empty/0) prints nothing and adds zero traffic to any later
+        // hot path; the probe only binds while the census owns a thread-local run.
+        p008_probe::startup_check();
 
         g_ggml_sycl_usm_system = ggml_sycl_get_env("GGML_SYCL_USM_SYSTEM", 0);
         g_ggml_sycl_bmg_vram_check = ggml_sycl_get_env("GGML_SYCL_BMG_VRAM_CHECK", 1);
@@ -6876,6 +6884,13 @@ namespace p006_census {
         uint64_t wb[p007_census2::CLS_COUNT]      = {}; // weight bytes ggml_nbytes(src[1]) — matmul classes only
         uint64_t host_us[p007_census2::CLS_COUNT] = {}; // host wall µs of dispatch iterations, attributed to the head-node class
         uint64_t n_rope = 0;                            // informational: ROPE count (a member of CLS_OTHER), for the residual disclosure
+
+        // ---- [TAG_P008_PROBE] packet-008 FA probe (cols 54-64) [MEASUREMENT ONLY - NEVER
+        // MERGE - NEVER DEPLOY]. Default-constructed zeros; only touched while the probe is
+        // armed AND this run is bound (begin_run). Never read when the probe is OFF. The
+        // guard releases the thread-local binding when this run leaves scope (all paths).
+        p008_probe::fa_run fa;
+        p008_probe::binding_guard p008bind;
     };
 
     // [TAG_P007_CENSUS2] count one node into the class profile (prepass: every node that was
@@ -6940,6 +6955,8 @@ namespace p006_census {
             return;
         }
         r.st        = &s;
+        // [TAG_P008_PROBE] bind this run for the FA hooks (no-op unless the probe is armed)
+        p008_probe::begin_run(r.fa, r.p008bind);
         r.epoch_ns  = now_ns();
         r.t0        = std::chrono::steady_clock::now();
         r.seq       = s.run_seq.fetch_add(1, std::memory_order_relaxed);
@@ -7022,7 +7039,17 @@ namespace p006_census {
                        "wb_mv_q4k\twb_mv_q6k\twb_mv_f16\twb_mv_other\twb_lm_head\t"
                        "host_us_mv_q4k\thost_us_mv_q6k\thost_us_mv_f16\thost_us_mv_other\thost_us_lm_head\t"
                        "host_us_fa\thost_us_idx_topk\thost_us_gdn_conv\thost_us_copy\thost_us_small\thost_us_other\t"
-                       "cov_gap\tn_rope\trow_kind\n", s.out);
+                       "cov_gap\tn_rope\trow_kind", s.out); // [TAG_P008_PROBE] trailing \n moved to the probe branch (declared tail edit; probe OFF output bytes unchanged)
+            // [TAG_P008_PROBE] header: append the 11 probe column names (cols 54-64) only
+            // while the probe is armed; otherwise write exactly the census v2 newline. The
+            // first 53 column names are a byte-prefix of the armed header (S8-02 ①).
+            if (p008_probe::armed()) {
+                std::fputs("\tfa_branch\tfa_sparse\tfa_q_rows\tfa_n_kv\tfa_n_kv_eff\t"
+                           "fa_sel_cap\tfa_shape_digest\tfa_anom\tfa_mask_rows\t"
+                           "fa_mask_finite\tfa_mask_nonzero_finite\n", s.out);
+            } else {
+                std::fputc('\n', s.out);
+            }
         }
         std::string phys = (r.dev >= 0 && r.dev < GGML_SYCL_MAX_DEVICES) ? s.phys[r.dev] : std::string("unknown");
         sanitize(phys);
@@ -7048,7 +7075,7 @@ namespace p006_census {
                      "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t"
                      "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t"
                       "%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t"
-                     "%" PRId64 "\t%" PRIu64 "\t%s\n",
+                     "%" PRId64 "\t%" PRIu64 "\t%s", // [TAG_P008_PROBE] trailing \n moved to the probe branch (declared tail edit; probe OFF output bytes unchanged)
                      r.seq, r.epoch_ns, r.dev, r.dev_name.c_str(), phys.c_str(),
                      r.n_nodes_total, r.n_computed,
                      r.n_gdn, r.n_gdn_replay, r.n_ssm_conv, r.n_cpy, r.n_get_rows, r.n_cont, r.n_concat,
@@ -7075,6 +7102,15 @@ namespace p006_census {
                      r.host_us[p007_census2::CLS_COPY],     r.host_us[p007_census2::CLS_SMALL],
                      r.host_us[p007_census2::CLS_OTHER],
                      p007_cov_gap, r.n_rope, row_kind);
+        // [TAG_P008_PROBE] row: append the 11 probe fields + newline while armed; otherwise
+        // the plain newline - OFF rows are byte-identical to census v2 (cols 1-53 are a
+        // byte-prefix of ON rows; 54-64 semantics: probe_spec.md / p008_probe/README.md).
+        if (p008_probe::armed()) {
+            r.fa.final_anomalies(label); // completes fa_anom bit4 (decode/verify labels)
+            p008_probe::append_row(s.out, r.fa);
+        } else {
+            std::fputc('\n', s.out);
+        }
         std::fflush(s.out);
         s.rows.fetch_add(1, std::memory_order_relaxed);
     } catch (...) {

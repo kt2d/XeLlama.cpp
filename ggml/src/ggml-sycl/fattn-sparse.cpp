@@ -1,5 +1,6 @@
 #include "fattn.hpp"
 #include "fattn-sparse.hpp"
+#include "p008_fa_probe.hpp" // [TAG_P008_PROBE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY (host-only FA probe; zero new kernels)
 
 #include <cstdint>
 #include <cstdio>
@@ -390,6 +391,10 @@ static bool sparse_fa_prefill_gather(ggml_backend_sycl_context & ctx, ggml_tenso
         dst_c.src[3]       = &M_g;
         dst_c.op_params[4] = 0;   // avoid re-entering this path
 
+        // [TAG_P008_PROBE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY: mark the gather
+        // re-entry (probe_spec col 55) so the re-entered FA entry records sparse=1 with the
+        // ORIGINAL op's q_rows/n_kv/sel_cap/digest. No-op when probe OFF / census unbound.
+        p008_probe::mark_sparse(dst);
         ggml_sycl_flash_attn_ext(ctx, &dst_c);
     }
 
@@ -499,6 +504,10 @@ bool ggml_sycl_flash_attn_ext_sparse(ggml_backend_sycl_context & ctx, ggml_tenso
     dst_g.src[3] = &M_g;
     dst_g.op_params[4] = 0;   // avoid re-entering this path
 
+    // [TAG_P008_PROBE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY: mark the gather
+    // re-entry (probe_spec col 55) so the re-entered FA entry records sparse=1 with the
+    // ORIGINAL op's q_rows/n_kv/sel_cap/digest. No-op when probe OFF / census unbound.
+    p008_probe::mark_sparse(dst);
     ggml_sycl_flash_attn_ext(ctx, &dst_g);
 
     return true;

@@ -1754,3 +1754,22 @@ void ggml_sycl_fa_sg8_probe(ggml_backend_sycl_context * ctx) {
 }
 
 #endif // GGML_SYCL_FA_SG8_PROBE_BUILD
+
+// [TAG_P008_PROBE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY (S8-02, host-only).
+// Which DPAS judgment answered when ggml_sycl_flash_attn_ext_dpas_supported() returned
+// true: 5 = ACM sg8, 4 = Xe2, 0 = not supported. The preamble re-evaluated here is the
+// one supported() itself uses (same env gates + arch lists, all side-effect-free), so
+// the answer follows from supported() being true: on the sg8 preamble the judgment line
+// IS fattn_dpas_sg8_supported, otherwise the Xe2 judgment. Never dispatches/launches.
+int ggml_sycl_flash_attn_ext_dpas_variant(int device, const ggml_tensor * dst) {
+    if (!ggml_sycl_flash_attn_ext_dpas_supported(device, dst)) {
+        return 0;
+    }
+#if GGML_SYCL_FA_DPAS_SG8_BUILD
+    if (g_ggml_sycl_fa_dpas && g_ggml_sycl_fa_dpas_sg8 &&
+        fattn_dpas_sg8_support_arch(ggml_sycl_info().devices[device].hw_info.arch)) {
+        return 5;
+    }
+#endif
+    return 4;
+}
