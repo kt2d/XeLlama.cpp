@@ -1,0 +1,118 @@
+packet-007 S7-07 -- GPU window W4 (108k ablation ceiling) -- batch report
+=====================================================================
+Host: Arc (192.168.0.31), run dir /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707
+Build: p007-ablate NEVER-MERGE, --version = 1.1.0-dev (build 12989, commit 7eca679bb)
+       + libllama.so sha256 922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731
+       (identity pair re-checked per run; never the llama-server sha alone)
+Window: 2026-12-18T23:54:49Z BATCH_START -> 2026-12-19T00:37:31Z BATCH_DONE
+        GPU wall = 42.7 min (owner re-estimate 30-45 min incl. warm: WITHIN; longest
+        intra-window silence = base request 1009 s = 16.8 min, monitor alive, no ALERT)
+Firing basis: owner ruling 2026-12-18 condition 2 -- fa share RISES with context
+        (S7-06 measured ceiling short 5.15% -> 40k 37.71%, +32.56pp; ceiling_w3.txt sec.8).
+Question answered here: does fa@108k clear the 5% line? (YES -- see ceiling_w4.txt sec.7.)
+Run table (Row dispatch 2026-12-18 = plan S7-07 table minus K3):
+  k108_warm (census OFF, NON-measurement) -> k108_base -> k108_K2_fa.
+K3 idx_topk NOT run: R3 retreat confirmed 2/2 in S7-06 (died during LOAD; load precedes
+context scaling -> a 108k retry would re-hash plan R3; forbidden absent an owner order).
+All measurement arms: census ON (59-col TSV), verify (DFlash) production shape, 108k
+fixture a2324a90..ebcd02 (109,158 tok), greedy seed 1234, env8 premise-sheet v1,
+same-window matched baseline. Ablation-arm model output INVALID BY DESIGN.
+
+-- Guards ------------------------------------------------------------------
+PRE-WINDOW (23:54:23Z, arc_evidence/guards/phase0-prewindow.txt): fail=0
+  llama-server.service inactive; pgrep llama-server=0; fuser /dev/dri empty;
+  L0 used 62,025,728 B (~62 MB idle, threshold 1 GiB); lz :gpu=2 (B60 10:00.0, A770 06:00.0);
+  bin identity MATCH pair (12989@7eca679bb + libllama 922346df..5731); nest clone
+  p007-ablate@7eca679bb dirty=0; fixture MATCH; ask.py MATCH (189320e8..79cdec);
+  port 18099 free; P007_ABLATE unset in shell; JIT cache 398 files/731,680 kB (S7-03 steady).
+PER-ARM: guards+bin+fixture re-checked before every run (batch.out); post-arm guards in
+  every s707_run.sh exit path.
+POST-WINDOW (00:39:04Z, arc_evidence/guards/phase0-postwindow.txt): fail=0; production
+  service NEVER started by us; port 18099 free; P007_ABLATE still unset (never lingers).
+
+-- Runs (3/3 executed; exit contract 0=ok 2=BAD-halt 3=C1-halt 4=R3-retreat) --
+run           start(Z)   end(Z)     rc  note
+k108_warm     23:54:51   00:06:16    0  NON-measurement warmup for the NEW bin at 108k:
+                                        load 16 s, wall 663 s (S7-03 warm 663 s exact
+                                        match), OFF probe CLEAN (zero census files,
+                                        zero P006_CENSUS + P007_ABLATE banner lines,
+                                        completion_tokens=32)
+k108_base     00:06:17   00:23:28    0  C1 PASS-BASE (17,628 rows, all abl_mask=0, all
+                                        abl_skip=0, cov_gap=0); wall 1009 s (S7-03 1012);
+                                        acceptance 0.66667 (20/30) meanlen 3.00
+k108_K2_fa    00:23:30   00:37:31    0  C1 PASS-FIRING (22,828 rows, all abl_mask=32,
+                                        abl_skip_fa=2,939, zero foreign skips); load 16 s
+                                        HEALTHY (ablation-instrument load OK at 108k);
+                                        wall 819 s; acceptance 0.00000 (0/87) meanlen 1.00
+                                        (instrument reading: output invalid by design)
+No BAD (rc=2), no C1 halt (rc=3), no R3 (fa loads fine; R3 was idx_topk-specific).
+BATCH_DONE all-ok r3_retreats=[]. Harness caps (declared pre-window: census-stall 600 s /
+silence alert 1800 s / hard kill 2700 s / load wait 24 min) NEVER fired: zero ALERT/ABORT
+lines in timeline.txt. assert_scan=0 on all arms. VRAM peak 36.87 GB base / 36.24 GB fa
+(< 40 GB; S7-03 35.2 GB + census overhead). JIT cache 398 files unchanged across the
+whole window -> the new ablate bin triggers ZERO new JIT compiles (ablation is
+dispatch-level, not kernel-level).
+
+-- C-carry dispositions (ceiling_w4.txt sections) ---------------------------
+C1 firing signature: PASS on both measured arms (in-run gate + independent RECOUNT from
+   raw TSV in sec.2: mask column, target-class skip>0, zero foreign skips, cov_gap=0,
+   sum(class)==n_computed, 59 cols; base all-zero + no banner). 3-point check per arm:
+   banner text | abl_mask column | run-table token.
+C2 per-round-normalized diff (sec.5): fuse deltas +0.05/round (unary_mul) = path-term
+   scale, SAME pattern as W3 K2 arms (+0.03..+0.05) -> NOT F-02 (real F-02 = K6 order
+   -48/-64). GDN-row per-row class fingerprints EQUAL base on both devices -> verify
+   pass structurally identical; per-round class deltas are the accept->reject path term.
+C3 row_kind skip split (sec.6): in-window skips all on target rows (661+511 of 2,939
+   whole-file; remainder = prefill/load rows) -> drafter included -> target+drafter
+   combined optimistic ceiling (F-03), same reading as W3 K2.
+C4 base reproduction vs S7-03 (sec.3): content_sha256 warm==base==W2 k108_verify_on
+   (a2433232..3df72) -> ablate bin with P007_ABLATE unset is behaviorally the census2
+   build (OFF-completely-inactive, field confirmation at production shape). Med-span
+   divergence -0.016% (B60) / -0.009% (A770): BETTER than the p006 day-cross precedent
+   band (+0.05..0.27%) -- no meaningful drift this window.
+C5 env records: real P007_ABLATE values in every conditions.txt (base/warm: never set).
+
+-- Headline result (ceiling_w4.txt sec.4/7/8) --------------------------------
+fa @ 108k ceiling (span-ratio, census-ON matched, per device, median primary):
+  dev0 B60   med 390.12 -> 155.29 ms   ceiling_med = 60.19%   (mean 60.21%)
+  dev1 A770  med 390.15 -> 155.29 ms   ceiling_med = 60.20%   (mean 60.21%)
+  drop-first sensitivity (both sides): 60.18% med / 59.79% mean -> robust.
+5%-line classification: CLEARLY ABOVE 5% (all four values ~60%); no MARGINAL case, no
+  band residuals added by W4 (S7-06 residuals unchanged).
+Trend (recomputed from raw, never summed across devices):
+  fa dev0:  short 5.15% -> 40k 37.71% -> 108k 60.19%
+  fa dev1:  short 5.15% -> 40k 37.70% -> 108k 60.20%
+  Context-monotone RISING; desk FA slice-wall share (S7-04, A770 verify) 8.8 -> 35.8 ->
+  54.0% shows the same monotone rise. Cross-reading disclosed WITHOUT judgement in the
+  analysis (sec.8): the measured ceiling (60.2%) sits slightly ABOVE the desk slice share
+  (54.0%); span-ratio is the conservative operative metric per S7-06 canon (desk carries
+  co-slice attribution; ceiling excludes implementation overhead by definition).
+Secondary observation (disclosed, NOT the operative metric): wall-time -18.8% on the fa
+  arm (819 vs 1009 s), almost all in the prefill-dominated request phase (prompt_ms
+  1004.6 vs 813.6, both census ON). Prefill is a single same-graph pass executed BEFORE
+  the acceptance paths diverge, so this is a same-shape comparison: skipping fa dispatches
+  saves ~19.0% of the 108k prefill wall -- directionally consistent with the 60% verify-
+  round ceiling and the 54% desk slice share (prefill FA share is a subset effect; decode
+  rounds in the arm also run 1-token reject rounds, so wall mixes both).
+
+-- Deviations / lessons --------------------------------------------------------
+1) dash && binding at launch: `cd $P && setsid nohup ... &` backgrounds the WHOLE list in
+   the login shell; the verifying follow-up shell lost the cwd -> used absolute paths for
+   the launch redirect (no impact on the window; batch.out at logs/batch.out).
+2) First phase0 attempt teed over ssh BEFORE the remote logs/ dir existed (mkdir is inside
+   phase0) -> tee failed locally, script itself ran; re-ran with remote redirect. Lesson:
+   create redirect targets' dirs before the first tee, on the remote side.
+3) bin --version requires the oneAPI runtime libs (libsvml.so); bare-shell probes outside
+   setvars fail -- phase0/run scripts source setvars first (established), recon must too.
+4) Analysis pre-validated against substitute 40k data BEFORE the live run (new practice,
+   worked): caught a probe-parser crash + led to the F-02 magnitude threshold (path-term
+   +0.05/round vs real F-02 tens) so section 5/7 read consistently with W3 canon.
+5) K3 discipline held: zero load attempts for mask=64 this window; no P007_ABLATE left in
+   any shell or script default (post-window env_check green).
+
+-- Verdict ---------------------------------------------------------------------
+W4 complete and clean: C1 PASS, base reproduction ~0.01% + content-identical, fa@108k
+ceiling 60.19/60.20% (med) CLEARLY ABOVE the 5% line, trend confirmed monotone with the
+desk curve. fa is the strongest ablation target to date at long context; the plan's
+owner-decision question (does fa@108k merit implementation work) is answerable with this
+evidence -- interpretation owned by Row/owner, not by this window.
