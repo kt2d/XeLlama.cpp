@@ -1,0 +1,178 @@
+
+===== whoami/host/date/uptime =====
+2026-12-20T07:05:03.391Z
+uid=1001(opencode) gid=1001(opencode) groups=1001(opencode),44(video),100(users),991(render)
+ryzen-5600
+Sun Dec 20 07:05:03 AM UTC 2026
+ 16:05:03 up 6 days,  7:57,  2 users,  load average: 0.21, 0.22, 0.27
+2026-12-14 08:07:36
+
+===== is-active (x3) =====
+2026-12-20T07:05:03.404Z
+inactive
+rc=3
+inactive
+rc=3
+inactive
+rc=3
+
+===== systemctl show (selected props) =====
+2026-12-20T07:05:03.414Z
+ActiveState=inactive
+SubState=dead
+FragmentPath=/etc/systemd/system/llama-server.service
+UnitFileState=enabled
+InactiveExitTimestamp=Sun 2026-12-20 13:43:42 JST
+ActiveEnterTimestamp=Sun 2026-12-20 13:43:42 JST
+ActiveExitTimestamp=Sun 2026-12-20 13:55:49 JST
+MainPID=0
+Result=success
+NRestarts=0
+ExecMainStartTimestamp=Sun 2026-12-20 13:43:42 JST
+ExecMainCode=2
+ExecMainStatus=15
+
+===== systemctl status (no-pager) =====
+2026-12-20T07:05:03.421Z
+○ llama-server.service - Llama.cpp Server Service
+     Loaded: loaded (/etc/systemd/system/llama-server.service; enabled; preset: enabled)
+     Active: inactive (dead) since Sun 2026-12-20 13:55:49 JST; 2h 9min ago
+   Duration: 12min 6.870s
+ Invocation: 778876f5f62040008f592619d5010958
+    Process: 570652 ExecStart=/home/kent/XeLlama.cpp/start-server.sh (code=killed, signal=TERM)
+   Main PID: 570652 (code=killed, signal=TERM)
+   Mem peak: 19G (swap: 156K)
+        CPU: 23.236s
+
+===== systemctl cat (unit definition, read-only) =====
+2026-12-20T07:05:03.440Z
+# /etc/systemd/system/llama-server.service
+[Unit]
+Description=Llama.cpp Server Service
+After=network.target
+
+[Service]
+Type=simple
+# 実行するユーザーを指定（セキュリティのため一般ユーザーを推奨）
+User=kent
+Group=kent
+
+WorkingDirectory=/home/kent/XeLlama.cpp
+ExecStart=/home/kent/XeLlama.cpp/start-server.sh
+
+# ログを捨てる設定
+StandardOutput=null
+StandardError=null
+
+# サーバーが落ちた場合に自動再起動する設定
+Restart=always
+RestartSec=5
+
+# 必要に応じて環境変数を指定（例: GPUを使うためのCUDAライブラリのパスなど）
+# Environment=LD_LIBRARY_PATH=/usr/local/cuda/lib64
+
+[Install]
+WantedBy=multi-user.target
+
+===== pgrep -a llama-server =====
+2026-12-20T07:05:03.446Z
+pgrep rc=1
+
+===== ps grep llama-server =====
+2026-12-20T07:05:03.466Z
+ps-grep done rc=1
+
+===== listening sockets (ss -tln) =====
+2026-12-20T07:05:03.481Z
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*
+LISTEN 0      4096            [::]:22           [::]:*
+
+===== health probe attempts (expect failure since inactive) =====
+2026-12-20T07:05:03.498Z
+ http_code=000
+curl rc=7
+ http_code=000
+curl rc=7
+
+===== journalctl availability + tail 200 =====
+2026-12-20T07:05:03.509Z
+Hint: You are currently not seeing messages from other users and the system.
+      Users in groups 'adm', 'systemd-journal' can see all messages.
+      Pass -q to turn off this notice.
+-- No entries --
+journalctl_tail_rc=0
+
+===== journalctl keyword lines (version/qmax/abort/listening/error), tail 80 =====
+2026-12-20T07:05:03.517Z
+journalctl_grep_rc=0
+
+===== L0 VRAM read =====
+2026-12-20T07:05:03.523Z
+MOD drv=0 dev=0 mod=0 size=25669140480 free=25623130112 keep=1
+MOD drv=1 dev=0 mod=0 size=17079205888 free=17063190528 keep=1
+OK used=62025728 total=42748346368
+l0_rc=0
+
+===== permission wall recheck (P-002 pattern) =====
+2026-12-20T07:05:03.635Z
+
+===== permission wall recheck (P-002 pattern) =====
+2026-12-20T07:06:15.280Z
+drwxr-x--- 12 kent kent 4096 Dec 15 16:08 /home/kent
+ls_home_rc=0
+sudo: I'm sorry opencode. I'm afraid I can't do that
+sudo_rc=1
+
+===== promoted-build identity file (read-only, from p008 ops tree) =====
+2026-12-20T07:06:15.290Z
+total 28476
+-rw-rw-r-- 1 opencode opencode     1428 Dec 20 11:37 bin_identity.txt
+-rw-rw-r-- 1 opencode opencode 29128480 Dec 20 11:37 build.log
+-rw-rw-r-- 1 opencode opencode     4297 Dec 20 11:33 configure.log
+-rw-rw-r-- 1 opencode opencode        0 Dec 20 11:33 guard_server_running.txt
+-rw-rw-r-- 1 opencode opencode        9 Dec 20 11:33 guard_service_pre.txt
+-rw-rw-r-- 1 opencode opencode       52 Dec 20 11:33 neo_prebuild.txt
+-rw-rw-r-- 1 opencode opencode       98 Dec 20 11:37 version.txt
+c09424aab2f81be636ca5d0c2b43954591af37cf21acb7069bab72504cd29031  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/llama-server
+6c78c0656e3bf39fcafc59e108e90bc3239893f07f3c23092e01af08a886364d  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libllama.so
+6c78c0656e3bf39fcafc59e108e90bc3239893f07f3c23092e01af08a886364d  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libllama.so.1
+6c78c0656e3bf39fcafc59e108e90bc3239893f07f3c23092e01af08a886364d  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libllama.so.1.1.0
+c004f0ecd89b353a9b6a07d4be9b5821bc78484658cbb9f1fed5147c5fc853f4  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libggml-sycl.so
+c004f0ecd89b353a9b6a07d4be9b5821bc78484658cbb9f1fed5147c5fc853f4  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libggml-sycl.so.1
+c004f0ecd89b353a9b6a07d4be9b5821bc78484658cbb9f1fed5147c5fc853f4  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libggml-sycl.so.1.1.1
+5d5aa1c4f199d14045f364eb1591226db0bb1d4c18bc4871f9540c65c17bb72e  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libllama-common.so
+5d5aa1c4f199d14045f364eb1591226db0bb1d4c18bc4871f9540c65c17bb72e  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libllama-common.so.1
+5d5aa1c4f199d14045f364eb1591226db0bb1d4c18bc4871f9540c65c17bb72e  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libllama-common.so.1.1.0
+
+===== live sha256 of the promoted build binaries (read-only) =====
+2026-12-20T07:06:15.331Z
+MISSING /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/build/bin/llama-server
+MISSING /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/build/bin/libllama.so
+MISSING /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/build/bin/libggml-sycl.so
+MISSING /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/build/bin/libllama-common.so
+
+===== recheck is-active after everything =====
+2026-12-20T07:06:15.334Z
+inactive
+rc=3
+0
+pgrep_c_rc=1
+2026-12-20T07:06:15.356Z
+
+===== live sha256 recom of promoted-build bin 4-point (wt-p008merge/p008prom/bin) =====
+2026-12-20T07:06:31.740Z
+c09424aab2f81be636ca5d0c2b43954591af37cf21acb7069bab72504cd29031  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/llama-server
+6c78c0656e3bf39fcafc59e108e90bc3239893f07f3c23092e01af08a886364d  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libllama.so
+c004f0ecd89b353a9b6a07d4be9b5821bc78484658cbb9f1fed5147c5fc853f4  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libggml-sycl.so
+5d5aa1c4f199d14045f364eb1591226db0bb1d4c18bc4871f9540c65c17bb72e  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008merge/p008prom/bin/libllama-common.so
+version: 1.1.0-dev (build 13014, commit 1d0d5c21d)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+
+===== final state recheck =====
+2026-12-20T07:06:31.870Z
+inactive
+rc=3
+2026-12-20T07:06:31.876Z
