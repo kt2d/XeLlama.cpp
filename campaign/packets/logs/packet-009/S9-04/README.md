@@ -48,6 +48,10 @@
 | 19 / 20 / 22 | `evid-B/{sub,skip1,skip2}-sub.tsv`（# 7 行 + 計器行） |
 | 1 | `census-header-p009-off.txt` |
 
+注（S9-04C・C3）: `evid-B/arms.txt` は tee 追記もので、**前半に fork API 適修前（D-4 系
+GGML_ASSERT 失敗・rc=134）の開発反復 3 ブロックを含む**。正準の合否記録は `phaseB-out.txt`
+＋ per-arm 実物（`skip1-census.tsv` / `skip1-sub.tsv` / `sub-chk.txt` / `bad*.err`）である。
+
 ## 再走手順（Arc）
 
 ```

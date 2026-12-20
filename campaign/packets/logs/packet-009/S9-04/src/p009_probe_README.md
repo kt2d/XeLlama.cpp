@@ -81,3 +81,13 @@ P009_CHK   seq nsub_cpy n_cpy nsub_get n_get nsub_cont n_cont n_skip skip_unname
   実行時 JIT は既存キャッシュヒット想定、差分は phaseC が記録して開示）
 
 MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY
+
+## 訂正（S9-04C・2026-12-20・append-only。上記本文は消さない）
+
+- **C6（行フォーマット節）**: 「`#` コメントが先頭 **7 行**」は誤りで**実 6 行**。desk パーサは
+  行数で除外せず **`#` 先頭**で除外すること（これで両方に整合する）。
+- **C5（skip gate 4）**: 「最初のトークンの全ノード skip せず」の厳密形は「**arming 行クローズ
+  以前**の全ノード」。B1 アームはプロセス大域的（atomic 1 ラッチ）で、census 行は device 交互に
+  出るため、arming 行（dev0 の prefill 形状行）クローズ**後**に他 device の同一リクエスト dispatch
+  が走る余地がある。生存論証は値レベル（garbage 許容・OOB なし）なので安全性の閉性は保たれるが、
+  「device 毎に最初のトークンまで保護」とは読まないこと。
