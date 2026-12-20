@@ -1,0 +1,349 @@
+== 0) header / input inventory (raw files this step re-counts) ==
+  S9-08 desk-only step. QMAX=4 production shape (GGML_SYCL_SPARSE_FA_QMAX=4 in env9 per
+  S9-06/07 conditions.txt; effective values in per-run qmax_dump.txt. Census v2 ON,
+  build/instrument p009-probe (NEVER MERGED), greedy seed 1234, fixture canon, W2 (S9-06,
+  2026-12-20) + W3 (S9-07, 2026-12-20). dev0=B60 dev1=A770. Per-device shares are NEVER
+  summed (plan D4). Shares are % of ROUND SPAN (census-ON); prod side = share x r.
+    [QMAX=4] S9-06/arc_evidence/census/W2_d_short-20261220T160140Z.tsv rows=5717 sha16=fac0dcc3e205f80d
+    [QMAX=4] S9-06/arc_evidence/census/W2_n_short-20261220T160245Z.tsv rows=17284 sha16=3ee2da1c135910bf
+    [QMAX=4] S9-06/arc_evidence/census/W2_d_k40-20261220T160350Z.tsv rows=8655 sha16=1d8561cc733a557f
+    [QMAX=4] S9-06/arc_evidence/census/W2_n_k40-20261220T161302Z.tsv rows=13892 sha16=2f042bcc63a87496
+    [QMAX=4] S9-07/arc_evidence/census/W3_d_k108-20261220T171225Z.tsv rows=17628 sha16=c9b073a43aa5e75c
+    [QMAX=4] S9-07/arc_evidence/census/W3_n_k108-20261220T172936Z.tsv rows=22596 sha16=a3fdf695d7a4bf70
+    [S7-era] ../packet-007/S7-02/arc_evidence/census/short_verify_on.tsv rows=5717 sha16=b4bc304e59d004d7
+    [S7-era] ../packet-007/S7-02/arc_evidence/census/short_decode_on.tsv rows=17284 sha16=a18b0866f567e114
+    [S7-era] ../packet-007/S7-02/arc_evidence/census/k40_verify_on.tsv rows=8655 sha16=c504d3ae9249f5f9
+    [S7-era] ../packet-007/S7-02/arc_evidence/census/k40_decode_on.tsv rows=13892 sha16=57fefd1a063e3a2c
+    [S7-era] ../packet-007/S7-03/arc_evidence/census/k108_verify_on.tsv rows=17628 sha16=dd08d1b5c657c38e
+    [S7-era] ../packet-007/S7-03/arc_evidence/census/k108_decode_on.tsv rows=22596 sha16=bf88c4397648803a
+
+== 1) [COV] class-coverage raw recount, 6 QMAX=4 arms x 2 dev (12/12) ==
+  W2_d_short   dev0(B60) rows= 2614 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=20 expect=20 MATCH
+  W2_d_short   dev1(A770) rows= 2576 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=20 expect=20 MATCH
+  W2_n_short   dev0(B60) rows= 8252 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=64 expect=64 MATCH
+  W2_n_short   dev1(A770) rows= 8252 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=64 expect=64 MATCH
+  W2_d_k40     dev0(B60) rows= 1566 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=12 expect=12 MATCH
+  W2_d_k40     dev1(A770) rows= 1544 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=12 expect=12 MATCH
+  W2_n_k40     dev0(B60) rows= 4124 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=32 expect=32 MATCH
+  W2_n_k40     dev1(A770) rows= 4124 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=32 expect=32 MATCH
+  W3_d_k108    dev0(B60) rows= 1565 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=12 expect=12 MATCH
+  W3_d_k108    dev1(A770) rows= 1544 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=12 expect=12 MATCH
+  W3_n_k108    dev0(B60) rows= 4124 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=32 expect=32 MATCH
+  W3_n_k108    dev1(A770) rows= 4124 cov(in-window sum_class==n_computed)=True cov_gap_allfile=0:True rounds=32 expect=32 MATCH
+  ROUND/COVERAGE VERDICT (QMAX=4): PASS (raw recount, all 12 arm-x-device combos)
+
+== 2) [COND] condition tags (all arms; acceptance recount where dflash) ==
+  [QMAX=4] W2_d_short       ctx=short pass=verify tok=64 prompt_ms=7792 | acc=0.77193 accepted=44/57 meanlen=3.32 | content_sha12=ae691a6e9137
+  [QMAX=4] W2_n_short       ctx=short pass=decode tok=64 prompt_ms=6654 | nospec (plain decode) | content_sha12=ae691a6e9137
+  [QMAX=4] W2_d_k40         ctx=40k  pass=verify tok=32 prompt_ms=299500 | acc=0.64516 accepted=20/31 meanlen=2.82 | content_sha12=d17ff43c0e7d
+  [QMAX=4] W2_n_k40         ctx=40k  pass=decode tok=32 prompt_ms=288328 | nospec (plain decode) | content_sha12=d17ff43c0e7d
+  [QMAX=4] W3_d_k108        ctx=108k pass=verify tok=32 prompt_ms=1004620 | acc=0.66667 accepted=20/30 meanlen=3.00 | content_sha12=a2433232ff18
+  [QMAX=4] W3_n_k108        ctx=108k pass=decode tok=32 prompt_ms=977622 | nospec (plain decode) | content_sha12=a2433232ff18
+  [S7-era] short_verify_on  ctx=short pass=verify tok=64 prompt_ms=7837 | acc=0.77193 accepted=44/57 meanlen=3.32 | content_sha12=ae691a6e9137
+  [S7-era] short_decode_on  ctx=short pass=decode tok=64 prompt_ms=6682 | nospec (plain decode) | content_sha12=ae691a6e9137
+  [S7-era] k40_verify_on    ctx=40k  pass=verify tok=32 prompt_ms=299438 | acc=0.64516 accepted=20/31 meanlen=2.82 | content_sha12=d17ff43c0e7d
+  [S7-era] k40_decode_on    ctx=40k  pass=decode tok=32 prompt_ms=288430 | nospec (plain decode) | content_sha12=d17ff43c0e7d
+  [S7-era] k108_verify_on   ctx=108k pass=verify tok=32 prompt_ms=1007691 | acc=0.66667 accepted=20/30 meanlen=3.00 | content_sha12=a2433232ff18
+  [S7-era] k108_decode_on   ctx=108k pass=decode tok=32 prompt_ms=977298 | nospec (plain decode) | content_sha12=a2433232ff18
+
+== 3) [RATIO] census inflation r = tps_OFF/tps_ON recomputed from raw requests.jsonl ==
+  [S7-era] short_verify_on  r=1.343 (OFF=short_verify_off)
+  [S7-era] short_decode_on  r=1.552 (OFF=short_decode_off)
+  [S7-era] k40_verify_on    r=1.256 (OFF=k40_verify_off)
+  [S7-era] k108_verify_on   r=1.207 (OFF=k108_verify_off)
+  [QMAX=4] W2_d_short       r=1.341 (OFF=OFF_d_short)
+  [QMAX=4] W2_n_short       r=1.541 (OFF=OFF_n_short)
+  [QMAX=4] W2_d_k40         r=1.323 (OFF=OFF_d_k40)
+  [QMAX=4] W3_d_k108        r=1.356 (OFF=OFF_d_k108)
+  decode-leg proxies (no same-arm OFF probe, as S7): S7 max=1.552 -> k40_decode/k108_decode use r=1.552 [PROXY];
+       QMAX=4 max=1.541 -> W2_n_k40/W3_n_k108 use r=1.541 [PROXY]
+
+== 4) [SPAN] round span (med primary; sensitivity line = both-side first span removed; p10/p90) ==
+  [QMAX=4] W2_d_short       dev0(B60) nR=20 spans=19 med=  144.6 mean=  161.1 sens=  144.3 p10= 143.9 p90= 166.6 min= 143.7 max= 412.9 | busy= 1192.4ms( 37.4%) gap= 1994.8ms( 62.6%)
+  [QMAX=4] W2_d_short       dev1(A770) nR=20 spans=19 med=  144.6 mean=  161.1 sens=  144.3 p10= 143.9 p90= 166.6 min= 143.7 max= 412.9 | busy= 1444.1ms( 45.3%) gap= 1743.2ms( 54.7%)
+  [QMAX=4] W2_n_short       dev0(B60) nR=64 spans=63 med=   89.4 mean=   90.8 sens=   89.4 p10=  89.1 p90=  89.9 min=  88.9 max= 145.3 | busy= 2880.4ms( 49.6%) gap= 2925.2ms( 50.4%)
+  [QMAX=4] W2_n_short       dev1(A770) nR=64 spans=63 med=   89.4 mean=   90.8 sens=   89.4 p10=  89.1 p90=  89.8 min=  88.9 max= 145.2 | busy= 2362.9ms( 40.7%) gap= 3442.5ms( 59.3%)
+  [QMAX=4] W2_d_k40         dev0(B60) nR=12 spans=11 med=  168.5 mean=  200.2 sens=  168.4 p10= 168.1 p90= 195.4 min= 168.1 max= 484.7 | busy=  787.0ms( 33.9%) gap= 1537.8ms( 66.1%)
+  [QMAX=4] W2_d_k40         dev1(A770) nR=12 spans=11 med=  168.5 mean=  200.2 sens=  168.4 p10= 168.1 p90= 195.5 min= 168.1 max= 484.7 | busy= 1100.0ms( 47.3%) gap= 1224.8ms( 52.7%)
+  [QMAX=4] W2_n_k40         dev0(B60) nR=32 spans=31 med=   93.6 mean=   97.5 sens=   93.5 p10=  93.4 p90=  93.9 min=  93.3 max= 212.9 | busy= 1509.1ms( 48.5%) gap= 1601.6ms( 51.5%)
+  [QMAX=4] W2_n_k40         dev1(A770) nR=32 spans=31 med=   93.6 mean=   97.5 sens=   93.5 p10=  93.4 p90=  93.9 min=  93.3 max= 212.9 | busy= 1315.4ms( 42.3%) gap= 1795.1ms( 57.7%)
+  [QMAX=4] W3_d_k108        dev0(B60) nR=12 spans=11 med=  179.3 mean=  210.1 sens=  179.2 p10= 178.8 p90= 199.7 min= 178.7 max= 493.1 | busy=  855.5ms( 35.5%) gap= 1556.6ms( 64.5%)
+  [QMAX=4] W3_d_k108        dev1(A770) nR=12 spans=11 med=  179.3 mean=  210.1 sens=  179.2 p10= 178.8 p90= 199.8 min= 178.7 max= 493.1 | busy= 1113.6ms( 46.2%) gap= 1298.3ms( 53.8%)
+  [QMAX=4] W3_n_k108        dev0(B60) nR=32 spans=31 med=   98.8 mean=  102.9 sens=   98.7 p10=  98.5 p90=  99.4 min=  98.4 max= 223.8 | busy= 1610.6ms( 49.1%) gap= 1672.5ms( 50.9%)
+  [QMAX=4] W3_n_k108        dev1(A770) nR=32 spans=31 med=   98.8 mean=  102.9 sens=   98.8 p10=  98.5 p90=  99.4 min=  98.4 max= 223.7 | busy= 1377.8ms( 42.0%) gap= 1905.0ms( 58.0%)
+  [S7-era] short_verify_on  dev0(B60) nR=20 spans=19 med=  144.6 mean=  161.1 sens=  144.6 p10= 143.8 p90= 166.9 min= 143.5 max= 412.0 | busy= 1191.8ms( 37.4%) gap= 1994.7ms( 62.6%)
+  [S7-era] short_verify_on  dev1(A770) nR=20 spans=19 med=  144.6 mean=  161.1 sens=  144.6 p10= 143.8 p90= 166.9 min= 143.5 max= 412.0 | busy= 1444.4ms( 45.3%) gap= 1742.2ms( 54.7%)
+  [S7-era] short_decode_on  dev0(B60) nR=64 spans=63 med=   89.5 mean=   91.4 sens=   89.5 p10=  89.3 p90=  90.1 min=  89.1 max= 145.7 | busy= 2883.0ms( 49.3%) gap= 2961.6ms( 50.7%)
+  [S7-era] short_decode_on  dev1(A770) nR=64 spans=63 med=   89.5 mean=   91.4 sens=   89.5 p10=  89.3 p90=  90.1 min=  89.1 max= 145.6 | busy= 2373.4ms( 40.6%) gap= 3471.1ms( 59.4%)
+  [S7-era] k40_verify_on    dev0(B60) nR=12 spans=11 med=  231.6 mean=  263.4 sens=  231.6 p10= 231.3 p90= 259.2 min= 230.9 max= 548.5 | busy=  822.4ms( 26.6%) gap= 2267.6ms( 73.4%)
+  [S7-era] k40_verify_on    dev1(A770) nR=12 spans=11 med=  231.6 mean=  263.4 sens=  231.6 p10= 231.3 p90= 259.3 min= 231.0 max= 548.5 | busy= 1794.2ms( 58.1%) gap= 1295.8ms( 41.9%)
+  [S7-era] k40_decode_on    dev0(B60) nR=32 spans=31 med=   93.6 mean=  100.5 sens=   93.5 p10=  93.3 p90=  93.9 min=  93.2 max= 276.7 | busy= 1514.0ms( 47.3%) gap= 1689.3ms( 52.7%)
+  [S7-era] k40_decode_on    dev1(A770) nR=32 spans=31 med=   93.6 mean=  100.5 sens=   93.5 p10=  93.3 p90=  93.9 min=  93.2 max= 276.7 | busy= 1375.2ms( 42.9%) gap= 1828.0ms( 57.1%)
+  [S7-era] k108_verify_on   dev0(B60) nR=12 spans=11 med=  390.2 mean=  423.0 sens=  389.6 p10= 388.9 p90= 417.5 min= 388.5 max= 700.4 | busy= 1002.8ms( 21.1%) gap= 3750.8ms( 78.9%)
+  [S7-era] k108_verify_on   dev1(A770) nR=12 spans=11 med=  390.2 mean=  423.0 sens=  389.6 p10= 388.9 p90= 417.5 min= 388.5 max= 700.4 | busy= 3238.4ms( 68.1%) gap= 1515.1ms( 31.9%)
+  [S7-era] k108_decode_on   dev0(B60) nR=32 spans=31 med=   98.9 mean=  110.7 sens=   98.9 p10=  98.7 p90=  99.2 min=  98.6 max= 460.9 | busy= 1624.7ms( 46.1%) gap= 1900.6ms( 53.9%)
+  [S7-era] k108_decode_on   dev1(A770) nR=32 spans=31 med=   98.9 mean=  110.7 sens=   98.9 p10=  98.7 p90=  99.5 min=  98.6 max= 460.9 | busy= 1599.8ms( 45.4%) gap= 1925.4ms( 54.6%)
+  NOTE: busy/gap use the arm's TOTAL span/nR (=mean) as denominator -- s704 method verbatim.
+  Span method = s704 head-to-head (nR-1 spans). The W2/W3 reports' med/mean (144.4/159.4/93.5/
+  201.0 family) ADD the final partial round's head->last-row span -- definitional; with the s704
+  method the numbers agree with result-007 S3 (144.6/231.6/390.2) exactly, which is the basis the
+  diff table needs. 108k verify mean(210.1) >> med(179.3): outlier rounds; shares are med-primary
+  with mean denominator DISCLOSED (D3). Per-device busy runs concurrently (D4).
+
+== 5) [DIFF] decomposition diff vs result-007 (both sides = RAW recompute, same method) ==
+  denominator check (plan D4 expectation x1.37 @40k-verify / x2.17 @108k-verify):
+    short        verify span med: S7-era  144.6 ms -> QMAX=4  144.6 ms (x1.000 = +0.0%) | mean  161.1 ->  161.1 (x1.000)
+    short        decode span med: S7-era   89.5 ms -> QMAX=4   89.4 ms (x1.002 = -0.2%) | mean   91.4 ->   90.8 (x1.007)
+    40k          verify span med: S7-era  231.6 ms -> QMAX=4  168.5 ms (x1.374 = -27.2%) | mean  263.4 ->  200.2 (x1.316)
+    40k          decode span med: S7-era   93.6 ms -> QMAX=4   93.6 ms (x1.000 = -0.0%) | mean  100.5 ->   97.5 (x1.031)
+    108k         verify span med: S7-era  390.2 ms -> QMAX=4  179.3 ms (x2.176 = -54.0%) | mean  423.0 ->  210.1 (x2.013)
+    108k         decode span med: S7-era   98.9 ms -> QMAX=4   98.8 ms (x1.001 = -0.1%) | mean  110.7 ->  102.9 (x1.076)
+    => D4 expectation: x1.37 at 40k-verify / x2.17 at 108k-verify. Measured above from raw census.
+  FA slice wall share (S7-04 section-4 metric = FA residual, K2') and U(fa):
+    short dev0(B60) FA slice wall/R: S7-era   7.04 ms ( 4.42% of span) -> QMAX=4   7.04 ms ( 4.42%)
+    short dev1(A770) FA slice wall/R: S7-era  13.96 ms ( 8.76% of span) -> QMAX=4  13.96 ms ( 8.76%)
+    40k   dev0(B60) FA slice wall/R: S7-era  17.12 ms ( 6.65% of span) -> QMAX=4  14.15 ms ( 7.31%)
+    40k   dev1(A770) FA slice wall/R: S7-era  92.19 ms (35.80% of span) -> QMAX=4  34.23 ms (17.67%)
+    108k  dev0(B60) FA slice wall/R: S7-era  31.89 ms ( 8.05% of span) -> QMAX=4  20.64 ms (10.27%)
+    108k  dev1(A770) FA slice wall/R: S7-era 213.81 ms (53.97% of span) -> QMAX=4  36.68 ms (18.25%)
+    decode FA share dev0(B60): short 7.13->7.16 40k 9.68->9.87 108k 11.89->12.37 (% census-ON)
+    decode FA share dev1(A770): short 9.09->9.11 40k 13.87->12.36 108k 18.94->13.60 (% census-ON)
+
+== 6) [BAND] desk bands QMAX=4 (s704 algorithms verbatim; U_prod = U x r(QMAX=4 probes)) ==
+  -- K-class lm_head  (desk band [L,U] % of census-ON span; U_prod = U x r)
+     [QMAX=4] W2_d_short       dev0(B60) n/R=   1.9 | L= 0.01% U=  0.9% | U_prod=   1.2% (x1.341)
+     [QMAX=4] W2_d_short       dev1(A770) n/R=   0.9 | L= 0.00% U=  1.5% | U_prod=   2.0% (x1.341)
+     [QMAX=4] W2_n_short       dev0(B60) n/R=   1.0 | L= 0.01% U=  1.8% | U_prod=   2.8% (x1.541)
+     [QMAX=4] W2_n_short       dev1(A770) n/R=   1.0 | L= 0.00% U=  1.1% | U_prod=   1.8% (x1.541)
+     [QMAX=4] W2_d_k40         dev0(B60) n/R=   1.8 | L= 0.01% U=  0.7% | U_prod=   0.9% (x1.323)
+     [QMAX=4] W2_d_k40         dev1(A770) n/R=   0.9 | L= 0.00% U=  1.1% | U_prod=   1.5% (x1.323)
+     [QMAX=4] W2_n_k40         dev0(B60) n/R=   1.0 | L= 0.00% U=  1.7% | U_prod=   2.6% (x1.541)
+     [QMAX=4] W2_n_k40         dev1(A770) n/R=   1.0 | L= 0.00% U=  1.1% | U_prod=   1.6% (x1.541)
+     [QMAX=4] W3_d_k108        dev0(B60) n/R=   1.8 | L= 0.01% U=  0.7% | U_prod=   0.9% (x1.356)
+     [QMAX=4] W3_d_k108        dev1(A770) n/R=   0.9 | L= 0.00% U=  1.1% | U_prod=   1.5% (x1.356)
+     [QMAX=4] W3_n_k108        dev0(B60) n/R=   1.0 | L= 0.00% U=  1.6% | U_prod=   2.4% (x1.541)
+     [QMAX=4] W3_n_k108        dev1(A770) n/R=   1.0 | L= 0.00% U=  1.0% | U_prod=   1.5% (x1.541)
+     [S7-era] short_verify_on  dev0(B60) n/R=   1.9 | L= 0.01% U=  0.9% | U_prod=   1.2% (x1.343)
+     [S7-era] short_verify_on  dev1(A770) n/R=   0.9 | L= 0.00% U=  1.5% | U_prod=   2.0% (x1.343)
+     [S7-era] short_decode_on  dev0(B60) n/R=   1.0 | L= 0.00% U=  1.8% | U_prod=   2.8% (x1.552)
+     [S7-era] short_decode_on  dev1(A770) n/R=   1.0 | L= 0.00% U=  1.1% | U_prod=   1.8% (x1.552)
+     [S7-era] k40_verify_on    dev0(B60) n/R=   1.8 | L= 0.01% U=  0.5% | U_prod=   0.7% (x1.256)
+     [S7-era] k40_verify_on    dev1(A770) n/R=   0.9 | L= 0.00% U=  0.9% | U_prod=   1.1% (x1.256)
+     [S7-era] k40_decode_on    dev0(B60) n/R=   1.0 | L= 0.00% U=  1.6% | U_prod=   2.5% (x1.552)
+     [S7-era] k40_decode_on    dev1(A770) n/R=   1.0 | L= 0.00% U=  1.0% | U_prod=   1.6% (x1.552)
+     [S7-era] k108_verify_on   dev0(B60) n/R=   1.8 | L= 0.01% U=  0.3% | U_prod=   0.4% (x1.207)
+     [S7-era] k108_verify_on   dev1(A770) n/R=   0.9 | L= 0.00% U=  0.6% | U_prod=   0.7% (x1.207)
+     [S7-era] k108_decode_on   dev0(B60) n/R=   1.0 | L= 0.00% U=  1.5% | U_prod=   2.3% (x1.552)
+     [S7-era] k108_decode_on   dev1(A770) n/R=   1.0 | L= 0.00% U=  0.9% | U_prod=   1.4% (x1.552)
+     MAX QMAX=4: L=0.01% U_prod=2.8% at W2_n_short dev0(B60) | (S7-era recompute MAX U_prod=2.8%) -> BELOW 5% (desk ceiling)
+  -- K-class fa  (desk band [L,U] % of census-ON span; U_prod = U x r)
+     [QMAX=4] W2_d_short       dev0(B60) n/R=  20.7 | L= 0.20% U=  4.4% | U_prod=   5.9% (x1.341)
+     [QMAX=4] W2_d_short       dev1(A770) n/R=  15.9 | L= 0.17% U=  8.8% | U_prod=  11.7% (x1.341)
+     [QMAX=4] W2_n_short       dev0(B60) n/R=  16.0 | L= 0.23% U=  7.2% | U_prod=  11.0% (x1.541)
+     [QMAX=4] W2_n_short       dev1(A770) n/R=  16.0 | L= 0.23% U=  9.1% | U_prod=  14.0% (x1.541)
+     [QMAX=4] W2_d_k40         dev0(B60) n/R=  20.5 | L= 0.75% U=  7.3% | U_prod=   9.7% (x1.323)
+     [QMAX=4] W2_d_k40         dev1(A770) n/R=  15.9 | L= 2.18% U= 17.7% | U_prod=  23.4% (x1.323)
+     [QMAX=4] W2_n_k40         dev0(B60) n/R=  16.0 | L= 0.84% U=  9.9% | U_prod=  15.2% (x1.541)
+     [QMAX=4] W2_n_k40         dev1(A770) n/R=  16.0 | L= 1.69% U= 12.4% | U_prod=  19.0% (x1.541)
+     [QMAX=4] W3_d_k108        dev0(B60) n/R=  20.1 | L= 0.72% U= 10.3% | U_prod=  13.9% (x1.356)
+     [QMAX=4] W3_d_k108        dev1(A770) n/R=  15.9 | L= 2.04% U= 18.2% | U_prod=  24.7% (x1.356)
+     [QMAX=4] W3_n_k108        dev0(B60) n/R=  16.0 | L= 0.80% U= 12.4% | U_prod=  19.1% (x1.541)
+     [QMAX=4] W3_n_k108        dev1(A770) n/R=  16.0 | L= 1.63% U= 13.6% | U_prod=  21.0% (x1.541)
+     [S7-era] short_verify_on  dev0(B60) n/R=  20.7 | L= 0.19% U=  4.4% | U_prod=   5.9% (x1.343)
+     [S7-era] short_verify_on  dev1(A770) n/R=  15.9 | L= 0.17% U=  8.8% | U_prod=  11.8% (x1.343)
+     [S7-era] short_decode_on  dev0(B60) n/R=  16.0 | L= 0.23% U=  7.1% | U_prod=  11.1% (x1.552)
+     [S7-era] short_decode_on  dev1(A770) n/R=  16.0 | L= 0.23% U=  9.1% | U_prod=  14.1% (x1.552)
+     [S7-era] k40_verify_on    dev0(B60) n/R=  20.5 | L= 0.41% U=  6.7% | U_prod=   8.4% (x1.256)
+     [S7-era] k40_verify_on    dev1(A770) n/R=  15.9 | L= 1.47% U= 35.8% | U_prod=  45.0% (x1.256)
+     [S7-era] k40_decode_on    dev0(B60) n/R=  16.0 | L= 0.81% U=  9.7% | U_prod=  15.0% (x1.552)
+     [S7-era] k40_decode_on    dev1(A770) n/R=  16.0 | L= 1.66% U= 13.9% | U_prod=  21.5% (x1.552)
+     [S7-era] k108_verify_on   dev0(B60) n/R=  20.1 | L= 0.28% U=  8.1% | U_prod=   9.7% (x1.207)
+     [S7-era] k108_verify_on   dev1(A770) n/R=  15.9 | L= 0.83% U= 54.0% | U_prod=  65.1% (x1.207)
+     [S7-era] k108_decode_on   dev0(B60) n/R=  16.0 | L= 0.77% U= 11.9% | U_prod=  18.5% (x1.552)
+     [S7-era] k108_decode_on   dev1(A770) n/R=  16.0 | L= 2.28% U= 18.9% | U_prod=  29.4% (x1.552)
+     MAX QMAX=4: L=2.18% U_prod=24.7% at W3_d_k108 dev1(A770) | (S7-era recompute MAX U_prod=65.1%) -> REACHABLE>=5% (desk screen)
+  -- K-class idx_topk  (desk band [L,U] % of census-ON span; U_prod = U x r)
+     [QMAX=4] W2_d_short       dev0(B60) n/R=  48.8 | L= 0.14% U=  4.4% | U_prod=   5.9% (x1.341)
+     [QMAX=4] W2_d_short       dev1(A770) n/R=  47.9 | L= 0.12% U=  8.8% | U_prod=  11.7% (x1.341)
+     [QMAX=4] W2_n_short       dev0(B60) n/R=  48.0 | L= 0.22% U=  7.2% | U_prod=  11.0% (x1.541)
+     [QMAX=4] W2_n_short       dev1(A770) n/R=  48.0 | L= 0.22% U=  9.1% | U_prod=  14.0% (x1.541)
+     [QMAX=4] W2_d_k40         dev0(B60) n/R=  48.7 | L= 0.12% U=  7.3% | U_prod=   9.7% (x1.323)
+     [QMAX=4] W2_d_k40         dev1(A770) n/R=  47.8 | L= 0.10% U= 17.7% | U_prod=  23.4% (x1.323)
+     [QMAX=4] W2_n_k40         dev0(B60) n/R=  47.9 | L= 0.21% U=  9.9% | U_prod=  15.2% (x1.541)
+     [QMAX=4] W2_n_k40         dev1(A770) n/R=  47.9 | L= 0.21% U= 12.4% | U_prod=  19.0% (x1.541)
+     [QMAX=4] W3_d_k108        dev0(B60) n/R=  48.6 | L= 0.11% U= 10.3% | U_prod=  13.9% (x1.356)
+     [QMAX=4] W3_d_k108        dev1(A770) n/R=  47.8 | L= 0.10% U= 18.2% | U_prod=  24.7% (x1.356)
+     [QMAX=4] W3_n_k108        dev0(B60) n/R=  47.9 | L= 0.20% U= 12.4% | U_prod=  19.1% (x1.541)
+     [QMAX=4] W3_n_k108        dev1(A770) n/R=  47.9 | L= 0.19% U= 13.6% | U_prod=  21.0% (x1.541)
+     [S7-era] short_verify_on  dev0(B60) n/R=  48.8 | L= 0.14% U=  4.4% | U_prod=   5.9% (x1.343)
+     [S7-era] short_verify_on  dev1(A770) n/R=  47.9 | L= 0.12% U=  8.8% | U_prod=  11.8% (x1.343)
+     [S7-era] short_decode_on  dev0(B60) n/R=  48.0 | L= 0.22% U=  7.1% | U_prod=  11.1% (x1.552)
+     [S7-era] short_decode_on  dev1(A770) n/R=  48.0 | L= 0.22% U=  9.1% | U_prod=  14.1% (x1.552)
+     [S7-era] k40_verify_on    dev0(B60) n/R=  48.7 | L= 0.09% U=  6.7% | U_prod=   8.4% (x1.256)
+     [S7-era] k40_verify_on    dev1(A770) n/R=  47.8 | L= 0.08% U= 35.8% | U_prod=  45.0% (x1.256)
+     [S7-era] k40_decode_on    dev0(B60) n/R=  47.9 | L= 0.20% U=  9.7% | U_prod=  15.0% (x1.552)
+     [S7-era] k40_decode_on    dev1(A770) n/R=  47.9 | L= 0.19% U= 13.9% | U_prod=  21.5% (x1.552)
+     [S7-era] k108_verify_on   dev0(B60) n/R=  48.6 | L= 0.06% U=  8.1% | U_prod=   9.7% (x1.207)
+     [S7-era] k108_verify_on   dev1(A770) n/R=  47.8 | L= 0.05% U= 54.0% | U_prod=  65.1% (x1.207)
+     [S7-era] k108_decode_on   dev0(B60) n/R=  47.9 | L= 0.18% U= 11.9% | U_prod=  18.5% (x1.552)
+     [S7-era] k108_decode_on   dev1(A770) n/R=  47.9 | L= 0.18% U= 18.9% | U_prod=  29.4% (x1.552)
+     MAX QMAX=4: L=0.22% U_prod=24.7% at W3_d_k108 dev1(A770) | (S7-era recompute MAX U_prod=65.1%) -> REACHABLE>=5% (desk screen)
+  -- K-class gdn_conv  (desk band [L,U] % of census-ON span; U_prod = U x r)
+     [QMAX=4] W2_d_short       dev0(B60) n/R=  96.0 | L= 0.25% U=  8.0% | U_prod=  10.7% (x1.341)
+     [QMAX=4] W2_d_short       dev1(A770) n/R=  96.0 | L= 0.24% U= 14.1% | U_prod=  18.9% (x1.341)
+     [QMAX=4] W2_n_short       dev0(B60) n/R=  96.0 | L= 0.51% U= 11.3% | U_prod=  17.5% (x1.541)
+     [QMAX=4] W2_n_short       dev1(A770) n/R=  96.0 | L= 0.43% U= 10.8% | U_prod=  16.6% (x1.541)
+     [QMAX=4] W2_d_k40         dev0(B60) n/R=  96.0 | L= 0.21% U=  6.5% | U_prod=   8.6% (x1.323)
+     [QMAX=4] W2_d_k40         dev1(A770) n/R=  96.0 | L= 0.21% U= 11.5% | U_prod=  15.2% (x1.323)
+     [QMAX=4] W2_n_k40         dev0(B60) n/R=  96.0 | L= 0.45% U= 10.5% | U_prod=  16.1% (x1.541)
+     [QMAX=4] W2_n_k40         dev1(A770) n/R=  96.0 | L= 0.43% U= 10.2% | U_prod=  15.7% (x1.541)
+     [QMAX=4] W3_d_k108        dev0(B60) n/R=  96.0 | L= 0.20% U=  6.2% | U_prod=   8.4% (x1.356)
+     [QMAX=4] W3_d_k108        dev1(A770) n/R=  96.0 | L= 0.20% U= 10.8% | U_prod=  14.6% (x1.356)
+     [QMAX=4] W3_n_k108        dev0(B60) n/R=  96.0 | L= 0.43% U=  9.9% | U_prod=  15.3% (x1.541)
+     [QMAX=4] W3_n_k108        dev1(A770) n/R=  96.0 | L= 0.41% U=  9.7% | U_prod=  14.9% (x1.541)
+     [S7-era] short_verify_on  dev0(B60) n/R=  96.0 | L= 0.25% U=  8.0% | U_prod=  10.7% (x1.343)
+     [S7-era] short_verify_on  dev1(A770) n/R=  96.0 | L= 0.24% U= 14.1% | U_prod=  18.9% (x1.343)
+     [S7-era] short_decode_on  dev0(B60) n/R=  96.0 | L= 0.50% U= 11.3% | U_prod=  17.5% (x1.552)
+     [S7-era] short_decode_on  dev1(A770) n/R=  96.0 | L= 0.43% U= 10.7% | U_prod=  16.6% (x1.552)
+     [S7-era] k40_verify_on    dev0(B60) n/R=  96.0 | L= 0.16% U=  4.9% | U_prod=   6.1% (x1.256)
+     [S7-era] k40_verify_on    dev1(A770) n/R=  96.0 | L= 0.16% U=  8.6% | U_prod=  10.8% (x1.256)
+     [S7-era] k40_decode_on    dev0(B60) n/R=  96.0 | L= 0.45% U= 10.2% | U_prod=  15.8% (x1.552)
+     [S7-era] k40_decode_on    dev1(A770) n/R=  96.0 | L= 0.41% U=  9.9% | U_prod=  15.4% (x1.552)
+     [S7-era] k108_verify_on   dev0(B60) n/R=  96.0 | L= 0.11% U=  3.2% | U_prod=   3.9% (x1.207)
+     [S7-era] k108_verify_on   dev1(A770) n/R=  96.0 | L= 0.10% U=  5.5% | U_prod=   6.6% (x1.207)
+     [S7-era] k108_decode_on   dev0(B60) n/R=  96.0 | L= 0.40% U=  9.3% | U_prod=  14.4% (x1.552)
+     [S7-era] k108_decode_on   dev1(A770) n/R=  96.0 | L= 0.37% U=  9.0% | U_prod=  14.0% (x1.552)
+     MAX QMAX=4: L=0.51% U_prod=18.9% at W2_d_short dev1(A770) | (S7-era recompute MAX U_prod=18.9%) -> REACHABLE>=5% (desk screen)
+  -- K-class copy  (desk band [L,U] % of census-ON span; U_prod = U x r)
+     [QMAX=4] W2_d_short       dev0(B60) n/R= 732.7 | L= 1.45% U= 32.6% | U_prod=  43.7% (x1.341)
+     [QMAX=4] W2_d_short       dev1(A770) n/R= 657.6 | L= 1.43% U= 43.8% | U_prod=  58.8% (x1.341)
+     [QMAX=4] W2_n_short       dev0(B60) n/R= 225.9 | L= 0.74% U= 47.8% | U_prod=  73.6% (x1.541)
+     [QMAX=4] W2_n_short       dev1(A770) n/R= 225.9 | L= 0.74% U= 39.6% | U_prod=  61.0% (x1.541)
+     [QMAX=4] W2_d_k40         dev0(B60) n/R= 729.8 | L= 1.23% U= 29.8% | U_prod=  39.5% (x1.323)
+     [QMAX=4] W2_d_k40         dev1(A770) n/R= 657.4 | L= 1.21% U= 46.2% | U_prod=  61.1% (x1.323)
+     [QMAX=4] W2_n_k40         dev0(B60) n/R= 225.8 | L= 0.72% U= 46.8% | U_prod=  72.2% (x1.541)
+     [QMAX=4] W2_n_k40         dev1(A770) n/R= 225.8 | L= 0.70% U= 41.2% | U_prod=  63.6% (x1.541)
+     [QMAX=4] W3_d_k108        dev0(B60) n/R= 723.2 | L= 1.15% U= 31.9% | U_prod=  43.2% (x1.356)
+     [QMAX=4] W3_d_k108        dev1(A770) n/R= 657.4 | L= 1.16% U= 45.1% | U_prod=  61.1% (x1.356)
+     [QMAX=4] W3_n_k108        dev0(B60) n/R= 225.8 | L= 0.68% U= 47.5% | U_prod=  73.2% (x1.541)
+     [QMAX=4] W3_n_k108        dev1(A770) n/R= 225.8 | L= 0.67% U= 41.0% | U_prod=  63.2% (x1.541)
+     [S7-era] short_verify_on  dev0(B60) n/R= 732.7 | L= 1.45% U= 32.6% | U_prod=  43.7% (x1.343)
+     [S7-era] short_verify_on  dev1(A770) n/R= 657.6 | L= 1.45% U= 43.9% | U_prod=  58.9% (x1.343)
+     [S7-era] short_decode_on  dev0(B60) n/R= 225.9 | L= 0.75% U= 47.5% | U_prod=  73.7% (x1.552)
+     [S7-era] short_decode_on  dev1(A770) n/R= 225.9 | L= 0.74% U= 39.5% | U_prod=  61.2% (x1.552)
+     [S7-era] k40_verify_on    dev0(B60) n/R= 729.8 | L= 0.94% U= 23.6% | U_prod=  29.6% (x1.256)
+     [S7-era] k40_verify_on    dev1(A770) n/R= 657.4 | L= 0.92% U= 57.2% | U_prod=  71.8% (x1.256)
+     [S7-era] k40_decode_on    dev0(B60) n/R= 225.8 | L= 0.70% U= 45.6% | U_prod=  70.8% (x1.552)
+     [S7-era] k40_decode_on    dev1(A770) n/R= 225.8 | L= 0.69% U= 41.9% | U_prod=  65.0% (x1.552)
+     [S7-era] k108_verify_on   dev0(B60) n/R= 723.2 | L= 0.60% U= 19.3% | U_prod=  23.2% (x1.207)
+     [S7-era] k108_verify_on   dev1(A770) n/R= 657.4 | L= 0.60% U= 67.6% | U_prod=  81.5% (x1.207)
+     [S7-era] k108_decode_on   dev0(B60) n/R= 225.8 | L= 0.64% U= 44.6% | U_prod=  69.2% (x1.552)
+     [S7-era] k108_decode_on   dev1(A770) n/R= 225.8 | L= 0.63% U= 44.5% | U_prod=  69.0% (x1.552)
+     MAX QMAX=4: L=1.45% U_prod=73.6% at W2_n_short dev0(B60) | (S7-era recompute MAX U_prod=81.5%) -> REACHABLE>=5% (desk screen)
+  -- K-class small  (desk band [L,U] % of census-ON span; U_prod = U x r)
+     [QMAX=4] W2_d_short       dev0(B60) n/R=1473.8 | L= 1.69% U= 33.4% | U_prod=  44.8% (x1.341)
+     [QMAX=4] W2_d_short       dev1(A770) n/R=1328.5 | L= 1.54% U= 45.3% | U_prod=  60.7% (x1.341)
+     [QMAX=4] W2_n_short       dev0(B60) n/R=1329.5 | L= 2.48% U= 49.6% | U_prod=  76.5% (x1.541)
+     [QMAX=4] W2_n_short       dev1(A770) n/R=1329.5 | L= 2.60% U= 40.7% | U_prod=  62.7% (x1.541)
+     [QMAX=4] W2_d_k40         dev0(B60) n/R=1467.8 | L= 1.45% U= 30.5% | U_prod=  40.4% (x1.323)
+     [QMAX=4] W2_d_k40         dev1(A770) n/R=1327.5 | L= 1.34% U= 47.3% | U_prod=  62.6% (x1.323)
+     [QMAX=4] W2_n_k40         dev0(B60) n/R=1329.1 | L= 2.39% U= 48.5% | U_prod=  74.8% (x1.541)
+     [QMAX=4] W2_n_k40         dev1(A770) n/R=1329.1 | L= 2.48% U= 42.3% | U_prod=  65.2% (x1.541)
+     [QMAX=4] W3_d_k108        dev0(B60) n/R=1456.0 | L= 1.37% U= 32.5% | U_prod=  44.1% (x1.356)
+     [QMAX=4] W3_d_k108        dev1(A770) n/R=1327.5 | L= 1.29% U= 46.2% | U_prod=  62.6% (x1.356)
+     [QMAX=4] W3_n_k108        dev0(B60) n/R=1329.1 | L= 2.28% U= 49.1% | U_prod=  75.6% (x1.541)
+     [QMAX=4] W3_n_k108        dev1(A770) n/R=1329.1 | L= 2.35% U= 42.0% | U_prod=  64.7% (x1.541)
+     [S7-era] short_verify_on  dev0(B60) n/R=1473.8 | L= 1.71% U= 33.4% | U_prod=  44.9% (x1.343)
+     [S7-era] short_verify_on  dev1(A770) n/R=1328.5 | L= 1.57% U= 45.3% | U_prod=  60.9% (x1.343)
+     [S7-era] short_decode_on  dev0(B60) n/R=1329.5 | L= 2.48% U= 49.3% | U_prod=  76.5% (x1.552)
+     [S7-era] short_decode_on  dev1(A770) n/R=1329.5 | L= 2.60% U= 40.6% | U_prod=  63.0% (x1.552)
+     [S7-era] k40_verify_on    dev0(B60) n/R=1467.8 | L= 1.11% U= 24.1% | U_prod=  30.3% (x1.256)
+     [S7-era] k40_verify_on    dev1(A770) n/R=1327.5 | L= 1.03% U= 58.1% | U_prod=  72.9% (x1.256)
+     [S7-era] k40_decode_on    dev0(B60) n/R=1329.1 | L= 2.31% U= 47.3% | U_prod=  73.3% (x1.552)
+     [S7-era] k40_decode_on    dev1(A770) n/R=1329.1 | L= 2.39% U= 42.9% | U_prod=  66.6% (x1.552)
+     [S7-era] k108_verify_on   dev0(B60) n/R=1456.0 | L= 0.72% U= 19.6% | U_prod=  23.7% (x1.207)
+     [S7-era] k108_verify_on   dev1(A770) n/R=1327.5 | L= 0.67% U= 68.1% | U_prod=  82.2% (x1.207)
+     [S7-era] k108_decode_on   dev0(B60) n/R=1329.1 | L= 2.12% U= 46.1% | U_prod=  71.5% (x1.552)
+     [S7-era] k108_decode_on   dev1(A770) n/R=1329.1 | L= 2.21% U= 45.4% | U_prod=  70.4% (x1.552)
+     MAX QMAX=4: L=2.60% U_prod=76.5% at W2_n_short dev0(B60) | (S7-era recompute MAX U_prod=82.2%) -> REACHABLE>=5% (desk screen)
+
+== 7) [FA-RES] FA residual (K2') table at QMAX=4 (the new decomposition core) ==
+  U(fa) = FA(F) slice wall share (co-slice note D-8: idx_topk/small co-reside in F; U is a KEEP screen).
+  W2_d_short   dev0(B60) verify: F n/R=15.9 wall/R=   7.04 ms =  4.42% of mean span | med-span share= 4.87%
+  W2_d_short   dev1(A770) verify: F n/R=15.9 wall/R=  13.96 ms =  8.76% of mean span | med-span share= 9.65%
+  W2_n_short   dev0(B60) decode: F n/R=16.0 wall/R=   6.50 ms =  7.16% of mean span | med-span share= 7.27%
+  W2_n_short   dev1(A770) decode: F n/R=16.0 wall/R=   8.27 ms =  9.11% of mean span | med-span share= 9.25%
+  W2_d_k40     dev0(B60) verify: F n/R=15.9 wall/R=  14.15 ms =  7.31% of mean span | med-span share= 8.40%
+  W2_d_k40     dev1(A770) verify: F n/R=15.9 wall/R=  34.23 ms = 17.67% of mean span | med-span share=20.32%
+  W2_n_k40     dev0(B60) decode: F n/R=16.0 wall/R=   9.59 ms =  9.87% of mean span | med-span share=10.25%
+  W2_n_k40     dev1(A770) decode: F n/R=16.0 wall/R=  12.01 ms = 12.36% of mean span | med-span share=12.84%
+  W3_d_k108    dev0(B60) verify: F n/R=15.9 wall/R=  20.64 ms = 10.27% of mean span | med-span share=11.51%
+  W3_d_k108    dev1(A770) verify: F n/R=15.9 wall/R=  36.68 ms = 18.25% of mean span | med-span share=20.46%
+  W3_n_k108    dev0(B60) decode: F n/R=16.0 wall/R=  12.69 ms = 12.37% of mean span | med-span share=12.85%
+  W3_n_k108    dev1(A770) decode: F n/R=16.0 wall/R=  13.95 ms = 13.60% of mean span | med-span share=14.13%
+
+== 8) [W1] K3 bracket + K5 sub-audit recompute (S9-05 raw files; F-01/F-09/F-11) ==
+  micro chain3 medians [us] (k3a-SUCCESS-stdbuf-20261220T1437Z.tsv):
+    chunk40k  -> 11581.2 us
+    d40k      -> 90.7 us
+    d6400     -> 40.2 us
+    v40k      -> 2226.9 us
+    v5120     -> 331.9 us
+    v6400     -> 390.3 us
+  chains/R recount (s905 uk3 definition: B60 target rows, n_idx_topk>=1 & n_computed<200,
+  chains=sum(idx ops)/3; denominators = S7-04-era span med / B60 busy -- recomputed from raw):
+    short_verify  idx_rows= 352 prefill_excl=20 nodes/R= 52.8 chains/R=17.6 den/R=144567us busy/R= 59590us | q=1    708us/R (0.49%) q=49   5841us/R (4.04%) | in-situ 3899.9us/R (2.698%) 
+    short_decode  idx_rows=1072 prefill_excl= 0 nodes/R= 50.2 chains/R=16.8 den/R= 89523us busy/R= 45047us | q=1    673us/R (0.75%) q=49   5559us/R (6.21%) | in-situ 1361.5us/R (1.521%) 
+    k40_verify    idx_rows= 528 prefill_excl=12 nodes/R=132.0 chains/R=44.0 den/R=231578us busy/R= 68530us | q=1   3991us/R (1.72%) q=49  97984us/R (42.31%) | in-situ 6721.3us/R (2.902%) !! u49 > busy/R -> q=49-full-SLICE interpretation PHYSICALLY EXCLUDED
+    k40_decode    idx_rows= 864 prefill_excl= 0 nodes/R= 81.0 chains/R=27.0 den/R= 93556us busy/R= 47313us | q=1   2449us/R (2.62%) q=49  60126us/R (64.27%) | in-situ 2652.6us/R (2.835%) !! u49 > busy/R -> q=49-full-SLICE interpretation PHYSICALLY EXCLUDED
+  => K3 bracket (W1 declaration, s905): production share in [min q=1 end, max feasible q=49 end].
+     recomputed bracket = [0.49%, 6.21%] (declared [0.49%, 6.21%]); straddle-possible end only at: short_decode
+     s905 exclusions carried: 40k q=49-full-slice ends PHYSICALLY EXCLUDED (u49 > busy/R);
+     verdict per F-01: held-declared-low (BELOW ends are estimates from below -> no close-below-gate).
+  K5-A sub-audit recount (P009_SUB bucket bytes; C8):
+    K5A_nov_40k-20261220T144553Z.sub sub=18568 chk=13892 total=33062666240 named=98.58%(17992r) gdn_state=1.42%(576r) unnamed=0.00% | chk_mismatch=0 spill=0 orphan=0
+    K5A_nov_short-20261220T143843Z.sub sub=22856 chk=17284 total=12071583744 named=96.10%(22280r) gdn_state=3.90%(576r) unnamed=0.00% | chk_mismatch=0 spill=0 orphan=0
+    K5A_sv_40k-20261220T143917Z.sub sub=40785 chk=8655 total=106034623152 named=99.49%(30897r) gdn_state=0.51%(9888r) unnamed=0.00% | chk_mismatch=0 spill=0 orphan=0
+    K5A_sv_short-20261220T143808Z.sub sub=28393 chk=5717 total=6967566544 named=93.26%(21673r) gdn_state=6.74%(6720r) unnamed=0.00% | chk_mismatch=0 spill=0 orphan=0
+  gdn_state: bound at 1.86% by packet-006 (NO-GO). F-11 DENOMINATOR CAVEAT: that 1.86% is a share
+  of the PRE-QMAX denominator (packet-006/007 era). GDN replay copy lives on the plain-decode path,
+  whose denominator is UNCHANGED by QMAX=4 (x1.001/x1.001 at 40k/108k) -> cite 1.86% only at decode
+  denominators; at verify denominators (40k x1.37, 108k x2.18) it must be re-based or not cited.
+
+== 9) [CAND] ablation candidate selection (D4: band upper >= 5% only; F-09 precedence) ==
+  Resolution ladder (documented implementation decision, see TASK-S9-08.md):
+   (a) W1 discriminating probe verdicts SUPERSEDE desk band (F-09) -> K3/K5 leave candidate space
+   (b) close reading = result-007 measured ceiling (S7-06/S7-07) where production PATH UNCHANGED
+       under QMAX=4. PATH PROOF from raw census (section 5): short FA slice wall/R 13.96 ms ==
+       13.96 ms (unchanged); 40k 92.19 -> 34.23 / 108k 213.81 -> 36.68 (verify candidate-graph
+       width 49 -> QMAX=4 changed the verify-path device work -> close readings at 40k/108k are
+       HISTORICAL, path-tagged). Acceptance trajectory identical across generations (COND).
+   (c) else desk band upper U_prod(QMAX=4): >=5% -> candidate; <5% -> close at CEILING level
+       (disclosed scope: desk U is a slice-sum optimistic KEEP screen, D4 error direction).
+  lm_head   @short L=0.01% U_prod=  2.8% (W2_n_short dev0) | no close reading; desk ceiling 2.8% < 5 -> close at ceiling level | W4/5=no
+  fa        @short L=0.23% U_prod= 14.0% (W2_n_short dev1) | close reading TRANSFERS (path unchanged span x1.000 + acceptance recount identical): 5.15 med >= 5 -> keep (MARGINAL edge). Reading is CURRENT -> re-ablating short would duplicate result-007 (window-saving); W4 fires on the 40k gate, not on this row. | W4/5=no
+  fa        @40k  L=2.18% U_prod= 23.4% (W2_d_k40 dev1) | close reading HISTORICAL (path changed); desk U_prod=23.4% >= 5 -> gate OPEN -> W4 candidate | W4/5=YES
+  fa        @108k L=2.04% U_prod= 24.7% (W3_d_k108 dev1) | close reading HISTORICAL (path changed); desk U_prod=24.7% >= 5 -> gate OPEN -> W5-conditional candidate | W4/5=YES
+  idx_topk  @short L=0.22% U_prod= 14.0% (W2_n_short dev1) | PROBE-RESOLVED (F-09): held-declared-low bracket [0.49%,6.21%]; 40k ends excluded (busy); straddle-possible end short_decode q=49 upper -- probe verdict SUPERSEDES desk U (14.0%); K3-B (in-situ op-bracket) not implemented -> NOT ablation-able (R3 repeat history) | W4/5=no
+  idx_topk  @40k  L=0.21% U_prod= 23.4% (W2_d_k40 dev1) | PROBE-RESOLVED (F-09): held-declared-low bracket [0.49%,6.21%]; 40k ends excluded (busy); straddle-possible end short_decode q=49 upper -- probe verdict SUPERSEDES desk U (23.4%); K3-B (in-situ op-bracket) not implemented -> NOT ablation-able (R3 repeat history) | W4/5=no
+  idx_topk  @108k L=0.20% U_prod= 24.7% (W3_d_k108 dev1) | PROBE-RESOLVED (F-09): held-declared-low bracket [0.49%,6.21%]; 40k ends excluded (busy); straddle-possible end short_decode q=49 upper -- probe verdict SUPERSEDES desk U (24.7%); K3-B (in-situ op-bracket) not implemented -> NOT ablation-able (R3 repeat history) | W4/5=no
+  gdn_conv  @short L=0.51% U_prod= 18.9% (W2_d_short dev1) | close reading TRANSFERS (path unchanged span x1.000 + acceptance recount identical): measured 3.71 med / 9.66 mean -> owner-closed <5 (band straddle) -> no re-ablation; band-straddle values stay in the result-009 relay per result-007 s5 doctrine (close = ceiling-level statement, relay keeps the numbers alive). | W4/5=no
+  copy      @short L=1.45% U_prod= 73.6% (W2_n_short dev0) | PROBE-RESOLVED (F-09): C8 unnamed=0.00% at both ctx -> member separation ACHIEVED (result-007 held rule); members = gdn_state (bound 1.86% pre-QMAX denom [F-11], decode-path denominator unchanged x1.001) + named ops. Class ablation non-runnable (mid-request death, result-007 R3) -> residual named members go to S9-10 desk ranking, NOT to W4 (desk U=73.6% is screen inflation per D-8) | W4/5=no
+  small     @short L=2.60% U_prod= 76.5% (W2_n_short dev0) | close reading TRANSFERS (path unchanged span x1.000 + acceptance recount identical): measured 4.90 med / 10.78 mean -> owner-closed <5 (band straddle) -> no re-ablation; band-straddle values stay in the result-009 relay per result-007 s5 doctrine (close = ceiling-level statement, relay keeps the numbers alive). | W4/5=no
+
+  CANDIDATES = fa@40k, fa@108k
+  W4 (short/40k ablation) fires: YES -> fa@40k
+  W5 (108k, conditional per S9-09) fires: CONDITIONAL -> fa@108k
+
+== 99) deviations & disclosures (S9-08 desk step) ==
+  S-1 decode-leg r for W2_n_k40/W3_n_k108 = PROXY max(measured QMAX=4 probes)=1.541 (same rule
+      as s704 D-3; direction: optimistic side preserved).
+  S-2 share denominators: total span/nR (=mean) per s704 verbatim; med-span share disclosed in
+      section 7; med-primary spans in section 4 (D3). Mean denominator at 108k verify (210.1 vs
+      med 179.3) DEFLATES shares ~13% -- both sides of the 5% gate computed on the same basis.
+  S-3 result-007 close readings are cited (transcription pointers), not re-recomputed here: the
+      ablation census files are packet-007 S7-06/S7-07 assets (ceiling_w3.txt/ceiling_w4.txt).
+      All QMAX=4 counts in this step are raw recounts from S9-05/06/07 committed files.
+  S-4 Xres window-edge contamination <=~9 rows/arm (s704 D-7 unchanged); typ() classifier
+      unchanged; at QMAX=4 gtm<=4 so the n_fa>1 D-slice fingerprint is unaffected.
+  S-5 GPU state: NONE. Desk-only (plan S9-08). No Arc/B60 touched. Reads committed files only.
