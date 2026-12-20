@@ -1,0 +1,37 @@
+# build.log digest (full log retained on Arc: /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/../xfer-s909a/evid-A/build.log, 29187654 bytes)
+# cmake --build p009ablate -j 8: rc=0 wall_s=241 (phaseA_master.log); grep evidence below
+=== lines total:
+282223
+=== grep -i error (count):
+0
+=== any diagnostic mentioning p009_ablate / ablate hunks:
+=== ggml-sycl.cpp compile warnings (lines around ggml-sycl):
+40:[ 11%] Building CXX object ggml/src/ggml-sycl/CMakeFiles/ggml-sycl.dir/ggml-sycl.cpp.o
+58:In file included from /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:68:
+72:In file included from /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:73:
+86:In file included from /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:73:
+100:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:2602:14: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+112:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:2630:26: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+124:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:2987:14: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+136:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:3228:26: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+148:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:3239:30: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+162:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:2602:14: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+165:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:2897:21: note: in instantiation of function template specialization 'k_argsort_f32_i32<GGML_SORT_ORDER_ASC>' requested here
+177:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:2630:26: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+189:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:2602:14: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+192:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:2912:21: note: in instantiation of function template specialization 'k_argsort_f32_i32<GGML_SORT_ORDER_DESC>' requested here
+204:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:2630:26: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+280:In file included from /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:68:
+295:In file included from /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:73:
+309:In file included from /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:73:
+323:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:2602:14: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+335:/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/ggml/src/ggml-sycl/ggml-sycl.cpp:2630:26: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+=== last 8 lines:
+[ 98%] Building CXX object tools/cli/CMakeFiles/llama-cli.dir/main.cpp.o
+[ 98%] Building CXX object app/CMakeFiles/llama-app.dir/download.cpp.o
+[ 99%] Building CXX object app/CMakeFiles/llama-app.dir/llama.cpp.o
+[ 99%] Building CXX object app/CMakeFiles/llama-app.dir/__/license.cpp.o
+[ 99%] Linking CXX executable ../../bin/llama-cli
+[ 99%] Built target llama-cli
+[100%] Linking CXX executable ../bin/llama
+[100%] Built target llama-app

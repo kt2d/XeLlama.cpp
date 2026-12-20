@@ -1,0 +1,9 @@
+
+[P009_PROBE] CONFIG ERROR: invalid P009_* environment.
+  P009_CPY_SPLIT=<path> enables the copy sub-label stream (requires
+  GGML_SYCL_GRAPH_CENSUS=<path> to be set; rows join on census seq).
+  P009_SKIP=1|2 enables the skip gate (1 = proven-safe P1 only,
+  2 = + P2/P3 aggressive) and requires P009_CPY_SPLIT.
+  Any other value aborts by design (fail-CLOSED).
+  P009_CPY_SPLIT="(unset)" P009_SKIP="1" GGML_SYCL_GRAPH_CENSUS="/mnt/nvme/XeLlama.cpp/.packet002/xfer-s909a/evid-B/bad_with_skip-census.tsv"
+

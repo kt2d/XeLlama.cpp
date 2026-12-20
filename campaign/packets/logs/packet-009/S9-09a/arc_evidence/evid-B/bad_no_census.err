@@ -1,0 +1,11 @@
+[P009_ABLATE][TAG_P009_ABLATE][MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY] armed: mask=fa (fa kernel launches are SKIPPED after the B1 request boundary; dst stale; model output invalid by design)
+
+[P009_ABLATE] CONFIG ERROR (fail-CLOSED, refusing to run):
+  P009_ABLATE interlock violated (missing census, or P009_SKIP set)
+  P009_ABLATE=<class csv> accepts exactly one class: fa (K2 ceiling,
+  W4/W5). Requires GGML_SYCL_GRAPH_CENSUS (the skip counters live in
+  census columns; un-accounted ablation is refused). Must NOT be combined
+  with P009_SKIP (one skip mechanism per process). Any other value or
+  combination aborts by design.
+  P009_ABLATE="fa" P009_SKIP="(unset)" GGML_SYCL_GRAPH_CENSUS="(unset)"
+
