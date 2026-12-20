@@ -1,5 +1,6 @@
 #include "fattn.hpp"
 #include "fattn-sparse.hpp"
+#include "fattn-sparse-gate.hpp"
 
 #include <cstdint>
 #include <cstdio>
@@ -12,6 +13,7 @@ extern int g_ggml_sycl_enable_sparse_fa;
 extern int g_ggml_sycl_debug_sparse_fa;
 extern int g_ggml_sycl_sparse_fa_margin;
 extern int g_ggml_sycl_sparse_fa_prefill;
+extern int g_ggml_sycl_sparse_fa_qmax;
 extern int g_ggml_sycl_enable_mkl_fa;
 extern int g_ggml_sycl_fa_onednn;
 
@@ -31,6 +33,11 @@ static int sparse_fa_margin(void) {
 // requested prefill chunk rows (0 = prefill gather off)
 static int sparse_fa_prefill_chunk(void) {
     return g_ggml_sycl_sparse_fa_prefill;
+}
+
+// multi-row decode cap (S8-07): 1 (default) keeps the single-token gate exact
+static int sparse_fa_qmax(void) {
+    return g_ggml_sycl_sparse_fa_qmax;
 }
 
 // Unordered output is fine: softmax over the selected set is permutation invariant.
@@ -171,8 +178,27 @@ static bool sparse_fa_applicable(const ggml_tensor * dst, int64_t & n_kv_g_out) 
         return false;
     }
 
-    // single-token decode only; prefill amortises the scan already
-    if (Q->ne[1] != 1) {
+    // Single-token decode by default; GGML_SYCL_SPARSE_FA_QMAX > 1 additionally
+    // admits a short multi-row Q (speculative verify, 2..qmax rows) onto the
+    // same union/gather machinery below (S8-07 option 3). With qmax == 1
+    // (default) the predicate q > qmax is equivalent to the historical
+    // Q->ne[1] != 1 gate (ne[1] >= 1 always), so the env-off path is unchanged.
+    // Pure function in fattn-sparse-gate.hpp (CPU-unit-tested); multi-row also
+    // requires mask->ne[1] == q (a broadcast mask would be read OOB by the
+    // row-major union/gather) and fa_onednn == 0 (staging buffers), S8-06C F-03.
+    //
+    // RISK RECORD (owner-final 2026-12-19, S8-06C F-01 binding): riding the
+    // gather reorders the online-softmax accumulation by the gather
+    // permutation, so bit-identical output vs the dense path is NOT a design
+    // guarantee. Policy: NO tolerance is declared for this path; the S8-08
+    // accuracy gate keeps the exact content_sha256 match, and a mismatch is
+    // adjudicated ONLY by the pre-registered in-window base-replay control
+    // (p008_fa/README.md sec.5-1) - neither an immediate NO-GO nor an
+    // immediate accept.
+    const int64_t q_rows = Q->ne[1];
+    const int     gate   = sparse_fa_q_gate(q_rows, sparse_fa_qmax(), mask->ne[1],
+                                            g_ggml_sycl_fa_onednn);
+    if (gate < 0) {
         return false;
     }
     if (K->ne[3] != 1 || V->ne[3] != 1 || mask->ne[2] != 1 || mask->ne[3] != 1) {
@@ -196,7 +222,10 @@ static bool sparse_fa_applicable(const ggml_tensor * dst, int64_t & n_kv_g_out) 
         return false;
     }
 
-    const int64_t n_kv_g = GGML_PAD((int64_t) n_kv_max + sparse_fa_margin(), SPARSE_FA_PAD);
+    // worst-case union across q query rows (q == 1: the historical formula):
+    // PAD(q * n_sel + margin, 256) -> q=1/2/3/4 gives 2560/4608/6656/8704
+    const int64_t n_kv_g = sparse_fa_gather_width(q_rows, n_kv_max, sparse_fa_margin(),
+                                                  SPARSE_FA_PAD);
     if (n_kv_g * SPARSE_FA_MIN_RATIO > K->ne[1]) {
         return false;
     }
@@ -397,8 +426,11 @@ static bool sparse_fa_prefill_gather(ggml_backend_sycl_context & ctx, ggml_tenso
 }
 
 bool ggml_sycl_flash_attn_ext_sparse(ggml_backend_sycl_context & ctx, ggml_tensor * dst) {
-    // prefill branch: multi-row Q with the chunk env set; disjoint from the
-    // decode branch below, whose gate requires Q->ne[1] == 1
+    // prefill branch: multi-row Q with the chunk env set. When the prefill
+    // variant is not applicable, fall through to the decode-style gate below
+    // (S8-07): with qmax == 1 (default) that gate rejects every Q > 1 exactly
+    // like the historical `return false` here did, so the env-off path is
+    // unchanged; with qmax > 1 a verify-sized Q may ride the decode gather.
     if (sparse_fa_enabled() && sparse_fa_prefill_chunk() > 0 &&
             dst->src[0] != nullptr && dst->src[0]->ne[1] > 1) {
         int64_t chunk  = 0;
@@ -406,7 +438,6 @@ bool ggml_sycl_flash_attn_ext_sparse(ggml_backend_sycl_context & ctx, ggml_tenso
         if (sparse_fa_prefill_applicable(dst, chunk, n_kv_g)) {
             return sparse_fa_prefill_gather(ctx, dst, chunk, n_kv_g);
         }
-        return false;
     }
 
     int64_t n_kv_g = 0;
@@ -432,6 +463,9 @@ bool ggml_sycl_flash_attn_ext_sparse(ggml_backend_sycl_context & ctx, ggml_tenso
     ggml_sycl_pool_alloc<uint8_t>    k_alloc(ctx.pool(), (size_t) n_head_k * n_kv_g * k_row);
     ggml_sycl_pool_alloc<uint8_t>    v_alloc(ctx.pool(), (size_t) n_head_k * n_kv_g * v_row);
     ggml_sycl_pool_alloc<sycl::half> m_alloc(ctx.pool(), (size_t) n_rows_m * n_kv_g);
+    // union buffer: allocated only for the S8-07 multi-row ride, so the
+    // single-row decode path keeps its historical allocation pattern
+    ggml_sycl_pool_alloc<sycl::half> uni_alloc(ctx.pool());
 
     int32_t *    d_idx  = idx_alloc.get();
     int32_t *    d_cnt  = cnt_alloc.get();
@@ -439,11 +473,24 @@ bool ggml_sycl_flash_attn_ext_sparse(ggml_backend_sycl_context & ctx, ggml_tenso
     uint8_t *    d_V    = v_alloc.get();
     sycl::half * d_mask = m_alloc.get();
 
+    // Multi-row ride (S8-07; the gate enforced mask->ne[1] == q): compact the
+    // UNION across the q mask rows - a column survives if any row keeps it -
+    // reusing the prefill branch's helper. The per-row gathered mask below
+    // still masks out everything a single row did not select, so the attention
+    // result keeps its row semantics; only the dense work shrinks. q == 1
+    // compacts the single mask row directly, exactly as before.
+    const sycl::half * d_sel = (const sycl::half *) mask->data;
+    if (dst->src[0]->ne[1] > 1) {
+        sycl::half * d_uni = uni_alloc.alloc((size_t) n_kv);
+        sparse_fa_union_rows(stream, d_sel, d_uni, n_kv, n_rows_m,
+                             mask->nb[1] / sizeof(sycl::half));
+        d_sel = d_uni;
+    }
+
     // reset with a kernel: on Level Zero a queue memset is not always ordered before the next kernel
     stream->single_task([=]() { *d_cnt = 0; });
 
-    sparse_fa_compact_mask(stream, (const sycl::half *) mask->data,
-                           d_idx, d_cnt, n_kv, n_kv_g);
+    sparse_fa_compact_mask(stream, d_sel, d_idx, d_cnt, n_kv, n_kv_g);
 
     sparse_fa_gather_rows(stream, (const uint8_t *) K->data, d_K, d_idx, d_cnt,
                           k_row, K->nb[1], K->nb[2], n_kv_g, n_head_k);
@@ -459,9 +506,10 @@ bool ggml_sycl_flash_attn_ext_sparse(ggml_backend_sycl_context & ctx, ggml_tenso
         int32_t h_cnt = 0;
         SYCL_CHECK(CHECK_TRY_ERROR(stream->memcpy(&h_cnt, d_cnt, sizeof(int32_t))));
         SYCL_CHECK(CHECK_TRY_ERROR(stream->wait()));
-        fprintf(stderr, "[FA-SPARSE] n_kv=%lld n_kv_max=%d n_kv_g=%lld finite=%d%s\n",
+        fprintf(stderr, "[FA-SPARSE] n_kv=%lld n_kv_max=%d n_kv_g=%lld finite=%d q=%lld%s\n",
                 (long long) n_kv, ggml_get_op_params_i32(dst, 4),
                 (long long) n_kv_g, (int) h_cnt,
+                (long long) dst->src[0]->ne[1],
                 h_cnt > (int32_t) n_kv_g ? "  OVERFLOW" : "");
     }
 
