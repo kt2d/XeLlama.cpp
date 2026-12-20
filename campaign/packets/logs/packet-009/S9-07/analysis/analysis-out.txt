@@ -1,0 +1,99 @@
+== 1) [COV] class-coverage raw recount: sum(11 class columns) == n_computed, per run x device ==
+  W3_d_k108    dev0 Intel(R) Arc(TM) Pro B60 Graphics    rows= 9039  sum_class=   216041 n_computed=   216041 cov_gap_abs_sum=0  MATCH
+  W3_d_k108    dev1 Intel(R) Arc(TM) A770 Graphics       rows= 8589  sum_class=   195601 n_computed=   195601 cov_gap_abs_sum=0  MATCH
+  W3_n_k108    dev0 Intel(R) Arc(TM) Pro B60 Graphics    rows=11298  sum_class=   218842 n_computed=   218842 cov_gap_abs_sum=0  MATCH
+  W3_n_k108    dev1 Intel(R) Arc(TM) A770 Graphics       rows=11298  sum_class=   218842 n_computed=   218842 cov_gap_abs_sum=0  MATCH
+  COVERAGE VERDICT: PASS (all arms, all devices, raw recount)
+
+== 2) [VR] verify-round revalidation 108k (S7-03 S4 method; acceptance-derived) ==
+  W3_d_k108    dev0 gdn_total=3216 window= 576(%48=0) rounds=12 | acc-derived=12 (completion 32 - accepted 20) MATCH | S7-03 rounds=12 (k108_verify_on acc 0.66667) same | fp_all_rows=True gtm_hist={4: 528, 1: 48} | span_ms med=179.3 mean=201.0 min=100.8 max=493.1
+  W3_d_k108    dev1 gdn_total=3216 window= 576(%48=0) rounds=12 | acc-derived=12 (completion 32 - accepted 20) MATCH | S7-03 rounds=12 (k108_verify_on acc 0.66667) same | fp_all_rows=True gtm_hist={4: 528, 1: 48} | span_ms med=179.3 mean=201.0 min=100.7 max=493.1
+
+== 3) [PD] plain decode round definition 108k: 4 checks (S7-02 definition verbatim; S7-03 S4) ==
+  DEFINITION (S7-02 finalized, reused by S7-03 at 108k): a plain-decode round = 48 consecutive rows per device with row_kind==target AND n_gdn==1 AND n_gdn_replay==0 AND epoch_ns inside the request decode window [t0+prompt_ms-1s, t0+wall_s+1s]; one round per emitted token. v1 label column NOT used.
+  W3_n_k108    dev0 gdn_total=4224(%48=0) window_rows=1536 rounds=32 | C1=True C2(toks=32)=True C3(p90/p10=1.01)=True C4=True
+       window gtm hist={4: 48, 1: 1488}  pre-window gtm hist={2: 96, 2048: 2544, 610: 48}  span_ms med=98.8 mean=102.6 p10=98.5 p90=99.4
+  W3_n_k108    dev1 gdn_total=4224(%48=0) window_rows=1536 rounds=32 | C1=True C2(toks=32)=True C3(p90/p10=1.01)=True C4=True
+       window gtm hist={4: 48, 1: 1488}  pre-window gtm hist={2: 96, 2048: 2544, 610: 48}  span_ms med=98.8 mean=102.6 p10=98.5 p90=99.4
+  4-check VERDICT: PASS
+
+== 4) [OFF] OFF probes (warm arm + OFF_d_k108; inertness = zero census + zero banners) ==
+  W3_warm      census_file=NO dir_new=[] p009_banner=0 p006_banner=0 verdict=PASS(zero-output) (workload executed: completion_tokens=32)
+  OFF_d_k108   census_file=NO dir_new=[] p009_banner=0 p006_banner=0 verdict=PASS(zero-output) (workload executed: completion_tokens=32)
+  OFF VERDICT: PASS x2
+
+== 5) [RATIO] 108k-verify ON/OFF perturbation vs S7-03 raw recompute (series 1.207) ==
+  108k-verify W3: ON tps=14.106 wall=1006.882s | OFF tps=19.123 wall=660.896s | r=tps_OFF/tps_ON=1.356 | req-wall ratio 1.524 (disclosure) | greedy identical=True
+               S7-03 raw recompute: r=1.207 (k108_verify_on/off) | delta W3-vs-S7 = +12.4%
+  OFF-path reproducibility: warm tps=19.121 vs OFF_d_k108 tps=19.123 (-0.01%) [S7-03: 8.643 vs 8.625 = +0.21%]
+  NOTE: 108k-decode leg has no same-arm OFF probe (as in S7-03). Series proxy = max measured (1.552).
+
+== 6) [LOAD/VRAM] load time + VRAM peak/headroom vs S7-03 and S8-04 bands (plan S9-07 acceptance) ==
+  load times (from timeline server_healthy):
+    TL: 2026-12-20T17:01:17.103Z W3_warm server_healthy variant=dflash load_s=14 pid=641861
+    TL: 2026-12-20T17:12:41.941Z W3_d_k108 server_healthy variant=dflash load_s=16 pid=646967
+    TL: 2026-12-20T17:29:50.996Z W3_n_k108 server_healthy variant=nospec load_s=14 pid=654300
+    TL: 2026-12-20T17:46:33.815Z OFF_d_k108 server_healthy variant=dflash load_s=14 pid=661400
+  W3_d_k108              samples=205 (plateau-window=3, skipped groups=0)
+    B60  total=23.9 GiB | idle=44 MiB post-load=20414.3 MiB plateau=21213.3 MiB peak=21225.8 MiB (peak free=3254.2 MiB)
+    A770 total=15.9 GiB | idle=15 MiB post-load=13195.4 MiB plateau=13866.8 MiB peak=13940.0 MiB (peak free=2348.0 MiB)
+    sum(both): idle=59 MiB post-load=33609.7 MiB plateau=35080.1 MiB peak=35165.8 MiB | growth(plateau-post_load)=1470.3 MiB | vram_postload.txt: OK used=35242356736 total=42748346368
+    min headroom/card = 2.29 GiB (peak sum 35165.8 MiB of 40768.0 MiB total) | S7-03 verify_on: peak 35166 MiB, A770 free 2348 MiB | S8-04 band 2.29-2.35 GiB
+  W3_n_k108              samples=199 (plateau-window=2, skipped groups=0)
+    B60  total=23.9 GiB | idle=44 MiB post-load=18086.6 MiB plateau=18490.7 MiB peak=18490.7 MiB (peak free=5989.3 MiB)
+    A770 total=15.9 GiB | idle=15 MiB post-load=13190.6 MiB plateau=13697.7 MiB peak=13702.0 MiB (peak free=2586.0 MiB)
+    sum(both): idle=59 MiB post-load=31277.2 MiB plateau=32188.4 MiB peak=32192.7 MiB | growth(plateau-post_load)=911.2 MiB | vram_postload.txt: OK used=32796528640 total=42748346368
+    min headroom/card = 2.53 GiB (peak sum 32192.7 MiB of 40768.0 MiB total) | S7-03 verify_on: peak 35166 MiB, A770 free 2348 MiB | S8-04 band 2.29-2.35 GiB
+  S7-03:k108_verify_on   samples=206 (plateau-window=3, skipped groups=0)
+    B60  total=23.9 GiB | idle=44 MiB post-load=20414.3 MiB plateau=21213.3 MiB peak=21225.8 MiB (peak free=3254.2 MiB)
+    A770 total=15.9 GiB | idle=15 MiB post-load=13195.4 MiB plateau=13858.1 MiB peak=13940.0 MiB (peak free=2348.0 MiB)
+    sum(both): idle=59 MiB post-load=33609.7 MiB plateau=35071.4 MiB peak=35165.8 MiB | growth(plateau-post_load)=1461.6 MiB | vram_postload.txt: OK used=35247030272 total=42748346368
+    min headroom/card = 2.29 GiB (peak sum 35165.8 MiB of 40768.0 MiB total) | S7-03 verify_on: peak 35166 MiB, A770 free 2348 MiB | S8-04 band 2.29-2.35 GiB
+  S7-03:k108_decode_on   samples=199 (plateau-window=3, skipped groups=0)
+    B60  total=23.9 GiB | idle=44 MiB post-load=18086.5 MiB plateau=18541.0 MiB peak=18543.3 MiB (peak free=5936.7 MiB)
+    A770 total=15.9 GiB | idle=15 MiB post-load=13190.6 MiB plateau=13693.4 MiB peak=13776.6 MiB (peak free=2511.4 MiB)
+    sum(both): idle=59 MiB post-load=31277.2 MiB plateau=32234.4 MiB peak=32319.9 MiB | growth(plateau-post_load)=957.2 MiB | vram_postload.txt: OK used=32801202176 total=42748346368
+    min headroom/card = 2.45 GiB (peak sum 32319.9 MiB of 40768.0 MiB total) | S7-03 verify_on: peak 35166 MiB, A770 free 2348 MiB | S8-04 band 2.29-2.35 GiB
+  NOTE (carried from S7-03 S6): ctx-262144 KV/indexer/compute reserve is paid at LOAD time;
+        request-phase growth measures workspace/FA/verify-graph only (ratio-to-premise arithmetic in S7-03).
+
+== 7) [MEANS] per-round class means over ALL in-window rows (device-level) ==
+-- W3_d_k108 in-window class totals (both dev): {'fa': 434, 'idx_topk': 1162, 'lm_head': 34, 'mv_f16': 14875, 'gdn_conv': 2304, 'copy': 16582, 'small': 33534, 'other': 5159}
+   pre-window class totals (both dev): {'fa': 1765, 'idx_topk': 5281, 'lm_head': 3, 'mv_f16': 69485, 'gdn_conv': 10560, 'copy': 73002, 'small': 150747, 'other': 26715}
+   dev0 nR=12 rows=1575 | count/round: mv_f16=648 lm_head=2 fa=20 idx_topk=49 gdn_conv=96 copy=724 small=1464 other=254
+         wb MB/round: mv_f16=84.06 lm_head=0.14 | host us/round: mv_f16=6232 lm_head=16 fa=1452 idx_topk=220 gdn_conv=405 copy=2312 small=2779 other=865
+   dev1 nR=12 rows=1548 | count/round: mv_f16=592 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=658 small=1330 other=176
+         wb MB/round: mv_f16=41.24 lm_head=0.07 | host us/round: mv_f16=4172 lm_head=8 fa=4101 idx_topk=197 gdn_conv=396 copy=2332 small=2602 other=601
+-- W3_n_k108 in-window class totals (both dev): {'fa': 1025, 'idx_topk': 3075, 'lm_head': 64, 'mv_f16': 37898, 'gdn_conv': 6144, 'copy': 14469, 'small': 85139, 'other': 11275}
+   pre-window class totals (both dev): {'fa': 1791, 'idx_topk': 5373, 'lm_head': 4, 'mv_f16': 65970, 'gdn_conv': 10752, 'copy': 26243, 'small': 148185, 'other': 20277}
+   dev0 nR=32 rows=4129 | count/round: mv_f16=592 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=226 small=1330 other=176
+         wb MB/round: mv_f16=13.48 lm_head=0.02 | host us/round: mv_f16=3833 lm_head=5 fa=821 idx_topk=202 gdn_conv=438 copy=703 small=2341 other=610
+   dev1 nR=32 rows=4130 | count/round: mv_f16=592 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=226 small=1331 other=176
+         wb MB/round: mv_f16=19.89 lm_head=0.02 | host us/round: mv_f16=3188 lm_head=5 fa=9391 idx_topk=196 gdn_conv=424 copy=691 small=2410 other=596
+
+== 8) [TIME] GPU time and longest silence ==
+  batch span: 2026-12-20T17:01:00Z .. 2026-12-20T18:03:12Z = 62.2 min wall (window incl. guards/loads)
+  top timeline gaps (operator-visible silence):
+    1006.9 s  after [W3_d_k108 ask_begin] before [W3_d_k108 ask_end rc=0 wall_s=1007]
+    980.8 s  after [W3_n_k108 ask_begin] before [W3_n_k108 ask_end rc=0 wall_s=981]
+    660.9 s  after [OFF_d_k108 ask_begin] before [OFF_d_k108 ask_end rc=0 wall_s=661]
+    660.7 s  after [W3_warm ask_begin] before [W3_warm ask_end rc=0 wall_s=661]
+    331.1 s  after [OFF_d_k108 end wall_s=681] before [S907 post-window snapshot taken]
+    16.2 s  after [W3_d_k108 pagecache_before_kb=23310780] before [W3_d_k108 server_healthy variant=dflash load_s=16 pid=646967]
+  W3_d_k108    census row epoch max gap =   2911.3 ms | request wall = 1007 s (prompt_ms=1004620 predicted_ms=2198)
+  W3_n_k108    census row epoch max gap =   1609.8 ms | request wall = 981 s (prompt_ms=977622 predicted_ms=3083)
+  W3_warm      (census OFF) request wall = 661 s (prompt_ms=659013)
+  OFF_d_k108   (census OFF) request wall = 661 s (prompt_ms=659214)
+
+== 9) [S7] cross-window match vs S7-03 same-shape arms (raw recompute both sides) ==
+  W3_d_k108 vs k108_verify_on: content_sha equal=True | wall 1006.9 vs 1012.1 s | prompt_ms 1004620 vs 1007691 | tps 14.106 vs 7.148 (+97.32%) | span med 179.3 vs 389.9 ms
+  W3_n_k108 vs k108_decode_on: content_sha equal=True | wall 980.8 vs 980.4 s | prompt_ms 977622 vs 977298 | tps 10.055 vs 10.036 (+0.19%) | span med 98.8 vs 98.9 ms
+  acceptance: W3 0.66667 (20/30 mean-len 3.00) vs S7-03 0.66667 (20/30 mean-len 3.00)
+  (cross-window comparison; S7-03 ran 2026-12-18 on p007census2 bin w/o QMAX env (=49-era default path). Deltas are findings for the decomposition table, not gates.)
+
+== 10) [LINEAGE] greedy sha genealogy table (acceptance: 108k sha == S7 canon a2433232..) ==
+  W3_d_k108    ctx=108k content_sha256=a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72 MATCH  [HARD(canon arms)]
+  W3_n_k108    ctx=108k content_sha256=a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72 MATCH  [HARD(canon arms)]
+  W3_warm      ctx=108k content_sha256=a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72 MATCH  [RECORDED (expect same value)]
+  OFF_d_k108   ctx=108k content_sha256=a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72 MATCH  [RECORDED (expect same value)]
+  LINEAGE VERDICT: PASS - D2 chain closed at 108k (all 4 arms byte-identical to S7-03 genealogy)

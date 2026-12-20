@@ -1,0 +1,42 @@
+2026-12-20T17:01:00Z S907 pre-window guards GREEN, launching batch
+2026-12-20T17:01:02.235Z W3_warm begin mode=warm variant=dflash fixture=k108
+2026-12-20T17:01:02.900Z W3_warm JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T17:01:02Z]
+2026-12-20T17:01:02.915Z W3_warm pagecache_before_kb=23309828
+2026-12-20T17:01:17.103Z W3_warm server_healthy variant=dflash load_s=14 pid=641861
+2026-12-20T17:01:17.600Z W3_warm vram_postload OK used=35168235520 total=42748346368 pagecache_kb=23309952
+2026-12-20T17:01:17.609Z W3_warm ask_begin
+2026-12-20T17:12:18.356Z W3_warm ask_end rc=0 wall_s=661
+2026-12-20T17:12:23.693Z W3_warm pagecache_after_kb=23310740
+2026-12-20T17:12:23.773Z W3_warm JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T17:12:23Z]
+2026-12-20T17:12:23.994Z W3_warm end wall_s=680
+2026-12-20T17:12:25.181Z W3_d_k108 begin mode=base variant=dflash fixture=k108
+2026-12-20T17:12:25.733Z W3_d_k108 JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T17:12:25Z]
+2026-12-20T17:12:25.748Z W3_d_k108 pagecache_before_kb=23310780
+2026-12-20T17:12:41.941Z W3_d_k108 server_healthy variant=dflash load_s=16 pid=646967
+2026-12-20T17:12:42.451Z W3_d_k108 vram_postload OK used=35242356736 total=42748346368 pagecache_kb=23310920
+2026-12-20T17:12:42.459Z W3_d_k108 ask_begin
+2026-12-20T17:29:29.392Z W3_d_k108 ask_end rc=0 wall_s=1007
+2026-12-20T17:29:34.748Z W3_d_k108 pagecache_after_kb=23318448
+2026-12-20T17:29:34.825Z W3_d_k108 JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T17:29:34Z]
+2026-12-20T17:29:35.589Z W3_d_k108 end wall_s=1030
+2026-12-20T17:29:36.245Z W3_n_k108 begin mode=base variant=nospec fixture=k108
+2026-12-20T17:29:36.804Z W3_n_k108 JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T17:29:36Z]
+2026-12-20T17:29:36.819Z W3_n_k108 pagecache_before_kb=23318492
+2026-12-20T17:29:50.996Z W3_n_k108 server_healthy variant=nospec load_s=14 pid=654300
+2026-12-20T17:29:51.501Z W3_n_k108 vram_postload OK used=32796528640 total=42748346368 pagecache_kb=23318652
+2026-12-20T17:29:51.510Z W3_n_k108 ask_begin
+2026-12-20T17:46:12.327Z W3_n_k108 ask_end rc=0 wall_s=981
+2026-12-20T17:46:17.580Z W3_n_k108 pagecache_after_kb=23324672
+2026-12-20T17:46:17.658Z W3_n_k108 JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T17:46:17Z]
+2026-12-20T17:46:17.891Z W3_n_k108 end wall_s=1001
+2026-12-20T17:46:19.837Z OFF_d_k108 begin mode=off variant=dflash fixture=k108
+2026-12-20T17:46:19.620Z OFF_d_k108 JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T17:46:19Z]
+2026-12-20T17:46:19.635Z OFF_d_k108 pagecache_before_kb=23324712
+2026-12-20T17:46:33.815Z OFF_d_k108 server_healthy variant=dflash load_s=14 pid=661400
+2026-12-20T17:46:34.316Z OFF_d_k108 vram_postload OK used=35168215040 total=42748346368 pagecache_kb=23324796
+2026-12-20T17:46:34.324Z OFF_d_k108 ask_begin
+2026-12-20T17:57:35.271Z OFF_d_k108 ask_end rc=0 wall_s=661
+2026-12-20T17:57:40.627Z OFF_d_k108 pagecache_after_kb=23325552
+2026-12-20T17:57:40.705Z OFF_d_k108 JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T17:57:40Z]
+2026-12-20T17:57:40.925Z OFF_d_k108 end wall_s=681
+2026-12-20T18:03:12Z S907 post-window snapshot taken
