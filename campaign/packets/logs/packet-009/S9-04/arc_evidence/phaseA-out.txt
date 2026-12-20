@@ -1,0 +1,44 @@
+
+=== guards ===
+guard: llama-server procs=0 (expect 0)
+failed
+
+=== worktree reset (idempotent rerun support) ===
+
+=== worktree state (expect branch p009-probe @ d29ab46d5) ===
+p009-probe
+d29ab46d5f72546c16ba4ea5a015961713e28783
+
+=== JIT cache snapshot PRE-BUILD ===
+neo_before: 398 731680
+
+=== install p009 files + apply patch (fail-CLOSED anchors) ===
+applied 5/5 hunks to /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/ggml/src/ggml-sycl/ggml-sycl.cpp
+
+=== diff stat + pure-additive check (deletions must be 0) ===
+ ggml/src/ggml-sycl/ggml-sycl.cpp | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+22	0	ggml/src/ggml-sycl/ggml-sycl.cpp
+TAG_P009 markers in ggml-sycl.cpp: 5
+TAG_P009 markers in p009_probe.hpp: 5
+
+=== cmake configure ===
+[2026-12-20T11:16:33Z] configure rc=0
+
+=== build (expect ~5 min) ===
+[2026-12-20T11:20:35Z] build rc=0 wall_s=242
+
+=== JIT cache snapshot POST-BUILD (expect identical to PRE: 398 731680) ===
+neo_after: 398 731680
+
+=== bin identity (--version + sha256; sha columns mandatory) ===
+version: 1.1.0-dev (build 12990, commit d29ab46d5)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+7950c0580911994e3f169435a085a73334bede55de566fd9b04496520872683b  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/llama-server
+1dca57401f7fe82622c1362bb4f7b1d09b1480c612a9749a299d580b0d56a875  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libllama.so
+6e0e9609b8cf5f531bd48b7465c30def09a78594664e76204211f266ee88dd6a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libllama-common.so
+4694aba65896bc91b9b86faedbb11bffb5edf71e7a230210aee2771a7db59350  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libggml.so
+3b28d033a12d70a874a52c1444144d03eb057f0c4057e491fdd44d3c476cac9b  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libggml-sycl.so
+
+phaseA FAIL=0
+PHASEA_RC=0

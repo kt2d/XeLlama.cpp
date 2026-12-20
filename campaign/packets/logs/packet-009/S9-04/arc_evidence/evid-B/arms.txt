@@ -1,0 +1,65 @@
+--- SMOKE off: extra env:  ---
+  rc=134 census_rows=0 sub_exists=no neo_pre=[398 731680] neo_post=[398 731680]
+--- SMOKE sub: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/sub-sub.tsv ---
+  rc=134 census_rows=0 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+CHK self-check OK (0 rows)
+skip lines (expect 0): 0
+--- SMOKE skip1: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/skip1-sub.tsv P009_SKIP=1 ---
+  rc=134 census_rows=0 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+--- SMOKE skip2: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/skip2-sub.tsv P009_SKIP=2 ---
+  rc=134 census_rows=0 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+skip2 skip lines: 0 (expect 3)
+bad1 rc=134 files=not-created (expect rc=134 not-created)
+bad2 rc=134 files=not-created (expect rc=134 not-created)
+bad3 rc=134 files=not-created (expect rc=134 not-created)
+bad4 rc=134 files=not-created (expect rc=134 not-created)
+bad5 rc=134 files=not-created (expect rc=134 not-created)
+--- SMOKE off: extra env:  ---
+  rc=134 census_rows=0 sub_exists=no neo_pre=[398 731680] neo_post=[398 731680]
+--- SMOKE sub: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/sub-sub.tsv ---
+  rc=134 census_rows=0 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+CHK self-check OK (0 rows)
+skip lines (expect 0): 0
+--- SMOKE skip1: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/skip1-sub.tsv P009_SKIP=1 ---
+  rc=134 census_rows=0 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+--- SMOKE skip2: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/skip2-sub.tsv P009_SKIP=2 ---
+  rc=134 census_rows=0 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+skip2 skip lines: 0 (expect 3)
+bad1 rc=134 files=not-created (expect rc=134 not-created)
+bad2 rc=134 files=not-created (expect rc=134 not-created)
+bad3 rc=134 files=not-created (expect rc=134 not-created)
+bad4 rc=134 files=not-created (expect rc=134 not-created)
+bad5 rc=134 files=not-created (expect rc=134 not-created)
+--- SMOKE off: extra env:  ---
+  rc=134 census_rows=0 sub_exists=no neo_pre=[398 731680] neo_post=[398 731680]
+--- SMOKE sub: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/sub-sub.tsv ---
+  rc=134 census_rows=0 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+CHK self-check OK (0 rows)
+skip lines (expect 0): 0
+--- SMOKE skip1: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/skip1-sub.tsv P009_SKIP=1 ---
+  rc=134 census_rows=0 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+--- SMOKE skip2: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/skip2-sub.tsv P009_SKIP=2 ---
+  rc=134 census_rows=0 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+skip2 skip lines: 0 (expect 3)
+bad1 rc=134 files=not-created (expect rc=134 not-created)
+bad2 rc=134 files=not-created (expect rc=134 not-created)
+bad3 rc=134 files=not-created (expect rc=134 not-created)
+bad4 rc=134 files=not-created (expect rc=134 not-created)
+bad5 rc=134 files=not-created (expect rc=134 not-created)
+--- SMOKE off: extra env:  ---
+  rc=0 census_rows=3 sub_exists=no neo_pre=[398 731680] neo_post=[398 731680]
+--- SMOKE sub: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/sub-sub.tsv ---
+  rc=0 census_rows=3 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+CHK self-check OK (3 rows)
+skip lines (expect 0): 0
+--- SMOKE skip1: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/skip1-sub.tsv P009_SKIP=1 ---
+  rc=0 census_rows=3 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+--- SMOKE skip2: extra env: P009_CPY_SPLIT=/mnt/nvme/XeLlama.cpp/.packet002/xfer-s904/evid-B/skip2-sub.tsv P009_SKIP=2 ---
+  rc=0 census_rows=3 sub_exists=yes neo_pre=[398 731680] neo_post=[398 731680]
+skip2 skip lines: 3 (expect 3)
+census columns in p009 off-arm header: 53
+bad1 rc=134 files=not-created (expect rc=134 not-created)
+bad2 rc=134 files=not-created (expect rc=134 not-created)
+bad3 rc=134 files=not-created (expect rc=134 not-created)
+bad4 rc=134 files=not-created (expect rc=134 not-created)
+bad5 rc=134 files=not-created (expect rc=134 not-created)

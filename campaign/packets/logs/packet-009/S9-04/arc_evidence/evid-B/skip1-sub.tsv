@@ -1,0 +1,20 @@
+# [P009_PROBE][TAG_P009] MEASUREMENT ONLY - NEVER MERGE. sub-label stream (design: packet-009 S9-03 probe_design.md + S9-03C F-03)
+# join-key: field 2 == census TSV column seq (the census row for the same seq is written AFTER all lines of this seq)
+# format: P009_SUB<TAB>seq<TAB>dev<TAB>op<TAB>bucket<TAB>bytes<TAB>src_name
+#         P009_SKIP<TAB>seq<TAB>dev<TAB>op<TAB>bucket<TAB>bytes<TAB>pattern
+#         P009_CHK<TAB>seq<TAB>nsub_cpy<TAB>census_n_cpy<TAB>nsub_get<TAB>census_n_get<TAB>nsub_cont<TAB>census_n_cont<TAB>n_skip<TAB>skip_unnamed<TAB>spill
+# op: C=CPY T=CONT G=GET_ROWS | pattern: 1=gdn-cpy 2=single-row-cpy 3=cont-1row
+P009_SUB	0	0	C	named	32768	leaf_0
+P009_SUB	0	0	C	named	4	leaf_2
+P009_SUB	0	0	C	named	4096	leaf_4
+P009_SUB	0	0	G	kvs	32	cache_k_l0
+P009_SUB	0	0	T	named	4	 (view)
+P009_CHK	0	3	3	1	1	1	1	0	0	0
+P009_CHK	1	0	0	0	0	0	0	0	0	0
+P009_SUB	2	0	C	named	32768	leaf_0
+P009_SUB	2	0	C	named	4	leaf_2
+P009_SUB	2	0	C	named	4096	leaf_4
+P009_SUB	2	0	G	kvs	32	cache_k_l0
+P009_SUB	2	0	T	named	4	 (view)
+P009_SKIP	2	0	C	named	4096	1
+P009_CHK	2	3	3	1	1	1	1	1	0	0
