@@ -1,0 +1,28 @@
+W1 (S9-05) PRE-MEASUREMENT DECLARATION — written before any measurement arm ran (2026-12-20T13:5xZ)
+=============================================================================================
+Arm order (each = own server process; guards+bin_check at every head; C7 per-command env; NEW census/sub paths):
+  1  A0_short      base  dflash short canon   pred wall 5-7 m   pred longest silence ~90 s
+  2  A0_k40        base  dflash k40   canon   pred wall 9-11 m  pred longest silence ~5.5 m (census-ON 40k prefill; S7-02 measured 302 s)
+  3  K3A_micro     microbench (d=128 h=4 top_k=2048 kpool=4 -> k=512; n_pool={1280,1600,10240}, nt={1,49,256})  pred 3-5 m
+  4  OFF_d_short   off   dflash short recorded pred 4-6 m
+  5  OFF_n_short   off   nospec   short recorded pred 4-6 m
+  6  K5A_sv_short  k5a   dflash short canon     pred 5-6 m
+  7  K5A_nov_short k5a   nospec   short recorded pred 5-6 m
+  8  K5A_sv_40k    k5a   dflash k40   canon     pred 9-11 m  pred longest silence ~5.5 m
+  9  K5A_nov_40k   k5a   nospec   k40   recorded pred 9-11 m  [MANUAL GATE: launch only if elapsed W1 wall < 55 m, else declare deferral of this arm to W2 material]
+Total predicted: 53-63 m (+hang cap 0: NO hang arms this window, see below).
+Longest expected silence across window: ~5.5-6 m (arms 2/8 inside ask phase).
+
+Hang arms (P009_SKIP levels): NOT RUN. Ruling: survival_analysis.md level-2 survival UNPROVEN and K5-B get_rows NOT
+implemented -> design §10 precondition ("only if S9-04 ruled survival") not met; total trial budget (<=2) declared UNUSED.
+If K5-A data changes this calculus, it is Row's dispatch decision for W4, not an in-window improvisation.
+
+C2 declaration (rides every conditions.txt): P009_SKIP unused - design §11-3 leading-round gate not mounted
+(K3-B/K5-B not executed; substitute = harness kill + sub-stream seq audit).
+
+Stop rules: any guards/bin sha/fixture mismatch -> immediate stop, artifacts retained, report Row.
+Greedy canon mismatch on A0_short/A0_k40 = D2 chain-check FAILED -> stop everything (retain, no re-run before triage).
+Greedy canon = S7 genealogy: short ae691a6e..cc1630, k40 d17ff43c..3af5b8 (exact equality).
+Production disk-bin chain: /home/kent permission wall re-measured at window head (see pre_window_snapshot.txt);
+identity = owner-report grade (ruling B) + measurement-side mechanical chain (instrument 5-sha + greedy D2). Disclosed.
+JIT: snapshots recorded per run (baseline 398 files/731680 kB); deltas disclosed, never attributed.

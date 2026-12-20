@@ -1,0 +1,28 @@
+=== W1 pre-window snapshot (guards are ALSO re-measured inside every arm) ===
+2026-12-20T14:05:52Z
+--- unit ---
+inactive
+rc=3
+ActiveState=inactive
+SubState=dead
+Result=success
+ExecMainStartTimestamp=Sun 2026-12-20 21:59:31 JST
+ExecMainExitTimestamp=Sun 2026-12-20 22:13:47 JST
+--- procs/consumers ---
+0
+fuser_rc=1
+--- production disk path (C4 permission wall) ---
+drwxr-x--- 12 kent kent 4096 Dec 15 16:08 /home/kent
+--- L0 idle ---
+OK used=62025728 total=42748346368
+--- instrument bin 5-sha ---
+7950c0580911994e3f169435a085a73334bede55de566fd9b04496520872683b  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/llama-server
+1dca57401f7fe82622c1362bb4f7b1d09b1480c612a9749a299d580b0d56a875  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libllama.so.1.1.0
+6e0e9609b8cf5f531bd48b7465c30def09a78594664e76204211f266ee88dd6a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libllama-common.so.1.1.0
+4694aba65896bc91b9b86faedbb11bffb5edf71e7a230210aee2771a7db59350  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libggml.so.1.1.1
+3b28d033a12d70a874a52c1444144d03eb057f0c4057e491fdd44d3c476cac9b  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libggml-sycl.so.1.1.1
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/llama-server: error while loading shared libraries: libsvml.so: cannot open shared object file: No such file or directory
+--- JIT baseline ---
+files=398 kb=731680
+--- microbench bin sha ---
+1cfa5e70573ac46ba6fedfc41146cbfd3dbf3e30feb03ad841f8b35c8691f2bb  /mnt/nvme/XeLlama.cpp/.packet002/xfer-s905/s905_k3a

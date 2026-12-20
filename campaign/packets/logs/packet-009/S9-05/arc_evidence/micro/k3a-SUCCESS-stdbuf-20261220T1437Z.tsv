@@ -1,0 +1,26 @@
+# K3A device=SYCL0 d=128 h=4 top_k=2048 kpool=4
+K3A	v5120	nt=49	n_pool=1280	k=512	n_kv=5120	graph=lightning_indexer	warm=3	iters=120	median_us=383.1	min_us=294.2	mean_us=379.8
+K3A	v5120	nt=49	n_pool=1280	k=512	n_kv=5120	graph=top_k	warm=3	iters=120	median_us=30.3	min_us=29.8	mean_us=30.5
+K3A	v5120	nt=49	n_pool=1280	k=512	n_kv=5120	graph=top_k_mask	warm=3	iters=120	median_us=13.1	min_us=12.7	mean_us=13.8
+K3A	v5120	nt=49	n_pool=1280	k=512	n_kv=5120	graph=chain3	warm=3	iters=120	median_us=331.9	min_us=324.8	mean_us=331.7
+K3A	v6400	nt=49	n_pool=1600	k=512	n_kv=6400	graph=lightning_indexer	warm=3	iters=120	median_us=354.2	min_us=352.1	mean_us=354.1
+K3A	v6400	nt=49	n_pool=1600	k=512	n_kv=6400	graph=top_k	warm=3	iters=120	median_us=32.2	min_us=30.0	mean_us=32.4
+K3A	v6400	nt=49	n_pool=1600	k=512	n_kv=6400	graph=top_k_mask	warm=3	iters=120	median_us=13.0	min_us=12.7	mean_us=13.5
+K3A	v6400	nt=49	n_pool=1600	k=512	n_kv=6400	graph=chain3	warm=3	iters=120	median_us=390.3	min_us=387.7	mean_us=390.6
+K3A	d6400	nt=1	n_pool=1600	k=512	n_kv=6400	graph=lightning_indexer	warm=3	iters=120	median_us=20.6	min_us=20.2	mean_us=20.9
+K3A	d6400	nt=1	n_pool=1600	k=512	n_kv=6400	graph=top_k	warm=3	iters=120	median_us=16.4	min_us=16.1	mean_us=16.6
+K3A	d6400	nt=1	n_pool=1600	k=512	n_kv=6400	graph=top_k_mask	warm=3	iters=120	median_us=13.0	min_us=12.8	mean_us=13.5
+K3A	d6400	nt=1	n_pool=1600	k=512	n_kv=6400	graph=chain3	warm=3	iters=120	median_us=40.2	min_us=38.1	mean_us=39.8
+K3A	d40k	nt=1	n_pool=10240	k=512	n_kv=40960	graph=lightning_indexer	warm=3	iters=120	median_us=56.2	min_us=55.8	mean_us=57.1
+K3A	d40k	nt=1	n_pool=10240	k=512	n_kv=40960	graph=top_k	warm=3	iters=120	median_us=24.1	min_us=23.7	mean_us=24.2
+K3A	d40k	nt=1	n_pool=10240	k=512	n_kv=40960	graph=top_k_mask	warm=3	iters=120	median_us=13.8	min_us=12.9	mean_us=14.0
+K3A	d40k	nt=1	n_pool=10240	k=512	n_kv=40960	graph=chain3	warm=3	iters=120	median_us=90.7	min_us=89.4	mean_us=91.1
+K3A	v40k	nt=49	n_pool=10240	k=512	n_kv=40960	graph=lightning_indexer	warm=3	iters=120	median_us=2147.3	min_us=2141.9	mean_us=2147.5
+K3A	v40k	nt=49	n_pool=10240	k=512	n_kv=40960	graph=top_k	warm=3	iters=120	median_us=57.4	min_us=52.1	mean_us=56.2
+K3A	v40k	nt=49	n_pool=10240	k=512	n_kv=40960	graph=top_k_mask	warm=3	iters=120	median_us=16.8	min_us=14.8	mean_us=16.7
+K3A	v40k	nt=49	n_pool=10240	k=512	n_kv=40960	graph=chain3	warm=3	iters=120	median_us=2226.9	min_us=2216.2	mean_us=2226.7
+K3A	chunk40k	nt=256	n_pool=10240	k=512	n_kv=40960	graph=lightning_indexer	warm=3	iters=60	median_us=11181.6	min_us=11167.4	mean_us=11181.9
+K3A	chunk40k	nt=256	n_pool=10240	k=512	n_kv=40960	graph=top_k	warm=3	iters=60	median_us=191.9	min_us=187.8	mean_us=192.0
+K3A	chunk40k	nt=256	n_pool=10240	k=512	n_kv=40960	graph=top_k_mask	warm=3	iters=60	median_us=46.7	min_us=45.2	mean_us=47.0
+K3A	chunk40k	nt=256	n_pool=10240	k=512	n_kv=40960	graph=chain3	warm=3	iters=60	median_us=11581.2	min_us=11568.4	mean_us=11582.2
+K3A_OK

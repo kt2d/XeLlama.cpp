@@ -1,0 +1,62 @@
+2026-12-20T14:10:49.240Z A0_short begin mode=base variant=dflash fixture=short
+2026-12-20T14:10:49.572Z A0_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:10:49Z]
+2026-12-20T14:11:23.879Z A0_short server_healthy variant=dflash load_s=34 pid=614729
+2026-12-20T14:11:24.282Z A0_short ask_begin
+2026-12-20T14:11:35.399Z A0_short ask_end rc=0 wall_s=11
+2026-12-20T14:11:40.799Z A0_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:11:40Z]
+2026-12-20T14:11:41.231Z A0_short end wall_s=52
+2026-12-20T14:11:42.109Z A0_k40 begin mode=base variant=dflash fixture=k40
+2026-12-20T14:11:42.661Z A0_k40 JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:11:42Z]
+2026-12-20T14:11:58.848Z A0_k40 server_healthy variant=dflash load_s=16 pid=615712
+2026-12-20T14:11:59.234Z A0_k40 ask_begin
+2026-12-20T14:17:00.944Z A0_k40 ask_end rc=0 wall_s=301
+2026-12-20T14:17:06.322Z A0_k40 JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:17:06Z]
+2026-12-20T14:17:06.551Z A0_k40 end wall_s=324
+2026-12-20T14:17:08.552Z k3a begin args=[128 4 2048 4 v6400:49:1600,v5120:49:1280,d6400:1:1600,d40k:1:10240,v40k:49:10240,chunk40k:256:10240]
+2026-12-20T14:17:11.196Z k3a end rc=0 wall_s=3
+2026-12-20T14:26:28.264Z k3a begin args=[128 4 2048 4 v6400:49:1600,v5120:49:1280,d6400:1:1600,d40k:1:10240,v40k:49:10240,chunk40k:256:10240]
+2026-12-20T14:26:30.910Z k3a end rc=0 wall_s=2
+2026-12-20T14:35:11.562Z k3a begin args=[128 4 2048 4 v6400:49:1600,v5120:49:1280,d6400:1:1600,d40k:1:10240,v40k:49:10240,chunk40k:256:10240]
+2026-12-20T14:35:14.263Z k3a end rc=0 wall_s=3
+2026-12-20T14:37:08.347Z OFF_d_short begin mode=off variant=dflash fixture=short
+2026-12-20T14:37:08.957Z OFF_d_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:37:08Z]
+2026-12-20T14:37:23.140Z OFF_d_short server_healthy variant=dflash load_s=14 pid=624624
+2026-12-20T14:37:23.512Z OFF_d_short ask_begin
+2026-12-20T14:37:31.830Z OFF_d_short ask_end rc=0 wall_s=8
+2026-12-20T14:37:37.170Z OFF_d_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:37:37Z]
+2026-12-20T14:37:37.391Z OFF_d_short end wall_s=28
+2026-12-20T14:37:38.469Z OFF_n_short begin mode=off variant=nospec fixture=short
+2026-12-20T14:37:38.939Z OFF_n_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:37:38Z]
+2026-12-20T14:37:53.114Z OFF_n_short server_healthy variant=nospec load_s=14 pid=625578
+2026-12-20T14:37:53.540Z OFF_n_short ask_begin
+2026-12-20T14:38:02.230Z OFF_n_short ask_end rc=0 wall_s=9
+2026-12-20T14:38:07.493Z OFF_n_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:07Z]
+2026-12-20T14:38:07.711Z OFF_n_short end wall_s=28
+2026-12-20T14:38:08.784Z K5A_sv_short begin mode=k5a variant=dflash fixture=short
+2026-12-20T14:38:09.264Z K5A_sv_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:09Z]
+2026-12-20T14:38:25.457Z K5A_sv_short server_healthy variant=dflash load_s=16 pid=626523
+2026-12-20T14:38:25.833Z K5A_sv_short ask_begin
+2026-12-20T14:38:36.757Z K5A_sv_short ask_end rc=0 wall_s=11
+2026-12-20T14:38:42.126Z K5A_sv_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:42Z]
+2026-12-20T14:38:42.356Z K5A_sv_short end wall_s=33
+2026-12-20T14:38:43.428Z K5A_nov_short begin mode=k5a variant=nospec fixture=short
+2026-12-20T14:38:43.891Z K5A_nov_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:43Z]
+2026-12-20T14:38:58.672Z K5A_nov_short server_healthy variant=nospec load_s=15 pid=627481
+2026-12-20T14:38:58.431Z K5A_nov_short ask_begin
+2026-12-20T14:39:10.887Z K5A_nov_short ask_end rc=0 wall_s=12
+2026-12-20T14:39:16.166Z K5A_nov_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:39:16Z]
+2026-12-20T14:39:16.383Z K5A_nov_short end wall_s=33
+2026-12-20T14:39:17.458Z K5A_sv_40k begin mode=k5a variant=dflash fixture=k40
+2026-12-20T14:39:17.914Z K5A_sv_40k JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:39:17Z]
+2026-12-20T14:39:34.104Z K5A_sv_40k server_healthy variant=dflash load_s=17 pid=628426
+2026-12-20T14:39:34.477Z K5A_sv_40k ask_begin
+2026-12-20T14:44:36.246Z K5A_sv_40k ask_end rc=0 wall_s=302
+2026-12-20T14:44:41.636Z K5A_sv_40k JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:44:41Z]
+2026-12-20T14:44:41.857Z K5A_sv_40k end wall_s=324
+2026-12-20T14:45:53.661Z K5A_nov_40k begin mode=k5a variant=nospec fixture=k40
+2026-12-20T14:45:54.212Z K5A_nov_40k JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:45:54Z]
+2026-12-20T14:46:08.388Z K5A_nov_40k server_healthy variant=nospec load_s=14 pid=629687
+2026-12-20T14:46:08.758Z K5A_nov_40k ask_begin
+2026-12-20T14:51:00.315Z K5A_nov_40k ask_end rc=0 wall_s=292
+2026-12-20T14:51:05.613Z K5A_nov_40k JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:51:05Z]
+2026-12-20T14:51:05.843Z K5A_nov_40k end wall_s=311
