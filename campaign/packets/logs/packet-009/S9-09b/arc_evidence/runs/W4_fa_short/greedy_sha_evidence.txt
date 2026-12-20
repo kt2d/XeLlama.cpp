@@ -1,0 +1,3 @@
+content_sha256=02774cef5725d00b42c983af20bd9070d3a99cd99879f0277dbdacbb983775ee
+expect=NONE (no canon for this arm class (sha recorded only; abl output invalid by design))
+GREEDY_VERDICT: RECORDED

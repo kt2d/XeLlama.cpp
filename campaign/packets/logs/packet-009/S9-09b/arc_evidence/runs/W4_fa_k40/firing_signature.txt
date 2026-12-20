@@ -1,0 +1,7 @@
+census_rows=13854 cols=[59] mask32_rows=13854
+abl_skip_fa_total=1850 fire_rows(abl_mask=32 AND abl_skip_fa>0)=1726 first=13
+first_idx_row: index=12 seq=12 row_kind=target
+pre-B1 abl_skip_fa sum (rows strictly before first idx row)=0
+cov_gap_sum=0 foreign_skips={} full_skip_table={'idx_topk': 0, 'gdn_conv': 0, 'copy': 0, 'small': 0}
+checks: rc0=True cols59=True mask_all_32=True fired=True arming=True idx_genealogy=True coverage=True
+VERDICT: PASS-FIRING
