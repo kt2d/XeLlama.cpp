@@ -1,0 +1,113 @@
+== date ==
+2026-12-20T07:30:28Z
+
+== HEAD / tip ==
+campaign-2026-12
+86b78a932a9c0e99028e61d9892cdb2af1898b77
+86b78a932 S9-01 production observation (read-only): STOP CONDITION FIRED - llama-server inactive (contradicts QMAX=4 running premise)
+
+== branch existence + exact shas (local) ==
+p007-census2       54dfcb425089ee7ff5104aa758c6c2d5db0596d3
+p007-ablate        7eca679bb94f32ce10cc2a048a5bd41638aa1458
+p008-probe         9d4a7a986a5dcfbc334a77ac1388774228f931f0
+p008-fa            fa6f0e67fee5cc83670b77a8fb6fecf1fa4e9714
+p008-fa-meas       d29ab46d5f72546c16ba4ea5a015961713e28783
+campaign-2026-12   86b78a932a9c0e99028e61d9892cdb2af1898b77
+
+== remote-tracking refs (as of last fetch; NOT re-queried; push pending per PROMOTION-RECORD sec.6) ==
+origin/p007-census2     54dfcb425089ee7ff5104aa758c6c2d5db0596d3
+origin/p008-probe       9d4a7a986a5dcfbc334a77ac1388774228f931f0
+origin/p008-fa          fa6f0e67fee5cc83670b77a8fb6fecf1fa4e9714
+origin/p008-fa-meas     d29ab46d5f72546c16ba4ea5a015961713e28783
+origin/campaign-2026-12 2badfc2875f2b61e304a8629313bbb8a3fe4fb57
+
+== merge/ancestry facts (measured) ==
+p007-census2 NOT-merged
+p007-ablate NOT-merged
+p008-probe NOT-merged
+p008-fa-meas NOT-merged
+p008-fa MERGED (promotion 1d0d5c21d)
+census2 ancestor-of ablate
+census2 ancestor-of probe
+ablate NOT ancestor-of probe (sibling branch off census2)
+probe ancestor-of fa-meas
+p008-fa NOT ancestor-of fa-meas (fa entered fa-meas via cherry-pick)
+
+== production tree vs p008-fa ggml/ (tree-identity re-check, promotion record sec.2) ==
+(no diffstat line above = 0 = tree-identical ggml/)
+
+== DRIFT CHECK: is the P007_ABLATE layer present on p008-fa-meas? ==
+P007_ABLATE files on p008-fa-meas(ggml/): 0
+P007_ABLATE files on p007-ablate(ggml/):  2
+SPARSE_FA_QMAX on p007-ablate(ggml/):     0
+SPARSE_FA_QMAX on p008-fa-meas(ggml/):    3
+GGML_SYCL_GRAPH_CENSUS on p008-fa-meas:   2
+GGML_SYCL_FA_PROBE on p008-fa-meas:       3
+== ablate layer size (census2..ablate) ==
+ 7 files changed, 664 insertions(+), 3 deletions(-)
+ 2 files changed, 259 insertions(+), 3 deletions(-)
+
+== greedy sha lineage raw recount (requests.jsonl across S7-02/S7-03 + S8-03/04/08/09) ==
+short: sha=ae691a6e9137.. S7-arms=4 S8-arms=6 total=10
+   S7: ['007:short_decode_off', '007:short_decode_on', '007:short_verify_off', '007:short_verify_on']
+   S8: ['008:w1_short_censoff', '008:w1_short_decode_on', '008:w1_short_verify_on', '008:w2_short_censoff', '008:w3_short_base', '008:w3_short_gate']
+40k: sha=d17ff43c0e7d.. S7-arms=3 S8-arms=8 total=11
+   S7: ['007:k40_decode_on', '007:k40_verify_off', '007:k40_verify_on']
+   S8: ['008:w1_k40_base_off', '008:w1_k40_decode_on', '008:w1_k40_verify_on', '008:w3_k40_base', '008:w3_k40_dbg_base', '008:w3_k40_gate', '008:w3_warm_dbg_gate', '008:w3_warm_dbg_gate.superseded-20261219T191806Z']
+108k: sha=a2433232ff18.. S7-arms=4 S8-arms=6 total=10
+   S7: ['007:k108_decode_on', '007:k108_verify_off', '007:k108_verify_on', '007:k108_warm']
+   S8: ['008:w2_k108_decode_on', '008:w2_k108_verify_on', '008:w2_k108_warm_off', '008:w4_k108_base', '008:w4_k108_gate', '008:w4_warm_gate']
+
+-- non-lineage shas in the same run dirs (context check: needle arms / npred-8 verification-only) --
+473020b79dea.. x3: ['008:w3_needle_gate', '008:w3_needle_gate', '008:w3_needle_gate']
+fc0d806d0382.. x1: ['008:w1_short_verify_l2']
+
+== fixture shas from committed evidence ==
+fixture=/mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+fixture=/mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt sha256=136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd
+
+== bin identities from committed conditions (verbatim) ==
+bin_identity=version: 1.1.0-dev (build 12988, commit 54dfcb425) libllama.so=sha256:cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+bin_identity=version: 1.1.0-dev (build 12989, commit 7eca679bb) libllama.so=sha256:922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731
+bin_identity=version: 1.1.0-dev (build 12989, commit 9d4a7a986)|built with IntelLLVM 2026.2.0 for Linux x86_64| libllama.so=sha256:f92408eef76f9441b2c1f35439b77856471bd6a69d54bd223193c28ec8910ff1 libggml-sycl.so=sha256:b36616573959790b3b333c9c4e3a77bab1c091bfe98af2ba33798c2b6174d6cb llama-server=sha256:6880b78fe8a72c70a77ee961623562b2f96832001b73e5886fa133e38e402260
+bin_identity=version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64| libllama.so=sha256:a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a libggml-sycl.so=sha256:303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc libllama-common.so=sha256:e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa llama-server=sha256:f4bb1f5e62a34ef1296818060ec94835738c255b987d6b44e963685348b32784
+
+== QMAX=4 firing evidence lines (gate arms, verbatim) ==
+fa_probe=ACTUAL GGML_SYCL_FA_PROBE=1 [level 1 (measured-arms canon; mask columns must stay 0 -- C4)]
+fa_probe=ACTUAL GGML_SYCL_FA_PROBE=1 [level 1 (measured-arms canon; mask columns must stay 0)]
+sparse_fa_qmax=ACTUAL GGML_SYCL_SPARSE_FA_QMAX=4 [4 = relaxed multi-row gate (2..4 ride)] (effective value recorded per arm via same-lib smoke-tool init dump in qmax_dump.txt, Delta-3)
+sparse_fa_qmax=ACTUAL GGML_SYCL_SPARSE_FA_QMAX=4 [4 = relaxed multi-row gate (2..4 ride)] (server dump line recorded post-launch in qmax_dump.txt, C5 lesson)
+
+== env8 full text (S7 conditions, verbatim) ==
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0 ZES_ENABLE_SYSMAN=1
+
+== analyzer / gate / script locations (tracked on campaign-2026-12, measured) ==
+TRACKED  campaign/packets/logs/packet-007/S7-02/scripts/s702_run.sh
+TRACKED  campaign/packets/logs/packet-007/S7-02/scripts/s702_batch.sh
+TRACKED  campaign/packets/logs/packet-007/S7-03/scripts/s703_lib.sh
+TRACKED  campaign/packets/logs/packet-007/S7-04/analysis/s704_decomposition.py
+TRACKED  campaign/packets/logs/packet-007/S7-04/analysis/decomposition.txt
+TRACKED  campaign/packets/logs/packet-007/S7-06/scripts/s706_lib.sh
+TRACKED  campaign/packets/logs/packet-007/S7-06/analysis/s706_ceiling.py
+TRACKED  campaign/packets/logs/packet-007/S7-07/analysis/s707_ceiling.py
+TRACKED  campaign/packets/logs/packet-008/S8-04/analysis/s804_analyze.py
+TRACKED  campaign/packets/logs/packet-008/S8-08/scripts/s808_c1_gate.sh
+TRACKED  campaign/packets/logs/packet-008/S8-08/scripts/s808_run.sh
+TRACKED  campaign/packets/logs/packet-006/S6-04/scripts/s604_micro.sh
+TRACKED  campaign/packets/logs/packet-006/S6-04/arc_evidence/micro/microbench-b12987.tsv
+
+== S8-09 scripts listing ==
+s808_c1_gate.sh
+s809_batch.sh
+s809_lib.sh
+s809_phase0_arc.sh
+s809_postwindow_arc.sh
+s809_run.sh
+
+== final: refs safety (no ref writes by this inventory) ==
+86b78a932a9c0e99028e61d9892cdb2af1898b77
+== 108k fixture line (fixture-shas.txt raw) ==
+a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02  /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt
+6a50929324eacc47bb03126e9920c9d6ee5533baac70afc97b0d80afa2a75601  /mnt/nvme/XeLlama.cpp/.packet002/s701/scripts/s701_gen108k.py
+136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd  /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt
+tokens_108k=109158 counter=llama-tokenize(--show-count)
