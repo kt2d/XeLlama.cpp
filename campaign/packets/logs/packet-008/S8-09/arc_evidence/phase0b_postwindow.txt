@@ -1,0 +1,9 @@
+[2026-12-20T00:05:58Z] [S809] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T00:05:58Z] [S809] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T00:05:58Z] [S809] bin re-check MATCH: p008-fa-meas libllama=a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a server=f4bb1f5e62a34ef1296818060ec94835738c255b987d6b44e963685348b32784 sycl=303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc common=e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa | version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T00:05:58Z
+llama-server procs=0 (window processes all gone)

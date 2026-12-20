@@ -1,0 +1,25 @@
+2026-12-19T23:03:51.108Z phase0 done (W4 pre-window checks green)
+2026-12-19T23:04:08.897Z BATCH batch_start
+2026-12-19T23:04:10.895Z w4_warm_gate start variant=dflash qmax=4 debug=1 npred=32 fixture_sha=a2324a90c3bbe5f2
+2026-12-19T23:04:27.155Z w4_warm_gate server_healthy variant=dflash load_s=17 pid=545708
+2026-12-19T23:04:27.952Z w4_warm_gate vram_postload OK used=35245453312 total=42748346368 pagecache_kb=24021060
+2026-12-19T23:04:27.106Z w4_warm_gate request_send npred=32
+2026-12-19T23:21:16.214Z w4_warm_gate request_done rc=0 wall_total_s=1009
+2026-12-19T23:21:21.600Z w4_warm_gate JIT_WARM_NO_DELTA [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T23:21:21Z] (W3-consistent: union kernel already cached)
+2026-12-19T23:21:21.752Z w4_warm_gate ride_coverage q4=OK q1=1 q2=0 q3=0
+2026-12-19T23:21:22.190Z w4_warm_gate end rc=0
+2026-12-19T23:21:23.939Z w4_k108_base start variant=dflash qmax=0 debug=0 npred=32 fixture_sha=a2324a90c3bbe5f2
+2026-12-19T23:21:40.590Z w4_k108_base server_healthy variant=dflash load_s=17 pid=552228
+2026-12-19T23:21:40.135Z w4_k108_base vram_postload OK used=35246993408 total=42748346368 pagecache_kb=24029632
+2026-12-19T23:21:40.147Z w4_k108_base request_send npred=32
+2026-12-19T23:38:31.272Z w4_k108_base request_done rc=0 wall_total_s=1011
+2026-12-19T23:38:37.208Z w4_k108_base end rc=0
+2026-12-19T23:38:38.944Z w4_k108_gate start variant=dflash qmax=4 debug=0 npred=32 fixture_sha=a2324a90c3bbe5f2
+2026-12-19T23:38:55.625Z w4_k108_gate server_healthy variant=dflash load_s=17 pid=558782
+2026-12-19T23:38:55.139Z w4_k108_gate vram_postload OK used=35245486080 total=42748346368 pagecache_kb=24036216
+2026-12-19T23:38:55.151Z w4_k108_gate request_send npred=32
+2026-12-19T23:55:42.366Z w4_k108_gate request_done rc=0 wall_total_s=1007
+2026-12-19T23:55:48.130Z w4_k108_gate end rc=0
+2026-12-19T23:55:48.181Z BATCH sha exact-match (D5-2): base==gate==a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72
+2026-12-19T23:55:48.184Z BATCH batch_done
+2026-12-20T00:05:58.457Z postwindow done (W4 guards green end state)

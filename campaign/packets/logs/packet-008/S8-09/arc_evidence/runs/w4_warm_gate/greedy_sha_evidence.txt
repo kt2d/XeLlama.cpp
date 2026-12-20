@@ -1,0 +1,5 @@
+purpose=greedy content sha lineage (D5-2 exact-match discipline; CR carry 1; mode=soft)
+content_sha256=a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72
+genealogy_base_expect=a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72 (source: S7-03/S8-04 k108 lineage (warm arm: verdict-only))
+GREEDY_MODE: soft
+GREEDY_VERDICT: MATCH

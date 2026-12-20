@@ -1,0 +1,8 @@
+debug_lines_FA_SPARSE_decode=384 ([FA-SPARSE] only; PF lines below)
+debug_lines_FA_SPARSE_PF=0
+OVERFLOW_markers=0 (expect 0; CR-S807-03: only runtime mechanical guard h_cnt>n_kv_g; decode+PF counted)
+-- per-q stats on decode lines (q= ride row count; q=2..4 = new gate rides; h_cnt = true selected/gathered count):
+q=1 n=32 h_cnt=[2049..2049] n_kv_g=[2560..2560]
+q=4 n=352 h_cnt=[2350..5620] n_kv_g=[8704..8704]
+-- q=1 (n_kv h_cnt) call sequence (legacy-leg ride existence evidence at 108k):
+q1_seq_lines=32

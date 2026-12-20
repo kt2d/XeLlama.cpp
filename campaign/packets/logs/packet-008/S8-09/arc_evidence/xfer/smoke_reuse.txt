@@ -1,0 +1,3 @@
+# smoke-tool reuse chain (Delta-3): xfer-s808/s808_smoke (S8-07 evid-C build, same libs) -> xfer-s809/s809_smoke
+45b36439da4fc9a6ff94bb53616ec12ff8f0930dbf0944db8179c250d32fae36  /mnt/nvme/XeLlama.cpp/.packet002/xfer-s808/s808_smoke
+45b36439da4fc9a6ff94bb53616ec12ff8f0930dbf0944db8179c250d32fae36  /mnt/nvme/XeLlama.cpp/.packet002/xfer-s809/s809_smoke

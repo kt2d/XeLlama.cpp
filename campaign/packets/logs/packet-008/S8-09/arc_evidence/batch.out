@@ -1,0 +1,134 @@
+[TL] BATCH batch_start
+[2026-12-19T23:04:08Z] [S809-BATCH] ---- w4_warm_gate ----
+[2026-12-19T23:04:10Z] [S809] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-19T23:04:10Z] [S809] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-19T23:04:10Z] [S809] bin re-check MATCH: p008-fa-meas libllama=a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a server=f4bb1f5e62a34ef1296818060ec94835738c255b987d6b44e963685348b32784 sycl=303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc common=e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa | version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-19T23:04:10Z] [S809] fixture MATCH (/mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt)
+[2026-12-19T23:04:10Z] [S809] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s809/runs/w4_warm_gate/conditions.txt
+[2026-12-19T23:04:10Z] [S809] jit[before][warm]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T23:04:10Z
+[2026-12-19T23:04:10Z] [S809] page cache before load: buff/cache=24020920 kB
+[S809] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S809] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S809] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S809] dump|   GGML_SYCL_SPARSE_FA: 1
+[S809] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 1
+[S809] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S809] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S809] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S809] dump| SMOKE_OK device=SYCL0
+[2026-12-19T23:04:10Z] [S809] ==== w4_warm_gate START variant=dflash qmax=4 debug=1 probe=1 npred=32
+[2026-12-19T23:04:10.899Z] TL w4_warm_gate start variant=dflash qmax=4 debug=1 npred=32 fixture_sha=a2324a90c3bbe5f2
+[2026-12-19T23:04:27Z] [S809] server healthy (variant=dflash) load_s=17 pid=545708
+[2026-12-19T23:04:27.194Z] TL w4_warm_gate server_healthy variant=dflash load_s=17 pid=545708
+[2026-12-19T23:04:27Z] [S809] vram poller started pid=545793 -> /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s809/runs/w4_warm_gate/vram_poll.tsv
+[2026-12-19T23:04:27Z] [S809] vram post-load: OK used=35245453312 total=42748346368
+[2026-12-19T23:04:27.111Z] TL w4_warm_gate request_send npred=32
+RES id=w4_warm_gate wall=1009.053 prompt_n=109158 cache_n=0 pred_n=32 tps=13.808174171854754 sha=a2433232ff18 lp=- code=-
+[2026-12-19T23:21:16.219Z] TL w4_warm_gate request_done rc=0 wall_total_s=1009
+[2026-12-19T23:21:16Z] [S809] request rc=0 wall_total_s=1009
+[2026-12-19T23:21:16Z] [S809] vram poller stopped
+[2026-12-19T23:21:16Z] [S809] server stopped; draining 5 s
+[2026-12-19T23:21:21Z] [S809] jit[after][warm]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T23:21:21Z
+[2026-12-19T23:21:21.603Z] TL w4_warm_gate JIT_WARM_NO_DELTA [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T23:21:21Z] (W3-consistent: union kernel already cached)
+[2026-12-19T23:21:21Z] [S809] JIT steady recorded: files=398 kb=731680 set_by=w4_warm_gate
+[2026-12-19T23:21:21Z] [S809] census evidence: rows=17628 cols=64 p006lines=1 p008lines=1
+[2026-12-19T23:21:21Z] [S809] debug evidence: lines=384 OVERFLOW=0 (details -> /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s809/runs/w4_warm_gate/debug_evidence.txt)
+[2026-12-19T23:21:21.756Z] TL w4_warm_gate ride_coverage q4=OK q1=1 q2=0 q3=0
+[2026-12-19T23:21:21Z] [S809] greedy sha MATCH (w4_warm_gate mode=soft)
+[2026-12-19T23:21:21Z] [S809] acceptance lines: 1 (last: 17.05.243.954 I slot print_timing: id  0 | task 0 | draft acceptance = 0.66667 (   20 accepted /    30 generated), mean )
+assert_or_UR=0
+[2026-12-19T23:21:22Z] [S809] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-19T23:21:22.230Z] TL w4_warm_gate end rc=0
+[2026-12-19T23:21:22Z] [S809] ==== w4_warm_gate END rc=0
+[2026-12-19T23:21:22Z] [S809-BATCH] ---- w4_warm_gate rc=0 ----
+[2026-12-19T23:21:22Z] [S809-BATCH] ---- w4_k108_base ----
+[2026-12-19T23:21:23Z] [S809] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-19T23:21:23Z] [S809] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-19T23:21:23Z] [S809] bin re-check MATCH: p008-fa-meas libllama=a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a server=f4bb1f5e62a34ef1296818060ec94835738c255b987d6b44e963685348b32784 sycl=303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc common=e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa | version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-19T23:21:23Z] [S809] fixture MATCH (/mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt)
+[2026-12-19T23:21:23Z] [S809] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s809/runs/w4_k108_base/conditions.txt
+[2026-12-19T23:21:23Z] [S809] jit[before][steady]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T23:21:23Z
+[2026-12-19T23:21:23Z] [S809] page cache before load: buff/cache=24029500 kB
+[S809] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S809] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S809] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S809] dump|   GGML_SYCL_SPARSE_FA: 1
+[S809] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S809] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S809] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S809] dump|   GGML_SYCL_SPARSE_FA_QMAX: 1
+[S809] dump| SMOKE_OK device=SYCL0
+[2026-12-19T23:21:23Z] [S809] ==== w4_k108_base START variant=dflash qmax=0 debug=0 probe=1 npred=32
+[2026-12-19T23:21:23.943Z] TL w4_k108_base start variant=dflash qmax=0 debug=0 npred=32 fixture_sha=a2324a90c3bbe5f2
+[2026-12-19T23:21:40Z] [S809] server healthy (variant=dflash) load_s=17 pid=552228
+[2026-12-19T23:21:40.632Z] TL w4_k108_base server_healthy variant=dflash load_s=17 pid=552228
+[2026-12-19T23:21:40Z] [S809] vram poller started pid=552313 -> /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s809/runs/w4_k108_base/vram_poll.tsv
+[2026-12-19T23:21:40Z] [S809] vram post-load: OK used=35246993408 total=42748346368
+[2026-12-19T23:21:40.151Z] TL w4_k108_base request_send npred=32
+RES id=w4_k108_base wall=1011.069 prompt_n=109158 cache_n=0 pred_n=32 tps=7.192326761789441 sha=a2433232ff18 lp=- code=-
+[2026-12-19T23:38:31.276Z] TL w4_k108_base request_done rc=0 wall_total_s=1011
+[2026-12-19T23:38:31Z] [S809] request rc=0 wall_total_s=1011
+[2026-12-19T23:38:31Z] [S809] vram poller stopped
+[2026-12-19T23:38:31Z] [S809] server stopped; draining 5 s
+[2026-12-19T23:38:36Z] [S809] jit[after][steady]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T23:38:36Z
+[2026-12-19T23:38:36Z] [S809] census evidence: rows=17628 cols=64 p006lines=1 p008lines=1
+[2026-12-19T23:38:36Z] [S809] greedy sha MATCH (w4_k108_base mode=hard)
+[2026-12-19T23:38:36Z] [S809] acceptance lines: 1 (last: 17.07.255.883 I slot print_timing: id  0 | task 0 | draft acceptance = 0.66667 (   20 accepted /    30 generated), mean )
+assert_or_UR=0
+[2026-12-19T23:38:37Z] [S809] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-19T23:38:37.248Z] TL w4_k108_base end rc=0
+[2026-12-19T23:38:37Z] [S809] ==== w4_k108_base END rc=0
+[2026-12-19T23:38:37Z] [S809-BATCH] ---- w4_k108_base rc=0 ----
+[2026-12-19T23:38:37Z] [S809-BATCH] ---- w4_k108_gate ----
+[2026-12-19T23:38:38Z] [S809] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-19T23:38:38Z] [S809] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-19T23:38:38Z] [S809] bin re-check MATCH: p008-fa-meas libllama=a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a server=f4bb1f5e62a34ef1296818060ec94835738c255b987d6b44e963685348b32784 sycl=303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc common=e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa | version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-19T23:38:38Z] [S809] fixture MATCH (/mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt)
+[2026-12-19T23:38:38Z] [S809] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s809/runs/w4_k108_gate/conditions.txt
+[2026-12-19T23:38:38Z] [S809] jit[before][steady]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T23:38:38Z
+[2026-12-19T23:38:38Z] [S809] page cache before load: buff/cache=24036088 kB
+[S809] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S809] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S809] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S809] dump|   GGML_SYCL_SPARSE_FA: 1
+[S809] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S809] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S809] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S809] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S809] dump| SMOKE_OK device=SYCL0
+[2026-12-19T23:38:38Z] [S809] ==== w4_k108_gate START variant=dflash qmax=4 debug=0 probe=1 npred=32
+[2026-12-19T23:38:38.948Z] TL w4_k108_gate start variant=dflash qmax=4 debug=0 npred=32 fixture_sha=a2324a90c3bbe5f2
+[2026-12-19T23:38:55Z] [S809] server healthy (variant=dflash) load_s=17 pid=558782
+[2026-12-19T23:38:55.665Z] TL w4_k108_gate server_healthy variant=dflash load_s=17 pid=558782
+[2026-12-19T23:38:55Z] [S809] vram poller started pid=558867 -> /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s809/runs/w4_k108_gate/vram_poll.tsv
+[2026-12-19T23:38:55Z] [S809] vram post-load: OK used=35245486080 total=42748346368
+[2026-12-19T23:38:55.155Z] TL w4_k108_gate request_send npred=32
+RES id=w4_k108_gate wall=1007.161 prompt_n=109158 cache_n=0 pred_n=32 tps=14.068750808385882 sha=a2433232ff18 lp=- code=-
+[2026-12-19T23:55:42.370Z] TL w4_k108_gate request_done rc=0 wall_total_s=1007
+[2026-12-19T23:55:42Z] [S809] request rc=0 wall_total_s=1007
+[2026-12-19T23:55:42Z] [S809] vram poller stopped
+[2026-12-19T23:55:42Z] [S809] server stopped; draining 5 s
+[2026-12-19T23:55:47Z] [S809] jit[after][steady]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T23:55:47Z
+[2026-12-19T23:55:47Z] [S809] census evidence: rows=17628 cols=64 p006lines=1 p008lines=1
+[2026-12-19T23:55:47Z] [S809] greedy sha MATCH (w4_k108_gate mode=soft)
+[2026-12-19T23:55:47Z] [S809] acceptance lines: 1 (last: 17.03.347.568 I slot print_timing: id  0 | task 0 | draft acceptance = 0.66667 (   20 accepted /    30 generated), mean )
+assert_or_UR=0
+[2026-12-19T23:55:48Z] [S809] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62029824
+[2026-12-19T23:55:48.134Z] TL w4_k108_gate end rc=0
+[2026-12-19T23:55:48Z] [S809] ==== w4_k108_gate END rc=0
+[2026-12-19T23:55:48Z] [S809-BATCH] ---- w4_k108_gate rc=0 ----
+[TL] BATCH sha exact-match (D5-2): base==gate==a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72
+[TL] BATCH batch_done
+[2026-12-19T23:55:48Z] [S809-BATCH] W4 BATCH COMPLETE

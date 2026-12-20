@@ -1,0 +1,5 @@
+banner_lines_p006=1 banner_lines_p008=1
+tsv=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s809/census/w4_warm_gate.tsv
+rows=17628
+cols=64
+sha256:993e38d6cb7b4e3927c6a5485663340c091fe1e24701fbae1b465bc03aac6664  /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s809/census/w4_warm_gate.tsv
