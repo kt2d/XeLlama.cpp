@@ -1,0 +1,73 @@
+# S9-12 contradiction audit — read-only re-extraction (2026-12-21, desk session #107)
+# All commands read-only on committed local files. Zero GPU/build/Arc/web contact.
+# Purpose: cross-check result-009 transcribed values against last-confirmed canonical
+# values (map 90_next_actions.md rows + TASK-S9-0x/10 reports + committed raw analyses).
+# Verdict: no contradiction requiring a Row bounce. Definition-level differences are
+# documented reconciliations (items R1-R3), not conflicts.
+
+## A1 ceiling med values (S9-09b W4 / S9-09d W5) — MATCH
+# cmd: grep -n "ceiling_med" .../S9-09b/analysis/ceiling_w4.txt ; grep -n "ceiling_med" .../S9-09d/analysis/ceiling_w5.txt
+W4_fa_short  dev0 med 144.48 -> 137.21  ceiling_med= 5.04%  mean=10.99%  sens med 4.99% (dev1 identical 5.04/4.99)
+W4_fa_k40    dev0 med 170.09 -> 144.18  ceiling_med=15.23%  mean=23.84%  sens med 15.18% (dev1 15.23, sens 15.17)
+W5_fa_k108   dev0 med 178.85 -> 154.75  ceiling_med=13.47%  mean=21.45%  sens med 13.48% (dev1 13.47/154.76, sens 13.48)
+-> result-009 transcribes 5.04 / 15.23 / 13.47 (med primary), sens 4.99/15.18/15.17/13.48,
+   means 10.99/23.84/21.45. Test S9-11 independently re-derived all (rows CEIL-*, MATCH).
+
+## A2 decomposition span med + denominator ratios (S9-08 machine output) — MATCH
+# cmd: sed -n '95,100p' .../S9-08/analysis/analysis-out.txt
+short verify 144.6 -> 144.6 (x1.000); short decode 89.5 -> 89.4 (x1.002)
+40k verify   231.6 -> 168.5 (x1.374 = -27.2%); 40k decode 93.6 -> 93.6 (x1.000)
+108k verify  390.2 -> 179.3 (x2.176 = -54.0%); 108k decode 98.9 -> 98.8 (x1.001)
+-> Canonical QMAX=4 span med for result-009: 144.6 / 89.4 | 168.5 / 93.6 | 179.3 / 98.8 ms
+   [R1 reconciled] W2/W3 report-level med (144.4 / 93.5) differ by the documented final-partial-round
+   definition (TASK-S9-08 §⑤ / decomposition_qmax4.md §4 note): s704 head-to-head (nR-1 spans) side
+   = 144.6 lineage matches result-007 §3. Test S9-11 SPAN-* rows MATCH on the 144.6 side.
+   [R2 reconciled] S9-07 commit message cites S7-03 report med 389.9 (-54%); the s704 recomputed
+   S7-era med is 390.2 (x2.176). Both readings are "-54%"; result-009 uses the 390.2/x2.176 basis
+   (same-algorithm both sides). Distinct from result-008 matched-gate 389.48->179.32 (+53.96%) —
+   different instrument basis; not conflated in result-009.
+
+## A3 K3 bracket 4 arms raw recount (S9-05 desk_audit) — MATCH
+# cmd: sed -n '34,37p' .../S9-05/arc_evidence/desk_audit.txt
+short_verify  chains/R 17.6  q1 0.49%  q49 4.04%  (both ends < 4.5)
+short_decode  chains/R 16.8  q1 0.75%  q49 6.21% [ABOVE]  <- only straddle-possible end
+k40_verify    chains/R 44.0  q1 1.72%  q49 42.31% PHYSICALLY EXCLUDED (u49 97984 > busy 68533 us/R)
+k40_decode    chains/R 27.0  q1 2.62%  q49 64.24% PHYSICALLY EXCLUDED (u49 60126 > busy 47312 us/R)
+-> bracket [0.49%, 6.21%] = declared. Test S9-11 K3BR-lo/hi MATCH.
+   [R3 disclosed] Test independent re-derivation of the excluded k40_decode q49 end = 64.27 vs
+   recorded 64.24 (0.03 pt); either value is excluded by busy/R arithmetic -> bracket unaffected
+   (35_test.md supplementary notes). Not a conflict.
+
+## A4 #35226 buckets (S9-05FU bucket_rounds.txt) — MATCH
+# cmd: grep -n "51.2330|63.5151|ABSENT|47.98" .../S9-05/addendum-b13538/bucket_rounds.txt
+K5A_sv_40k rounds=1584: named canon-join 51.2330 MiB/R | superset 63.5151 MiB/R
+max bucket superset = 63.5151 -> ABSENT (400 MiB/round ratio: 6.3x below; declared band 100-1000)
+feature-buffer src_name rows (nextn|dflash|draft|feat|hidden|lattice|packed) = 0
+dflash-specific (sv-nov) total = 47.9870 MiB/round (main member = "' (transposed)'" CONT 47.6207)
+-> result-009 transcribes ABSENT / cheap-close.
+
+## A5 S9-10 recount-out key arithmetic — MATCH
+# cmd: grep -n "0.9301|0.6509|99.776|min free|222 us" .../S9-10/analysis/recount-out.txt
+saves 7.27 / 25.91 / 24.10 ms/R; 108k/40k = 0.9301 (-6.99%) -> saturation at 40k
+over-attribution ratio 15.23/23.4 = 0.6509; raw share x0.6509 = 13.32 vs measured 13.47 (-0.15 pp)
+K3 top 6.21 x 0.6509 = 4.04% < 5 (inversion needs coefficient > 0.805)
+prefill = 99.776% of 108k wall (prompt_ms 1004634.4 / wall 1006892 ms)
+A770 (drv1) min free = 2.29 GiB over 205 MOD samples; capacity bracket x262144 = [1072.6,1249.3] MiB
+CONT 47.6207 MiB/R -> 222 us/R at cited 225.4 GB/s = 0.131% of 40k verify span
+[R disclosed] TASK-S9-09d §5 phrases the 108k cross-check as "13.31 (+0.16 pp)" using x0.651;
+recount-out uses x0.6509 -> 13.32 (-0.15 pp). Rounding-presentation of the same product; same
+conclusion (measured 13.47 lands at the lower edge of the ~13-20% declared estimate band).
+
+## A6 Test S9-11 verdict — MATCH
+# cmd: grep -n "rows=110|mismatches=0|verdict=PASS" .workflow_doc/35_test.md
+rows=110 mismatches=0; verdict=PASS; reproducibility 2 runs diff=0; deviations 0/110.
+
+## A7 assets / branch facts (measured 2026-12-21 in this session)
+# cmd: git merge-base --is-ancestor <b> campaign-2026-12; git rev-parse; git branch --list 'p009*'
+p007-census2 54dfcb425 NOT-merged | p007-ablate 7eca679bb NOT-merged
+p008-probe 9d4a7a986 NOT-merged | p008-fa fa6f0e67f MERGED (D6 promotion, owner ruling)
+p008-fa-meas d29ab46d5 NOT-merged
+local 'p009*' branch list = 0 rows -> p009-probe@2449a2a23 / p009-ablate@98dc8b9aed54 exist
+Arc-side only (per S9-09a commit message), NEVER MERGE, removal OWNER-ONLY.
+campaign-2026-12 tip at session start = 1a8cfb900 (ahead 16 vs origin ref; push outstanding);
+result-009 closing commit is the single new commit made by this session (path-scoped, NO PUSH).
