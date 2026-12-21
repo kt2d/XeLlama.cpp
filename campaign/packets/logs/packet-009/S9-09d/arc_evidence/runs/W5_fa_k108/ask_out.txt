@@ -1,0 +1,1 @@
+RES id=W5_fa_k108 wall=816.595 prompt_n=109158 cache_n=0 pred_n=32 tps=6.072301919552577 sha=1992c1b0e969 lp=- code=-

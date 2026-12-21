@@ -1,0 +1,22 @@
+== measurement conditions (packet-009 W5 / S9-09d ablation fa@108k; instrument p009-ablate@98dc8b9ae NEVER MERGE; bin identical to W4) ==
+run=W5_b_k108 date=2026-12-20T23:39:07Z role=D2 canon 108k (a2433232.. HARD) + matched-base for ceiling
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf (variant=dflash)
+bin=/mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/p009ablate/bin/llama-server
+bin_identity=version: 1.1.0-dev (build 12991, commit 2449a2a23)|built with IntelLLVM 2026.2.0 for Linux x86_64| libllama.so=sha256:c5a7e9ebd4256002e96980bc013ea7ea1a3696a9a3baec741b16f8c585fc0b4b libllama-common.so=sha256:c7b7508aaec7a81ae377439529d3e438f56bb6533dde99bd2a2f96a50904d3fd libggml.so=sha256:e9e8ebd451e6a7508934fcd510c42d8f8e8bc5a71e8b47e3c03ce7ed411a8628 libggml-sycl.so=sha256:f7cc82b0c2be38c359b4e3a6f7f2c3aeb7a574ac70bdd89d0eda3695c5662e85 llama-server=sha256:3a4266ff19c1cef5a4d49574130c1bee081fc48c926f339da6f05a1ae089b6e2
+build_mode=JIT (owner-confirmed 2026-12-16; GGML_SYCL_DEVICE_ARCH unset)
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192 (-mg 0 omitted = default 0)
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99) [W5 arms are all dflash/verify shape]
+env9=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_SPARSE_FA_QMAX=4 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0 ZES_ENABLE_SYSMAN=1 (per-command env only, C7; effective values dumped post-load in qmax_dump.txt)
+census=ACTUAL GGML_SYCL_GRAPH_CENSUS=/mnt/nvme/XeLlama.cpp/.packet002/p009-run/s909d/census/W5_b_k108-20261220T233906Z.tsv (53-col OFF-schema)
+P009_ABLATE=unset (instrument inert)
+p009=ENVU tripwire unsets (P009_CPY_SPLIT/P009_SKIP/P007_ABLATE/P007_MEAS_MODE/P009_ABLATE)
+firing = rc0 AND census-exists AND >=1 row (abl_mask=32 AND abl_skip_fa>0) AND arming audit (CR-S9-09C C1 AND-formula; banner alone never evidence)
+P009_SKIP unused on ALL W5 arms (advisory C2: -u P009_SKIP per launch; interlock also refuses co-mount)
+GGML_SYCL_ENABLE_GRAPH=unset->default0
+verbosity=-lv 4 (declared deviation inherited from S7-02/S8 lineage)
+fixture=k108(a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02)
+npred=32 (S7-03/S9-07 verbatim for 108k arms)
+ask_cap=1200s (R3 per-arm cap; w5_decision ASK_CAP_K108=1200; observed W3 ask 1006.9 s)
+abort_rules=census-ON stall 600s kill / silence alert 1800s / hard kill 2700s (S9-07 measured ask 1006.9 s census-ON, row gap max 2.9 s)

@@ -1,0 +1,11 @@
+== W5 post-window snapshot utc=2026-12-21T00:18:04Z ==
+svc=inactive
+pgrep_llama_server=0 fuser=[]
+instrument 5-sha (window tail):
+3a4266ff19c1cef5a4d49574130c1bee081fc48c926f339da6f05a1ae089b6e2  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/p009ablate/bin/llama-server
+c5a7e9ebd4256002e96980bc013ea7ea1a3696a9a3baec741b16f8c585fc0b4b  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/p009ablate/bin/libllama.so.1.1.0
+c7b7508aaec7a81ae377439529d3e438f56bb6533dde99bd2a2f96a50904d3fd  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/p009ablate/bin/libllama-common.so.1.1.0
+e9e8ebd451e6a7508934fcd510c42d8f8e8bc5a71e8b47e3c03ce7ed411a8628  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/p009ablate/bin/libggml.so.1.1.1
+f7cc82b0c2be38c359b4e3a6f7f2c3aeb7a574ac70bdd89d0eda3695c5662e85  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009ablate/p009ablate/bin/libggml-sycl.so.1.1.1
+L0=OK used=62021632 total=42748346368
+jit: files=400 kb=734272 note=kernel-cache-compilation-not-drift

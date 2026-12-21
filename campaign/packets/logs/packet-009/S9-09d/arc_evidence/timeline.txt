@@ -1,0 +1,23 @@
+2026-12-20T23:39:05Z S909d pre-window guards GREEN, launching W5 batch
+2026-12-20T23:39:06.558Z W5_b_k108 begin mode=base variant=dflash fixture=k108 role=D2 canon 108k (a2433232.. HARD) + matched-base for ceiling
+2026-12-20T23:39:07.115Z W5_b_k108 JIT_SNAP mode=before [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T23:39:07Z]
+2026-12-20T23:39:07.131Z W5_b_k108 pagecache_before_kb=23844416
+2026-12-20T23:39:23.328Z W5_b_k108 server_healthy variant=dflash load_s=16 pid=687593
+2026-12-20T23:39:23.832Z W5_b_k108 vram_postload OK used=35242364928 total=42748346368 pagecache_kb=23848584
+2026-12-20T23:39:23.841Z W5_b_k108 ask_begin cap=1200
+2026-12-20T23:56:10.790Z W5_b_k108 ask_end rc=0 wall_s=1007
+2026-12-20T23:56:16.143Z W5_b_k108 pagecache_after_kb=23853620
+2026-12-20T23:56:16.257Z W5_b_k108 JIT_SNAP mode=after [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T23:56:16Z]
+2026-12-20T23:56:16.426Z W5_b_k108 end wall_s=1029
+2026-12-20T23:56:17.646Z W5_fa_k108 begin mode=abl variant=dflash fixture=k108 role=PRIMARY GATE arm (fa@108k ceiling; S9-09c FIRE decision w5_decision.md)
+2026-12-20T23:56:18.281Z W5_fa_k108 JIT_SNAP mode=before [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T23:56:18Z]
+2026-12-20T23:56:18.295Z W5_fa_k108 pagecache_before_kb=23853808
+2026-12-20T23:56:34.498Z W5_fa_k108 server_healthy variant=dflash load_s=16 pid=695005
+2026-12-20T23:56:35.796Z W5_fa_k108 vram_postload OK used=35223535616 total=42748346368 pagecache_kb=23854168
+2026-12-20T23:56:35.167Z W5_fa_k108 ask_begin cap=1200
+2026-12-21T00:10:11.670Z W5_fa_k108 ask_end rc=0 wall_s=816
+2026-12-21T00:10:17.660Z W5_fa_k108 pagecache_after_kb=23860188
+2026-12-21T00:10:17.202Z W5_fa_k108 FIRING rc=0 verdict=VERDICT: PASS-FIRING
+2026-12-21T00:10:17.260Z W5_fa_k108 JIT_SNAP mode=after [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-21T00:10:17Z]
+2026-12-21T00:10:17.495Z W5_fa_k108 end wall_s=839
+2026-12-21T00:18:04Z S909d post-window snapshot taken
