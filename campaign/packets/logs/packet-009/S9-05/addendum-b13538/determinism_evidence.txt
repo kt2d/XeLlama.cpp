@@ -1,0 +1,13 @@
+# S9-05FU determinism evidence (2026-12-21, desk-only, zero GPU contact)
+
+## addendum script: 3 consecutive runs, sha256
+7dd9ff954603c390db0108ad5fe72ab84eccf4c8aeb3995b8b1e64087f127e54  -
+7dd9ff954603c390db0108ad5fe72ab84eccf4c8aeb3995b8b1e64087f127e54  -
+7dd9ff954603c390db0108ad5fe72ab84eccf4c8aeb3995b8b1e64087f127e54  -
+
+## committed bucket_rounds.txt sha256:
+7dd9ff954603c390db0108ad5fe72ab84eccf4c8aeb3995b8b1e64087f127e54  addendum-b13538/bucket_rounds.txt
+
+## original s905_desk.py re-run vs committed desk_audit.txt (full stdout diff; 0 = determinism diff=0)
+rerun rc=0
+diff lines: 0

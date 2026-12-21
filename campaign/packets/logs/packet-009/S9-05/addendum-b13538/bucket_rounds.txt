@@ -1,0 +1,117 @@
+== [ROUNDS] canon round counts + CHK integrity (raw recount) ==
+K5A_nov_40k-20261220T144553Z: rounds(dev0)==rounds(dev1)=2592 chk_pairs_ok=13892 chk_pairs_bad=0 sub_rows=18568
+K5A_nov_short-20261220T143843Z: rounds(dev0)==rounds(dev1)=3216 chk_pairs_ok=17284 chk_pairs_bad=0 sub_rows=22856
+K5A_sv_40k-20261220T143917Z: rounds(dev0)==rounds(dev1)=1584 chk_pairs_ok=8655 chk_pairs_bad=0 sub_rows=40785
+K5A_sv_short-20261220T143808Z: rounds(dev0)==rounds(dev1)=1056 chk_pairs_ok=5717 chk_pairs_bad=0 sub_rows=28393
+
+== [BUCKET] bytes/round vs declared band [100, 1000] MiB/round ==
+K5A_nov_40k-20261220T144553Z:
+  bucket gdn_state  canon-join        448.9 MiB (   0.1732 MiB/round) | superset        448.9 MiB (   0.1732 MiB/round)
+  bucket named      canon-join       8528.6 MiB (   3.2904 MiB/round) | superset      31082.1 MiB (  11.9916 MiB/round)
+  max bucket superset = 11.9916 MiB/round -> ABSENT (400 MiB/round ratio: 33.4x below)
+K5A_nov_short-20261220T143843Z:
+  bucket gdn_state  canon-join        448.9 MiB (   0.1396 MiB/round) | superset        448.9 MiB (   0.1396 MiB/round)
+  bucket named      canon-join      10473.8 MiB (   3.2568 MiB/round) | superset      11063.5 MiB (   3.4401 MiB/round)
+  max bucket superset = 3.4401 MiB/round -> ABSENT (400 MiB/round ratio: 116.3x below)
+K5A_sv_40k-20261220T143917Z:
+  bucket gdn_state  canon-join        514.6 MiB (   0.3249 MiB/round) | superset        514.6 MiB (   0.3249 MiB/round)
+  bucket named      canon-join      81153.0 MiB (  51.2330 MiB/round) | superset     100607.9 MiB (  63.5151 MiB/round)
+  max bucket superset = 63.5151 MiB/round -> ABSENT (400 MiB/round ratio: 6.3x below)
+K5A_sv_short-20261220T143808Z:
+  bucket gdn_state  canon-join        447.8 MiB (   0.4241 MiB/round) | superset        447.8 MiB (   0.4241 MiB/round)
+  bucket named      canon-join       5710.9 MiB (   5.4080 MiB/round) | superset       6197.0 MiB (   5.8684 MiB/round)
+  max bucket superset = 5.8684 MiB/round -> ABSENT (400 MiB/round ratio: 68.2x below)
+
+== [SRC] top src_name groups (canon-join) per arm, bytes/round ==
+K5A_nov_40k-20261220T144553Z (top 12):
+     0.1732 MiB/round      470679552 B  op=C bucket=named src_name=' (view)'
+     0.0625 MiB/round      169869312 B  op=C bucket=named src_name='new_state-9'
+     0.0625 MiB/round      169869312 B  op=C bucket=named src_name='new_state-8'
+     0.0625 MiB/round      169869312 B  op=C bucket=named src_name='new_state-62'
+     0.0625 MiB/round      169869312 B  op=C bucket=named src_name='new_state-61'
+     0.0625 MiB/round      169869312 B  op=C bucket=named src_name='new_state-60'
+     0.0625 MiB/round      169869312 B  op=C bucket=named src_name='new_state-6'
+     0.0625 MiB/round      169869312 B  op=C bucket=named src_name='new_state-58'
+     0.0625 MiB/round      169869312 B  op=C bucket=named src_name='new_state-57'
+     0.0625 MiB/round      169869312 B  op=C bucket=named src_name='new_state-56'
+     0.0625 MiB/round      169869312 B  op=C bucket=named src_name='new_state-54'
+     0.0625 MiB/round      169869312 B  op=C bucket=named src_name='new_state-53'
+K5A_nov_short-20261220T143843Z (top 12):
+     0.1396 MiB/round      470679552 B  op=C bucket=named src_name=' (view)'
+     0.0625 MiB/round      210763776 B  op=C bucket=named src_name='new_state-9'
+     0.0625 MiB/round      210763776 B  op=C bucket=named src_name='new_state-8'
+     0.0625 MiB/round      210763776 B  op=C bucket=named src_name='new_state-62'
+     0.0625 MiB/round      210763776 B  op=C bucket=named src_name='new_state-61'
+     0.0625 MiB/round      210763776 B  op=C bucket=named src_name='new_state-60'
+     0.0625 MiB/round      210763776 B  op=C bucket=named src_name='new_state-6'
+     0.0625 MiB/round      210763776 B  op=C bucket=named src_name='new_state-58'
+     0.0625 MiB/round      210763776 B  op=C bucket=named src_name='new_state-57'
+     0.0625 MiB/round      210763776 B  op=C bucket=named src_name='new_state-56'
+     0.0625 MiB/round      210763776 B  op=C bucket=named src_name='new_state-54'
+     0.0625 MiB/round      210763776 B  op=C bucket=named src_name='new_state-53'
+K5A_sv_40k-20261220T143917Z (top 12):
+    47.6207 MiB/round    79095398400 B  op=T bucket=named src_name=' (transposed)'
+     3.3724 MiB/round     5601361920 B  op=C bucket=named src_name=' (view)'
+     0.0038 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l9 (reshaped)'
+     0.0038 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l8 (reshaped)'
+     0.0038 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l62 (reshaped)'
+     0.0038 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l61 (reshaped)'
+     0.0038 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l60 (reshaped)'
+     0.0038 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l6 (reshaped)'
+     0.0038 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l58 (reshaped)'
+     0.0038 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l57 (reshaped)'
+     0.0038 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l56 (reshaped)'
+     0.0038 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l54 (reshaped)'
+K5A_sv_short-20261220T143808Z (top 12):
+     3.5604 MiB/round     3942383616 B  op=C bucket=named src_name=' (view)'
+     1.6069 MiB/round     1779302400 B  op=T bucket=named src_name=' (transposed)'
+     0.0057 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l9 (reshaped)'
+     0.0057 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l8 (reshaped)'
+     0.0057 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l62 (reshaped)'
+     0.0057 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l61 (reshaped)'
+     0.0057 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l60 (reshaped)'
+     0.0057 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l6 (reshaped)'
+     0.0057 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l58 (reshaped)'
+     0.0057 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l57 (reshaped)'
+     0.0057 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l56 (reshaped)'
+     0.0057 MiB/round        6291456 B  op=G bucket=gdn_state src_name='cache_s_l54 (reshaped)'
+
+== [SRC-ALL] feature-buffer-name search across ALL sub rows (any bucket) ==
+K5A_nov_40k-20261220T144553Z: rows matching nextn|dflash|draft|feat|hidden|lattice|packed = 0 distinct (op,bucket,name), 0 B total
+K5A_nov_short-20261220T143843Z: rows matching nextn|dflash|draft|feat|hidden|lattice|packed = 0 distinct (op,bucket,name), 0 B total
+K5A_sv_40k-20261220T143917Z: rows matching nextn|dflash|draft|feat|hidden|lattice|packed = 0 distinct (op,bucket,name), 0 B total
+K5A_sv_short-20261220T143808Z: rows matching nextn|dflash|draft|feat|hidden|lattice|packed = 0 distinct (op,bucket,name), 0 B total
+
+== [DIFF] dflash-specific src_name groups (sv minus nov, per fixture) ==
+K5A_sv_short-20261220T143808Z minus K5A_nov_short-20261220T143843Z: 385 sv-only groups, total 1.9741 MiB/round
+     1.6069 MiB/round  op=T bucket=named src_name=' (transposed)'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-9'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-8'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-62'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-61'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-60'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-6'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-58'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-57'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-56'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-54'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-53'
+K5A_sv_40k-20261220T143917Z minus K5A_nov_40k-20261220T144553Z: 385 sv-only groups, total 47.9870 MiB/round
+    47.6207 MiB/round  op=T bucket=named src_name=' (transposed)'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-9'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-8'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-62'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-61'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-60'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-6'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-58'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-57'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-56'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-54'
+     0.0024 MiB/round  op=G bucket=named src_name='conv_hist-53'
+
+== [VERDICT] per arm against declared band ==
+K5A_nov_40k-20261220T144553Z: ABSENT (max bucket 11.9916 MiB/round vs band [100,1000])
+K5A_nov_short-20261220T143843Z: ABSENT (max bucket 3.4401 MiB/round vs band [100,1000])
+K5A_sv_40k-20261220T143917Z: ABSENT (max bucket 63.5151 MiB/round vs band [100,1000])
+K5A_sv_short-20261220T143808Z: ABSENT (max bucket 5.8684 MiB/round vs band [100,1000])
