@@ -1,0 +1,65 @@
+== 0) input files (sha256[:16]) ==
+  s908 table       9dd38ae7b1601132  logs/packet-009/S9-08/analysis/analysis-out.txt
+  decomp md        04908cd173025c4f  logs/packet-009/S9-08/analysis/decomposition_qmax4.md
+  ceiling_w4       7159fec2050e7880  logs/packet-009/S9-09b/analysis/ceiling_w4.txt
+  ceiling_w5       da74a08b8fa0505b  logs/packet-009/S9-09d/analysis/ceiling_w5.txt
+  s905fu buckets   7dd9ff954603c390  logs/packet-009/S9-05/addendum-b13538/bucket_rounds.txt
+  W5_b req         c8a041ca5c63f8c7  logs/packet-009/S9-09d/arc_evidence/runs/W5_b_k108/requests.jsonl
+  W5_fa req        99f6d6fd7f2a074d  logs/packet-009/S9-09d/arc_evidence/runs/W5_fa_k108/requests.jsonl
+  W5_b vram_poll   c83783a0fa05dde7  logs/packet-009/S9-09d/arc_evidence/runs/W5_b_k108/vram_poll.tsv
+  W4_b_k40 req     a3a24088e5f54785  logs/packet-009/S9-09b/arc_evidence/runs/W4_b_k40/requests.jsonl
+  W4_b_short req   af57d1865c8bc490  logs/packet-009/S9-09b/arc_evidence/runs/W4_b_short/requests.jsonl
+  w5_recount       a3b4230c9f2cfc1c  logs/packet-009/S9-09c/analysis/w5_recount.txt
+  result-003       07c6b13bfb25331a  result-003-determinism-and-promotion-gate.md
+  result-004       ac3561e96491c755  result-004-capacity-and-replay.md
+  result-005       2068a7fae853136c  result-005-xmx-intake.md
+
+== 1) fa ablation ceilings: recomputed from reported med spans (spans printed at 2dp) ==
+  W4_fa_short  dev0(B60): 144.48 -> 137.21 ms | reported 5.04% / recomputed 5.032% | save 7.27 ms/R | MATCH(2dp)
+  W4_fa_short  dev1(A770): 144.49 -> 137.21 ms | reported 5.04% / recomputed 5.038% | save 7.28 ms/R | MATCH(2dp)
+  W4_fa_k40    dev0(B60): 170.09 -> 144.18 ms | reported 15.23% / recomputed 15.233% | save 25.91 ms/R | MATCH(2dp)
+  W4_fa_k40    dev1(A770): 170.09 -> 144.18 ms | reported 15.23% / recomputed 15.233% | save 25.91 ms/R | MATCH(2dp)
+  W5_fa_k108   dev0(B60): 178.85 -> 154.75 ms | reported 13.47% / recomputed 13.475% | save 24.10 ms/R | MATCH(2dp)
+  W5_fa_k108   dev1(A770): 178.85 -> 154.76 ms | reported 13.47% / recomputed 13.469% | save 24.09 ms/R | MATCH(2dp)
+  absolute save ms/R: short 7.27 -> 40k 25.91 -> 108k 24.10 | 108k/40k = 0.9301 (-6.99%) -> SATURATION at 40k (TASK-S9-09d §7 mechanism, confirmed)
+
+== 2) screen over-attribution (U_prod screen vs measured ceiling) ==
+  U_prod(fa@40k verify dev1) = 23.4%  vs measured 15.23% -> ratio 0.6509
+  U_prod(fa@108k verify dev1)= 24.7%  vs measured 13.47% -> ratio 0.5453 (looser side, TASK-S9-09d §5)
+  raw med-span share fa@108k dev1 = 20.46%  (re-parsed from w5_recount.txt L15)
+  raw share x 0.6509 = 13.32%  vs measured 13.47 (delta -0.15 pp)
+  corrected U_prod(fa@108k) = 16.08% (TASK-S9-09b §7 '~16%' territory)
+  K3 bracket top 6.21% x 0.6509 = 4.04% -> BELOW 5% [correction-coefficient sensitivity: needed ratio > 0.805 to keep K3 >= 5%]
+
+== 3) session-wall shares (raw requests.jsonl) ==
+  108k base W5_b_k108: prompt_ms 1004634.4 / wall 1006892 ms = 99.776% prefill | completion 32 | cache_n 0
+  40k base W4_b_k40: prompt_ms 299642.2 / wall 301657 ms = 99.332% prefill | completion 32 | cache_n 0
+  short base W4_b_short: prompt_ms 7763.4 / wall 10832 ms = 71.671% prefill | completion 64 | cache_n 0
+  108k: 12 verify rounds x 178.85 = 2146 ms of round floor = 0.214% of prefill
+  ENTIRE fa@108k ceiling in session currency: 12 x 24.10 = 289 ms = 0.0288% of prefill wall (1004.6 s)
+  => 1% of prefill wall = 35x the entire fa verify ceiling (single cold run, cache_n=0; production prefix reuse unmeasured)
+  fa-ablate prompt_ms 811429.7 vs base 1004634.4 -> -19.23% (structural disclosure re-derived; -19.23% in TASK-S9-09d §7; NOT operational)
+
+== 4) VRAM headroom raw minima (W5_b_k108 vram_poll.tsv) + capacity bracket ==
+  B60(drv0): min free = 3.18 GiB over 205 MOD samples
+  A770(drv1): min free = 2.29 GiB over 205 MOD samples
+  bracket [4.19, 4.88] KiB/token (result-004 L71) x 262144 tok = [1072.6, 1249.3] MiB;  intercept cross-check 4.1919 x 262144 / 1024 = 1073.1 MiB (recorded 1073.12)
+  estimate line: result-004 L223 (1-2 dev-weeks, <=1.5 GiB@262k ctx-linear, R7 owner-ruling required)
+
+== 5) K5 residual (named copy members) — time order from cited-bandwidth arithmetic ==
+  named canon MiB/round (bucket_rounds.txt, re-parsed): sv_40k 51.2330 / sv_short 5.4080  (S9-05FU table: 51.233 / 5.408)
+  CONT src_name line (sv_40k top member, bucket_rounds.txt L53): 47.6207 MiB/round op=T src=' (transposed)'
+  CONT 47.62 MiB/R / 225.4 GB/s = 222 us/R = 0.131% of 40k verify span
+  copy launch-floor L@40k dev1 = 1.21%  => K5 named-residual upper order = low single-digit %
+  (bytes != time; class not ablatable (R3); this is an upper ORDER from cited bandwidth, not a measurement)
+
+== 6) denominator compression carried (s908 decomposition, s704-verbatim both sides) ==
+  40k verify x1.374 (decomposition_qmax4.md L84) / 108k verify x2.176 (L86); decode legs x1.000-1.002 (unchanged)
+
+== 7) >=62k baseline-side nondeterminism (commu_fast diagnostic target) ==
+  result-003 L93: **3/3 別値 = MOVES**。つまり ≥62k の非決定性は**本 packet のどの run 以前から baseline 側に存在**
+
+== 8) production XMX non-fire (indexer-f16 / #34190 domain) ==
+  result-005 L30: `dynamic_precision≠F32` でしか発火しない。**q8_0 は type_bit=0 ⇒ TYPES が何であれ xmx_combo=−1 で不発火**。
+
+RECOUNT DONE rc=0

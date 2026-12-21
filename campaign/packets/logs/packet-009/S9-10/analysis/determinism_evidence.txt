@@ -1,0 +1,16 @@
+# S9-10 determinism evidence (desk; commands run 2026-12-21 in this session, offline, zero GPU/build/Arc/web)
+
+## A) canonical analyzer re-runs vs committed outputs (all diff must be 0)
+s908_analyze.py rc=0 diff_lines=0 sha256_16=9dd38ae7b1601132
+s909b_ceiling.py  rc=0 diff_lines=0 sha256_16=7159fec2050e7880
+s909d_ceiling.py  rc=0 diff_lines=0 sha256_16=da74a08b8fa0505b
+
+## B) s910_recount.py determinism (3 runs, diff=0)
+run1 rc=0
+run2 rc=0
+run3 rc=0
+diff(run1,run2) lines = 0
+diff(run2,run3) lines = 0
+diff(committed recount-out.txt, run1) lines = 0
+recount-out.txt sha256_16 = c5d694f3bd472516
+stderr bytes = 0
