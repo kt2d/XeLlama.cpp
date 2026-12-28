@@ -6,6 +6,9 @@
 #include "ggml-cpp.h"
 
 #include <algorithm>
+#include <atomic>
+#include <cstdlib>
+#include <thread>
 #include <cassert>
 #include <cmath>
 #include <cstddef>
@@ -2685,12 +2688,85 @@ static enum ggml_status ggml_backend_meta_graph_compute(ggml_backend_t backend, 
     };
 
 
+    static const bool g_parallel_submit = []() {
+        const char * env = std::getenv("GGML_META_PARALLEL_SUBMIT");
+        return env != nullptr && env[0] == '1';
+    }();
+    const bool use_parallel = g_parallel_submit && n_backends == 2;
+
+    struct meta_parallel_submitter {
+        std::atomic<int> state{0}; // 0=idle, 1=run, 2=exit
+        ggml_backend_t   backend = nullptr;
+        ggml_cgraph *    cgraph  = nullptr;
+        ggml_status      status  = GGML_STATUS_SUCCESS;
+        std::thread      worker;
+
+        meta_parallel_submitter() {
+            worker = std::thread([this]() {
+                int spins = 0;
+                for (;;) {
+                    const int s = state.load(std::memory_order_acquire);
+                    if (s == 1) {
+                        spins = 0;
+                        status = ggml_backend_graph_compute_async(backend, cgraph);
+                        state.store(0, std::memory_order_release);
+                    } else if (s == 2) {
+                        return;
+                    } else {
+                        if (++spins < 4096) {
+#if defined(__x86_64__) || defined(_M_X64)
+                            __builtin_ia32_pause();
+#endif
+                        } else {
+                            std::this_thread::yield();
+                        }
+                    }
+                }
+            });
+        }
+        ~meta_parallel_submitter() {
+            state.store(2, std::memory_order_release);
+            if (worker.joinable()) {
+                worker.join();
+            }
+        }
+        void launch(ggml_backend_t b, ggml_cgraph * g) {
+            backend = b;
+            cgraph  = g;
+            state.store(1, std::memory_order_release);
+        }
+        ggml_status wait() {
+            int spins = 0;
+            while (state.load(std::memory_order_acquire) != 0) {
+                if (++spins < 4096) {
+#if defined(__x86_64__) || defined(_M_X64)
+                    __builtin_ia32_pause();
+#endif
+                } else {
+                    std::this_thread::yield();
+                }
+            }
+            return status;
+        }
+    };
+
     for (size_t i = 0; i < backend_ctx->n_subgraphs; i++) {
-        for (size_t j = 0; j < n_backends; j++) {
-            auto & bcj = backend_ctx->backend_configs[j];
-            const ggml_status status = ggml_backend_graph_compute_async(bcj.backend, bcj.cgraphs[i].cgraph_main);
-            if (status != GGML_STATUS_SUCCESS) {
-                return status;
+        if (use_parallel) {
+            static meta_parallel_submitter g_ps;
+            auto & bc0 = backend_ctx->backend_configs[0];
+            auto & bc1 = backend_ctx->backend_configs[1];
+            g_ps.launch(bc1.backend, bc1.cgraphs[i].cgraph_main);
+            const ggml_status s0 = ggml_backend_graph_compute_async(bc0.backend, bc0.cgraphs[i].cgraph_main);
+            const ggml_status s1 = g_ps.wait();
+            if (s0 != GGML_STATUS_SUCCESS) { return s0; }
+            if (s1 != GGML_STATUS_SUCCESS) { return s1; }
+        } else {
+            for (size_t j = 0; j < n_backends; j++) {
+                auto & bcj = backend_ctx->backend_configs[j];
+                const ggml_status status = ggml_backend_graph_compute_async(bcj.backend, bcj.cgraphs[i].cgraph_main);
+                if (status != GGML_STATUS_SUCCESS) {
+                    return status;
+                }
             }
         }
 
