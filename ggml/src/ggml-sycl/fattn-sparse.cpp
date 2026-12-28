@@ -274,7 +274,7 @@ static bool sparse_fa_prefill_applicable(const ggml_tensor * dst,
         return false;
     }
 
-    if (Q->ne[1] <= 1 || Q->ne[3] != 1 || dst->ne[2] != Q->ne[1] || dst->ne[3] != 1) {
+    if (Q->ne[1] < 32 || Q->ne[3] != 1 || dst->ne[2] != Q->ne[1] || dst->ne[3] != 1) {
         return false;
     }
     if (K->ne[3] != 1 || V->ne[3] != 1 || mask->ne[2] != 1 || mask->ne[3] != 1) {
@@ -432,7 +432,7 @@ bool ggml_sycl_flash_attn_ext_sparse(ggml_backend_sycl_context & ctx, ggml_tenso
     // like the historical `return false` here did, so the env-off path is
     // unchanged; with qmax > 1 a verify-sized Q may ride the decode gather.
     if (sparse_fa_enabled() && sparse_fa_prefill_chunk() > 0 &&
-            dst->src[0] != nullptr && dst->src[0]->ne[1] > 1) {
+            dst->src[0] != nullptr && dst->src[0]->ne[1] >= 32) {
         int64_t chunk  = 0;
         int64_t n_kv_g = 0;
         if (sparse_fa_prefill_applicable(dst, chunk, n_kv_g)) {
