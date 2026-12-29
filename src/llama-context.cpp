@@ -1099,6 +1099,8 @@ static void llama_log_reserve_tensors(const ggml_cgraph * gf) {
     LLAMA_LOG_INFO("%s: END nodes_total = %.2f MiB (sum of node tensor nbytes;"
             " ggml-alloc alignment/reuse not reflected)\n",
             __func__, nbytes_nodes / 1024.0 / 1024.0);
+}
+
 std::vector<std::pair<ggml_backend_t, size_t>> llama_context::moe_cache_borrow_reserve(const llama_memory_context_i * mctx) {
     std::vector<std::pair<ggml_backend_t, size_t>> res;
 

@@ -87,7 +87,6 @@
 #include "ggml-sycl/cumsum.hpp"
 #include "ggml-sycl/diag.hpp"
 #include "ggml-sycl/gated_delta_net.hpp"
-#include "ggml-sycl/pool.hpp"
 #include "ggml-sycl/xmx-compat.hpp"
 #include "ggml-sycl/top-k-mask.hpp"
 #include "ggml-sycl/inkling2.hpp"
@@ -8244,8 +8243,6 @@ static bool do_ggml_backend_sycl_device_supports_op(ggml_backend_dev_t dev, cons
                 return id != nullptr && std::strcmp(id, "ggml_internal_top_k_rows") == 0 &&
                        ggml_sycl_internal_top_k_rows_supported(op);
             }
-        case GGML_OP_POOL_2D:
-        case GGML_OP_POOL_1D:
         case GGML_OP_ACC:
             return true;
         case GGML_OP_PAD:
@@ -8858,3 +8855,18 @@ ggml_backend_t ggml_backend_sycl_init(int device) {
 }
 
 GGML_BACKEND_DL_IMPL(ggml_backend_sycl_reg)
+
+// [merge-upstream] stub for removed ggml_sycl_dpas_gemm_q4_k
+bool ggml_sycl_dpas_gemm_q4_k(
+    int                device,
+    const ggml_tensor * src0,
+    const char *        src0_dd_i,          // reordered Q4_K weights of this device
+    const char *        src1_ddq_i,         // activations in the SoA Q8_1 layout
+    float *             dst_dd_i,
+    int64_t             row_diff,           // weight rows of this device
+    int64_t             src1_ncols,         // activation columns (tokens)
+    int64_t             src1_padded_col_size,
+    int                 ldd,
+    dpct::queue_ptr     stream) {
+    return false;
+}
