@@ -131,6 +131,9 @@ static bool fattn_dpas_sg8_supported(const ggml_tensor * dst) {
 #endif // GGML_SYCL_FA_DPAS_SG8_BUILD
 
 bool ggml_sycl_flash_attn_ext_dpas_supported(int device, const ggml_tensor * dst) {
+    if (dst->src[1]->type == GGML_TYPE_F16 && dst->src[2]->type == GGML_TYPE_F16) {
+        return ggml_sycl_flash_attn_ext_dpas_f16_supported(device, dst);
+    }
 #if GGML_SYCL_FA_DPAS_SG8_BUILD
     // ACM devices take the sg8 judgment when its toggle is on; the Xe2 judgment below is unchanged
     if (g_ggml_sycl_fa_dpas && g_ggml_sycl_fa_dpas_sg8 &&
@@ -1297,6 +1300,10 @@ static void fattn_dpas_sg8_dispatch(ggml_backend_sycl_context & ctx, ggml_tensor
 #endif // GGML_SYCL_FA_DPAS_SG8_BUILD
 
 void ggml_sycl_flash_attn_ext_dpas(ggml_backend_sycl_context & ctx, ggml_tensor * dst) {
+    if (dst->src[1]->type == GGML_TYPE_F16 && dst->src[2]->type == GGML_TYPE_F16) {
+        ggml_sycl_flash_attn_ext_dpas_f16(ctx, dst);
+        return;
+    }
 #if GGML_SYCL_FA_DPAS_SG8_BUILD
     if (fattn_dpas_sg8_support_arch(ggml_sycl_info().devices[ctx.device].hw_info.arch)) {
         fattn_dpas_sg8_dispatch(ctx, dst);

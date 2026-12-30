@@ -108,7 +108,7 @@ int g_ggml_sycl_fa_onednn_max_kv = 0;
 int g_ggml_sycl_enable_mkl_fa = 1;
 int g_ggml_sycl_fa_dpas = 1;
 int g_ggml_sycl_fa_dpas_sg8 = 0;
-int g_ggml_sycl_dpas_gemm = 1;
+int g_ggml_sycl_dpas_gemm = 0;
 int g_ggml_sycl_xmx_sg8 = 0;
 int g_ggml_sycl_xmx_sg8_grf = 128;
 int g_ggml_sycl_fa_sg8_probe = 0;
@@ -481,7 +481,7 @@ static void ggml_check_sycl() try {
         g_ggml_sycl_enable_mkl_fa = ggml_sycl_get_env("GGML_SYCL_ENABLE_MKL_FA", 1);
         g_ggml_sycl_fa_dpas = ggml_sycl_get_env("GGML_SYCL_FA_DPAS", 1);
         g_ggml_sycl_fa_dpas_sg8 = ggml_sycl_get_env("GGML_SYCL_FA_DPAS_SG8", 0);
-        g_ggml_sycl_dpas_gemm = ggml_sycl_get_env("GGML_SYCL_DPAS_GEMM", 1);
+        g_ggml_sycl_dpas_gemm = ggml_sycl_get_env("GGML_SYCL_DPAS_GEMM", 0);
         g_ggml_sycl_xmx_sg8 = ggml_sycl_get_env("GGML_SYCL_XMX_SG8", 0);
         g_ggml_sycl_xmx_sg8_grf = ggml_sycl_get_env("GGML_SYCL_XMX_SG8_GRF", 128) == 256 ? 256 : 128;
         g_ggml_sycl_fa_sg8_probe = ggml_sycl_get_env_fa_sg8_probe("GGML_SYCL_FA_SG8_PROBE");
