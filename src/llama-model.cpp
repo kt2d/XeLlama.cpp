@@ -49,6 +49,8 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_qwen4exp(params);
         case LLM_ARCH_DFLASH:
             return new llama_model_dflash(params);
+        case LLM_ARCH_MUSE_GLIMMER:
+            return new llama_model_muse_glimmer(params);
         default:
             throw std::runtime_error(std::string("unsupported model architecture: '") + llm_arch_name(arch) + "'");
     }
@@ -219,6 +221,9 @@ struct ggml_backend_meta_split_state llama_meta_device_get_split_state(const str
         }
         const ggml_tensor * tensor_axis_0 = suffix.empty() ? tensor : ud->model->get_tensor((prefix + suffix).c_str());
         if (tensor_axis_0 == nullptr) {
+            if (suffix_fallback.empty()) {
+                LLAMA_LOG_ERROR("%s: missing tensor %s for %s (il=%d)\n", __func__, (prefix + suffix).c_str(), tensor_name.c_str(), il);
+            }
             GGML_ASSERT(!suffix_fallback.empty());
             tensor_axis_0 = ud->model->get_tensor((prefix + suffix_fallback).c_str());
         }
@@ -2755,6 +2760,15 @@ llama_memory_i * llama_model::create_memory(const llama_memory_params & params, 
     }
 
     memory_layers layers = get_memory_layers(params, cparams);
+
+    if (arch == LLM_ARCH_QWEN35 && hparams.indexer_head_size > 0) {
+        layers.attn = [this](uint32_t il) { return il < hparams.n_layer() && !hparams.is_recr(il); };
+        layers.recr = [this](uint32_t il) { return il < hparams.n_layer() &&  hparams.is_recr(il); };
+        layers.use_idx = true;
+        layers.idx = [this](uint32_t il) {
+            return il < hparams.n_layer() && !hparams.is_recr(il) && hparams.is_indexer_full(il);
+        };
+    }
 
     if (!llm_arch_is_hybrid(arch)) {
         return create_memory_attn(params, cparams, layers);
