@@ -1,0 +1,26 @@
+[2026-12-18T02:03:12Z] === corrected graft detector ===
+[2026-12-18T02:03:12Z] shallow flag (pre-existing): true
+[2026-12-18T02:03:12Z] shallow boundary commits: 196ccf48fc73ff16df8fed486071afba1ff71031 4e79b86168a054ee3ad936cb805eda25bd72cb5b 92158bf84971767aee5502e5ed55a1b8f996293f 
+[2026-12-18T02:03:12Z] boundary 196ccf48fc73ff16df8fed486071afba1ff71031 NOT on TIP chain (unrelated ancient lineage)
+[2026-12-18T02:03:12Z] boundary 4e79b86168a054ee3ad936cb805eda25bd72cb5b NOT on TIP chain (unrelated ancient lineage)
+[2026-12-18T02:03:12Z] boundary 92158bf84971767aee5502e5ed55a1b8f996293f NOT on TIP chain (unrelated ancient lineage)
+[2026-12-18T02:03:12Z] FETCH_HEAD=0375491d301110ea68c8b908a1e9dd417811a67e (expect 0375491d301110ea68c8b908a1e9dd417811a67e)
+[2026-12-18T02:03:12Z] count d957b22e2..TIP = 11 (expect 11)
+[2026-12-18T02:03:12Z] count TIP = 12987 (expect 12987)
+[2026-12-18T02:03:12Z] is-ancestor BASE TIP exit=0
+[2026-12-18T02:03:12Z] graft detector PASS v2: campaign-scope chain complete (no repair needed; shallow flag is pre-existing, out of scope)
+[2026-12-18T02:03:12Z] === cut working branch p006-gdn-fuse from BASE (acceptance: both sides) ===
+[2026-12-18T02:03:12Z] checkout exit=0
+Switched to a new branch 'p006-gdn-fuse'
+[2026-12-18T02:03:12Z] BRANCH now: p006-gdn-fuse @ 79ab8b248104ee353ba9d19885c6c218e90b613f
+[2026-12-18T02:03:13Z] count HEAD after checkout = 12986 (expect 12986)
+[2026-12-18T02:03:13Z] tracked dirty lines after checkout (expect 0): 0
+79ab8b248104ee353ba9d19885c6c218e90b613f campaign: premise sheet v1 record completion (indexer_k type, reserve ctx-slice)
+[2026-12-18T02:03:13Z] nest refs after:
+refs/heads/campaign-2026-12 8099914ec
+refs/heads/campaign-2026-12-p003 431b7ccf4
+refs/heads/p004-capacity eb42a7239
+refs/heads/p005-xmx 341a3e925
+refs/heads/p006-gdn-fuse 79ab8b248
+refs/heads/top-k-mask 9b26302a8
+[2026-12-18T02:03:13Z] === PHASE A2 DONE (proceed to Phase B build) ===

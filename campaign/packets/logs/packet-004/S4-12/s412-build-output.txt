@@ -1,0 +1,60 @@
+[2026-12-17T01:32:58Z] === S4-12 rebuild start ===
+[2026-12-17T01:32:58Z] shared tree HEAD: 431b7ccf488da084f5689ec07ee78adc39789754 (read-only; expect 431b7ccf4...)
+[2026-12-17T01:32:58Z] nest HEAD before: 0adf435ae9795fbd725f1ae4fe9fb4d578f93cad
+[2026-12-17T01:32:58Z] nest tracked-dirty lines: 0
+[2026-12-17T01:32:58Z] -- bin sha BEFORE rebuild (expect 47e6b477... for p004log) --
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server
+3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed  /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server
+3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server
+[2026-12-17T01:32:58Z] pre service: inactive | pgrep llama-server count: 0
+[2026-12-17T01:33:00Z] toolchain: cmake version 4.3.4 | Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+[2026-12-17T01:33:00Z] JIT (owner-confirmed 2026-12-16): GGML_SYCL_DEVICE_ARCH=[<unset>]
+From /mnt/nvme/XeLlama.cpp/.packet002/s412/p004-capacity-eb42a7239.bundle
+   0adf435ae..eb42a7239  p004-capacity -> p004-capacity
+[2026-12-17T01:33:00Z] fetched p004-capacity = eb42a7239d008da28fba765d02efdce7a0aa2e99
+Previous HEAD position was 0adf435ae S4-01 packet-004 work1: optional per-tensor reserve breakdown log (LLAMA_RESERVE_TENSOR_LOG)
+HEAD is now at eb42a7239 S4-12 packet-004: make LLAMA_RESERVE_TENSOR_LOG require a non-empty value (comment/impl drift fix)
+[2026-12-17T01:33:00Z] HEAD now: eb42a7239d008da28fba765d02efdce7a0aa2e99
+[2026-12-17T01:33:00Z] diff 0adf435ae..HEAD:
+ src/llama-context.cpp | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+[2026-12-17T01:33:00Z] -- predicate logic test (extracted verbatim from src/llama-context.cpp; standalone, no GPU, not llama-server) --
+    static const bool enable = []() {
+        const char * LLAMA_RESERVE_TENSOR_LOG = getenv("LLAMA_RESERVE_TENSOR_LOG");
+        return LLAMA_RESERVE_TENSOR_LOG != nullptr && LLAMA_RESERVE_TENSOR_LOG[0] != '\0';
+    }();
+/mnt/nvme/XeLlama.cpp/.packet002/s412/predtest/predtest.cpp: In function ‘int main()’:
+/mnt/nvme/XeLlama.cpp/.packet002/s412/predtest/predtest.cpp:8:45: error: expected ‘}’ at end of input
+    8 | printf("enable=%d\n",(int)enable); return 0;
+      |                                             ^
+/mnt/nvme/XeLlama.cpp/.packet002/s412/predtest/predtest.cpp:3:11: note: to match this ‘{’
+    3 | int main(){
+      |           ^
+env: '/mnt/nvme/XeLlama.cpp/.packet002/s412/predtest/predtest': No such file or directory
+env: use -[v]S to pass options in shebang lines
+s412_rebuild.sh: line 47: /mnt/nvme/XeLlama.cpp/.packet002/s412/predtest/predtest: No such file or directory
+s412_rebuild.sh: line 48: /mnt/nvme/XeLlama.cpp/.packet002/s412/predtest/predtest: No such file or directory
+[2026-12-17T01:33:00Z] clean rebuild: rm -rf p004log && configure && build -j8
+[2026-12-17T01:33:03Z] configure exit=0 in 3s
+-- GGML_SYCL_TARGET=INTEL
+[2026-12-17T01:33:03Z] build -j 8 (expect ~240s; raw log: /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log-build-s412.log) ...
+[2026-12-17T01:37:04Z] build exit=0 in 241s
+[2026-12-17T01:37:04Z] build errors: 0 | warnings: 15794 (S4-01 noise band 15,819-15,828)
+[100%] Linking CXX executable ../bin/llama
+[100%] Built target llama-app
+[2026-12-17T01:37:04Z] -- bin sha AFTER rebuild --
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server
+0242b9656565a4e0cf9bfeaec594164b5e1aca0cfdfa8f2b124620f0e741579b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so
+16cba0b0b34585985182c190b992c0e75bf40178b612b9ec2b8eabbc4d1c74d3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libggml-sycl.so.1
+16cba0b0b34585985182c190b992c0e75bf40178b612b9ec2b8eabbc4d1c74d3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libggml-sycl.so.1.1.1
+[2026-12-17T01:37:04Z] llama-server --version (cwd=/home/opencode, outside git tree; GPU untouched):
+version: 1.1.0-dev (build 12964, commit eb42a7239)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+[2026-12-17T01:37:04Z] grep patch tag in libllama.so: 1
+[2026-12-17T01:37:04Z] post: HEAD=eb42a7239d008da28fba765d02efdce7a0aa2e99 p004-capacity=eb42a7239d008da28fba765d02efdce7a0aa2e99
+[2026-12-17T01:37:04Z] post shared tree HEAD: 431b7ccf488da084f5689ec07ee78adc39789754
+[2026-12-17T01:37:04Z] post bbase/bafter-p003 (expect unchanged):
+3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed  /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server
+3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server
+[2026-12-17T01:37:04Z] post service: inactive | pgrep llama-server count: 0
+[2026-12-17T01:37:04Z] === ALL DONE ===

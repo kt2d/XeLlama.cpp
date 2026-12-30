@@ -1,0 +1,209 @@
+### (a) gate headline values (median-primary / sens / mean; analysis-out §8)
+--- W3 (40k) ---
+== 8) matched reduction (D3 algorithm; median-primary; sensitivity line; per-round) ==
+  40k dev0(B60) base: n=11 med=  232.27 mean=  266.16 p10=  231.61 p90=  259.81
+   dev0(   ) gate: n=11 med=  168.92 mean=  201.31 p10=  168.60 p90=  196.39
+   dev0(   ) reduction med=+27.274% (sens line [drop 1st+last]=+27.325% | mean-driven=+24.363%)
+  40k gate verdict dev0: PASS (median-primary, invariant-on-sens-line)
+  40k dev1(A770) base: n=11 med=  232.27 mean=  266.15 p10=  231.60 p90=  259.81
+   dev1(   ) gate: n=11 med=  168.92 mean=  201.31 p10=  168.60 p90=  196.51
+   dev1(   ) reduction med=+27.275% (sens line [drop 1st+last]=+27.324% | mean-driven=+24.361%)
+  40k gate verdict dev1: PASS (median-primary, invariant-on-sens-line)
+  short dev0(B60) base: n=19 med=  145.09 mean=  161.60 p10=  144.42 p90=  165.45
+   dev0(   ) gate: n=19 med=  144.78 mean=  161.78 p10=  144.55 p90=  165.62
+   dev0(   ) reduction med=+0.218% (sens line [drop 1st+last]=+0.218% | mean-driven=-0.114%)
+  short dev1(A770) base: n=19 med=  145.09 mean=  161.59 p10=  144.41 p90=  165.53
+   dev1(   ) gate: n=19 med=  144.78 mean=  161.77 p10=  144.54 p90=  165.71
+   dev1(   ) reduction med=+0.215% (sens line [drop 1st+last]=+0.215% | mean-driven=-0.113%)
+  short dev0 gate-vs-base = +0.218% (worsening >=2% -> 計上) -> ok
+  short dev1 gate-vs-base = +0.215% (worsening >=2% -> 計上) -> ok
+--- W4 (108k) ---
+== 8) matched reduction (D3 algorithm; median-primary; sensitivity line; gate >=10%) ==
+  108k dev0(B60) base: n=11 med=  389.48 mean=  421.02 p10=  389.04 p90=  411.10
+       dev(B60) gate: n=11 med=  179.32 mean=  210.74 p10=  178.98 p90=  201.02
+       dev      reduction med=+53.959% (sens line [drop 1st+last]=+53.956% | mean-driven=+49.946%)
+  108k gate verdict dev0: PASS (median-primary, invariant-on-sens-line)
+  108k dev1(A770) base: n=11 med=  389.48 mean=  421.02 p10=  389.04 p90=  411.22
+       dev(A770) gate: n=11 med=  179.32 mean=  210.74 p10=  178.98 p90=  201.20
+       dev      reduction med=+53.958% (sens line [drop 1st+last]=+53.955% | mean-driven=+49.945%)
+  108k gate verdict dev1: PASS (median-primary, invariant-on-sens-line)
+  w4_k108_base         rounds per dev: {'B60': 12, 'A770': 12} (verify rounds; S8-04 canon 12/12)
+  w4_k108_gate         rounds per dev: {'B60': 12, 'A770': 12} (verify rounds; S8-04 canon 12/12)
+
+### (b) Test independent re-derivation verdict + recommended wording (git-WORKFLOW doc, not in git)
+22:## §S8-10 Test 独立再導出 #85【原文のまま・回収 2026-12-20・verdict=pass（乖離 0）】
+29:verdict: 乖離 0（算術乖離なし。申告数値は全て生証跡から独立再現。表示級注記 2 件以下のとおり・判定不変）
+> **ゲート到達は実測確定**。108k verify matched round-time 削減 **+53.96%/+53.96%**（median primary・B60/A770・389.48→179.32 ms/round。感度 line +53.96/+53.96・mean +49.9）で ≥10% ゲート PASS。40k は **+27.27%/+27.28%**（生値 +27.274/+27.275・感度 +27.32/+27.32・mean +24.36）で ≥5% PASS。Test 独立再導出（S8-10・生 census TSV から新規スクリプト・既存 analyzer 不開封）**乖離 0**。greedy content sha は全腕 S7-03 系譜と完全一致（base 再現 control 非発火・D6 連鎖保持）。判定語はいずれも**実測確定**（モデル band 15.1–45.3% は advisory 予測で、108k 実測は上限を +8.6pp 超過＝モデル過小評価。band 引用時は上限として使わない）。射程: 選択不変は複合証拠／byte-identity は単一コーパス（seed 1234）実測・保証でない／q=3 は unit のみ・GPU 未走行／needle は W3 のみ／単一 matched ペア（drift は R6 informational、マージン比無視可能）。
+
+
+### (c) raw TSV recount (rows x cols, raw-vs-evidence) + rounds
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_warm_dbg_gate     rows=8655   cols=64 raw-vs-evidence=MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_k40_dbg_base      rows=8655   cols=64 raw-vs-evidence=MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_k40_base          rows=8655   cols=64 raw-vs-evidence=MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_k40_gate          rows=8655   cols=64 raw-vs-evidence=MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_short_base        rows=5717   cols=64 raw-vs-evidence=MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_short_gate        rows=5717   cols=64 raw-vs-evidence=MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_needle_gate       rows=13131  cols=64 raw-vs-evidence=MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_warm_dbg_gate     desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_k40_dbg_base      desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_k40_base          desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_k40_gate          desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_short_base        desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_short_gate        desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+campaign/packets/logs/packet-008/S8-08/analysis/  w3_needle_gate       desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+campaign/packets/logs/packet-008/S8-09/analysis/  w4_warm_gate         rows=17628  cols=64 raw-vs-evidence=MATCH
+campaign/packets/logs/packet-008/S8-09/analysis/  w4_k108_base         rows=17628  cols=64 raw-vs-evidence=MATCH
+campaign/packets/logs/packet-008/S8-09/analysis/  w4_k108_gate         rows=17628  cols=64 raw-vs-evidence=MATCH
+campaign/packets/logs/packet-008/S8-09/analysis/  w4_warm_gate         [gate] desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+campaign/packets/logs/packet-008/S8-09/analysis/  w4_k108_base         [base] desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+campaign/packets/logs/packet-008/S8-09/analysis/  w4_k108_gate         [gate] desk(branch-1=0 FAanom=0 nonFAanomX=0 sparseBrIllegal=0 sparsePairIllegal=0 maskrows=0) -> PASS | in-run[PASS]
+65:  w4_k108_base         rounds per dev: {'B60': 12, 'A770': 12} (verify rounds; S8-04 canon 12/12)
+66:  w4_k108_gate         rounds per dev: {'B60': 12, 'A770': 12} (verify rounds; S8-04 canon 12/12)
+
+### (d) greedy sha genealogy + control NOT triggered
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt:17:  acceptance identity w3_short_base vs w3_short_gate: 44/57 3.32 vs 44/57 3.32 -> IDENTICAL
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt:52:  w3_k40_base          sha=d17ff43c0e7de9f1.. vs genealogy d17ff43c0e7de9f1.. -> MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt:53:  w3_k40_gate          sha=d17ff43c0e7de9f1.. vs genealogy d17ff43c0e7de9f1.. -> MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt:54:  w3_k40_dbg_base      sha=d17ff43c0e7de9f1.. vs genealogy d17ff43c0e7de9f1.. -> MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt:55:  w3_warm_dbg_gate     sha=d17ff43c0e7de9f1.. vs genealogy d17ff43c0e7de9f1.. -> MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt:56:  w3_short_base        sha=ae691a6e91373963.. vs genealogy ae691a6e91373963.. -> MATCH
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt:57:  w3_short_gate        sha=ae691a6e91373963.. vs genealogy ae691a6e91373963.. -> MATCH
+campaign/packets/logs/packet-008/S8-09/analysis/analysis-out.txt:12:  acceptance identity base vs gate: 20/30 3.00 vs 20/30 3.00 -> IDENTICAL
+campaign/packets/logs/packet-008/S8-09/analysis/analysis-out.txt:40:  w4_warm_gate         sha=a2433232ff18aa7c.. vs genealogy a2433232ff18aa7c.. -> MATCH
+campaign/packets/logs/packet-008/S8-09/analysis/analysis-out.txt:41:  w4_k108_base         sha=a2433232ff18aa7c.. vs genealogy a2433232ff18aa7c.. -> MATCH
+campaign/packets/logs/packet-008/S8-09/analysis/analysis-out.txt:42:  w4_k108_gate         sha=a2433232ff18aa7c.. vs genealogy a2433232ff18aa7c.. -> MATCH
+campaign/packets/logs/packet-008/S8-09/analysis/analysis-out.txt:51:  q=1 (eff,cap) ride multiset per dev base vs gate: IDENTICAL (base n=32 gate n=32)
+campaign/packets/logs/packet-008/S8-08/arc_evidence/batch.out:168:[TL] BATCH sha exact-match (D5-2): base==gate==d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8
+campaign/packets/logs/packet-008/S8-09/arc_evidence/batch.out:132:[TL] BATCH sha exact-match (D5-2): base==gate==a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72
+sha_arbitration/base_replay artifacts across all p008 evidence (expect 0): 0
+
+### (e) firing / ride tables (probe cols 54-64 recounted from raw)
+== 4) ride table (probe cols 54-64; firing evidence per CR carry 5; Delta-1 per-q kernel class) ==
+  w4_warm_gate:
+    dev0 sparse q=1  br=1  eff=2560   cap=2051  x16   
+    dev1 sparse q=1  br=2  eff=2560   cap=2051  x16   
+    dev0 sparse q=4  br=1  eff=8704   cap=2051  x176  
+    dev1 sparse q=4  br=9  eff=8704   cap=2051  x176  
+  w4_k108_base:
+    dev0 sparse q=1  br=1  eff=2560   cap=2051  x16   
+    dev1 sparse q=1  br=2  eff=2560   cap=2051  x16   
+  w4_k108_gate:
+    dev0 sparse q=1  br=1  eff=2560   cap=2051  x16   
+    dev1 sparse q=1  br=2  eff=2560   cap=2051  x16   
+    dev0 sparse q=4  br=1  eff=8704   cap=2051  x176  
+    dev1 sparse q=4  br=9  eff=8704   cap=2051  x176  
+
+== 5) greedy content sha genealogy (accuracy: D5-2 exact-match + D6 chain to S7 108k genealogy) ==
+== 4) ride table (probe cols 54-64 in-round+pre histogram; firing evidence per CR carry 5) ==
+  w3_warm_dbg_gate:
+    sparse q=2   eff=4608   cap=2051  x32   
+    sparse q=4   eff=8704   cap=2051  x352  
+  w3_k40_dbg_base:
+  w3_k40_base:
+  w3_k40_gate:
+    sparse q=2   eff=4608   cap=2051  x32   
+    sparse q=4   eff=8704   cap=2051  x352  
+  w3_short_base:
+  w3_short_gate:
+  w3_needle_gate:
+    sparse q=4   eff=8704   cap=2051  x256  
+
+== 5) greedy content sha genealogy (accuracy point 2; D5-2 exact-match discipline) ==
+
+### (f) Delta-1 fail-safe evidence: inherited-FATAL rows in the preserved aborted TSV
+sparse&{7,8,9} rows: 192
+
+### (g) DEBUG union bounds: OVERFLOW=0 + h_cnt ranges (384 decode lines per window)
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt:65:== 7) DEBUG arms: OVERFLOW=0 + q coverage + selection-count identity (accuracy point 1, CR-S807-03) ==
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt:66:  w3_warm_dbg_gate     lines=384 OVERFLOW=0 q-histogram={'2': 32, '4': 352} q1_seq=0
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt:67:  w3_k40_dbg_base      lines=0 OVERFLOW=0 q-histogram={} q1_seq=0
+campaign/packets/logs/packet-008/S8-09/analysis/analysis-out.txt:45:== 6) DEBUG warm arm: OVERFLOW=0 + q coverage + union bounds at 108k (CR-S807-03; Delta-2) ==
+campaign/packets/logs/packet-008/S8-09/analysis/analysis-out.txt:46:  w4_warm_gate         lines=384 OVERFLOW=0 q-histogram={'1': 32, '4': 352} h_cnt-max-per-q={'1': 2049, '4': 5620} finite<=n_kv_g-violations=0
+campaign/packets/logs/packet-008/S8-09/analysis/analysis-out.txt:54:        not run (window saving); union bound proven runtime-side by OVERFLOW=0 in sec.6.
+
+### (h) acceptance identity (per-arm facts, requests.jsonl-derived) + cross-window
+== 1) per-arm facts (raw requests.jsonl + acceptance; C5 dump-line env values) ==
+  w3_warm_dbg_gate     tok=40087/32 wall=  302.3s prompt_ms=   300114 tps=14.146 sha=d17ff43c0e7d.. | acceptance=0.64516 accepted=20/31 meanlen=2.82
+  w3_k40_dbg_base      tok=40087/32 wall=  303.3s prompt_ms=   300444 tps=11.055 sha=d17ff43c0e7d.. | acceptance=0.64516 accepted=20/31 meanlen=2.82
+  w3_k40_base          tok=40087/32 wall=  303.0s prompt_ms=   300150 tps=10.935 sha=d17ff43c0e7d.. | acceptance=0.64516 accepted=20/31 meanlen=2.82
+  w3_k40_gate          tok=40087/32 wall=  301.8s prompt_ms=   299626 tps=14.544 sha=d17ff43c0e7d.. | acceptance=0.64516 accepted=20/31 meanlen=2.82
+  w3_short_base        tok=761/64 wall=   10.8s prompt_ms=     7771 tps=20.552 sha=ae691a6e9137.. | acceptance=0.77193 accepted=44/57 meanlen=3.32
+  w3_short_gate        tok=761/64 wall=   10.9s prompt_ms=     7793 tps=20.524 sha=ae691a6e9137.. | acceptance=0.77193 accepted=44/57 meanlen=3.32
+  w3_needle_gate       w3_needle_gate-needle-early-short tok=4119 found=True wall=32.0s
+  w3_needle_gate       w3_needle_gate-needle-late-long tok=33989 found=True wall=265.7s
+  w3_needle_gate       w3_needle_gate-needle-early-long tok=33989 found=True wall=311.8s
+  acceptance identity w3_k40_base vs w3_k40_gate: 20/31 2.82 vs 20/31 2.82 -> IDENTICAL
+  acceptance identity w3_short_base vs w3_short_gate: 44/57 3.32 vs 44/57 3.32 -> IDENTICAL
+
+== 1) per-arm facts (raw requests.jsonl + acceptance) ==
+  w4_warm_gate         tok=109158/32 wall= 1009.1s prompt_ms=  1006747 tps=13.808 sha=a2433232ff18.. | acceptance=0.66667 accepted=20/30 meanlen=3.00
+  w4_k108_base         tok=109158/32 wall= 1011.1s prompt_ms=  1006697 tps=7.192 sha=a2433232ff18.. | acceptance=0.66667 accepted=20/30 meanlen=3.00
+  w4_k108_gate         tok=109158/32 wall= 1007.2s prompt_ms=  1004897 tps=14.069 sha=a2433232ff18.. | acceptance=0.66667 accepted=20/30 meanlen=3.00
+  cross-window identity: w4_k108_base wall=1011.1s vs S8-04 w2_k108_verify_on 1009.3s (ratio 1.0018; R6 day-drift +-0.1% band informational)
+  acceptance identity base vs gate: 20/30 3.00 vs 20/30 3.00 -> IDENTICAL
+
+
+### (i) firing/read-width canon re-execution (S8-05; rc=0 FAIL=0 expected)
+rc=0
+123:  w1_k40_decode_on     dev0(B60) prod fams=1eb5c447bb31x248 496657d35f8ax247
+124:  w1_k40_decode_on     dev1(A770) prod fams=1eb5c447bb31x248 f6d39b264e10x247
+127:  w2_k108_decode_on    dev0(B60) prod fams=1eb5c447bb31x248 496657d35f8ax247
+128:  w2_k108_decode_on    dev1(A770) prod fams=1eb5c447bb31x248 f6d39b264e10x247
+138:  w1_k40_decode_on     dev0(B60) 40192      2051          0.0510     2560            0.801          1.248  [sparse gather]
+139:  w1_k40_decode_on     dev1(A770) 40192      2051          0.0510     2560            0.801          1.248  [sparse gather]
+142:  w2_k108_decode_on    dev0(B60) 109312     2051          0.0188     2560            0.801          1.248  [sparse gather]
+143:  w2_k108_decode_on    dev1(A770) 109312     2051          0.0188     2560            0.801          1.248  [sparse gather]
+154:  w1_k40_verify_on     dev0(B60)    639723          1015.2 MiB         52.08 MiB      19.60     
+155:  w1_k40_verify_on     dev1(A770)    639723          1015.2 MiB         52.08 MiB      19.60     
+fa_reads_out: byte-identical to committed evidence
+
+### (j) design-memo anchors (yardstick, model band, thresholds, gate reach)
+17:  → ゲート必要削減 = **38.97 ms/round @108k・11.63 ms/round @40k** `[論理]`。
+50:| ③ 既存 sparse FA 経路の発火条件修正 | decode 枝の `Q==1` ゲートを env で緩和し verify(Q=2-4) を**既存 gather 機構**に通す | 上界 **45.3%**（176.7 ms）／保守 1/3 実現でも **15.1%** | 上界 **25.1%**（58.4 ms）／保守 1/3 実現でも **8.4%** | 設計上ゼロ寄与除去・q ごとの kernel 級不変・gather 順の公称 LSB は本番 decode に前例（sha 安定実測済） | 小（既存機構のゲート/配線 50–150 行級・新規 kernel ソース無し見込み） | **選定** |
+112:  - 108k: 新 FA ≤ 213.78×8704/109312 + 20.05 = 17.0 + 20.1 = **37.1 ms** → ΔFA ≤ **176.7 ms/round** →
+113:    span 上界 **45.3%**。荒い実測上界 194 ms（49.8%）と整合（≤ を満たす）。保守係数 1/3（co-slice 上界皿・
+115:  - 40k: 新 FA ≤ 92.23×8704/40192 + 13.90 = 20.0 + 13.9 = 33.9 ms → ΔFA ≤ **58.4 ms** → span 上界 **25.1%**、
+117:  - **ゲート到達条件（射程）**: 108k は naive 節約の **22% 実現**（39.0/176.7）で 10%、40k は **20%**（11.6/58.4）で 5%。
+
+### (k) GPU actual usage total recomputed from timeline.txt (span defs + longest request walls)
+W1 span 36.81 min | longest request wall 5.0 min (302.3s, arm w1_k40_verify_on)
+W2 span 51.64 min | longest request wall 16.8 min (1009.4s, arm w2_k108_verify_on)
+W3 span 33.48 min | longest request wall 10.2 min (609.7s, arm w3_needle_gate)
+W4 span 51.65 min | longest request wall 16.9 min (1011.1s, arm w4_k108_base)
+W3 occupancy incl. two aborted attempts: 70.6 min (reported; envelope uses the 33.48 complete-batch span)
+TOTAL (W1+W2+W3+W4 spans) = 173.6 min vs approved envelope 130-210
+
+### (l) assets, non-merge, no-push, diffs (git read-only)
+9d4a7a986a5dcfbc334a77ac1388774228f931f0
+fa6f0e67fee5cc83670b77a8fb6fecf1fa4e9714
+d29ab46d5f72546c16ba4ea5a015961713e28783
+p008-probe NOT-merged
+p008-fa NOT-merged
+p008-fa-meas NOT-merged
+p008-probe remote-contains: []
+p008-fa remote-contains: []
+p008-fa-meas remote-contains: []
+probe diff vs p007-census2:
+ 12 files changed, 1065 insertions(+), 2 deletions(-)
+p008-fa production diff (ggml/ only):
+ 3 files changed, 174 insertions(+), 9 deletions(-)
+p008-fa full commit diff:
+ 6 files changed, 518 insertions(+), 9 deletions(-)
+9225e9dff d85644ed3 fe25f3451 3e6aeee4e 234fc555b 6b470bb6e a50d1ed5c 8d7feed43 c03ae3045 
+
+### (m) JIT steady + VRAM + guards/identity counts
+files=398 kb=731680 set_by=w3_warm_dbg_gate
+files=398 kb=731680 set_by=w4_warm_gate
+75:  w4_warm_gate         drv0(B60) min_free=3.18 max_used=20.73 GiB (n=200) | drv1(A770) min_free=2.29 max_used=13.61 GiB (n=200)
+76:  w4_k108_base         drv0(B60) min_free=3.18 max_used=20.73 GiB (n=200) | drv1(A770) min_free=2.29 max_used=13.61 GiB (n=200)
+77:  w4_k108_gate         drv0(B60) min_free=3.18 max_used=20.73 GiB (n=200) | drv1(A770) min_free=2.29 max_used=13.61 GiB (n=200)
+guards OK counts: W3 batch.out=14 phase0=1 | W4 batch.out=6 phase0=1 postwindow=1
+bin re-check MATCH: W3 batch.out=7 | W4 batch.out=3
+38:TEST_S807_GATE_OK: 62500 checks, 0 failures
+
+### (n) analyzer FAIL summaries (both windows: none expected)
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt:== FAIL summary ==
+campaign/packets/logs/packet-008/S8-08/analysis/analysis-out.txt-  none
+--
+campaign/packets/logs/packet-008/S8-09/analysis/analysis-out.txt:== FAIL summary ==
+campaign/packets/logs/packet-008/S8-09/analysis/analysis-out.txt-  none

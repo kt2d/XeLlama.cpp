@@ -1,0 +1,37 @@
+== [CENSUS] ==
+A0_k40-20261220T141142Z.tsv: rows=8655 target=4262 canon(target&n_gdn==1)=3168 idx_rows=1068
+A0_short-20261220T141049Z.tsv: rows=5717 target=2878 canon(target&n_gdn==1)=2112 idx_rows=724
+K5A_nov_40k-20261220T144553Z.tsv: rows=13892 target=6980 canon(target&n_gdn==1)=5184 idx_rows=1728
+K5A_nov_short-20261220T143843Z.tsv: rows=17284 target=8708 canon(target&n_gdn==1)=6432 idx_rows=2144
+K5A_sv_40k-20261220T143917Z.tsv: rows=8655 target=4262 canon(target&n_gdn==1)=3168 idx_rows=1068
+K5A_sv_short-20261220T143808Z.tsv: rows=5717 target=2878 canon(target&n_gdn==1)=2112 idx_rows=724
+
+== [SUBAUDIT] ==
+K5A_nov_40k-20261220T144553Z.sub: sub=18568 chk=13892 chk_bad_pairs=0 spill=0 seq_monotonic=True orphan_vs_census=0 chk_vs_census_col_mismatch=0
+K5A_nov_short-20261220T143843Z.sub: sub=22856 chk=17284 chk_bad_pairs=0 spill=0 seq_monotonic=True orphan_vs_census=0 chk_vs_census_col_mismatch=0
+K5A_sv_40k-20261220T143917Z.sub: sub=40785 chk=8655 chk_bad_pairs=0 spill=0 seq_monotonic=True orphan_vs_census=0 chk_vs_census_col_mismatch=0
+K5A_sv_short-20261220T143808Z.sub: sub=28393 chk=5717 chk_bad_pairs=0 spill=0 seq_monotonic=True orphan_vs_census=0 chk_vs_census_col_mismatch=0
+
+== [C8] bucket bytes distribution (P009_SUB) ==
+K5A_nov_40k-20261220T144553Z.sub: total=33062666240 | named:98.6%(17992r) gdn_state:1.4%(576r) || NAMED_SHARE=98.58% UNNAMED=0.00% (5% guard is a DECLARATION, F-01)
+K5A_nov_short-20261220T143843Z.sub: total=12071583744 | named:96.1%(22280r) gdn_state:3.9%(576r) || NAMED_SHARE=96.10% UNNAMED=0.00% (5% guard is a DECLARATION, F-01)
+K5A_sv_40k-20261220T143917Z.sub: total=106034623152 | named:99.5%(30897r) gdn_state:0.5%(9888r) || NAMED_SHARE=99.49% UNNAMED=0.00% (5% guard is a DECLARATION, F-01)
+K5A_sv_short-20261220T143808Z.sub: total=6967566544 | named:93.3%(21673r) gdn_state:6.7%(6720r) || NAMED_SHARE=93.26% UNNAMED=0.00% (5% guard is a DECLARATION, F-01)
+
+== [K3A] ==
+k3a-20261220T141706Z.tsv  
+k3a-20261220T142626Z.tsv  
+k3a-20261220T143510Z.tsv  
+k3a-SUCCESS-stdbuf-20261220T1437Z.tsv  # K3A device=SYCL0 d=128 h=4 top_k=2048 kpool=4
+  v5120(nt=49,n_pool=1280,k=512): lightning_indexer=383.1us(min 294.2) top_k=30.3us(min 29.8) top_k_mask=13.1us(min 12.7) chain3=331.9us(min 324.8) || U_mic(node)=chain3=332us vs 132/151/162 -> ABOVE>162
+  v6400(nt=49,n_pool=1600,k=512): lightning_indexer=354.2us(min 352.1) top_k=32.2us(min 30.0) top_k_mask=13.0us(min 12.7) chain3=390.3us(min 387.7) || U_mic(node)=chain3=390us vs 132/151/162 -> ABOVE>162
+  d6400(nt=1,n_pool=1600,k=512): lightning_indexer=20.6us(min 20.2) top_k=16.4us(min 16.1) top_k_mask=13.0us(min 12.8) chain3=40.2us(min 38.1) || U_mic(node)=chain3=40us vs 132/151/162 -> BELOW<132
+  d40k(nt=1,n_pool=10240,k=512): lightning_indexer=56.2us(min 55.8) top_k=24.1us(min 23.7) top_k_mask=13.8us(min 12.9) chain3=90.7us(min 89.4) || U_mic(node)=chain3=91us vs 132/151/162 -> BELOW<132
+  v40k(nt=49,n_pool=10240,k=512): lightning_indexer=2147.3us(min 2141.9) top_k=57.4us(min 52.1) top_k_mask=16.8us(min 14.8) chain3=2226.9us(min 2216.2) || U_mic(node)=chain3=2227us vs 132/151/162 -> ABOVE>162
+  chunk40k(nt=256,n_pool=10240,k=512): lightning_indexer=11181.6us(min 11167.4) top_k=191.9us(min 187.8) top_k_mask=46.7us(min 45.2) chain3=11581.2us(min 11568.4) || U_mic(node)=chain3=11581us vs 132/151/162 -> ABOVE>162
+
+== [U_K3] design §3.2 arithmetic (per-round, span_prod denominators from S7-04 decomposition) ==
+k40_verify (A0_k40-20261220T141142Z.tsv): idx_rows(B60 target,steady)=528 prefill_excl=12 chains/R=44.0 nodes/R=132.0 | bracket q=1 3991us/R (1.72% [BELOW<4.5]) .. q=49 97984us/R (42.31% [ABOVE>5.5]) | in-situ host_us_idx_topk 6721us/R (2.902% census-ON) | span/R=231600us busy/R=68533us !! u49(97984us/R) > busy/R(68533us/R) -> q=49-full-SLICE interpretation PHYSICALLY EXCLUDED
+short_verify (A0_short-20261220T141049Z.tsv): idx_rows(B60 target,steady)=352 prefill_excl=20 chains/R=17.6 nodes/R=52.8 | bracket q=1 708us/R (0.49% [BELOW<4.5]) .. q=49 5841us/R (4.04% [BELOW<4.5]) | in-situ host_us_idx_topk 3900us/R (2.697% census-ON) | span/R=144600us busy/R=59590us
+k40_decode (K5A_nov_40k-20261220T144553Z.tsv): idx_rows(B60 target,steady)=864 prefill_excl=0 chains/R=27.0 nodes/R=81.0 | bracket q=1 2449us/R (2.62% [BELOW<4.5]) .. q=49 60126us/R (64.24% [ABOVE>5.5]) | in-situ host_us_idx_topk 2653us/R (2.834% census-ON) | span/R=93600us busy/R=47312us !! u49(60126us/R) > busy/R(47312us/R) -> q=49-full-SLICE interpretation PHYSICALLY EXCLUDED
+short_decode (K5A_nov_short-20261220T143843Z.tsv): idx_rows(B60 target,steady)=1072 prefill_excl=0 chains/R=16.8 nodes/R=50.2 | bracket q=1 673us/R (0.75% [BELOW<4.5]) .. q=49 5559us/R (6.21% [ABOVE>5.5]) | in-situ host_us_idx_topk 1361us/R (1.521% census-ON) | span/R=89500us busy/R=45047us

@@ -1,0 +1,62 @@
+[S403 2026-12-16T13:50:07Z] === PRE-AUDIT (read-only) ===
+[S403 2026-12-16T13:50:07Z] harness ok: /mnt/nvme/XeLlama.cpp/.packet002/p004-run/run-p004-replay.sh sha=e7640305d9207feb5ab9756715af7892b29fad497a0819a4bb230866d0baec37 (copied to /mnt/nvme/XeLlama.cpp/.packet002/s403/run-p004-replay.sh)
+[S403 2026-12-16T13:50:07Z] p004log bin sha RE-VERIFIED ok: 47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554
+[S403 2026-12-16T13:50:07Z] bin --version: 
+nest HEAD=0adf435ae9795fbd725f1ae4fe9fb4d578f93cad branch= ref_p004capacity=0adf435ae9795fbd725f1ae4fe9fb4d578f93cad
+[S403 2026-12-16T13:50:07Z] nest clone HEAD ok: 0adf435ae9795fbd725f1ae4fe9fb4d578f93cad (ref p004-capacity)
+[S403 2026-12-16T13:50:07Z] bbase sha unchanged: 3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed
+[S403 2026-12-16T13:50:07Z] bafter-p003 sha unchanged: 3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f
+[S403 2026-12-16T13:50:07Z] shared tree HEAD unchanged: 431b7ccf488da084f5689ec07ee78adc39789754 (zero git writes; read-only here)
+[S403 2026-12-16T13:50:07Z] disk: /dev/nvme0n1    234G  135G   88G  61% /mnt/nvme
+[S403 2026-12-16T13:50:08Z] toolchain ready (oneAPI); GGML_SYCL_DEVICE_ARCH unset = JIT confirmed for this window
+[S403 2026-12-16T13:50:08Z] === harness selftest (offline) ===
+[S403 2026-12-16T13:50:09Z] selftest PASS (tools at /mnt/nvme/XeLlama.cpp/.packet002/s403/run/tools)
+[S403 2026-12-16T13:50:09Z] guards[pre-window] OK: service=inactive pgrep=none fuser=empty L0_used=62029824 (idle; baseline ~62 MB) who=[]
+[S403 2026-12-16T13:50:09Z] guards[pre-ub2048] OK: service=inactive pgrep=none fuser=empty L0_used=62021632 (idle; baseline ~62 MB) who=[]
+[S403 2026-12-16T13:50:09Z] === ARM ub2048 START (production shape, env 8 vars + LLAMA_RESERVE_TENSOR_LOG=1) ===
+fixtures written under /mnt/nvme/XeLlama.cpp/.packet002/s403/run/fixtures (code=KX-7391-QZ)
+[p004log] === vram phase (slope KiB/token at ub: 2048; R5: VRAM at every load start/end) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s403/run/p004log/vram/ub2048/conditions.txt
+[p004log] --- VRAM level ub=2048 (load-start sample) ---
+[p004log] VRAM at load start: 62021632 bytes
+[p004log] starting server (production shape, ub=2048 debug=plain)
+[p004log] server healthy
+[p004log] VRAM after load: 35168231424 bytes
+RES id=probe-2048 wall=19.52 prompt_n=3564 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-8192 wall=67.162 prompt_n=14256 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-16384 wall=138.815 prompt_n=28539 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+[p004log] server stopped
+[p004log] VRAM after stop: 62021632 bytes (should return near pre_load)
+slope=17.074 KiB/token n=3 r2=0.675401
+[S403 2026-12-16T13:54:15Z] === ARM ub2048 END ===
+[S403 2026-12-16T13:54:16Z] post-arm teardown: OK used=62025728 total=42748346368 pgrep=0
+[S403 2026-12-16T13:54:16Z] R3[ub2048]: patched slope=17.0740 vs same-instrument bbase(S-05)=17.0736 dev=0.0004 |dev|=0.0004 (tol 1.0) | sheet-ref 42.6 dev-ref=-25.5260 (REFERENCE ONLY, non-comparable instrument)
+[S403 2026-12-16T13:54:16Z] guards[between-arms] OK: service=inactive pgrep=none fuser=empty L0_used=62025728 (idle; baseline ~62 MB) who=[]
+[S403 2026-12-16T13:54:16Z] === ARM ub512 START ===
+[p004log] === vram phase (slope KiB/token at ub: 512; R5: VRAM at every load start/end) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s403/run/p004log/vram/ub512/conditions.txt
+[p004log] --- VRAM level ub=512 (load-start sample) ---
+[p004log] VRAM at load start: 62025728 bytes
+[p004log] starting server (production shape, ub=512 debug=plain)
+[p004log] server healthy
+[p004log] VRAM after load: 31760330752 bytes
+RES id=probe-2048 wall=19.442 prompt_n=3564 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-8192 wall=68.361 prompt_n=14256 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-16384 wall=141.323 prompt_n=28539 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+[p004log] server stopped
+[p004log] VRAM after stop: 62025728 bytes (should return near pre_load)
+slope=1.030 KiB/token n=3 r2=0.674940
+[S403 2026-12-16T13:58:26Z] === ARM ub512 END ===
+[S403 2026-12-16T13:58:26Z] post-arm teardown: OK used=62017536 total=42748346368 pgrep=0
+[S403 2026-12-16T13:58:26Z] R3[ub512]: patched slope=1.0302 vs same-instrument bbase(S-05)=1.0299 dev=0.0003 |dev|=0.0003 (tol 1.0) | sheet-ref 37.4 dev-ref=-36.3698 (REFERENCE ONLY, non-comparable instrument)
+[S403 2026-12-16T13:58:26Z] post-run: service=inactive pgrep=0 fuser=[] L0=[OK used=62021632 total=42748346368]
+parsed nodes=0 begin=None end=None -> /mnt/nvme/XeLlama.cpp/.packet002/s403/run/p004log/vram/ub2048/reserve_breakdown.tsv
+[S403 2026-12-16T13:58:26Z] extraction ub2048: breakdown+locators done (assert/UR=0; locators=0
+0 lines)
+parsed nodes=0 begin=None end=None -> /mnt/nvme/XeLlama.cpp/.packet002/s403/run/p004log/vram/ub512/reserve_breakdown.tsv
+[S403 2026-12-16T13:58:26Z] extraction ub512: breakdown+locators done (assert/UR=0; locators=0
+0 lines)
+[S403 2026-12-16T13:58:26Z] SLOPE_CHECK file:
+ub2048 patched=17.0740 same_instrument_bbase=17.0736 dev=0.0004 absdev=0.0004 tol=1.0 sheet_ref=42.6 dev_vs_sheet=-25.5260
+ub512 patched=1.0302 same_instrument_bbase=1.0299 dev=0.0003 absdev=0.0003 tol=1.0 sheet_ref=37.4 dev_vs_sheet=-36.3698
+[S403 2026-12-16T13:58:26Z] === S4-03 WINDOW DONE (all arms + R3 gates PASS) rc=0 ===

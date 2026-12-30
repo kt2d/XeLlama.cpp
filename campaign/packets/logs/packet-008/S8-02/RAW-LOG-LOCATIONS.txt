@@ -1,0 +1,12 @@
+RAW LOG LOCATIONS (Arc host ryzen-5600, user opencode) — files kept on the Arc NVMe, not committed here:
+
+/mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/evid-B/build.log        (28 MB full -j8 build log; gzipped copy committed as build.log.gz)
+/mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/evid-B/configure.log    (committed)
+/mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/unit-test-out.txt       (committed copy)
+/mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/s802_probe              (probe binary, links the p008probe build dir)
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008probe/           (CMake build dir for branch p008-probe; bin/ holds the built libs)
+/mnt/nvme/XeLlama.cpp/.packet002/repo                              (nest repo; refs: p008-probe=52738b28a ADDED by this task; p007-ablate / p007-census2 UNCHANGED, verified in phase transcripts)
+
+Cleanup policy: wt-p008probe + build dir + xfer-s802 may be removed after packet-008 closes
+(owner decision); the nest repo refs p008-probe should be kept until then for S8-03/04 if
+they reuse the probe binary.

@@ -1,0 +1,51 @@
+[2026-12-18T11:47:10Z] start: branch=p007-census2 HEAD=54dfcb425089ee7ff5104aa758c6c2d5db0596d3
+[2026-12-18T11:47:11Z] toolchain: cmake version 4.3.4 | Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+[2026-12-18T11:47:11Z] JIT: GGML_SYCL_DEVICE_ARCH=[<unset>]
+[2026-12-18T11:47:11Z] configure p007census2 (same flags as p006census) ...
+[2026-12-18T11:47:14Z] configure exit=0 in 3s
+CMAKE_BUILD_TYPE=Release
+-- GGML_SYCL_TARGET=INTEL
+[2026-12-18T11:47:14Z] build -j 8 (precedent full ~242s) ...
+[2026-12-18T11:51:16Z] BUILD exit=0 in 242s (acceptance: exit 0)
+[2026-12-18T11:51:16Z] build errors: 0 | warnings total: 15823
+[2026-12-18T11:51:16Z] instrument-origin warnings: 0 (expect 0)
+[2026-12-18T11:51:16Z] pre-existing ggml-sycl.cpp TU warning lines: 18 (noise; compare p006census band ~[15,819-15,828] total)
+[100%] Linking CXX executable ../bin/llama
+[100%] Built target llama-app
+[2026-12-18T11:51:16Z] === bin identity (standing practice: --version + libllama.so sha256) ===
+[2026-12-18T11:51:16Z] version exit=0
+version: 1.1.0-dev (build 12988, commit 54dfcb425)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+058f19b64cdaf9ac2d7d6450fd655c30affcbe0e13a231b7bd33edfb7c9605ea  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/llama-server
+cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libllama.so
+cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libllama.so.1
+cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libllama.so.1.1.0
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so.1
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so.1.1.1
+[2026-12-18T11:51:16Z] === relation to p006census (measured, no preset identity) ===
+[2026-12-18T11:51:16Z] expected from source: patch touches only ggml/ + p007_census2/ -> llama/common sources identical;
+[2026-12-18T11:51:16Z] but build-info embeds git rev-list count (here +1 vs bba7cbd4e) and COMMIT_SHA -> libllama.so WILL differ.
+[2026-12-18T11:51:16Z] libllama.so.1.1.0: differs p006census=062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4 p007=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef (expected: build-number/commit-sha embedding)
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so.1
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so.1.1.1
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so.1
+21eae5ecfed1199d49cd765b172933fe070ae29603037c902c956414d85651c3  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/libggml-sycl.so.1.1.1
+b8fd1f316ac3447d10bf7292067c7d341baf9dbf4936c0dc1a24df884d133359  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2-configure.log
+743b7dc16bd36e7e15dad972bb1a52a96f827892a554cec29e7903a4c59f47dc  /mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2-build.log
+[2026-12-18T11:51:16Z] === offline classifier coverage test (CPU only, no GPU, no server) ===
+test exit=0; table: /mnt/nvme/XeLlama.cpp/.packet002/s701/coverage.txt (241 lines)
+== summary ==
+ops_enumerated=101 (GGML_OP_COUNT-1=100)
+ops_in_explicit_class=36 ops_in_residual_other=65 (residual is disclosed, not dropped)
+mul_mat_cases=126
+weight_bytes_classes_apply=5 (mv buckets + lm head)
+PASS: partition total+exclusive by construction; per-row runtime self-check = cov_gap column
+[2026-12-18T11:51:16Z] coverage test exit=0 (expect 0; table = /mnt/nvme/XeLlama.cpp/.packet002/s701/coverage.txt)
+[2026-12-18T11:51:16Z] === post-state ===
+[2026-12-18T11:51:16Z] assets ledger: unchanged by build
+[2026-12-18T11:51:16Z] service: systemctl=inactive pgrep=0
+[2026-12-18T11:51:16Z] nest: branch=p007-census2 HEAD=54dfcb425089ee7ff5104aa758c6c2d5db0596d3 tracked-dirty=0
+[2026-12-18T11:51:16Z] === PHASE B DONE ===

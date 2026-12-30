@@ -1,0 +1,7 @@
+RESULT id=greedy-a sha=c1a52bcedcb2ca2e11594b981c114a8890151475c653c8bfcd426e2c038117fd lp=- code=None wall=8.074 prompt_n=773 pred_n=56
+RESULT id=greedy-b sha=397f53c79c5c10c07f74dbcad4d2b072be6f2917891f5204c1689770ce8940a0 lp=- code=None wall=23.299 prompt_n=3818 pred_n=59
+RESULT id=greedy-c sha=8b2ffda911cc7e6abae75941417a2846bced1a724f31ba75410dd4c987348b31 lp=- code=None wall=62.737 prompt_n=11358 pred_n=58
+RESULT id=needle-early-short sha=473020b79dea052d594f1fe397260a3b04e843f5f41f789210d5db4a8c412bab lp=- code=True wall=39.165 prompt_n=4119 pred_n=10
+RESULT id=needle-late-long sha=473020b79dea052d594f1fe397260a3b04e843f5f41f789210d5db4a8c412bab lp=- code=True wall=180.749 prompt_n=33989 pred_n=10
+RESULT id=needle-early-long sha=473020b79dea052d594f1fe397260a3b04e843f5f41f789210d5db4a8c412bab lp=- code=True wall=226.968 prompt_n=33989 pred_n=10
+assert/UR error lines: 0

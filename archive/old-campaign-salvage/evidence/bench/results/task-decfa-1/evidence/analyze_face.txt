@@ -1,0 +1,95 @@
+== window s1-smoke-decfa1-20261214 ==
+  token_sha s1-smoke-decfa1-20261214_s0_tokens.txt 0572e231904cae6c91327fb42d4b027ccdc968985cedbe2c8432eee5e041c346
+  token_sha s1-smoke-decfa1-20261214_s1_tokens.txt 0572e231904cae6c91327fb42d4b027ccdc968985cedbe2c8432eee5e041c346
+  token_sha s1-smoke-decfa1-20261214_s2_tokens.txt 0572e231904cae6c91327fb42d4b027ccdc968985cedbe2c8432eee5e041c346
+  token_sha s1-smoke-decfa1-20261214_s3_tokens.txt 02f3780d12feeb6b4b65c7a79758ac8593b5690c43742927252d33123c03109e
+  s1-smoke-decfa1-20261214_s0.log: n=2112 kernels=['ONEDNN', 'TILE', 'VEC']
+    ONEDNN: n=64 nkv_min=2048 nkv_max=4096
+    TILE: n=1024 nkv_min=4352 nkv_max=4352
+    VEC: n=1024 nkv_min=4352 nkv_max=4352
+    decode-class rows: 2048, D set=[256], V_ne1 set(first16)=[4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352]
+    decode counts={'TILE': 1024, 'VEC': 1024} alternations=2047/2047 delta_markers=1
+    first-step nkv values: [4352]
+    mod8 of nkv: [0], mod256: [0]
+  s1-smoke-decfa1-20261214_s1.log: n=2112 kernels=['ONEDNN', 'TILE']
+    ONEDNN: n=64 nkv_min=2048 nkv_max=4096
+    TILE: n=2048 nkv_min=4352 nkv_max=4352
+    decode-class rows: 2048, D set=[256], V_ne1 set(first16)=[4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352]
+    decode counts={'TILE': 2048} alternations=0/2047 delta_markers=1
+    first-step nkv values: [4352]
+    mod8 of nkv: [0], mod256: [0]
+  s1-smoke-decfa1-20261214_s2.log: n=2112 kernels=['ONEDNN', 'TILE', 'VEC']
+    ONEDNN: n=64 nkv_min=2048 nkv_max=4096
+    TILE: n=1024 nkv_min=4352 nkv_max=4352
+    VEC: n=1024 nkv_min=4352 nkv_max=4352
+    decode-class rows: 2048, D set=[256], V_ne1 set(first16)=[4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352, 4352]
+    decode counts={'TILE': 1024, 'VEC': 1024} alternations=2047/2047 delta_markers=1
+    first-step nkv values: [4352]
+    mod8 of nkv: [0], mod256: [0]
+  s1-smoke-decfa1-20261214_s3.log: n=2112 kernels=['ONEDNN', 'TILE', 'VEC']
+    ONEDNN: n=2048 nkv_min=2048 nkv_max=131072
+    TILE: n=32 nkv_min=131328 nkv_max=131328
+    VEC: n=32 nkv_min=131328 nkv_max=131328
+    decode-class rows: 64, D set=[256], V_ne1 set(first16)=[131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328]
+    decode counts={'TILE': 32, 'VEC': 32} alternations=63/63 delta_markers=1
+    first-step nkv values: [131328]
+    mod8 of nkv: [0], mod256: [0]
+  timeline s1-smoke-decfa1-20261214_s0.timeline: n=64 skip=0 med=60.657ms p05=60.382 p95=61.229 min=60.277 max=784.736
+  timeline s1-smoke-decfa1-20261214_s1.timeline: n=64 skip=0 med=64.225ms p05=64.002 p95=64.658 min=63.983 max=785.415
+  timeline s1-smoke-decfa1-20261214_s2.timeline: n=64 skip=0 med=60.593ms p05=60.458 p95=61.149 min=60.419 max=706.019
+  timeline s1-smoke-decfa1-20261214_s3.timeline: n=2 skip=0 med=526.057ms p05=203.234 p95=848.880 min=203.234 max=848.880
+  sampler s1-smoke-decfa1-20261214_s0-4k-off_sampler.csv: M-rows=94 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=10.511GiB minfree[Intel(R) Arc(TM) A770 Graphics]=8.718GiB
+  sampler s1-smoke-decfa1-20261214_s1-4k-on_sampler.csv: M-rows=92 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=10.511GiB minfree[Intel(R) Arc(TM) A770 Graphics]=8.643GiB
+  sampler s1-smoke-decfa1-20261214_s2-4k-off2_sampler.csv: M-rows=92 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=10.325GiB minfree[Intel(R) Arc(TM) A770 Graphics]=8.629GiB
+  sampler s1-smoke-decfa1-20261214_s3-131k-dump_sampler.csv: M-rows=1440 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=7.829GiB minfree[Intel(R) Arc(TM) A770 Graphics]=6.880GiB
+== window w1-decfa1-attr-20261214 ==
+  token_sha w1-decfa1-attr-20261214_aboff_tokens.txt 8cc3ba35e822f06ee74667e9ea055fa820d9b55efde8c8dec885b15482c762d5
+  token_sha w1-decfa1-attr-20261214_abon_tokens.txt fad047dd1b28d27b69d30458efaf0e5528b19ba7216048f9c4e0da5a10edd0f8
+  token_sha w1-decfa1-attr-20261214_det_tokens.txt 0572e231904cae6c91327fb42d4b027ccdc968985cedbe2c8432eee5e041c346
+  token_sha w1-decfa1-attr-20261214_sl16_tokens.txt bc3159b3cf2c2df5bc314a35d1ab0dbe645e8aabf2bdf2a3ce6efade4738e744
+  token_sha w1-decfa1-attr-20261214_sl65_tokens.txt fb7ebbf3d6d3d6503925bbe8419c1ad76f6569f8f93cce07f547cd2c86b4935a
+  w1-decfa1-attr-20261214_aboff.log: n=8960 kernels=['ONEDNN', 'TILE', 'VEC']
+    ONEDNN: n=2048 nkv_min=2048 nkv_max=131072
+    TILE: n=3456 nkv_min=131328 nkv_max=131328
+    VEC: n=3456 nkv_min=131328 nkv_max=131328
+    decode-class rows: 6912, D set=[256], V_ne1 set(first16)=[131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328]
+    decode counts={'TILE': 3456, 'VEC': 3456} alternations=6911/6911 delta_markers=1
+    first-step nkv values: [131328]
+    mod8 of nkv: [0], mod256: [0]
+  w1-decfa1-attr-20261214_abon.log: n=8960 kernels=['ONEDNN', 'TILE']
+    ONEDNN: n=2048 nkv_min=2048 nkv_max=131072
+    TILE: n=6912 nkv_min=131328 nkv_max=131328
+    decode-class rows: 6912, D set=[256], V_ne1 set(first16)=[131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328, 131328]
+    decode counts={'TILE': 6912} alternations=0/6911 delta_markers=1
+    first-step nkv values: [131328]
+    mod8 of nkv: [0], mod256: [0]
+  w1-decfa1-attr-20261214_sl16.log: n=1280 kernels=['ONEDNN', 'TILE', 'VEC']
+    ONEDNN: n=256 nkv_min=2048 nkv_max=16384
+    TILE: n=512 nkv_min=16640 nkv_max=16640
+    VEC: n=512 nkv_min=16640 nkv_max=16640
+    decode-class rows: 1024, D set=[256], V_ne1 set(first16)=[16640, 16640, 16640, 16640, 16640, 16640, 16640, 16640, 16640, 16640, 16640, 16640, 16640, 16640, 16640, 16640]
+    decode counts={'TILE': 512, 'VEC': 512} alternations=1023/1023 delta_markers=1
+    first-step nkv values: [16640]
+    mod8 of nkv: [0], mod256: [0]
+  w1-decfa1-attr-20261214_sl65.log: n=2048 kernels=['ONEDNN', 'TILE', 'VEC']
+    ONEDNN: n=1024 nkv_min=2048 nkv_max=65536
+    TILE: n=512 nkv_min=65792 nkv_max=65792
+    VEC: n=512 nkv_min=65792 nkv_max=65792
+    decode-class rows: 1024, D set=[256], V_ne1 set(first16)=[65792, 65792, 65792, 65792, 65792, 65792, 65792, 65792, 65792, 65792, 65792, 65792, 65792, 65792, 65792, 65792]
+    decode counts={'TILE': 512, 'VEC': 512} alternations=1023/1023 delta_markers=1
+    first-step nkv values: [65792]
+    mod8 of nkv: [0], mod256: [0]
+  timeline w1-decfa1-attr-20261214_aboff.timeline: n=200 skip=16 med=193.979ms p05=193.661 p95=194.457 min=193.572 max=216.266
+  timeline w1-decfa1-attr-20261214_abon.timeline: n=200 skip=16 med=250.697ms p05=250.012 p95=264.390 min=249.816 max=266.305
+  timeline w1-decfa1-attr-20261214_det.timeline: n=64 skip=0 med=60.501ms p05=60.335 p95=60.905 min=60.304 max=706.965
+  timeline w1-decfa1-attr-20261214_sl16.timeline: n=32 skip=0 med=71.601ms p05=71.382 p95=96.731 min=71.351 max=724.531
+  timeline w1-decfa1-attr-20261214_sl65.timeline: n=32 skip=0 med=123.977ms p05=123.857 p95=145.578 min=123.856 max=773.372
+  sampler w1-decfa1-attr-20261214_ab-131k-off_sampler.csv: M-rows=1606 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=7.822GiB minfree[Intel(R) Arc(TM) A770 Graphics]=6.897GiB
+  sampler w1-decfa1-attr-20261214_ab-131k-on_sampler.csv: M-rows=1654 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=7.822GiB minfree[Intel(R) Arc(TM) A770 Graphics]=6.823GiB
+  sampler w1-decfa1-attr-20261214_anchor_head_pp131_sampler.csv: M-rows=4192 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=7.913GiB minfree[Intel(R) Arc(TM) A770 Graphics]=6.989GiB
+  sampler w1-decfa1-attr-20261214_anchor_head_tg131_sampler.csv: M-rows=2456 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=7.831GiB minfree[Intel(R) Arc(TM) A770 Graphics]=6.973GiB
+  sampler w1-decfa1-attr-20261214_anchor_tail_pp131_sampler.csv: M-rows=4190 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=7.917GiB minfree[Intel(R) Arc(TM) A770 Graphics]=6.989GiB
+  sampler w1-decfa1-attr-20261214_anchor_tail_tg131_sampler.csv: M-rows=2456 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=7.831GiB minfree[Intel(R) Arc(TM) A770 Graphics]=6.972GiB
+  sampler w1-decfa1-attr-20261214_det-leg_sampler.csv: M-rows=92 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=10.511GiB minfree[Intel(R) Arc(TM) A770 Graphics]=8.718GiB
+  sampler w1-decfa1-attr-20261214_slope-16k-off_sampler.csv: M-rows=162 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=10.252GiB minfree[Intel(R) Arc(TM) A770 Graphics]=8.521GiB
+  sampler w1-decfa1-attr-20261214_slope-65k-off_sampler.csv: M-rows=596 minfree[Intel(R) Arc(TM) Pro B60 Graphics]=9.215GiB minfree[Intel(R) Arc(TM) A770 Graphics]=7.838GiB

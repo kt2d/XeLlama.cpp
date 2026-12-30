@@ -1,0 +1,26 @@
+== [1] bash -n on every attached script ==
+PASS: bash -n (branch scripts; evidence scripts re-checked at attach time)
+== [2] diff shape vs p007-census2 (purely additive + declared trio) ==
+41	3	ggml/src/ggml-sycl/ggml-sycl.cpp
+-                       "cov_gap\tn_rope\trow_kind\n", s.out);
+-                     "%" PRId64 "\t%" PRIu64 "\t%s\n",
+-                     p007_cov_gap, r.n_rope, row_kind);
+PASS: deleted lines = 3 (the declared header/row-format/row-args tail trio, census-v2 pattern)
+PASS: touches: ggml-sycl.cpp (mod) + new untracked p007_ablate.hpp + p007_ablate/ tooling only
+== [3] NEVER MERGE marker presence (acceptance ③) ==
+PASS: markers: hpp=4 ggml-sycl.cpp added=4 README=2 (commit message marker checked at commit)
+== [4] env + activation surface ==
+PASS: single getenv(P007_ABLATE) site (constructor)
+PASS: single dispatch skip site (the [TAG_P007_ABLATE] guard in ggml_backend_sycl_graph_compute_impl)
+PASS: K1 lm_head mechanically refused (hard config error)
+PASS: maskable classes = exactly 5 (fa, idx_topk, gdn_conv, copy, small)
+PASS: unset/empty => active=false path exists (ctor early return; runtime proof = Arc probes)
+== [5] TSV column contract (53 -> 59, byte-prefix preserved) ==
+columns: old=53 new=59
+PASS: 59 columns; 53-column header byte-prefix preserved; 6 appended names as designed
+== [6] row format spec contract: 59 specs, last six = PRIi32 + 5x PRIu64 ==
+spec count: 59
+PASS: 59 row specs; appended 1x PRIi32 + 5x PRIu64; tail args mask-bits + 5 class counters
+== [7] census block still self-contained; ablate helper inside namespace ==
+PASS: census block includes the ablate counters/helper
+ALL WORKSPACE STATIC GATES PASS

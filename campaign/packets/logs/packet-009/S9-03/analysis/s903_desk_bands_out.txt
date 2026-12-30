@@ -1,0 +1,15 @@
+== 1) full-file byte reproduction ==
+  recomputed sha256[:16]=f897d78145233272  committed sha256[:16]=f897d78145233272
+  FULL_FILE_BYTE_IDENTICAL=True
+
+== 2) cited band rows (from committed decomposition.txt) ==
+  -- idx_topk block: 14 lines
+  cited MAX line present for idx_topk: True (MAX over ctx x device: L=0.22% U_prod=65.1%)
+  -- copy block: 14 lines
+  cited MAX line present for copy: True (MAX over ctx x device: L=1.45% U_prod=81.6%)
+
+== 3) per-round node counts (probe_design.md design inputs) ==
+  K3 idx_topk n/R observed: [47.8, 47.9, 48.0, 48.6, 48.7, 48.8] (design: ~48/round/device)
+  K5 copy      n/R observed: [225.8, 225.9, 657.4, 657.6, 723.2, 729.8, 732.7] (design: <=732.7/round)
+
+RESULT=PASS

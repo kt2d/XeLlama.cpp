@@ -1,0 +1,8 @@
+== p007_ablate parse table ==
+== process-state construction (child processes) ==
+child P007_ABLATE=<unset>              -> ACTIVE=0 BITS=0 CANONICAL=
+child P007_ABLATE=fa                   -> ACTIVE=1 BITS=32 CANONICAL=fa
+child P007_ABLATE=copy,small           -> ACTIVE=1 BITS=768 CANONICAL=copy,small
+child P007_ABLATE=lm_head              -> ACTIVE=0 BITS=0 CANONICAL=
+child P007_ABLATE=nonsense             -> ACTIVE=0 BITS=0 CANONICAL=
+PASS: p007_ablate parse + state semantics (unset OFF, fail-closed, K1 refused)

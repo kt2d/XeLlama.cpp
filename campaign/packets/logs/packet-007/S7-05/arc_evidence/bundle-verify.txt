@@ -1,0 +1,6 @@
+/mnt/nvme/XeLlama.cpp/.packet002/s705/p007-s705.bundle is okay
+The bundle contains this ref:
+7eca679bb94f32ce10cc2a048a5bd41638aa1458 refs/heads/p007-ablate
+The bundle requires this ref:
+54dfcb425089ee7ff5104aa758c6c2d5db0596d3 
+The bundle uses this hash algorithm: sha1

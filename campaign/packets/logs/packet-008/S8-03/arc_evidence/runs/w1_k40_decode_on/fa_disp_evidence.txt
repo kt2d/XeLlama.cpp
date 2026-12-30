@@ -1,0 +1,38 @@
+FA-DISP cross-check (GGML_SYCL_MKL_FA_DEBUG=1; independent of probe: prints per FA call after sparse attempt)
+fa_disp_lines=1728
+-- kernel name histogram:
+   1040 DPAS
+    640 MKL
+     16 TILE
+     32 VEC
+-- n_kv values (uniq, sorted numeric):
+    992 2560
+     64 40192
+     64 256
+     32 8192
+     32 6144
+     32 4096
+     32 38144
+     32 36864
+     32 34816
+     32 32768
+     32 30720
+     32 28672
+     32 26624
+     32 24576
+     32 22528
+     32 20480
+     32 2048
+     32 18432
+     32 16384
+     32 14336
+-- sample lines (first 6 + last 3):
+0.11.014.556 I [FA-DISP] #1 DPAS D=256 n_kv=256 delta=256 V_ne1=256
+0.12.625.021 I [FA-DISP] #2 VEC D=256 n_kv=256 delta=0 V_ne1=256
+0.12.721.116 I [FA-DISP] #3 DPAS D=256 n_kv=256 delta=0 V_ne1=256
+0.12.724.593 I [FA-DISP] #4 VEC D=256 n_kv=256 delta=0 V_ne1=256
+0.12.770.724 I [FA-DISP] #5 DPAS D=256 n_kv=256 delta=0 V_ne1=256
+0.12.773.267 I [FA-DISP] #6 VEC D=256 n_kv=256 delta=0 V_ne1=256
+5.05.532.175 I [FA-DISP] #1726 DPAS D=256 n_kv=2560 delta=0 V_ne1=2560
+5.05.536.666 I [FA-DISP] #1727 DPAS D=256 n_kv=2560 delta=0 V_ne1=2560
+5.05.537.284 I [FA-DISP] #1728 DPAS D=256 n_kv=2560 delta=0 V_ne1=2560

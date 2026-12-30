@@ -1,0 +1,21 @@
+# registry s1-smoke-gdn1 created 2026-12-15T03:25:34Z
+2026-12-15T03:25:35Z registry leg=d0-self pid=120091 face=100/5 mono_start_ns=101879176164324
+2026-12-15T03:25:36Z registry leg=d0-self mono_end_ns=101880144876844 post_count=0 escalation=none
+2026-12-15T03:25:37Z registry leg=d0-c1a pid=120312 face=100/5 mono_start_ns=101880530718695
+2026-12-15T03:25:37Z registry leg=d0-c1a mono_end_ns=101881495060210 post_count=0 escalation=none
+2026-12-15T03:25:38Z registry leg=d0-c1b pid=120533 face=100/5 mono_start_ns=101881877347401
+2026-12-15T03:25:38Z registry leg=d0-c1b mono_end_ns=101882851588431 post_count=0 escalation=none
+2026-12-15T03:25:39Z registry leg=d0-bw pid=120754 face=100/5 mono_start_ns=101883237358518
+2026-12-15T03:25:40Z registry leg=d0-bw mono_end_ns=101884157566075 post_count=0 escalation=none
+2026-12-15T03:25:41Z registry leg=d0-fl pid=120974 face=100/5 mono_start_ns=101884553743632
+2026-12-15T03:25:41Z registry leg=d0-fl mono_end_ns=101885431602917 post_count=0 escalation=none
+2026-12-15T03:25:42Z registry leg=d1-self pid=121194 face=100/5 mono_start_ns=101885821274556
+2026-12-15T03:25:42Z registry leg=d1-self mono_end_ns=101886791090820 post_count=0 escalation=none
+2026-12-15T03:25:43Z registry leg=d1-c1a pid=121414 face=100/5 mono_start_ns=101887190943435
+2026-12-15T03:25:44Z registry leg=d1-c1a mono_end_ns=101888161466377 post_count=0 escalation=none
+2026-12-15T03:25:45Z registry leg=d1-c1b pid=121634 face=100/5 mono_start_ns=101888553150068
+2026-12-15T03:25:45Z registry leg=d1-c1b mono_end_ns=101889523444371 post_count=0 escalation=none
+2026-12-15T03:25:46Z registry leg=d1-bw pid=121854 face=100/5 mono_start_ns=101889914969444
+2026-12-15T03:25:46Z registry leg=d1-bw mono_end_ns=101890828087759 post_count=0 escalation=none
+2026-12-15T03:25:47Z registry leg=d1-fl pid=122073 face=100/5 mono_start_ns=101891219070420
+2026-12-15T03:25:48Z registry leg=d1-fl mono_end_ns=101892103584603 post_count=0 escalation=none

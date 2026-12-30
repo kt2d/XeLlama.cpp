@@ -1,0 +1,37 @@
+[2026-12-17T06:24:41Z] start: branch=p005-xmx HEAD=d957b22e294f6140149890eea6c86565682c41bb
+[2026-12-17T06:24:42Z] toolchain: cmake version 4.3.4 | Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+[2026-12-17T06:24:42Z] JIT: GGML_SYCL_DEVICE_ARCH=[<unset>]
+[2026-12-17T06:24:42Z] configure p005base (Release, GGML_SYCL=ON, icx/icpx, UI/TESTS/EXAMPLES=OFF, SERVER=ON) ...
+[2026-12-17T06:24:45Z] configure exit=0 in 3s
+CMAKE_BUILD_TYPE=Release
+-- GGML_SYCL_TARGET=INTEL
+[2026-12-17T06:24:45Z] build -j 8 (precedent full build ~240s; detail keeps growing in /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base-build.log) ...
+[2026-12-17T06:28:47Z] BUILD exit=0 in 242s (acceptance 3)
+[2026-12-17T06:28:47Z] build errors: 0 | warnings: 15826
+[100%] Linking CXX executable ../bin/llama
+[100%] Built target llama-app
+[2026-12-17T06:28:47Z] === bin identity (acceptance 4: --version + libllama.so sha256) ===
+version: 1.1.0-dev (build 12976, commit d957b22e2)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+0971fd3802711ab1453239a72d0ad4f08df87368b0f3c42aaf299c77aada8c65  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/llama-server
+2e06be6a7410b12e43f1ae8440ab5f0b223bfe41f1a3a36dd1d2df69fe8daa13  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libllama.so
+2e06be6a7410b12e43f1ae8440ab5f0b223bfe41f1a3a36dd1d2df69fe8daa13  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libllama.so.1
+2e06be6a7410b12e43f1ae8440ab5f0b223bfe41f1a3a36dd1d2df69fe8daa13  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libllama.so.1.1.0
+80bfea22d7bf73eb6725e874e084fbea129f06f81f5e212510fb1247a5a1879a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libggml-sycl.so
+80bfea22d7bf73eb6725e874e084fbea129f06f81f5e212510fb1247a5a1879a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libggml-sycl.so.1
+80bfea22d7bf73eb6725e874e084fbea129f06f81f5e212510fb1247a5a1879a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005base/bin/libggml-sycl.so.1.1.1
+[2026-12-17T06:28:47Z] === post-state (acceptance 6) ===
+3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed  /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server
+3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server
+d9874b058e0a98b001007f05bcc08953244a03f3bdd6949ae495e7fa233ba368  /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter/bin/llama-server
+47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server
+0242b9656565a4e0cf9bfeaec594164b5e1aca0cfdfa8f2b124620f0e741579b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so.1
+0242b9656565a4e0cf9bfeaec594164b5e1aca0cfdfa8f2b124620f0e741579b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so.1.1.0
+[2026-12-17T06:28:47Z] assets drift diff NON-EMPTY:
+7d6
+< b1fea5823ac42571857f7ba26f7f140f16d021953ec98d195890944967f51359  /mnt/nvme/XeLlama.cpp/.packet002/s09-control/run-topk-mask-v3.sh
+[2026-12-17T06:28:47Z] shared tree HEAD after: 431b7ccf488da084f5689ec07ee78adc39789754
+[2026-12-17T06:28:47Z] nest git state after: branch=p005-xmx HEAD=d957b22e294f6140149890eea6c86565682c41bb
+[2026-12-17T06:28:47Z] build dir size: 252M
+[2026-12-17T06:28:47Z] service after: systemctl=inactive pgrep_count=0
+[2026-12-17T06:28:47Z] === ALL DONE (build exit 0) ===

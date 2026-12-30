@@ -1,0 +1,18 @@
+# stage1 tip d54627ec77cd28559501e154f2e8a97f0add906c | p005s1/bin/libggml-sycl.so (rebuild after graft repair)
+## sg8 launcher must be GONE (expect 0):
+0
+## mmvq op + XMX path survival (expect >=1 each):
+1
+0
+## grouped GEMM esimd NW8 (xehpg) survival, stage1 vs baseline p005base:
+4409
+4409
+## grouped_gemm demangled sample (arch templ names):
+00000000003dd2a0 W bool ggml_sycl_grouped_gemm_esimd<block_q2_K, sycl::_V1::ext::oneapi::bfloat16, 16>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::ext::oneapi::bfloat16 const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+00000000003de7d0 W bool ggml_sycl_grouped_gemm_esimd<block_q2_K, sycl::_V1::ext::oneapi::bfloat16, 8>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::ext::oneapi::bfloat16 const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+00000000003dc800 W bool ggml_sycl_grouped_gemm_esimd<block_q2_K, sycl::_V1::detail::half_impl::half, 16>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::detail::half_impl::half const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+00000000003ddd40 W bool ggml_sycl_grouped_gemm_esimd<block_q2_K, sycl::_V1::detail::half_impl::half, 8>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::detail::half_impl::half const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+## F-11(b) fattn sg8 symbols survival (expect >=1):
+48
+## dmmv esimd reorder instantiation (expect >=1):
+680

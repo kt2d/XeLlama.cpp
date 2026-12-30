@@ -1,0 +1,168 @@
+[P009_TEST] scenario=off
+[P009_TEST] startup_check passed (mode=0)
+ok: mode OFF with no env
+ok: no sub file when OFF
+scenario=off rc=0 expect=0 ok
+[P009_TEST] scenario=buckets
+[P009_TEST] startup_check passed (mode=0)
+ok: cache_r_l -> gdn_state
+ok: cache_s_l -> gdn_state
+ok: cache_spk -> gdn_state
+ok: cache_spgb -> gdn_state
+ok: cache_ple_r -> gdn_state
+ok: cache_rk -> kvs (not gdn)
+ok: cache_rv -> kvs (not gdn)
+ok: cache_k -> kvs
+ok: cache_k_rot -> kvs
+ok: named non-cache -> named
+ok: empty -> unnamed
+ok: null -> unnamed
+scenario=buckets rc=0 expect=0 ok
+[P009_PROBE][TAG_P009][MEASUREMENT ONLY - NEVER MERGE] armed: mode=SUB sub=/tmp/s904_t_sub.tsv
+[P009_TEST] scenario=sub
+[P009_TEST] startup_check passed (mode=1)
+ok: P009_CPY_SPLIT set
+ok: sub file created by startup_check
+ok: all five op nodes found in graph (3 CPY / 1 GET_ROWS / 1 CONT)
+ok: pre-B1: gdn cpy not skipped
+ok: pre-B1: 1-row cpy not skipped
+ok: pre-B1: 1-row cont not skipped
+ok: boundary not armed by zero-count row
+ok: SUB mode arms the marker too (harmless - skip gated by mode)
+ok: SUB mode: skip_node always false (gdn)
+ok: SUB mode: skip_node always false (1row)
+ok: 5 sub lines (3 cpy + 1 get_rows + 1 cont)
+ok: CHK line present
+[P009_TEST] chk line: P009_CHK	7	3	3	1	1	1	1	0	0	0
+ok: CHK line exact (tallies == census counts; n_skip/unnamed/spill)
+ok: P009_SKIP audit line count matches level
+ok: P1 skip audit line present iff skip level >= 1
+[P009_TEST] sub: PASS (0 failures)
+scenario=sub rc=0 expect=0 ok
+[P009_PROBE][TAG_P009][MEASUREMENT ONLY - NEVER MERGE] armed: mode=SUB+SKIP sub=/tmp/s904_t_skip1.tsv
+[P009_TEST] scenario=skip1
+[P009_TEST] startup_check passed (mode=3)
+ok: P009_CPY_SPLIT set
+ok: sub file created by startup_check
+ok: all five op nodes found in graph (3 CPY / 1 GET_ROWS / 1 CONT)
+ok: pre-B1: gdn cpy not skipped
+ok: pre-B1: 1-row cpy not skipped
+ok: pre-B1: 1-row cont not skipped
+ok: boundary not armed by zero-count row
+ok: B1 armed after idx row
+ok: L1: gdn cpy skips (P1)
+ok: L1: 1-row cpy does NOT skip
+ok: L1: 1-row cont does NOT skip
+ok: L1: big cpy never skips
+ok: L1: get_rows never skips
+ok: 5 sub lines (3 cpy + 1 get_rows + 1 cont)
+ok: CHK line present
+[P009_TEST] chk line: P009_CHK	7	3	3	1	1	1	1	1	0	0
+ok: CHK line exact (tallies == census counts; n_skip/unnamed/spill)
+ok: P009_SKIP audit line count matches level
+ok: P1 skip audit line present iff skip level >= 1
+[P009_TEST] skip1: PASS (0 failures)
+scenario=skip1 rc=0 expect=0 ok
+[P009_PROBE][TAG_P009][MEASUREMENT ONLY - NEVER MERGE] armed: mode=SUB+SKIP sub=/tmp/s904_t_skip2.tsv
+[P009_TEST] scenario=skip2
+[P009_TEST] startup_check passed (mode=3)
+ok: P009_CPY_SPLIT set
+ok: sub file created by startup_check
+ok: all five op nodes found in graph (3 CPY / 1 GET_ROWS / 1 CONT)
+ok: pre-B1: gdn cpy not skipped
+ok: pre-B1: 1-row cpy not skipped
+ok: pre-B1: 1-row cont not skipped
+ok: boundary not armed by zero-count row
+ok: B1 armed after idx row
+ok: L2: gdn cpy skips (P1)
+ok: L2: 1-row cpy skips (P2)
+ok: L2: 1-row cont skips (P3)
+ok: L2: big cpy never skips
+ok: L2: get_rows NEVER skips
+ok: 5 sub lines (3 cpy + 1 get_rows + 1 cont)
+ok: CHK line present
+[P009_TEST] chk line: P009_CHK	7	3	3	1	1	1	1	3	0	0
+ok: CHK line exact (tallies == census counts; n_skip/unnamed/spill)
+ok: P009_SKIP audit line count matches level
+ok: P1 skip audit line present iff skip level >= 1
+[P009_TEST] skip2: PASS (0 failures)
+scenario=skip2 rc=0 expect=0 ok
+
+[P009_PROBE] CONFIG ERROR: invalid P009_* environment.
+  P009_CPY_SPLIT=<path> enables the copy sub-label stream (requires
+  GGML_SYCL_GRAPH_CENSUS=<path> to be set; rows join on census seq).
+  P009_SKIP=1|2 enables the skip gate (1 = proven-safe P1 only,
+  2 = + P2/P3 aggressive) and requires P009_CPY_SPLIT.
+  Any other value aborts by design (fail-CLOSED).
+  P009_CPY_SPLIT="(unset)" P009_SKIP="1" GGML_SYCL_GRAPH_CENSUS="/tmp/s904_census_unused.tsv"
+
+scenario=bad_skip_no_split rc=134 expect=134 ok
+
+[P009_PROBE] CONFIG ERROR: invalid P009_* environment.
+  P009_CPY_SPLIT=<path> enables the copy sub-label stream (requires
+  GGML_SYCL_GRAPH_CENSUS=<path> to be set; rows join on census seq).
+  P009_SKIP=1|2 enables the skip gate (1 = proven-safe P1 only,
+  2 = + P2/P3 aggressive) and requires P009_CPY_SPLIT.
+  Any other value aborts by design (fail-CLOSED).
+  P009_CPY_SPLIT="/tmp/s904_census_unused.tsv.x" P009_SKIP="(unset)" GGML_SYCL_GRAPH_CENSUS="(unset)"
+
+scenario=bad_no_census rc=134 expect=134 ok
+
+[P009_PROBE] CONFIG ERROR: invalid P009_* environment.
+  P009_CPY_SPLIT=<path> enables the copy sub-label stream (requires
+  GGML_SYCL_GRAPH_CENSUS=<path> to be set; rows join on census seq).
+  P009_SKIP=1|2 enables the skip gate (1 = proven-safe P1 only,
+  2 = + P2/P3 aggressive) and requires P009_CPY_SPLIT.
+  Any other value aborts by design (fail-CLOSED).
+  P009_CPY_SPLIT="/tmp/s904_census_unused.tsv.x" P009_SKIP="2x" GGML_SYCL_GRAPH_CENSUS="/tmp/s904_census_unused.tsv"
+
+scenario=bad_skip_val rc=134 expect=134 ok
+
+[P009_PROBE] CONFIG ERROR: P007_ABLATE="copy" is set on the p009-probe build,
+where it has NO effect (p007 ablation lives on p007-ablate). Aborting
+fail-CLOSED instead of running a silently un-ablated arm.
+
+scenario=bad_p007_tripwire rc=134 expect=134 ok
+--- sub stream file /tmp/s904_t_sub.tsv ---
+# [P009_PROBE][TAG_P009] MEASUREMENT ONLY - NEVER MERGE. sub-label stream (design: packet-009 S9-03 probe_design.md + S9-03C F-03)
+# join-key: field 2 == census TSV column seq (the census row for the same seq is written AFTER all lines of this seq)
+# format: P009_SUB<TAB>seq<TAB>dev<TAB>op<TAB>bucket<TAB>bytes<TAB>src_name
+#         P009_SKIP<TAB>seq<TAB>dev<TAB>op<TAB>bucket<TAB>bytes<TAB>pattern
+#         P009_CHK<TAB>seq<TAB>nsub_cpy<TAB>census_n_cpy<TAB>nsub_get<TAB>census_n_get<TAB>nsub_cont<TAB>census_n_cont<TAB>n_skip<TAB>skip_unnamed<TAB>spill
+# op: C=CPY T=CONT G=GET_ROWS | pattern: 1=gdn-cpy 2=single-row-cpy 3=cont-1row
+P009_SUB	7	0	C	named	32768	leaf_0
+P009_SUB	7	0	C	named	4	leaf_2
+P009_SUB	7	0	C	named	4096	leaf_4
+P009_SUB	7	0	G	kvs	32	cache_k_l0
+P009_SUB	7	0	T	named	4	 (view)
+P009_CHK	7	3	3	1	1	1	1	0	0	0
+--- sub stream file /tmp/s904_t_skip1.tsv ---
+# [P009_PROBE][TAG_P009] MEASUREMENT ONLY - NEVER MERGE. sub-label stream (design: packet-009 S9-03 probe_design.md + S9-03C F-03)
+# join-key: field 2 == census TSV column seq (the census row for the same seq is written AFTER all lines of this seq)
+# format: P009_SUB<TAB>seq<TAB>dev<TAB>op<TAB>bucket<TAB>bytes<TAB>src_name
+#         P009_SKIP<TAB>seq<TAB>dev<TAB>op<TAB>bucket<TAB>bytes<TAB>pattern
+#         P009_CHK<TAB>seq<TAB>nsub_cpy<TAB>census_n_cpy<TAB>nsub_get<TAB>census_n_get<TAB>nsub_cont<TAB>census_n_cont<TAB>n_skip<TAB>skip_unnamed<TAB>spill
+# op: C=CPY T=CONT G=GET_ROWS | pattern: 1=gdn-cpy 2=single-row-cpy 3=cont-1row
+P009_SUB	7	0	C	named	32768	leaf_0
+P009_SUB	7	0	C	named	4	leaf_2
+P009_SUB	7	0	C	named	4096	leaf_4
+P009_SUB	7	0	G	kvs	32	cache_k_l0
+P009_SUB	7	0	T	named	4	 (view)
+P009_SKIP	7	0	C	named	4096	1
+P009_CHK	7	3	3	1	1	1	1	1	0	0
+--- sub stream file /tmp/s904_t_skip2.tsv ---
+# [P009_PROBE][TAG_P009] MEASUREMENT ONLY - NEVER MERGE. sub-label stream (design: packet-009 S9-03 probe_design.md + S9-03C F-03)
+# join-key: field 2 == census TSV column seq (the census row for the same seq is written AFTER all lines of this seq)
+# format: P009_SUB<TAB>seq<TAB>dev<TAB>op<TAB>bucket<TAB>bytes<TAB>src_name
+#         P009_SKIP<TAB>seq<TAB>dev<TAB>op<TAB>bucket<TAB>bytes<TAB>pattern
+#         P009_CHK<TAB>seq<TAB>nsub_cpy<TAB>census_n_cpy<TAB>nsub_get<TAB>census_n_get<TAB>nsub_cont<TAB>census_n_cont<TAB>n_skip<TAB>skip_unnamed<TAB>spill
+# op: C=CPY T=CONT G=GET_ROWS | pattern: 1=gdn-cpy 2=single-row-cpy 3=cont-1row
+P009_SUB	7	0	C	named	32768	leaf_0
+P009_SUB	7	0	C	named	4	leaf_2
+P009_SUB	7	0	C	named	4096	leaf_4
+P009_SUB	7	0	G	kvs	32	cache_k_l0
+P009_SUB	7	0	T	named	4	 (view)
+P009_SKIP	7	0	C	named	4096	1
+P009_SKIP	7	0	C	named	4	2
+P009_SKIP	7	0	T	named	4	3
+P009_CHK	7	3	3	1	1	1	1	3	0	0

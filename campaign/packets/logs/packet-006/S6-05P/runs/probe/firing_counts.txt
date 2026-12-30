@@ -1,0 +1,2 @@
+dev0 gdn_replay_rows=1296 cpy_sum=1488
+dev1 gdn_replay_rows=1296 cpy_sum=1488

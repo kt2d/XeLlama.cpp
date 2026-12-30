@@ -1,0 +1,10 @@
+-- note on raw server.log: raw (uncompressed) server logs and the live batch log remain on the Arc host
+at .packet002/p007-run/s707/ (repo .gitignore excludes *.log; server.log.gz committed per run under
+arc_evidence/runs/<arm>/; batch stdout committed as workspace_run_logs/batch.out) -- same practice as
+S7-02/S7-03/S7-06 RAW-LOG-LOCATIONS.txt
+-- census TSVs committed under arc_evidence/census/ (measurement arms only: k108_base, k108_K2_fa;
+k108_warm is census OFF by design = non-measurement, evidence kept as census_off_probe.txt)
+-- the p007ablate instrument build (MEASUREMENT ONLY - NEVER MERGE) remains on Arc at
+.packet002/repo/p007ablate/ (branch p007-ablate@7eca679bb untouched by this window; checkout clean
+before AND after; ablation env P007_ABLATE was exported ONLY inside per-run server processes and is
+NOT left anywhere after the window: verified by logs/phase0-postwindow.txt env_check)

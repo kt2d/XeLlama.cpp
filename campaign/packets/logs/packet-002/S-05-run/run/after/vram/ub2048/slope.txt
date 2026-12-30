@@ -1,0 +1,1 @@
+slope_kib_per_token=17.0740 n=3 r2=0.675408 intercept_bytes=36423379981

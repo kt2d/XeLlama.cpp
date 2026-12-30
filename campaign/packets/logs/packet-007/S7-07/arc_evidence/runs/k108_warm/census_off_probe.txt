@@ -1,0 +1,6 @@
+probe: census OFF + P007_ABLATE unset (warm arm = zero-output probe, C-4 form)
+census_dir=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707/census
+census_dir_new_files=[]
+server_log_p006_census_lines=0
+server_log_p007_ablate_lines=0
+workload_executed_completion_tokens=32

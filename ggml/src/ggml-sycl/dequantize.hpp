@@ -14,6 +14,7 @@
 #define GGML_SYCL_DEQUANTIZE_HPP
 
 #include "common.hpp"
+#include "layout.hpp"
 #include "convert.hpp"
 #include "quants.hpp"
 
@@ -124,29 +125,6 @@ static __dpct_inline__ void dequantize_q1_0(const void *vx, const int64_t ib,
     v.y() = (2 * bit_1 - 1) * d;
 }
 
-static __dpct_inline__ void dequantize_q4_1(const void *vx, const int64_t ib,
-                                            const int iqs, dfloat2 &v) {
-    const block_q4_1 * x = (const block_q4_1 *) vx;
-
-    const dfloat d = x[ib].dm[0];
-    const dfloat m = x[ib].dm[1];
-
-    const int vui = x[ib].qs[iqs];
-
-    v.x() = vui & 0xF;
-    v.y() = vui >> 4;
-
-#ifdef GGML_SYCL_F16
-    // v = v * {d, d};
-    // v = v + {m, m};
-    v.s0() = sycl::fma(v.s0(), d, m);
-    v.s1() = sycl::fma(v.s1(), d, m);
-
-#else
-    v.x() = sycl::fma(v.x(), d, m);
-    v.y() = sycl::fma(v.y(), d, m);
-#endif // GGML_SYCL_F16
-}
 
 static __dpct_inline__ void dequantize_q4_K(const void *vx, const int64_t ib,
                                             const int iqs, dfloat2 &v) {
@@ -708,59 +686,7 @@ static __dpct_inline__ void dequantize_iq4_xs(const void *vx, const int64_t ib,
 #endif
 }
 
-static __dpct_inline__ void dequantize_q5_0(const void *vx, const int64_t ib,
-                                            const int iqs, dfloat2 &v) {
-    const block_q5_0 * x = (const block_q5_0 *) vx;
 
-    const dfloat d = x[ib].d;
-
-    uint32_t qh;
-    memcpy(&qh, x[ib].qh, sizeof(qh));
-
-    const int xh_0 = ((qh >> (iqs +  0)) << 4) & 0x10;
-    const int xh_1 = ((qh >> (iqs + 12))     ) & 0x10;
-
-    v.x() = ((x[ib].qs[iqs] & 0xf) | xh_0);
-    v.y() = ((x[ib].qs[iqs] >> 4) | xh_1);
-
-#ifdef GGML_SYCL_F16
-    // v = v - {16.0f, 16.0f};
-    // v = v * {d, d};
-    v.s0() = (v.s0() - 16.0f) * d;
-    v.s1() = (v.s1() - 16.0f) * d;
-
-#else
-    v.x() = (v.x() - 16.0f) * d;
-    v.y() = (v.y() - 16.0f) * d;
-#endif // GGML_SYCL_F16
-}
-
-static __dpct_inline__ void dequantize_q5_1(const void *vx, const int64_t ib,
-                                            const int iqs, dfloat2 &v) {
-    const block_q5_1 * x = (const block_q5_1 *) vx;
-
-    const dfloat d = x[ib].dm[0];
-    const dfloat m = x[ib].dm[1];
-
-    uint32_t qh;
-    memcpy(&qh, x[ib].qh, sizeof(qh));
-
-    const int xh_0 = ((qh >> (iqs +  0)) << 4) & 0x10;
-    const int xh_1 = ((qh >> (iqs + 12))     ) & 0x10;
-
-    v.x() = ((x[ib].qs[iqs] & 0xf) | xh_0);
-    v.y() = ((x[ib].qs[iqs] >> 4) | xh_1);
-
-#ifdef GGML_SYCL_F16
-    // v = v * {d, d};
-    // v = v + {m, m};
-    v.s0() = sycl::fma(v.s0(), d, m);
-    v.s1() = sycl::fma(v.s1(), d, m);
-#else
-    v.x() = sycl::fma(v.x(), d, m);
-    v.y() = sycl::fma(v.y(), d, m);
-#endif // GGML_SYCL_F16
-}
 
 static __dpct_inline__ void dequantize_q8_0_reorder(const void *d_ptr, const int64_t ib, const void *qs,
                                             const int iqs, dfloat2 &v) {
@@ -896,34 +822,6 @@ static void dequantize_block_q8_0_reorder_wide(const void * __restrict__ vx, dst
     *reinterpret_cast<sycl::vec<dst_t, 4> *>(yy + i) = p.convert<dst_t, sycl::rounding_mode::automatic>();
 }
 
-template<typename dst_t>
-static void dequantize_block_q4_1(const void * __restrict__ vx, dst_t * __restrict__ yy, int64_t nb32,
-                                  const sycl::nd_item<3> &item_ct1) {
-
-    const int64_t i = item_ct1.get_group(2);
-
-    // assume 32 threads
-    const int64_t tid = item_ct1.get_local_id(2);
-    const int64_t il  = tid/8;
-    const int64_t ir  = tid%8;
-    const int64_t ib = 8*i + ir;
-    if (ib >= nb32) {
-        return;
-    }
-
-    dst_t * y = yy + 256*i + 32*ir + 4*il;
-
-    const block_q4_1 * x = (const block_q4_1 *)vx + ib;
-    const sycl::float2 d =
-        x->dm.convert<float, sycl::rounding_mode::automatic>();
-
-    const uint8_t * q = x->qs + 4*il;
-
-    for (int l = 0; l < 4; ++l) {
-        y[l + 0] = d.x() * (q[l] & 0xF) + d.y();
-        y[l + 16] = d.x() * (q[l] >> 4) + d.y();
-    }
-}
 
 
 //================================== k-quants
@@ -1236,7 +1134,7 @@ static void dequantize_block_q4_K_reorder(const void * __restrict__ vx, dst_t * 
         scales_local[tid] = scales_ptr[tid];
     }
 
-    item_ct1.barrier(sycl::access::fence_space::local_space);
+    sycl::group_barrier(item_ct1.get_group());
     dequantize_q4_K_common(y, qs_ptr, dall, dmin, scales_local, il, ir);
 }
 
@@ -1325,7 +1223,7 @@ static void dequantize_block_q5_K_reorder(const void * __restrict__ vx, dst_t * 
         scales_local[tid] = scales_ptr[tid];
     }
 
-    item_ct1.barrier(sycl::access::fence_space::local_space);
+    sycl::group_barrier(item_ct1.get_group());
 
     uint8_t sc, m;
     get_scale_min_k4(is + 0, scales_local, sc, m);
@@ -1432,6 +1330,74 @@ static void dequantize_block_q6_K_reorder(const void * __restrict__ vx, dst_t * 
         v[j] = dv * sc0 * ((int8_t) (((ql4[j] >> shift) & 0xF) | ((((qh4[j] >> qb) & 3)) << 4)) - 32);
     }
     *reinterpret_cast<sycl::vec<dst_t, 4> *>(yy + 128 * ip + eh0) = v;
+}
+
+// The iq2 formats in their reorder layout (ggml_sycl_layout, MoE experts): the canonical
+// dequantizers below with the fields of block i of the nb blocks at their layout offsets.
+template <typename T, int F>
+static __dpct_inline__ const uint8_t * dequantize_field(const void * vx, const int64_t i, const int64_t nb) {
+    return static_cast<const uint8_t *>(vx) + ggml_sycl_layout_at<ggml_sycl_layout<T>>(F, i, nb);
+}
+
+template <typename dst_t>
+static void dequantize_block_iq2_xxs_reorder(const void * __restrict__ vx, dst_t * __restrict__ yy,
+                                             const sycl::nd_item<3> & item_ct1, const int64_t nb) {
+    using L                = ggml_sycl_layout<block_iq2_xxs>;
+    const int64_t   i      = item_ct1.get_group(2);
+    const int64_t   il     = item_ct1.get_local_id(2) / 8;
+    const int64_t   ib     = item_ct1.get_local_id(2) % 8;
+    dst_t *         y      = yy + i * QK_K + 32 * ib + 8 * il;
+    const uint8_t * aux8   = dequantize_field<block_iq2_xxs, L::QS>(vx, i, nb) + 8 * ib;
+    const uint8_t * grid   = (const uint8_t *) (iq2xxs_grid + aux8[il]);
+    const uint32_t  aux32  = *(const uint32_t *) (aux8 + 4);
+    const float     d      = (float) *(const ggml_half *) dequantize_field<block_iq2_xxs, L::D>(vx, i, nb) *
+                    (0.5f + (aux32 >> 28)) * 0.25f;
+    const uint8_t signs = ksigns_iq2xs[(aux32 >> 7 * il) & 127];
+#pragma unroll
+    for (int j = 0; j < 8; ++j) {
+        y[j] = d * grid[j] * (signs & kmask_iq2xs[j] ? -1.f : 1.f);
+    }
+}
+
+template <typename dst_t>
+static void dequantize_block_iq2_xs_reorder(const void * __restrict__ vx, dst_t * __restrict__ yy,
+                                            const sycl::nd_item<3> & item_ct1, const int64_t nb) {
+    using L                 = ggml_sycl_layout<block_iq2_xs>;
+    const int64_t    i      = item_ct1.get_group(2);
+    const int64_t    il     = item_ct1.get_local_id(2) / 8;
+    const int64_t    ib     = item_ct1.get_local_id(2) % 8;
+    dst_t *          y      = yy + i * QK_K + 32 * ib + 8 * il;
+    const uint16_t * q2     = (const uint16_t *) dequantize_field<block_iq2_xs, L::QS>(vx, i, nb) + 4 * ib;
+    const uint8_t *  grid   = (const uint8_t *) (iq2xs_grid + (q2[il] & 511));
+    const uint8_t    sc     = dequantize_field<block_iq2_xs, L::SC>(vx, i, nb)[ib];
+    const float      d      = (float) *(const ggml_half *) dequantize_field<block_iq2_xs, L::D>(vx, i, nb) *
+                    (0.5f + ((sc >> 4 * (il / 2)) & 0xf)) * 0.25f;
+    const uint8_t signs = ksigns_iq2xs[q2[il] >> 9];
+#pragma unroll
+    for (int j = 0; j < 8; ++j) {
+        y[j] = d * grid[j] * (signs & kmask_iq2xs[j] ? -1.f : 1.f);
+    }
+}
+
+template <typename dst_t>
+static void dequantize_block_iq2_s_reorder(const void * __restrict__ vx, dst_t * __restrict__ yy,
+                                           const sycl::nd_item<3> & item_ct1, const int64_t nb) {
+    using L                = ggml_sycl_layout<block_iq2_s>;
+    const int64_t   i      = item_ct1.get_group(2);
+    const int64_t   il     = item_ct1.get_local_id(2) / 8;
+    const int64_t   ib     = item_ct1.get_local_id(2) % 8;
+    dst_t *         y      = yy + i * QK_K + 32 * ib + 8 * il;
+    const uint8_t * qs     = dequantize_field<block_iq2_s, L::QS>(vx, i, nb);
+    const int       qh     = dequantize_field<block_iq2_s, L::QH>(vx, i, nb)[ib];
+    const uint8_t   sc     = dequantize_field<block_iq2_s, L::SC>(vx, i, nb)[ib];
+    const uint8_t * grid   = (const uint8_t *) (iq2s_grid + (qs[4 * ib + il] | ((qh << (8 - 2 * il)) & 0x300)));
+    const float     d      = (float) *(const ggml_half *) dequantize_field<block_iq2_s, L::D>(vx, i, nb) *
+                    (0.5f + ((sc >> 4 * (il / 2)) & 0xf)) * 0.25f;
+    const uint8_t signs = qs[QK_K / 8 + 4 * ib + il];
+#pragma unroll
+    for (int j = 0; j < 8; ++j) {
+        y[j] = d * grid[j] * (signs & kmask_iq2xs[j] ? -1.f : 1.f);
+    }
 }
 
 template<typename dst_t>

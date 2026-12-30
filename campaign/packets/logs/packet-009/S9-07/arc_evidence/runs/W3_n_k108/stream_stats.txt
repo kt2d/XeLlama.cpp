@@ -1,0 +1,2 @@
+banner=[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p009-run/s907/census/W3_n_k108-20261220T172936Z.tsv wall=entry+wait
+census_rows=22597

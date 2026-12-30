@@ -1,0 +1,13 @@
+# S5-08 bin identity (condition header for S5-10/S5-11 handoff; 腕表正本 = design-memo 7)
+branch p005-xmx stage3 tip: 341a3e925489ee4b873edfcb99bf9adcd74bda04 (parent e2a32859139e80a43042838fe6f9cc8f7fdb6062; cherry-pick -x d6affb538 = #31313)
+build dir: /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3 (NEW; JIT; LLAMA_BUILD_SERVER=ON; oneAPI 2026.2)
+built: 2026-12-17T13:26:43Z
+version: 1.1.0-dev (build 12980, commit 341a3e925)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+218cd5b2e4406199eb233b97eff14de2bf50ebb5d3e38e22af664cc00a151f44  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3/bin/llama-server
+520106fb49155346771b640a4dee75e3a0f17c991f139d372051c31dc1dfff30  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3/bin/libllama.so
+520106fb49155346771b640a4dee75e3a0f17c991f139d372051c31dc1dfff30  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3/bin/libllama.so.1
+520106fb49155346771b640a4dee75e3a0f17c991f139d372051c31dc1dfff30  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3/bin/libllama.so.1.1.0
+910a43174dc43cf033f386b51a7e3da74291a8fed042276dca5434d26dbf276e  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3/bin/libggml-sycl.so
+910a43174dc43cf033f386b51a7e3da74291a8fed042276dca5434d26dbf276e  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3/bin/libggml-sycl.so.1
+910a43174dc43cf033f386b51a7e3da74291a8fed042276dca5434d26dbf276e  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3/bin/libggml-sycl.so.1.1.1

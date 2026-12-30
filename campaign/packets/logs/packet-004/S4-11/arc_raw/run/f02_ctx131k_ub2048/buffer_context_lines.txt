@@ -1,0 +1,34 @@
+191:0.01.202.707 I load_tensors:   CPU_Mapped model buffer size =   682.03 MiB
+192:0.01.202.708 I load_tensors:       Meta() model buffer size =  8870.63 MiB
+214:0.06.981.156 I llama_context:        CPU  output buffer size =     0.95 MiB
+215:0.07.021.230 I llama_kv_cache:     Meta() KV buffer size =  2080.00 MiB
+219:0.07.021.796 I init_rotation:     Meta() rotation buffer size =     4.25 MiB
+220:0.07.030.177 I llama_memory_recurrent:     Meta() RS buffer size =    91.80 MiB
+222:0.07.030.187 I operator(): creating indexer KV cache, size = 131072 cells
+223:0.07.044.308 I llama_kv_cache:     Meta() KV buffer size =   544.01 MiB
+227:0.07.044.910 I init_rotation:     Meta() rotation buffer size =     4.00 MiB
+228:0.07.049.876 I sched_reserve: reserving ...
+7352:0.07.088.556 I sched_reserve:     Meta() compute buffer size =  1831.24 MiB
+7353:0.07.088.557 I sched_reserve:        CPU compute buffer size =   290.26 MiB
+7354:0.07.088.559 I sched_reserve: graph: nodes = 7115, splits = 2, input objects = 5, input tensors = 19
+7355:0.07.088.560 I sched_reserve: reserve took 38.68 ms, sched copies = 1
+7502:0.13.487.240 I load_tensors:        SYCL0 model buffer size =  2074.24 MiB
+7519:0.13.661.410 I llama_context:  SYCL_Host  output buffer size =     0.95 MiB
+7525:0.13.662.957 I llama_kv_cache:      SYCL0 KV buffer size =    45.00 MiB
+7529:0.13.662.964 I sched_reserve: reserving ...
+8227:0.13.666.872 I sched_reserve:      SYCL0 compute buffer size =   274.90 MiB
+8228:0.13.666.873 I sched_reserve:  SYCL_Host compute buffer size =     6.13 MiB
+8229:0.13.666.874 I sched_reserve: graph (pp bs=256, tg bs=1): nodes = 691 / 471, splits = 2 / 2, input objects = 3 / 3, input tensors = 5 / 5
+8230:0.13.666.875 I sched_reserve: reserve took 3.91 ms, sched copies = 1
+8237:0.13.670.556 I sched_reserve: reserving ...
+8931:0.13.673.361 I sched_reserve:      SYCL0 compute buffer size =   274.90 MiB
+8932:0.13.673.362 I sched_reserve:  SYCL_Host compute buffer size =     6.13 MiB
+8933:0.13.673.364 I sched_reserve: graph (pp bs=256, tg bs=1): nodes = 691 / 471, splits = 2 / 2, input objects = 3 / 3, input tensors = 5 / 5
+8934:0.13.673.364 I sched_reserve: reserve took 2.80 ms, sched copies = 1
+8983:0.14.198.775 I sched_reserve: reserving ...
+16101:0.14.236.769 I sched_reserve:     Meta() compute buffer size =  1991.24 MiB
+16102:0.14.236.770 I sched_reserve:        CPU compute buffer size =   290.26 MiB
+16103:0.14.236.772 I sched_reserve: graph: nodes = 7115, splits = 2, input objects = 5, input tensors = 19
+16104:0.14.236.772 I sched_reserve: reserve took 37.98 ms, sched copies = 1
+16155:1.41.129.029 I common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+16158:1.41.131.798 W ~llama_context:  SYCL_Host compute buffer size of  25.0078 MiB, does not match expectation of   6.1338 MiB

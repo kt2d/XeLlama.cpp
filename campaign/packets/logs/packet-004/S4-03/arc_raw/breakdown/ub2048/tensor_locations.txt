@@ -1,0 +1,148 @@
+69:0.00.270.169 I llama_model_loader: - kv  50:        qwen35.attention.indexer.head_count u32              = 4
+70:0.00.270.169 I llama_model_loader: - kv  51:        qwen35.attention.indexer.key_length u32              = 128
+71:0.00.270.169 I llama_model_loader: - kv  52:             qwen35.attention.indexer.top_k u32              = 2048
+221:0.07.094.424 I operator(): creating indexer KV cache, size = 262144 cells
+593:0.07.144.545 I llama_log_reserve_tensors: kind=node idx=358 name=indexer_k_raw-3 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+594:0.07.144.546 I llama_log_reserve_tensors: kind=node idx=359 name=indexer_k_raw-3 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+597:0.07.144.547 I llama_log_reserve_tensors: kind=node idx=362 name=indexer_k_normed-3 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+620:0.07.144.553 I llama_log_reserve_tensors: kind=node idx=385 name=indexer_pool_k_new-3 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+659:0.07.144.563 I llama_log_reserve_tensors: kind=node idx=424 name=indexer_q-3 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+661:0.07.144.563 I llama_log_reserve_tensors: kind=node idx=426 name=indexer_k-3 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+663:0.07.144.564 I llama_log_reserve_tensors: kind=node idx=428 name=indexer_score-3 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+664:0.07.144.564 I llama_log_reserve_tensors: kind=node idx=429 name=indexer_top_k-3 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+665:0.07.144.565 I llama_log_reserve_tensors: kind=node idx=430 name=indexer_sel-3 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+1038:0.07.146.605 I llama_log_reserve_tensors: kind=node idx=803 name=indexer_k_raw-7 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+1039:0.07.146.606 I llama_log_reserve_tensors: kind=node idx=804 name=indexer_k_raw-7 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+1042:0.07.146.607 I llama_log_reserve_tensors: kind=node idx=807 name=indexer_k_normed-7 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+1064:0.07.146.627 I llama_log_reserve_tensors: kind=node idx=829 name=indexer_pool_k_new-7 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+1103:0.07.146.641 I llama_log_reserve_tensors: kind=node idx=868 name=indexer_q-7 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+1105:0.07.146.654 I llama_log_reserve_tensors: kind=node idx=870 name=indexer_k-7 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+1107:0.07.146.655 I llama_log_reserve_tensors: kind=node idx=872 name=indexer_score-7 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+1108:0.07.146.655 I llama_log_reserve_tensors: kind=node idx=873 name=indexer_top_k-7 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+1109:0.07.146.656 I llama_log_reserve_tensors: kind=node idx=874 name=indexer_sel-7 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+1482:0.07.148.000 I llama_log_reserve_tensors: kind=node idx=1247 name=indexer_k_raw-11 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+1483:0.07.148.000 I llama_log_reserve_tensors: kind=node idx=1248 name=indexer_k_raw-11 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+1486:0.07.148.001 I llama_log_reserve_tensors: kind=node idx=1251 name=indexer_k_normed-11 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+1508:0.07.148.021 I llama_log_reserve_tensors: kind=node idx=1273 name=indexer_pool_k_new-11 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+1547:0.07.148.035 I llama_log_reserve_tensors: kind=node idx=1312 name=indexer_q-11 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+1549:0.07.148.036 I llama_log_reserve_tensors: kind=node idx=1314 name=indexer_k-11 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+1551:0.07.148.036 I llama_log_reserve_tensors: kind=node idx=1316 name=indexer_score-11 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+1552:0.07.148.037 I llama_log_reserve_tensors: kind=node idx=1317 name=indexer_top_k-11 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+1553:0.07.148.037 I llama_log_reserve_tensors: kind=node idx=1318 name=indexer_sel-11 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+1926:0.07.149.838 I llama_log_reserve_tensors: kind=node idx=1691 name=indexer_k_raw-15 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+1927:0.07.149.838 I llama_log_reserve_tensors: kind=node idx=1692 name=indexer_k_raw-15 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+1930:0.07.149.839 I llama_log_reserve_tensors: kind=node idx=1695 name=indexer_k_normed-15 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+1952:0.07.149.847 I llama_log_reserve_tensors: kind=node idx=1717 name=indexer_pool_k_new-15 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+1991:0.07.149.860 I llama_log_reserve_tensors: kind=node idx=1756 name=indexer_q-15 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+1993:0.07.149.861 I llama_log_reserve_tensors: kind=node idx=1758 name=indexer_k-15 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+1995:0.07.149.862 I llama_log_reserve_tensors: kind=node idx=1760 name=indexer_score-15 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+1996:0.07.149.862 I llama_log_reserve_tensors: kind=node idx=1761 name=indexer_top_k-15 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+1997:0.07.149.863 I llama_log_reserve_tensors: kind=node idx=1762 name=indexer_sel-15 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+2370:0.07.151.577 I llama_log_reserve_tensors: kind=node idx=2135 name=indexer_k_raw-19 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+2371:0.07.151.577 I llama_log_reserve_tensors: kind=node idx=2136 name=indexer_k_raw-19 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+2374:0.07.151.578 I llama_log_reserve_tensors: kind=node idx=2139 name=indexer_k_normed-19 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+2396:0.07.151.586 I llama_log_reserve_tensors: kind=node idx=2161 name=indexer_pool_k_new-19 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+2435:0.07.151.599 I llama_log_reserve_tensors: kind=node idx=2200 name=indexer_q-19 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+2437:0.07.151.600 I llama_log_reserve_tensors: kind=node idx=2202 name=indexer_k-19 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+2439:0.07.151.601 I llama_log_reserve_tensors: kind=node idx=2204 name=indexer_score-19 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+2440:0.07.151.601 I llama_log_reserve_tensors: kind=node idx=2205 name=indexer_top_k-19 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+2441:0.07.151.601 I llama_log_reserve_tensors: kind=node idx=2206 name=indexer_sel-19 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+2814:0.07.152.146 I llama_log_reserve_tensors: kind=node idx=2579 name=indexer_k_raw-23 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+2815:0.07.152.146 I llama_log_reserve_tensors: kind=node idx=2580 name=indexer_k_raw-23 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+2818:0.07.152.147 I llama_log_reserve_tensors: kind=node idx=2583 name=indexer_k_normed-23 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+2840:0.07.152.154 I llama_log_reserve_tensors: kind=node idx=2605 name=indexer_pool_k_new-23 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+2879:0.07.153.354 I llama_log_reserve_tensors: kind=node idx=2644 name=indexer_q-23 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+2881:0.07.153.355 I llama_log_reserve_tensors: kind=node idx=2646 name=indexer_k-23 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+2883:0.07.153.356 I llama_log_reserve_tensors: kind=node idx=2648 name=indexer_score-23 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+2884:0.07.153.356 I llama_log_reserve_tensors: kind=node idx=2649 name=indexer_top_k-23 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+2885:0.07.153.356 I llama_log_reserve_tensors: kind=node idx=2650 name=indexer_sel-23 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+3258:0.07.153.906 I llama_log_reserve_tensors: kind=node idx=3023 name=indexer_k_raw-27 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+3259:0.07.153.906 I llama_log_reserve_tensors: kind=node idx=3024 name=indexer_k_raw-27 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+3262:0.07.153.907 I llama_log_reserve_tensors: kind=node idx=3027 name=indexer_k_normed-27 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+3284:0.07.153.914 I llama_log_reserve_tensors: kind=node idx=3049 name=indexer_pool_k_new-27 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+3323:0.07.153.928 I llama_log_reserve_tensors: kind=node idx=3088 name=indexer_q-27 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+3325:0.07.153.929 I llama_log_reserve_tensors: kind=node idx=3090 name=indexer_k-27 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+3327:0.07.153.929 I llama_log_reserve_tensors: kind=node idx=3092 name=indexer_score-27 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+3328:0.07.153.930 I llama_log_reserve_tensors: kind=node idx=3093 name=indexer_top_k-27 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+3329:0.07.153.930 I llama_log_reserve_tensors: kind=node idx=3094 name=indexer_sel-27 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+3702:0.07.155.236 I llama_log_reserve_tensors: kind=node idx=3467 name=indexer_k_raw-31 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+3703:0.07.155.236 I llama_log_reserve_tensors: kind=node idx=3468 name=indexer_k_raw-31 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+3706:0.07.155.237 I llama_log_reserve_tensors: kind=node idx=3471 name=indexer_k_normed-31 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+3728:0.07.155.655 I llama_log_reserve_tensors: kind=node idx=3493 name=indexer_pool_k_new-31 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+3767:0.07.155.669 I llama_log_reserve_tensors: kind=node idx=3532 name=indexer_q-31 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+3769:0.07.155.670 I llama_log_reserve_tensors: kind=node idx=3534 name=indexer_k-31 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+3771:0.07.155.671 I llama_log_reserve_tensors: kind=node idx=3536 name=indexer_score-31 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+3772:0.07.155.671 I llama_log_reserve_tensors: kind=node idx=3537 name=indexer_top_k-31 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+3773:0.07.155.671 I llama_log_reserve_tensors: kind=node idx=3538 name=indexer_sel-31 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+4146:0.07.156.978 I llama_log_reserve_tensors: kind=node idx=3911 name=indexer_k_raw-35 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+4147:0.07.156.978 I llama_log_reserve_tensors: kind=node idx=3912 name=indexer_k_raw-35 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+4150:0.07.156.979 I llama_log_reserve_tensors: kind=node idx=3915 name=indexer_k_normed-35 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+4172:0.07.156.986 I llama_log_reserve_tensors: kind=node idx=3937 name=indexer_pool_k_new-35 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+4211:0.07.157.000 I llama_log_reserve_tensors: kind=node idx=3976 name=indexer_q-35 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+4213:0.07.157.001 I llama_log_reserve_tensors: kind=node idx=3978 name=indexer_k-35 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+4215:0.07.157.001 I llama_log_reserve_tensors: kind=node idx=3980 name=indexer_score-35 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+4216:0.07.157.002 I llama_log_reserve_tensors: kind=node idx=3981 name=indexer_top_k-35 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+4217:0.07.157.002 I llama_log_reserve_tensors: kind=node idx=3982 name=indexer_sel-35 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+4590:0.07.158.715 I llama_log_reserve_tensors: kind=node idx=4355 name=indexer_k_raw-39 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+4591:0.07.158.716 I llama_log_reserve_tensors: kind=node idx=4356 name=indexer_k_raw-39 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+4594:0.07.158.717 I llama_log_reserve_tensors: kind=node idx=4359 name=indexer_k_normed-39 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+4616:0.07.158.724 I llama_log_reserve_tensors: kind=node idx=4381 name=indexer_pool_k_new-39 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+4655:0.07.158.738 I llama_log_reserve_tensors: kind=node idx=4420 name=indexer_q-39 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+4657:0.07.158.738 I llama_log_reserve_tensors: kind=node idx=4422 name=indexer_k-39 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+4659:0.07.158.739 I llama_log_reserve_tensors: kind=node idx=4424 name=indexer_score-39 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+4660:0.07.158.739 I llama_log_reserve_tensors: kind=node idx=4425 name=indexer_top_k-39 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+4661:0.07.158.740 I llama_log_reserve_tensors: kind=node idx=4426 name=indexer_sel-39 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+5034:0.07.160.455 I llama_log_reserve_tensors: kind=node idx=4799 name=indexer_k_raw-43 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+5035:0.07.160.456 I llama_log_reserve_tensors: kind=node idx=4800 name=indexer_k_raw-43 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+5038:0.07.160.457 I llama_log_reserve_tensors: kind=node idx=4803 name=indexer_k_normed-43 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+5060:0.07.160.464 I llama_log_reserve_tensors: kind=node idx=4825 name=indexer_pool_k_new-43 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+5099:0.07.160.478 I llama_log_reserve_tensors: kind=node idx=4864 name=indexer_q-43 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+5101:0.07.160.478 I llama_log_reserve_tensors: kind=node idx=4866 name=indexer_k-43 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+5103:0.07.160.479 I llama_log_reserve_tensors: kind=node idx=4868 name=indexer_score-43 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+5104:0.07.160.479 I llama_log_reserve_tensors: kind=node idx=4869 name=indexer_top_k-43 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+5105:0.07.160.480 I llama_log_reserve_tensors: kind=node idx=4870 name=indexer_sel-43 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+5478:0.07.162.182 I llama_log_reserve_tensors: kind=node idx=5243 name=indexer_k_raw-47 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+5479:0.07.162.182 I llama_log_reserve_tensors: kind=node idx=5244 name=indexer_k_raw-47 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+5482:0.07.162.183 I llama_log_reserve_tensors: kind=node idx=5247 name=indexer_k_normed-47 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+5504:0.07.162.190 I llama_log_reserve_tensors: kind=node idx=5269 name=indexer_pool_k_new-47 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+5543:0.07.162.204 I llama_log_reserve_tensors: kind=node idx=5308 name=indexer_q-47 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+5545:0.07.162.205 I llama_log_reserve_tensors: kind=node idx=5310 name=indexer_k-47 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+5547:0.07.162.206 I llama_log_reserve_tensors: kind=node idx=5312 name=indexer_score-47 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+5548:0.07.162.206 I llama_log_reserve_tensors: kind=node idx=5313 name=indexer_top_k-47 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+5549:0.07.162.206 I llama_log_reserve_tensors: kind=node idx=5314 name=indexer_sel-47 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+5922:0.07.163.924 I llama_log_reserve_tensors: kind=node idx=5687 name=indexer_k_raw-51 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+5923:0.07.163.924 I llama_log_reserve_tensors: kind=node idx=5688 name=indexer_k_raw-51 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+5926:0.07.163.925 I llama_log_reserve_tensors: kind=node idx=5691 name=indexer_k_normed-51 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+5948:0.07.163.932 I llama_log_reserve_tensors: kind=node idx=5713 name=indexer_pool_k_new-51 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+5987:0.07.163.946 I llama_log_reserve_tensors: kind=node idx=5752 name=indexer_q-51 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+5989:0.07.163.947 I llama_log_reserve_tensors: kind=node idx=5754 name=indexer_k-51 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+5991:0.07.163.947 I llama_log_reserve_tensors: kind=node idx=5756 name=indexer_score-51 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+5992:0.07.163.948 I llama_log_reserve_tensors: kind=node idx=5757 name=indexer_top_k-51 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+5993:0.07.163.948 I llama_log_reserve_tensors: kind=node idx=5758 name=indexer_sel-51 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+6366:0.07.164.497 I llama_log_reserve_tensors: kind=node idx=6131 name=indexer_k_raw-55 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+6367:0.07.164.497 I llama_log_reserve_tensors: kind=node idx=6132 name=indexer_k_raw-55 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+6370:0.07.164.498 I llama_log_reserve_tensors: kind=node idx=6135 name=indexer_k_normed-55 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+6392:0.07.164.505 I llama_log_reserve_tensors: kind=node idx=6157 name=indexer_pool_k_new-55 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+6431:0.07.165.681 I llama_log_reserve_tensors: kind=node idx=6196 name=indexer_q-55 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+6433:0.07.165.682 I llama_log_reserve_tensors: kind=node idx=6198 name=indexer_k-55 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+6435:0.07.165.682 I llama_log_reserve_tensors: kind=node idx=6200 name=indexer_score-55 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+6436:0.07.165.683 I llama_log_reserve_tensors: kind=node idx=6201 name=indexer_top_k-55 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+6437:0.07.165.683 I llama_log_reserve_tensors: kind=node idx=6202 name=indexer_sel-55 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+6810:0.07.166.226 I llama_log_reserve_tensors: kind=node idx=6575 name=indexer_k_raw-59 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+6811:0.07.166.226 I llama_log_reserve_tensors: kind=node idx=6576 name=indexer_k_raw-59 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+6814:0.07.166.227 I llama_log_reserve_tensors: kind=node idx=6579 name=indexer_k_normed-59 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+6836:0.07.166.234 I llama_log_reserve_tensors: kind=node idx=6601 name=indexer_pool_k_new-59 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+6875:0.07.166.248 I llama_log_reserve_tensors: kind=node idx=6640 name=indexer_q-59 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+6877:0.07.166.249 I llama_log_reserve_tensors: kind=node idx=6642 name=indexer_k-59 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+6879:0.07.166.249 I llama_log_reserve_tensors: kind=node idx=6644 name=indexer_score-59 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+6880:0.07.166.250 I llama_log_reserve_tensors: kind=node idx=6645 name=indexer_top_k-59 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+6881:0.07.166.250 I llama_log_reserve_tensors: kind=node idx=6646 name=indexer_sel-59 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824
+7254:0.07.167.566 I llama_log_reserve_tensors: kind=node idx=7019 name=indexer_k_raw-63 op=MUL_MAT ne=[128,2048,1,1] nbytes=1048576
+7255:0.07.167.566 I llama_log_reserve_tensors: kind=node idx=7020 name=indexer_k_raw-63 (reshaped) op=RESHAPE ne=[128,1,2048,1] nbytes=1048576
+7258:0.07.167.567 I llama_log_reserve_tensors: kind=node idx=7023 name=indexer_k_normed-63 op=RESHAPE ne=[128,2048,1,1] nbytes=1048576
+7280:0.07.167.575 I llama_log_reserve_tensors: kind=node idx=7045 name=indexer_pool_k_new-63 op=RESHAPE ne=[128,65536,1,1] nbytes=33554432
+7319:0.07.167.998 I llama_log_reserve_tensors: kind=node idx=7084 name=indexer_q-63 op=ROPE ne=[128,4,2048,1] nbytes=4194304
+7321:0.07.167.999 I llama_log_reserve_tensors: kind=node idx=7086 name=indexer_k-63 op=RESHAPE ne=[128,1,65600,1] nbytes=33587200
+7323:0.07.167.999 I llama_log_reserve_tensors: kind=node idx=7088 name=indexer_score-63 op=LIGHTNING_INDEXER ne=[65600,2048,1,1] nbytes=537395200
+7324:0.07.168.000 I llama_log_reserve_tensors: kind=node idx=7089 name=indexer_top_k-63 op=TOP_K ne=[512,2048,1,1] nbytes=4194304
+7325:0.07.168.000 I llama_log_reserve_tensors: kind=node idx=7090 name=indexer_sel-63 op=TOP_K_MASK ne=[262144,2048,1,1] nbytes=1073741824

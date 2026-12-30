@@ -1,0 +1,101 @@
+== 0) header / conditions / identity ==
+  packet-009 S9-09d W5 ablation ceiling fa@108k (GATE arm per S9-09c FIRE, w5_decision.md).
+  Instrument: Arc p009-ablate@98dc8b9aed54 (parent 2449a2a23 = p009-probe) -- MEASUREMENT ONLY /
+  NEVER MERGE; CR-S9-09C verdict=PASS; bin IDENTICAL to W4 (ZERO code change; only wrapper
+  transport constants added).
+  bin identity 5-sha: llama-server 3a4266ff19c1.. / libllama c5a7e9ebd425.. / libllama-common
+  c7b7508aaec7.. / libggml e9e8ebd451e6.. / libggml-sycl f7cc82b0c2be..62e85; --version
+  12991@2449a2a23 NON-discriminating (sha is the only discriminator; 5-point re-hashed at
+  window head, per arm head, window tail -- see timeline/snapshots).
+  Env: env9 production premise (QMAX=4 etc.) per-command; abl arm adds P009_ABLATE=fa;
+  P009_SKIP removed BY NAME (advisory C2); census path NEW per run. Ablate output INVALID BY
+  DESIGN (greedy record only). Base arm carries NO P009_* -> 53-col census byte-identical to
+  W2 canon (checked in section 2) + greedy D2 HARD (a2433232.., S9-07-corrected canon).
+  ceiling_c = (span_base - span_arm)/span_base; span = round head->next head (census epoch_ns);
+  per device, NEVER summed across devices. Both sides census-ON same window (matched).
+  Algorithm = s706/s909b VERBATIM -> directly comparable with the W4 table (5.04 short /
+  15.23 40k) and with the S9-09c scale estimate (~13-20% territory).
+  Rows with abl_skip_fa>0 are read as NON-FA for probe-column purposes (C1 caveat); their
+  host_us_fa DROP is the ablated cost itself, not a coverage failure. n_*/cov_gap stay prepass.
+
+== 1) per-run condition tags + acceptance (recomputed from files) ==
+  W5_b_k108    ctx=108k  kind=base P009_ABLATE=(unset) rows= 17628 completion_tokens=32 | acceptance=0.66667 accepted=20/30 meanlen=3.00 | role: D2 canon 108k HARD + matched-base leg
+  W5_fa_k108   ctx=108k  kind=abl  P009_ABLATE=fa     rows= 22828 completion_tokens=32 | acceptance=0.00000 accepted=0/87 meanlen=1.00 | role: PRIMARY GATE arm fa@108k (S9-09c FIRE)
+
+== 2) firing / inertness audit RECOMPUTED from raw TSV (CR-S9-09C C1 AND-formula; independent 2nd computation vs in-run firing_signature.txt) ==
+  W5_b_k108    PASS-BASE OK cols={53}=True header_vs_W2_canon=BYTE-MATCH armed_banner_0=True cov_gap=0 cov_ok=True
+  W5_fa_k108   PASS-FIRING mask_ok=True fire_rows=2814 first_idx(index=12,seq=12,kind=target) pre-B1_skip_fa=0 cov_gap=0 cov_ok=True cols=[59] foreign={} | ablate_armed_banner_lines=1 (expect 1 iff mode=abl; 0 otherwise) (corroboration)
+                 abl_skip whole-file: fa=2938 idx_topk=0 gdn_conv=0 copy=0 small=0
+  AUDIT VERDICT: PASS all arms (firing AND-formula + arming + inertness; window valid)
+
+== 3) D2 canon re-proof + base reproduction vs S9-07 W3 canon (matched-continuity) ==
+  W5_b_k108    greedy content_sha256 == S7 genealogy (a2433232.. HARD): MATCH
+  W5_fa_k108   greedy recorded (INVALID by design): 1992c1b0e9691de13dbb3665efdf81a5a05bb2564bfe6bec15b47aff274ceaee
+  W3 canon W3_d_k108 recomputed HERE (same rounds_spans): dev0(B60) med=179.31ms nR=12 dev1(A770) med=179.31ms nR=12  (S9-07 reported 179.3 ms / 12 rounds)
+  W5_b_k108    dev0(B60) med= 178.85ms vs W3  179.31ms -> day-cross divergence -0.254%  rounds=12
+  W5_b_k108    dev1(A770) med= 178.85ms vs W3  179.31ms -> day-cross divergence -0.255%  rounds=12
+
+== 4) ceiling table (span-ratio, per device; median primary; matched census-ON same window) ==
+  [108k] base W5_b_k108 per device: dev0: nR=12 spans=11 med=178.85ms mean=211.76ms dev1: nR=12 spans=11 med=178.85ms mean=211.76ms
+    W5_fa_k108   dev0(B60) med  178.85 ->  154.75 ms  ceiling_med= 13.47%  ceiling_mean= 21.45%  [arm p10/p90=154.5/181.1 nR=32 acc=0.000/0:87 mlen=1.00]
+                   sensitivity (drop first span BOTH sides): ceiling_med= 13.48%  ceiling_mean= 13.22%
+                   FA host slice in-window (context): base    1.44 ms/R -> arm    0.00 ms/R (ablated cost shows HERE; prepass n_fa unchanged)
+    W5_fa_k108   dev1(A770) med  178.85 ->  154.76 ms  ceiling_med= 13.47%  ceiling_mean= 21.45%  [arm p10/p90=154.5/181.0 nR=32 acc=0.000/0:87 mlen=1.00]
+                   sensitivity (drop first span BOTH sides): ceiling_med= 13.48%  ceiling_mean= 13.23%
+                   FA host slice in-window (context): base    4.18 ms/R -> arm    0.00 ms/R (ablated cost shows HERE; prepass n_fa unchanged)
+== 5) rounds / coverage inspection (raw recount) ==
+  fingerprint (QMAX=4 verify shape): every round row row_kind==target AND n_gdn==1 AND
+  n_gdn_replay==1 AND gdn_tokens_max<=4; 48-alignment asserted by construction; coverage:
+  cov_gap=0 per row AND sum(class counts)==n_computed per row (whole file).
+  W5_b_k108    dev0 rounds= 12 spans= 11 fp_rows=True gtm={4: 528, 1: 48} acc-derived_rounds=12 (MATCH) cov_gap_sum=0 cov_ok=True
+  W5_b_k108    dev1 rounds= 12 spans= 11 fp_rows=True gtm={4: 528, 1: 48} acc-derived_rounds=12 (MATCH) cov_gap_sum=0 cov_ok=True
+  W5_fa_k108   dev0 rounds= 32 spans= 31 fp_rows=True gtm={4: 1392, 3: 48, 2: 48, 1: 48} acc-derived_rounds=32 (MATCH) cov_gap_sum=0 cov_ok=True
+  W5_fa_k108   dev1 rounds= 32 spans= 31 fp_rows=True gtm={4: 1392, 3: 48, 2: 48, 1: 48} acc-derived_rounds=32 (MATCH) cov_gap_sum=0 cov_ok=True
+
+== 6) row_kind skip attribution (in-window abl_skip_fa by census row_kind; whole-file too) ==
+  W5_fa_k108   dev0(B60) in-window abl_skip_fa: total=661 other=0 target=661  | whole-file=2938
+  W5_fa_k108   dev1(A770) in-window abl_skip_fa: total=511 other=0 target=511  | whole-file=2938
+  (target+drafter combined reading caveat inherited from S7-06 F-03: the drafter graph also
+   loses fa nodes after B1 arming; ceiling = optimistic ceiling of the class at this site.)
+
+== 7) per-round diff vs base (F-02 mixed-direction screen; s706 C2 method) ==
+  W5_fa_k108   dev0 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.05  CLS_DELTA/round {'mv_f16': 6.41, 'lm_head': 0.16, 'fa': 0.57, 'idx_topk': 0.26, 'copy': 8.59, 'small': 16.88, 'other': 8.44}
+  W5_fa_k108   dev1 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.05  CLS_DELTA/round {'mv_f16': 0.83, 'lm_head': 0.05, 'fa': 0.05, 'idx_topk': 0.16, 'copy': 0.36, 'small': 1.56, 'other': 0.57}
+  NOTE (S7-06 carry): base->ablate per-round class deltas are carried by the accept->reject
+  WORK-PATH change, not by the ablated class; relative comparisons stay clean,
+  absolute ceilings carry this common term (disclosed, direction unstatable).
+
+== 8) 5% line classification (GATE arm fa@108k; ±0.5pp band rule; S9-09b precedent handling) ==
+    fa@108k: values=['13.47', '21.45', '13.47', '21.45'] -> clearly ABOVE 5%
+                      status: GATE arm (S9-09c FIRE). Band-crossing (median within ±0.5pp of 5%) -> measurement completes, STOP further conclusions -> session report -> owner-wait.
+
+== 9) cross-check vs S9-09c scale estimate + fa gradient (result-009 射程3 input) ==
+  S9-09c declared residence (PRE_DECLARATION, before window): ~13-20% territory
+    (over-attribution-corrected U_prod(fa@108k)=24.7% x 0.651 ~= 16%; raw W3 share x 0.651 = 13.31%;
+    W4 measured gradient 5.04 short -> 15.23 40k).
+    dev0(B60) fa ceiling gradient: short=  5.04% (W4) -> 40k= 15.23% (W4) -> 108k= 13.47% (W5 measured)
+    dev1(A770) fa ceiling gradient: short=  5.04% (W4) -> 40k= 15.23% (W4) -> 108k= 13.47% (W5 measured)
+    (S7-06 historical, QMAX=49 denominator: 5.15 -> 37.71 -> 60.19; path-tagged, x1.374/x2.176
+     denominator shift per S9-08 -- do NOT read across denominators.)
+
+== 10) disclosures / deviations ==
+  - Ablated arm output INVALID by design; acceptance values are instrument readings.
+    completion_tokens nominal 32 verified per arm (requests.jsonl; section 1).
+  - ACCEPTANCE-PATH CONFOUNDER (S7-06 §9 carry): see section 7 note; ablated arm has ~2.7x
+    rounds for the same nominal completion (acceptance -> 0 -> 1 token/round).
+  - C1 caveat (skipped-row probe-column defaults) is structurally MOOT in this window: the
+    59-col layout carries NO p008 probe block (probe OFF); n_fa/cov_gap stay prepass-true.
+  - Matched census-ON: inflation cancels to first order in the ratio; residual CONSERVATIVE
+    (undershoot). Implementation overhead not included: real saving <= ceiling.
+  - Base arm instrument-OFF: 53-col census BYTE-identical to W2 canon + greedy D2 MATCH
+    (section 2/3) -> inertness transfer from W4 holds (same bin, ZERO code change).
+  - JIT deltas recorded per arm with the note 'kernel-cache compilation, not bin drift'
+    (CR-S9-09C §4-5; identity = 5-sha re-hash at head/arm/tail).
+  - ask-phase rc captured via timeout (no pipe-swallowed rc; W1-stdout lesson: ask output
+    captured to ask_out.txt); monitor 30 s census-rows+L0 + vram poller 5 s (S9-07 form)
+    -> bounded epoch gap in evidence (R2 in-run health check).
+  - R3 protocol: per-arm cap ask 1200 s (ASK_CAP_K108; observed W3 1006.9 s); LOAD cap 24 min
+    (observed 14-16 s); LOAD death = STOP (localize census rows vs W3 canon 17,628);
+    idx_topk/copy/gdn_conv/small not maskable (rc=134 fail-CLOSED) -> S7-06 death modes
+    structurally unreachable (CR §1-④). Retreats, if any, listed in the batch DONE line.
+  - QMAX=4 denominator: compare against the S7-06 table only via the S9-08 path proof.

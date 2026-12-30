@@ -1,0 +1,10 @@
+CRL3_VERIFY window=w1-decfa1-attr-20261214 legs=9 journal_lines=145 prepost=1 journal=1 accounting=1 face=1 containment=1 ladder_advances=0 overall=1
+  leg=anchor_head_pp131 face=100/5 acct=0.0388 esc=none
+  leg=anchor_head_tg131 face=100/5 acct=0.0371 esc=none
+  leg=det-leg face=100/5 acct=0.0526 esc=none
+  leg=slope-16k-off face=100/5 acct=0.0479 esc=none
+  leg=slope-65k-off face=100/5 acct=0.0563 esc=none
+  leg=ab-131k-off face=100/5 acct=0.0537 esc=none
+  leg=ab-131k-on face=100/5 acct=0.0397 esc=none
+  leg=anchor_tail_pp131 face=100/5 acct=0.0388 esc=none
+  leg=anchor_tail_tg131 face=100/5 acct=0.0378 esc=none

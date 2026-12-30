@@ -1,0 +1,34 @@
+cherry-pick exit=1
+--- output ---
+Auto-merging ggml/CMakeLists.txt
+Auto-merging ggml/src/ggml-sycl/common.hpp
+Auto-merging ggml/src/ggml-sycl/esimd.hpp
+CONFLICT (content): Merge conflict in ggml/src/ggml-sycl/esimd.hpp
+Auto-merging ggml/src/ggml-sycl/fused-gemm.cpp
+Auto-merging ggml/src/ggml-sycl/fused-gemm.hpp
+Auto-merging ggml/src/ggml-sycl/ggml-sycl.cpp
+CONFLICT (content): Merge conflict in ggml/src/ggml-sycl/ggml-sycl.cpp
+error: could not apply e07f2c6cb... sycl: XMX enablement 1/4 - XMX Compat layer (#32728)
+hint: After resolving the conflicts, mark them with
+hint: "git add/rm <pathspec>", then run
+hint: "git cherry-pick --continue".
+hint: You can instead skip this commit with "git cherry-pick --skip".
+hint: To abort and get back to the state before "git cherry-pick",
+hint: run "git cherry-pick --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+--- status porcelain ---
+M  docs/backend/SYCL.md
+M  ggml/CMakeLists.txt
+M  ggml/src/ggml-sycl/CMakeLists.txt
+M  ggml/src/ggml-sycl/common.hpp
+UU ggml/src/ggml-sycl/esimd.hpp
+M  ggml/src/ggml-sycl/fused-gemm-esimd.cpp
+M  ggml/src/ggml-sycl/fused-gemm.cpp
+M  ggml/src/ggml-sycl/fused-gemm.hpp
+UU ggml/src/ggml-sycl/ggml-sycl.cpp
+A  ggml/src/ggml-sycl/xmx-compat.hpp
+?? bafter-p003/
+?? bafter/
+?? bbase/
+?? p004log/
+?? p005base/

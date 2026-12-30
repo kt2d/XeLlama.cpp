@@ -1,0 +1,91 @@
+# regenerated at Phase A3 (trait fix amended into e2a32859139e80a43042838fe6f9cc8f7fdb6062); supersedes the A2 snapshot
+## upstream 32730 added GROUPED_GEMM_ESIMD_INSTANCE lines (15):
+     1	GROUPED_GEMM_ESIMD_INSTANCE(block_q4_0)
+     2	GROUPED_GEMM_ESIMD_INSTANCE(block_q4_1)
+     3	GROUPED_GEMM_ESIMD_INSTANCE(block_q5_0)
+     4	GROUPED_GEMM_ESIMD_INSTANCE(block_q5_1)
+     5	GROUPED_GEMM_ESIMD_INSTANCE(block_q1_0)
+     6	GROUPED_GEMM_ESIMD_INSTANCE(block_q2_0)
+     7	GROUPED_GEMM_ESIMD_INSTANCE(block_mxfp4)
+     8	GROUPED_GEMM_ESIMD_INSTANCE(block_nvfp4)
+     9	GROUPED_GEMM_ESIMD_INSTANCE(block_iq2_xxs)
+    10	GROUPED_GEMM_ESIMD_INSTANCE(block_iq2_xs)
+    11	GROUPED_GEMM_ESIMD_INSTANCE(block_iq2_s)
+    12	GROUPED_GEMM_ESIMD_INSTANCE(block_iq1_s)
+    13	GROUPED_GEMM_ESIMD_INSTANCE(block_iq1_m)
+    14	GROUPED_GEMM_ESIMD_INSTANCE(sycl::half)
+    15	GROUPED_GEMM_ESIMD_INSTANCE(sycl::ext::oneapi::bfloat16)
+## DROPPED 12 (present_after must be 0 in BOTH INSTANCE list and has<> trait):
+  block_q4_1       present_after=0 (expect 0)
+  block_q5_0       present_after=0 (expect 0)
+  block_q5_1       present_after=0 (expect 0)
+  block_q1_0       present_after=0 (expect 0)
+  block_q2_0       present_after=0 (expect 0)
+  block_mxfp4      present_after=0 (expect 0)
+  block_nvfp4      present_after=0 (expect 0)
+  block_iq2_xxs    present_after=0 (expect 0)
+  block_iq2_xs     present_after=0 (expect 0)
+  block_iq2_s      present_after=0 (expect 0)
+  block_iq1_s      present_after=0 (expect 0)
+  block_iq1_m      present_after=0 (expect 0)
+## ADOPTED 3 (q4_0 + half + bfloat16, INSTANCE and trait):
+1765:GROUPED_GEMM_ESIMD_INSTANCE(block_q4_0)
+1766:GROUPED_GEMM_ESIMD_INSTANCE(sycl::half)
+1767:GROUPED_GEMM_ESIMD_INSTANCE(sycl::ext::oneapi::bfloat16)
+23:                                                  std::is_same_v<block_q_t, block_q4_0> ||
+24:                                                  std::is_same_v<block_q_t, sycl::half> ||
+25:                                                  std::is_same_v<block_q_t, sycl::ext::oneapi::bfloat16>;
+## EXISTING 10 formats still instantiated (F-09 survival side incl. iq3_xxs/q2_K):
+1750:#define GROUPED_GEMM_ESIMD_INSTANCE(block_q_t)                                       \
+1755:GROUPED_GEMM_ESIMD_INSTANCE(block_q8_0)
+1756:GROUPED_GEMM_ESIMD_INSTANCE(block_iq4_nl)
+1757:GROUPED_GEMM_ESIMD_INSTANCE(block_iq4_xs)
+1758:GROUPED_GEMM_ESIMD_INSTANCE(block_iq3_s)
+1759:GROUPED_GEMM_ESIMD_INSTANCE(block_iq3_xxs)
+1760:GROUPED_GEMM_ESIMD_INSTANCE(block_q3_K)
+1761:GROUPED_GEMM_ESIMD_INSTANCE(block_q2_K)
+1762:GROUPED_GEMM_ESIMD_INSTANCE(block_q6_K)
+1763:GROUPED_GEMM_ESIMD_INSTANCE(block_q5_K)
+1764:GROUPED_GEMM_ESIMD_INSTANCE(block_q4_K)
+1765:GROUPED_GEMM_ESIMD_INSTANCE(block_q4_0)
+## revival greps on ADDED lines (all expect 0 hits):
+  dropped-12 INSTANCE revival: 0 hits
+  dropped-12 trait-entry revival: 0 hits
+  convert.cpp dequant-table IQ1/IQ2 case additions: 0 hits
+  mmvq.cpp main op switch IQ1/IQ2 cases: 0 hits
+## tests file vs stage1 (expect 0 diff lines):
+0
+## deleted-OP revival grep inherited from stage1 (expect 0 hits):
+  0 hits
+## fattn added lines (continuity F-11(a), expect 0):
+0
+  0 hits
+## per-file added-line mentions of dropped type names (S5-07 transparency):
+  2  docs/backend/SYCL.md
+  7  ggml/src/ggml-sycl/common.hpp
+  6  ggml/src/ggml-sycl/convert.cpp
+  15  ggml/src/ggml-sycl/dequantize.hpp
+  0  ggml/src/ggml-sycl/dmmv.cpp
+  0  ggml/src/ggml-sycl/dmmv.hpp
+  22  ggml/src/ggml-sycl/fused-gemm-esimd.cpp
+  0  ggml/src/ggml-sycl/fused-gemm-esimd.hpp
+  56  ggml/src/ggml-sycl/fused-gemm.cpp
+  19  ggml/src/ggml-sycl/fused-gemm.hpp
+  14  ggml/src/ggml-sycl/ggml-sycl.cpp
+  39  ggml/src/ggml-sycl/layout.hpp
+  13  ggml/src/ggml-sycl/mmvq.cpp
+  8  ggml/src/ggml-sycl/quants.hpp
+  7  ggml/src/ggml-sycl/vecdotq.hpp
+## xmx-compat.hpp sha (expect 3a8342f731d6dd103d44d48df5870b9518fffc827224b2edfb0f3a6d807211c9):
+3a8342f731d6dd103d44d48df5870b9518fffc827224b2edfb0f3a6d807211c9  ggml/src/ggml-sycl/xmx-compat.hpp
+## LOCAL-ONLY 5 externs survival:
+169:extern int g_ggml_sycl_fa_dpas_sg8;
+170:extern int g_ggml_sycl_dpas_gemm;
+171:extern int g_ggml_sycl_xmx_sg8;
+172:extern int g_ggml_sycl_xmx_sg8_grf;
+173:extern int g_ggml_sycl_fa_sg8_probe;
+## D9 non-inclusion (expect 0 / absent):
+  _ESIMD_NW: 0 tree-wide
+  fused-gemm-esimd-xe2.cpp absent
+## conflict marker residue tree-wide:
+  0 hits

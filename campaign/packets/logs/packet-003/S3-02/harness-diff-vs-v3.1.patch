@@ -1,0 +1,132 @@
+--- ../../../../run-topk-mask-v3.sh	2026-12-15 14:00:05.691766807 +0000
++++ run-p003-arms.sh	2026-12-16 00:32:28.109537803 +0000
+@@ -14,6 +14,22 @@
+ # 84104ed08f31768d9e609320cd179d75668620274b6492c8bb6529f8e1b338a0); this fix
+ # is for future harness reuse only and touches no evidence.
+ #
++# p003-arms (S3-02, 2026-12-16): copy of canonical v3.1 (sha256
++# b1fea5823ac42571857f7ba26f7f140f16d021953ec98d195890944967f51359, see
++# harness-diff-vs-v3.1.patch) with the MINIMAL diff needed to realize the
++# packet-003 arms (10_plan.md v2 D2: new code = orchestrator + arm params;
++# every harness change is this documented diff, reviewed by S3-03 before use):
++#   H1 BUILD_MODE default -> "JIT (owner-confirmed 2026-12-16)"
++#   H2 GGML_SYCL_SPARSE_FA overridable from the environment (default stays 1)
++#   H3 start_server draft/split args composed from DRAFT_ON/SPLIT_ARGS; the
++#      DEFAULT values compose the exact v3.1 production-shape argv word
++#      sequence (verified by selftest argv probes, not by eye); conditions
++#      echoes the composed args instead of the hardcoded strings
++#   H4 new command session0: step0-only session run (>=62k isolation arms)
++# accuracy/fallback/session/vram phase bodies and all embedded python tools
++# (fixtures/ask/summarize/slope/l0/compare) are otherwise byte-identical to
++# v3.1 (proof: the patch has no hunk inside them).
++#
+ # This harness is run ONCE PER ARM (baseline / after) with BIN pointed at that
+ # arm's llama-server. Every phase writes under ONE log directory ($OUT), and
+ # `compare` (offline, no GPU) evaluates the cross-arm gates:
+@@ -84,12 +100,24 @@
+ FB_GREP=${FB_GREP:-top_k_mask|TOP_K_MASK}
+ VRAM_CMD=${VRAM_CMD:-}
+ L0_MAX_MOD=${L0_MAX_MOD:-28991029248}   # 27 GiB: keeps 24 GiB B60, drops 30 GiB host module
+-BUILD_MODE=${BUILD_MODE:-unconfirmed (JIT default; fill from S-01)}
++BUILD_MODE=${BUILD_MODE:-JIT (owner-confirmed 2026-12-16)}   # H1: packet-003 wording (10_plan.md v2 Requirements); the pre-generation "UNCONFIRMED - assumption" note is NOT used
+ ARM_NOTES=${ARM_NOTES:-}
+ WORSE_LIMIT_PCT=${WORSE_LIMIT_PCT:-2.0}
+ SLOPE_WARN_KIB=${SLOPE_WARN_KIB:-1.0}
+ NEEDLE_CODE=KX-7391-QZ
+ 
++# --- H3 arm knobs (defaults compose the exact v3.1 production-shape argv;
++#     verified by selftest argv probes: same word sequence, same order) -----
++DRAFT_ON=${DRAFT_ON:-1}
++if [ "$DRAFT_ON" = 1 ]; then
++    DRAFT_ARGS="-md $DRAFTER --spec-type draft-dflash --spec-draft-n-max 3 --spec-draft-n-ubatch 256 -devd SYCL0 -ngld 99"
++    DFLASH_DESC="draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)"
++else
++    DRAFT_ARGS=""
++    DFLASH_DESC="off (DRAFT_ON=0: no drafter, no spec decoding)"
++fi
++SPLIT_ARGS=${SPLIT_ARGS:--sm tensor -ts 6,4}
++
+ TOOLS=$OUT/tools
+ RUNDIR=$OUT/$ARM
+ SRV_PID=""
+@@ -108,7 +136,8 @@
+ trap cleanup EXIT INT TERM
+ 
+ # --- production env (premise-sheet v1; same 5 as v2 + LLAMA_DFLASH_DEV) ----
+-export GGML_SYCL_SPARSE_FA=1
++# H2: overridable for the single-deviation sparse-FA-off arm; default 1 = v3.1
++export GGML_SYCL_SPARSE_FA=${GGML_SYCL_SPARSE_FA:-1}
+ export GGML_SYCL_FA_DPAS_SG8=1
+ export GGML_SYCL_SPARSE_FA_PREFILL=32
+ export GGML_SYCL_FA_ONEDNN=0
+@@ -712,9 +741,9 @@
+         if git rev-parse --abbrev-ref HEAD >/dev/null 2>&1; then
+             echo "git=$(git rev-parse --abbrev-ref HEAD)@$(git rev-parse --short HEAD)"
+         fi
+-        echo "kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub $_ub -c $CTX"
++        echo "kv=-ctk q8_0 -ctv q4_0 | $SPLIT_ARGS | -b 4096 -ub $_ub -c $CTX"
+         echo "-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192"
+-        echo "dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)"
++        echo "dflash=$DFLASH_DESC"
+         echo "env=GGML_SYCL_SPARSE_FA=$GGML_SYCL_SPARSE_FA GGML_SYCL_FA_DPAS_SG8=$GGML_SYCL_FA_DPAS_SG8 GGML_SYCL_SPARSE_FA_PREFILL=$GGML_SYCL_SPARSE_FA_PREFILL GGML_SYCL_FA_ONEDNN=$GGML_SYCL_FA_ONEDNN GGML_SYCL_DPAS_GEMM=$GGML_SYCL_DPAS_GEMM LLAMA_SERVER_SLOTS_DEBUG=$LLAMA_SERVER_SLOTS_DEBUG LLAMA_DFLASH_DEV=$LLAMA_DFLASH_DEV"
+     } > "$RUNDIR/$_extra/conditions.txt"
+     echo "conditions -> $RUNDIR/$_extra/conditions.txt"
+@@ -749,10 +778,8 @@
+     SRV_ENV=""
+     [ "$_debug" = debug ] && SRV_ENV="env GGML_SYCL_DEBUG=1"
+     # shellcheck disable=SC2086
+-    $SRV_ENV "$BIN" -m "$MODEL" -md "$DRAFTER" \
+-        --spec-type draft-dflash --spec-draft-n-max 3 \
+-        --spec-draft-n-ubatch 256 -devd SYCL0 -ngld 99 \
+-        -ngl 99 -sm tensor -ts 6,4 \
++    $SRV_ENV "$BIN" -m "$MODEL" $DRAFT_ARGS \
++        -ngl 99 $SPLIT_ARGS \
+         -ctk q8_0 -ctv q4_0 -fa on -np 1 -t 6 \
+         -b 4096 -ub "$_ub" -c "$CTX" \
+         --ctx-checkpoints 4 --checkpoint-min-step 8192 \
+@@ -864,6 +891,29 @@
+     say "cache_n column is the incremental-prefill (KV reuse) evidence; acceptance/mean len are per-step deltas"
+ }
+ 
++phase_session0() {
++    # H4: step0-only session run (p003 >=62k isolation arms). Identical call
++    # path to phase_session's step0 (same ask.py args, same server shape via
++    # start_server, same acceptance snapshot); the appends are simply not run.
++    say "=== session0 phase (step0 only; p003 >=62k isolation arms) ==="
++    conditions 2048 session0
++    start_server 2048 plain session0
++    REC="$RUNDIR/session0/requests.jsonl"
++    SNAP="$RUNDIR/session0/acceptance_snapshots.tsv"
++    : > "$SNAP"
++    PORT="$PORT" REC="$REC" NEEDLE_CODE="" python3 "$TOOLS/ask.py" \
++        step0 chat "$OUT/fixtures/session-step0.txt" 128 omit 1234 0 ||
++        die "session step0 failed"
++    python3 "$TOOLS/summarize.py" acc-snap "$SRV_LOG" "$SNAP" step0
++    stop_server
++    grep 'draft acceptance' "$SRV_LOG" > "$RUNDIR/session0/acceptance_lines.txt" 2>/dev/null || true
++    python3 "$TOOLS/summarize.py" session "$REC" "$SNAP" \
++        "$RUNDIR/session0/session_summary.txt"
++    grep -c -E "GGML_ASSERT|UR_RESULT_ERROR" "$SRV_LOG" 2>/dev/null |
++        sed 's/^/assert\/UR error lines: /' |
++        tee -a "$RUNDIR/session0/session_summary.txt" || true
++}
++
+ vram_sample() {  # vram_sample DIR LABEL -> appends TSV row, echoes used bytes
+     _dir=$1
+     _label=$2
+@@ -1008,6 +1058,7 @@
+   fallback  GGML_SYCL_DEBUG=1 run; [SYCL][OP] histogram + top_k_mask hits (D4)
+   session   initial prefill + >=2 incremental appends + decode; acceptance/
+             mean len per step (premise-sheet rule)
++  session0  step0 only (H4; p003 >=62k isolation arms)
+   vram      VRAM slope at ub 2048/1024/512 x probe lengths (R5 sampling)
+   all       accuracy -> fallback -> session -> vram (D5 order)
+   compare   offline both-arms gate verdict (BASE_OUT/AFTER_OUT/ARM1/ARM2)
+@@ -1024,6 +1075,7 @@
+     accuracy) preflight; phase_accuracy ;;
+     fallback) preflight; phase_fallback ;;
+     session)  preflight; phase_session ;;
++    session0) preflight; phase_session0 ;;
+     vram)     preflight; phase_vram ;;
+     all)      preflight; phase_accuracy; phase_fallback; phase_session; phase_vram ;;
+     compare)  cmd_compare ;;

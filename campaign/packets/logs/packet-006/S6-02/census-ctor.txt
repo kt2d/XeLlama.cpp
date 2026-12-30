@@ -1,0 +1,33 @@
+        state() {
+            const char * v = std::getenv("GGML_SYCL_GRAPH_CENSUS");
+            if (v == nullptr || v[0] == '\0') {
+                return;
+            }
+            enabled = true;
+            do_wait = (g_ggml_sycl_enable_graph == 0);
+            path    = v;
+            for (int i = 0; i < GGML_SYCL_MAX_DEVICES; ++i) {
+                phys[i] = "unknown";
+            }
+            try {
+                for (int i = 0; i < ggml_sycl_info().device_count && i < GGML_SYCL_MAX_DEVICES; ++i) {
+                    phys[i] = dpct::get_device(i).get_info<sycl::info::device::name>();
+                }
+            } catch (...) {
+                // keep whatever was fetched; "unknown" is a valid TSV field
+            }
+            out = std::fopen(path.c_str(), "a");
+            if (out == nullptr) {
+                std::fprintf(stderr, "[P006_CENSUS] cannot open GGML_SYCL_GRAPH_CENSUS=%s, census off\n", path.c_str());
+                enabled = false;
+                return;
+            }
+            std::fprintf(stderr, "[P006_CENSUS] on: path=%s wall=%s\n", path.c_str(),
+                         do_wait ? "entry+wait" : "enqueue-only (GGML_SYCL_ENABLE_GRAPH set: no wait on a recording queue)");
+            std::fflush(stderr);
+        }
+        ~state() {
+            if (out != nullptr) {
+                std::fclose(out);
+            }
+        }

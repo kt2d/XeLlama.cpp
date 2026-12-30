@@ -1,0 +1,37 @@
+2026-12-18T13:41:09.245Z BATCH_START runs='k108_warm k108_verify_on k108_decode_on'
+2026-12-18T13:41:10.767Z k108_warm jit_pre neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T13:41:10Z pagecache_kb=
+2026-12-18T13:41:10.778Z k108_warm start variant=dflash census=0 npred=32 fixture_sha=a2324a90c3bbe5f2
+2026-12-18T13:41:26.894Z k108_warm server_healthy variant=dflash load_s=16 pid=366250
+2026-12-18T13:41:27.280Z k108_warm vram_postload OK used=35172904960 total=42748346368 pagecache_kb=
+2026-12-18T13:41:27.361Z k108_warm request_send npred=32
+2026-12-18T13:52:30.213Z k108_warm request_done rc=0 wall_total_s=663
+2026-12-18T13:52:35.630Z k108_warm jit_post neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T13:52:35Z pagecache_kb=
+2026-12-18T13:52:35.848Z k108_warm end rc=0
+2026-12-18T13:52:35.860Z BATCH_ARMRC run=k108_warm rc=0
+2026-12-18T13:52:37.424Z k108_verify_on jit_pre neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T13:52:37Z pagecache_kb=24440260
+2026-12-18T13:52:37.436Z k108_verify_on start variant=dflash census=1 npred=32 fixture_sha=a2324a90c3bbe5f2
+2026-12-18T13:52:53.558Z k108_verify_on server_healthy variant=dflash load_s=16 pid=371338
+2026-12-18T13:52:53.716Z k108_verify_on vram_postload OK used=35247030272 total=42748346368 pagecache_kb=24440408
+2026-12-18T13:52:53.724Z k108_verify_on request_send npred=32
+2026-12-18T14:09:45.860Z k108_verify_on request_done rc=0 wall_total_s=1012
+2026-12-18T14:09:51.250Z k108_verify_on jit_post neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:09:51Z pagecache_kb=24445532
+2026-12-18T14:09:51.464Z k108_verify_on end rc=0
+2026-12-18T14:09:51.476Z BATCH_ARMRC run=k108_verify_on rc=0
+2026-12-18T14:09:53.410Z k108_decode_on jit_pre neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:09:53Z pagecache_kb=24445564
+2026-12-18T14:09:53.529Z k108_decode_on start variant=nospec census=1 npred=32 fixture_sha=a2324a90c3bbe5f2
+2026-12-18T14:10:07.160Z k108_decode_on server_healthy variant=nospec load_s=14 pid=378473
+2026-12-18T14:10:07.287Z k108_decode_on vram_postload OK used=32801202176 total=42748346368 pagecache_kb=24445732
+2026-12-18T14:10:07.295Z k108_decode_on request_send npred=32
+2026-12-18T14:26:27.816Z k108_decode_on request_done rc=0 wall_total_s=980
+2026-12-18T14:26:33.823Z k108_decode_on jit_post neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:26:33Z pagecache_kb=24451700
+2026-12-18T14:26:33.325Z k108_decode_on end rc=0
+2026-12-18T14:26:33.337Z BATCH_ARMRC run=k108_decode_on rc=0
+2026-12-18T14:26:33.340Z BATCH_DONE all-ok
+2026-12-18T14:42:26.151Z k108_verify_off jit_pre neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:42:26Z pagecache_kb=24451896
+2026-12-18T14:42:26.162Z k108_verify_off start variant=dflash census=0 npred=32 fixture_sha=a2324a90c3bbe5f2
+2026-12-18T14:42:42.278Z k108_verify_off server_healthy variant=dflash load_s=16 pid=386250
+2026-12-18T14:42:42.410Z k108_verify_off vram_postload OK used=35172864000 total=42748346368 pagecache_kb=24451992
+2026-12-18T14:42:42.417Z k108_verify_off request_send npred=32
+2026-12-18T14:53:45.711Z k108_verify_off request_done rc=0 wall_total_s=663
+2026-12-18T14:53:51.127Z k108_verify_off jit_post neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T14:53:51Z pagecache_kb=24452788
+2026-12-18T14:53:51.344Z k108_verify_off end rc=0

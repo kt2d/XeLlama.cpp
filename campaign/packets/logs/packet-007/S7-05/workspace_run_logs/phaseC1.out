@@ -1,0 +1,36 @@
+[2026-12-18T17:50:13Z] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731; probe sha matches phase B
+[2026-12-18T17:50:13Z] === guards + modules (before probes) ===
+[2026-12-18T17:50:13Z] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+[2026-12-18T17:50:13Z] modules OK: level_zero :gpu count=2
+[2026-12-18T17:50:13Z] === OFF probe x2 (acceptance 1: P007_ABLATE unset = fully inactive) ===
+[2026-12-18T17:50:13Z] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[2026-12-18T17:50:15Z] probe[off1] rc=0 log=/mnt/nvme/XeLlama.cpp/.packet002/s705/probes/off1/run.log stray=rc.txt run.log 
+[2026-12-18T17:50:15Z] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T17:50:16Z] probe[off2] rc=0 log=/mnt/nvme/XeLlama.cpp/.packet002/s705/probes/off2/run.log stray=rc.txt run.log 
+[2026-12-18T17:50:16Z] OFF PROBES PASS x2: no banner, no census output, correct result (OFF probe 2 values checked)
+[2026-12-18T17:50:16Z] === ON-side sanity probes (mechanism check for S7-06; us-level work) ===
+[2026-12-18T17:50:18Z] probe[on_control] rc=0 log=/mnt/nvme/XeLlama.cpp/.packet002/s705/probes/on_control/run.log stray=census.tsv rc.txt run.log 
+[2026-12-18T17:50:18Z] census-only control: 59 cols, abl_mask=0, all abl_skip=0, values OK
+[2026-12-18T17:50:18Z] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T17:50:18Z] probe[abl_small] rc=4 log=/mnt/nvme/XeLlama.cpp/.packet002/s705/probes/abl_small/run.log stray=census.tsv rc.txt run.log 
+[2026-12-18T17:50:18Z] NOTE: n_ block differs control vs abl_small: [1	0	1109845	0	0	0	0	decode	0	0	0	0	0	0	0] vs [1	0	22	0	0	0	0	decode	0	0	0	0	0	0	0]
+[2026-12-18T17:50:18Z] firing arm: banner + abl_mask=512 + abl_skip_small>=1 + dst stale (skip effective)
+[2026-12-18T17:50:20Z] probe[fc_lmhead] rc=0 log=/mnt/nvme/XeLlama.cpp/.packet002/s705/probes/fc_lmhead/run.log stray=census.tsv rc.txt run.log 
+[2026-12-18T17:50:20Z] fail-closed lm_head: refused (cited), no skip, values OK
+[2026-12-18T17:50:21Z] probe[fc_garbage] rc=0 log=/mnt/nvme/XeLlama.cpp/.packet002/s705/probes/fc_garbage/run.log stray=census.tsv rc.txt run.log 
+[2026-12-18T17:50:21Z] fail-closed garbage token: refused, no skip, values OK
+[2026-12-18T17:50:21Z] probe[abl_multi] rc=4 log=/mnt/nvme/XeLlama.cpp/.packet002/s705/probes/abl_multi/run.log stray=census.tsv rc.txt run.log 
+[2026-12-18T17:50:21Z] multi-token arm: case-insensitive + canonical mask=768 OK
+[2026-12-18T17:50:21Z] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T17:50:21Z] === probe evidence index ===
+off1 rc=0 census=none
+off2 rc=0 census=none
+on_control rc=0 census=2
+abl_small rc=4 census=2
+fc_lmhead rc=0 census=2
+fc_garbage rc=0 census=2
+abl_multi rc=4 census=2
+[2026-12-18T17:50:21Z] === PHASE C DONE: OFF x2 PASS + ON-side sanity PASS ===
+PHASEC_RC=0

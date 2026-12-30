@@ -1,0 +1,2 @@
+S4-07 supersede-path exercise dummy. Contains NO run evidence.
+Created 2026-12-16T20:02:09Z by Implement subagent (dispatch #33). See TASK-S4-07.md.

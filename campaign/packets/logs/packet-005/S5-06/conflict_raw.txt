@@ -1,0 +1,160 @@
+===== FILE: ggml/src/ggml-sycl/convert.cpp =====
+724: <<<<<<< HEAD
+725: =======
+726:         case GGML_TYPE_IQ1_S:
+727:             return dequantize_row_iq1_s_sycl;
+728:         case GGML_TYPE_IQ1_M:
+729:             return dequantize_row_iq1_m_sycl;
+730:         case GGML_TYPE_IQ2_XXS:
+731:             if (is_reordered_src0(dst)) {
+732:                 return dequantize_row_iq2_xxs_sycl_reorder;
+733:             }
+734:             return dequantize_row_iq2_xxs_sycl;
+735:         case GGML_TYPE_IQ2_XS:
+736:             if (is_reordered_src0(dst)) {
+737:                 return dequantize_row_iq2_xs_sycl_reorder;
+738:             }
+739:             return dequantize_row_iq2_xs_sycl;
+740:         case GGML_TYPE_IQ2_S:
+741:             if (is_reordered_src0(dst)) {
+742:                 return dequantize_row_iq2_s_sycl_reorder;
+743:             }
+744:             return dequantize_row_iq2_s_sycl;
+745:         case GGML_TYPE_IQ3_XXS:
+746:             if (is_reordered_src0(dst)) {
+747:                 return dequantize_row_iq3_xxs_sycl_reorder;
+748:             } else {
+749:                 return dequantize_row_iq3_xxs_sycl;
+750:             }
+751: >>>>>>> 6e782a1e6 (sycl: XMX enablement 2/4 - Complete type support (#32730))
+----
+===== FILE: ggml/src/ggml-sycl/ggml-sycl.cpp =====
+892: <<<<<<< HEAD
+893:             case GGML_TYPE_IQ4_XS: {
+894: =======
+895:             case GGML_TYPE_IQ2_XXS:
+896:             case GGML_TYPE_IQ2_XS:
+897:             case GGML_TYPE_IQ2_S:
+898:             case GGML_TYPE_IQ4_XS:
+899:             case GGML_TYPE_MXFP4:{
+900: >>>>>>> 6e782a1e6 (sycl: XMX enablement 2/4 - Complete type support (#32730))
+----
+===== FILE: ggml/src/ggml-sycl/mmvq.cpp =====
+2399: <<<<<<< HEAD
+2400: =======
+2401:             case GGML_TYPE_IQ1_S:
+2402:                 mul_mat_vec_iq1_s_q8_1_sycl(src0_dd_i, src1_ddq_i_bs, dst_dd_i_bs, ne00, row_diff, stream);
+2403:                 break;
+2404:             case GGML_TYPE_IQ1_M:
+2405:                 mul_mat_vec_iq1_m_q8_1_sycl(src0_dd_i, src1_ddq_i_bs, dst_dd_i_bs, ne00, row_diff, stream);
+2406:                 break;
+2407:             case GGML_TYPE_IQ2_XXS:
+2408:                 if (reordered) {
+2409:                     if (reorder_iq(std::integral_constant<ggml_type, GGML_TYPE_IQ2_XXS>{})) {
+2410:                         return;
+2411:                     }
+2412:                 } else {
+2413:                     mul_mat_vec_iq2_xxs_q8_1_sycl(src0_dd_i, src1_ddq_i_bs, dst_dd_i_bs, ne00, row_diff, stream);
+2414:                 }
+2415:                 break;
+2416:             case GGML_TYPE_IQ2_XS:
+2417:                 if (reordered) {
+2418:                     if (reorder_iq(std::integral_constant<ggml_type, GGML_TYPE_IQ2_XS>{})) {
+2419:                         return;
+2420:                     }
+2421:                 } else {
+2422:                     mul_mat_vec_iq2_xs_q8_1_sycl(src0_dd_i, src1_ddq_i_bs, dst_dd_i_bs, ne00, row_diff, stream);
+2423:                 }
+2424:                 break;
+2425:             case GGML_TYPE_IQ2_S:
+2426:                 if (reordered) {
+2427:                     if (reorder_iq(std::integral_constant<ggml_type, GGML_TYPE_IQ2_S>{})) {
+2428:                         return;
+2429:                     }
+2430:                 } else {
+2431:                     mul_mat_vec_iq2_s_q8_1_sycl(src0_dd_i, src1_ddq_i_bs, dst_dd_i_bs, ne00, row_diff, stream);
+2432:                 }
+2433:                 break;
+2434:             case GGML_TYPE_IQ3_XXS:
+2435:                 if ((ggml_tensor_extra_gpu *) dst->src[0]->extra &&
+2436:                     ((ggml_tensor_extra_gpu *) dst->src[0]->extra)->optimized_feature.reorder) {
+2437:                     if (i == 0 && src1_ncols > 1 && src1_ncols <= 8) {
+2438:                         const int stride_col_y_bytes = src1_padded_col_size * q8_1_ts / q8_1_bs;
+2439:                         const int stride_col_dst     = dst->ne[0];
+2440:                         GGML_SYCL_DEBUG("Calling reordered IQ3_XXS multi-col MMVQ ncols=%d\n", (int) src1_ncols);
+2441:                         reorder_mul_mat_vec_iq_q8_1_sycl_switch_ncols<GGML_TYPE_IQ3_XXS>(
+2442:                             src0_dd_i, src1_ddq_i, dst_dd_i, ne00, row_diff,
+2443:                             src1_ncols, stride_col_y_bytes, stride_col_dst, stream);
+2444:                         return;
+2445:                     } else {
+2446:                         GGML_SYCL_DEBUG("Calling reordered IQ3_XXS MMVQ\n");
+2447:                         reorder_mul_mat_vec_iq_q8_1_sycl<GGML_TYPE_IQ3_XXS>(
+2448:                             src0_dd_i, src1_ddq_i_bs, dst_dd_i_bs, ne00, row_diff, stream);
+2449:                     }
+2450:                 } else {
+2451:                     mul_mat_vec_iq3_xxs_q8_1_sycl(
+2452:                         src0_dd_i, src1_ddq_i_bs, dst_dd_i_bs, ne00, row_diff, stream);
+2453:                 }
+2454:                 break;
+2455: >>>>>>> 6e782a1e6 (sycl: XMX enablement 2/4 - Complete type support (#32730))
+----
+===== FILE: tests/test-backend-ops.cpp =====
+6988: <<<<<<< HEAD
+6989: =======
+6990: // MUL_MAT_ID with weights beyond the f16 range (|w| up to 1e5), which a BF16 weight can hold
+6991: struct test_mul_mat_id_wide_range : public test_mul_mat_id {
+6992:     using test_mul_mat_id::test_mul_mat_id;
+6993:     std::string vars() override { return test_mul_mat_id::vars() + ",wide_range=1"; }
+6994:     void initialize_tensors(ggml_context * ctx) override {
+6995:         test_mul_mat_id::initialize_tensors(ctx);
+6996:         init_tensor_uniform(ggml_get_tensor(ctx, "as"), -1e5f, 1e5f);
+6997:     }
+6998: };
+6999: 
+7000: // MUL_MAT_ID with all slots skipped, the result is all zeros
+7001: struct test_mul_mat_id_skip_all : public test_mul_mat_id {
+7002:     using test_mul_mat_id::test_mul_mat_id;
+7003:     std::string vars() override { return test_mul_mat_id::vars() + ",skip_all=1"; }
+7004:     void initialize_tensors(ggml_context * ctx) override {
+7005:         test_mul_mat_id::initialize_tensors(ctx);
+7006:         for (ggml_tensor * t = ggml_get_first_tensor(ctx); t != NULL; t = ggml_get_next_tensor(ctx, t)) {
+7007:             if (t->type == GGML_TYPE_I32 && !ggml_is_view_op(t->op)) {
+7008:                 std::vector<int32_t> data(ggml_nelements(t), -1);
+7009:                 ggml_backend_tensor_set(t, data.data(), 0, ggml_nbytes(t));
+7010:             }
+7011:         }
+7012:     }
+7013: };
+7014: 
+7015: >>>>>>> 6e782a1e6 (sycl: XMX enablement 2/4 - Complete type support (#32730))
+----
+14258: <<<<<<< HEAD
+14259: =======
+14260:     // skipped slots at 2 to 32 tokens with K = 2 units of 256 values, e.g. for the CUDA few-row MMQ, and with all slots skipped
+14261:     for (ggml_type type_a : {GGML_TYPE_F32, GGML_TYPE_F16, GGML_TYPE_BF16, GGML_TYPE_F8_E4M3, GGML_TYPE_Q4_0, GGML_TYPE_Q3_K, GGML_TYPE_Q4_K,
+14262:                              GGML_TYPE_Q8_0, GGML_TYPE_IQ4_XS, GGML_TYPE_NVFP4}) {
+14263:         for (bool b : {false, true}) {
+14264:             for (int n : {2, 3, 5, 8, 9, 16, 32}) {
+14265:                 test_cases.emplace_back(new test_mul_mat_id(type_a, GGML_TYPE_F32, 8, 4, b, 96, n, 512, 0, false, true));
+14266:             }
+14267:         }
+14268:         for (int n : {1, 2, 8, 9, 33}) {
+14269:             test_cases.emplace_back(new test_mul_mat_id_skip_all(type_a, GGML_TYPE_F32, 8, 4, false, 96, n, 512, 0, false, true));
+14270:         }
+14271:     }
+14272:     // BF16 src1, CUDA takes MMVF for these
+14273:     for (int n : {1, 2, 8}) {
+14274:         test_cases.emplace_back(new test_mul_mat_id(GGML_TYPE_BF16, GGML_TYPE_BF16, 8, 4, false, 96, n, 512, 0, false, true));
+14275:         test_cases.emplace_back(new test_mul_mat_id_skip_all(GGML_TYPE_BF16, GGML_TYPE_BF16, 8, 4, false, 96, n, 512, 0, false, true));
+14276:     }
+14277:     // BF16 weights beyond the f16 range keep it in the grouped paths
+14278:     for (int n : {8, 64, 256}) {
+14279:         test_cases.emplace_back(new test_mul_mat_id_wide_range(GGML_TYPE_BF16, GGML_TYPE_F32, 8, 2, false, 256, n, 1024));
+14280:     }
+14281:     // more tokens than the CUDA MMF takes, the experts are done one by one
+14282:     test_cases.emplace_back(new test_mul_mat_id(GGML_TYPE_F32, GGML_TYPE_F32, 4, 2, false, 32, 600, 64, 0, false, true));
+14283:     test_cases.emplace_back(new test_mul_mat_id_skip_all(GGML_TYPE_F32, GGML_TYPE_F32, 4, 2, false, 32, 600, 64, 0, false, true));
+14284:     // more tokens than a GPU has SMs, a CUDA block zeroes the rows of several tokens
+14285:     test_cases.emplace_back(new test_mul_mat_id(GGML_TYPE_Q4_0, GGML_TYPE_F32, 8, 4, false, 96, 600, 512, 0, false, true));
+14286: >>>>>>> 6e782a1e6 (sycl: XMX enablement 2/4 - Complete type support (#32730))
+----

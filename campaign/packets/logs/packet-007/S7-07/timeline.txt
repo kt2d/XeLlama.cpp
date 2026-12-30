@@ -1,0 +1,26 @@
+2026-12-18T23:54:49.701Z BATCH_START runs='k108_warm k108_base k108_K2_fa'
+2026-12-18T23:54:51.101Z k108_warm jit_pre neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T23:54:51Z pagecache_kb=24869400
+2026-12-18T23:54:51.113Z k108_warm start ablate=base census=0 npred=32 mask=0 fixture_sha=a2324a90c3bbe5f2
+2026-12-18T23:55:07.225Z k108_warm server_healthy load_s=16 pid=429386
+2026-12-18T23:55:07.358Z k108_warm request_send npred=32
+2026-12-19T00:06:10.713Z k108_warm request_done rc=0 wall_total_s=663
+2026-12-19T00:06:16.986Z k108_warm jit_post neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T00:06:16Z pagecache_kb=24870540
+2026-12-19T00:06:16.322Z k108_warm end rc=0
+2026-12-19T00:06:16.334Z BATCH_ARMRC run=k108_warm rc=0
+2026-12-19T00:06:17.669Z k108_base jit_pre neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T00:06:17Z pagecache_kb=24870580
+2026-12-19T00:06:17.681Z k108_base start ablate=base census=1 npred=32 mask=0 fixture_sha=a2324a90c3bbe5f2
+2026-12-19T00:06:33.801Z k108_base server_healthy load_s=16 pid=435009
+2026-12-19T00:06:33.934Z k108_base request_send npred=32
+2026-12-19T00:23:22.986Z k108_base request_done rc=0 wall_total_s=1009
+2026-12-19T00:23:28.376Z k108_base jit_post neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T00:23:28Z pagecache_kb=24877012
+2026-12-19T00:23:28.804Z k108_base end rc=0
+2026-12-19T00:23:28.815Z BATCH_ARMRC run=k108_base rc=0
+2026-12-19T00:23:30.125Z k108_K2_fa jit_pre neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T00:23:30Z pagecache_kb=24877072
+2026-12-19T00:23:30.136Z k108_K2_fa start ablate=fa census=1 npred=32 mask=32 fixture_sha=a2324a90c3bbe5f2
+2026-12-19T00:23:46.256Z k108_K2_fa server_healthy load_s=16 pid=444472
+2026-12-19T00:23:46.413Z k108_K2_fa request_send npred=32
+2026-12-19T00:37:25.285Z k108_K2_fa request_done rc=0 wall_total_s=819
+2026-12-19T00:37:30.652Z k108_K2_fa jit_post neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T00:37:30Z pagecache_kb=24883744
+2026-12-19T00:37:31.587Z k108_K2_fa end rc=0
+2026-12-19T00:37:31.709Z BATCH_ARMRC run=k108_K2_fa rc=0
+2026-12-19T00:37:31.744Z BATCH_DONE all-ok r3_retreats=[]

@@ -1,0 +1,12 @@
+RUN	ARM	REP	STEP0_SHA256	PROMPT_TOKENS	COMPLETION_TOKENS	SOURCE
+dfoff_r1	dfoff	r1	bbdc4739fcc6d2ce27fe481b6c003d41452ca5d50d481ee2ef2e5e7b788f350e	61961	128	run/dfoff_r1/session0/requests.jsonl
+dfoff_r2	dfoff	r2	bbdc4739fcc6d2ce27fe481b6c003d41452ca5d50d481ee2ef2e5e7b788f350e	61961	128	run/dfoff_r2/session0/requests.jsonl
+dfoff_r3	dfoff	r3	998035f1916fe5f0200bff4ba9d1517583f068c5d52ac744c91803ee49da277c	61961	128	run/dfoff_r3/session0/requests.jsonl (D4 optional rep)
+sdev_r1	sdev	r1	bbdc4739fcc6d2ce27fe481b6c003d41452ca5d50d481ee2ef2e5e7b788f350e	61961	128	run/sdev_r1/session0/requests.jsonl
+sdev_r2	sdev	r2	84bccc3c64cf0587f7ccdd559afb8475a645f664a57071d4094594695982d478	61961	128	run/sdev_r2/session0/requests.jsonl
+spfa0_r1	spfa0	r1	998035f1916fe5f0200bff4ba9d1517583f068c5d52ac744c91803ee49da277c	61961	128	run/spfa0_r1/session0/requests.jsonl
+spfa0_r2	spfa0	r2	bbdc4739fcc6d2ce27fe481b6c003d41452ca5d50d481ee2ef2e5e7b788f350e	61961	128	run/spfa0_r2/session0/requests.jsonl
+S05-baseline(bbase-prod)	reference	-	521e718fd2f54f90a8fc44c0f9ab334a762060304703a43971749cb7b0fb0236	61961		campaign/packets/logs/packet-002/S-09-control/sha_matrix.tsv (reference, not re-run)
+S09-ctrl1(bbase-prod)	reference	-	126c8bf3ead76a9aa84551dbc6fa7d8a3a5b649bf3d38000c9b907ff07493903	61961		campaign/packets/logs/packet-002/S-09-control/sha_matrix.tsv (reference, not re-run)
+S09-ctrl2(bbase-prod)	reference	-	ca3ec80bb8647237bd0b350fef90f7a3c60cc4ec01df2fea793537d3501f4d39	61961		campaign/packets/logs/packet-002/S-09-control/sha_matrix.tsv (reference, not re-run)
+S05-after(ref-context)	reference	-	bbdc4739fcc6d2ce27fe481b6c003d41452ca5d50d481ee2ef2e5e7b788f350e	61961		campaign/packets/logs/packet-002/S-09-control/sha_matrix.tsv (reference, not re-run)

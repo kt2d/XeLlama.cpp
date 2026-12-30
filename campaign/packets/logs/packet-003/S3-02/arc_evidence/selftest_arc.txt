@@ -1,0 +1,118 @@
+[P003] GGML_SYCL_DEVICE_ARCH before unset = [UNSET]; JIT (owner-confirmed 2026-12-16), explicit unset as defense
+[P003] ==== selftest (no GPU, no model load) start UTC 2026-12-16T01:01:59Z host=ryzen-5600 ====
+[P003] OK bash -n orchestrator
+[P003] OK sh -n harness(p003)
+[P003] harness(p003) sha256=8b4d17d20f8736d59a88d4e9ff1f777dce4591dc9ed08db08f17e01c018a533c
+[P003] OK harness(p003) sha matches expectation
+[arm] selftest (no GPU, no llama-server)
+fixtures written under /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp/fixtures (code=KX-7391-QZ)
+total 1644
+-rw-rw-r-- 1 opencode opencode  43434 Dec 16 10:01 fb-append.txt
+-rw-rw-r-- 1 opencode opencode  14574 Dec 16 10:01 fb-short.txt
+-rw-rw-r-- 1 opencode opencode   2919 Dec 16 10:01 greedy-a.txt
+-rw-rw-r-- 1 opencode opencode  14574 Dec 16 10:01 greedy-b.txt
+-rw-rw-r-- 1 opencode opencode  43434 Dec 16 10:01 greedy-c.txt
+-rw-rw-r-- 1 opencode opencode 130056 Dec 16 10:01 needle-early-long.txt
+-rw-rw-r-- 1 opencode opencode  15726 Dec 16 10:01 needle-early-short.txt
+-rw-rw-r-- 1 opencode opencode 130056 Dec 16 10:01 needle-late-long.txt
+-rw-rw-r-- 1 opencode opencode 231280 Dec 16 10:01 session-step0.txt
+-rw-rw-r-- 1 opencode opencode 289259 Dec 16 10:01 session-step1.txt
+-rw-rw-r-- 1 opencode opencode 347051 Dec 16 10:01 session-step2.txt
+-rw-rw-r-- 1 opencode opencode 404843 Dec 16 10:01 session-step3.txt
+[PASS] accuracy: greedy corpus + needle 3 arms - both-arms agreement (anomaly arm judged by agreement, not must-PASS)
+    greedy-a: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    greedy-b: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    greedy-c: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    needle-early-long: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+    needle-early-short: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+    needle-late-long: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+[INFO] needle code presence:
+    needle-early-long: code baseline=True after=True
+    needle-early-short: code baseline=True after=True
+    needle-late-long: code baseline=True after=True
+[PASS] mechanism: CPU fallback lines baseline=3 -> after=0 (expect >0 -> 0); fused SYCL executions baseline=0 -> after=3 (expect 0 -> >0)
+    topk_hits baseline=5 after=12 (line-shape diagnostic only, never a gate input: matches -> false decision lines too)
+    sycl_op_calls baseline=1234 after=1234 (workload identity check)
+    op histograms: /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp/tree/baseline/fallback/op_histogram.txt vs /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp/tree/after/fallback/op_histogram.txt
+[PASS] speed: session total time 100.0s -> 101.0s (+1.00%, limit +2.0%)
+    includes initial prefill + >=2 incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+[PASS] capacity: VRAM slope unchanged within 1.0 KiB/token (expected unchanged; moved => sel-mask cut-out report)
+    ub2048: 42.60 -> 42.58 KiB/token  delta=-0.02
+
+compare exit: PASS (0 non-PASS gate(s))
+compare selftest exit=0 (expect 0)
+MOD drv=0 dev=0 mod=0 size=25669140480 free=25623134208 keep=1
+MOD drv=1 dev=0 mod=0 size=17079205888 free=17063190528 keep=1
+OK used=62021632 total=42748346368
+SELFTEST OK (tree left at /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp)
+p003_verdict selfcheck: OK (stable=0, unstable=3, incomplete=4, phase2 STABLE/MOVES/CANNOT-EVALUATE) - tree /tmp/p003-verdict-selfcheck-pasvw0yz
+[P003] ---- argv probes (fake binary; proves mechanism equivalence, not by eye) ----
+[P003] argv-probe canon_default (canonical v3.1): 45 words
+[P003] argv-probe p003_default: 45 words
+[P003] OK: default-arm argv is BYTE-IDENTICAL to canonical v3.1
+[P003] argv-probe p003_dfoff: 33 words
+[P003] argv-probe p003_sdev: 45 words
+[P003] argv-probe p003_spfa0: 45 words
+[P003] ---- argv delta p003_dfoff vs default (< default, > arm) ----
+3,14d2
+< -md
+< /mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf
+< --spec-type
+< draft-dflash
+< --spec-draft-n-max
+< 3
+< --spec-draft-n-ubatch
+< 256
+< -devd
+< SYCL0
+< -ngld
+< 99
+[P003] ---- argv delta p003_sdev vs default (< default, > arm) ----
+18,20c18,20
+< tensor
+< -ts
+< 6,4
+---
+> none
+> -dev
+> SYCL0
+[P003] ---- argv delta p003_spfa0 vs default (< default, > arm) ----
+[P003] ---- conditions excerpts (built by the harness conditions fn) ----
+-- p003_default --
+arm=probe phase=session ub=2048
+bin=/mnt/nvme/XeLlama.cpp/.packet002/p003-run/argvprobe/p003_default/fake-bin bin_sha=c4776e06d2aefe2c43a01bfa844ca55c4212b20e091aa2e754707768f32f3b0e
+build_mode=JIT (owner-confirmed 2026-12-16) notes=
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0
+-- p003_dfoff --
+arm=probe phase=session ub=2048
+bin=/mnt/nvme/XeLlama.cpp/.packet002/p003-run/argvprobe/p003_dfoff/fake-bin bin_sha=c4776e06d2aefe2c43a01bfa844ca55c4212b20e091aa2e754707768f32f3b0e
+build_mode=JIT (owner-confirmed 2026-12-16) notes=
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+dflash=off (DRAFT_ON=0: no drafter, no spec decoding)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0
+-- p003_sdev --
+arm=probe phase=session ub=2048
+bin=/mnt/nvme/XeLlama.cpp/.packet002/p003-run/argvprobe/p003_sdev/fake-bin bin_sha=c4776e06d2aefe2c43a01bfa844ca55c4212b20e091aa2e754707768f32f3b0e
+build_mode=JIT (owner-confirmed 2026-12-16) notes=
+kv=-ctk q8_0 -ctv q4_0 | -sm none -dev SYCL0 | -b 4096 -ub 2048 -c 262144
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0
+[P003] ---- planned run matrix (dryrun; nothing executed) ----
+PHASE   RUN        KIND      BIN   BIN_SHA     DRAFT_ON  SPLIT              SPARSE_FA  CTX      DEVIATION
+phase1  bb_rep1    accuracy  bbase 3047c467..  1         tensor ts 6,4      1          262144   NONE (production shape)
+phase1  bb_rep2    accuracy  bbase 3047c467..  1         tensor ts 6,4      1          262144   NONE (production shape)
+phase1  af_rep1    accuracy  after 3321b51e..  1         tensor ts 6,4      1          262144   NONE (production shape)
+phase1  af_rep2    accuracy  after 3321b51e..  1         tensor ts 6,4      1          262144   NONE (production shape)
+phase2  dfoff_r1   session0  bbase 3047c467..  0         tensor ts 6,4      1          262144   DFlash off
+phase2  dfoff_r2   session0  bbase 3047c467..  0         tensor ts 6,4      1          262144   DFlash off
+phase2  sdev_r1    session0  bbase 3047c467..  1         none dev SYCL0     1          262144>  single device (ctx ladder, R1)
+phase2  sdev_r2    session0  bbase 3047c467..  1         none dev SYCL0     1          262144>  single device (ctx ladder, R1)
+phase2  spfa0_r1   session0  bbase 3047c467..  1         tensor ts 6,4      0          262144   GGML_SYCL_SPARSE_FA=0
+phase2  spfa0_r2   session0  bbase 3047c467..  1         tensor ts 6,4      0          262144   GGML_SYCL_SPARSE_FA=0
+[P003] guards before every run: service inactive / pgrep llama-server empty / fuser /dev/dri empty / L0 used<= 1073741824
+[P003] stop condition: p003_verdict.py phase1 exit 3 (within-arm instability) blocks everything after; exit 4 (incomplete) too; phase2 hard-requires OVERALL=STABLE
+[P003] sdev: ctx ladder [262144 131072 98304 81920 73728 65536] descending, first fit = measured largest; failed loads kept as /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/sdev_*_loadfail_ctx*
+[P003] list-devices hint: run 'orch_p003.sh list-devices' on the Arc host to confirm DEV_TARGET (SYCL0) is the 24 GB B60
+[P003] ==== selftest DONE UTC 2026-12-16T01:02:01Z (no GPU was touched) ====

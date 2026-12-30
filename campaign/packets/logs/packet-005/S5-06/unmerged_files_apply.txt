@@ -1,0 +1,4 @@
+ggml/src/ggml-sycl/convert.cpp
+ggml/src/ggml-sycl/ggml-sycl.cpp
+ggml/src/ggml-sycl/mmvq.cpp
+tests/test-backend-ops.cpp

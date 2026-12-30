@@ -1,0 +1,6 @@
+banner=[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/short_K5_copy.tsv wall=entry+wait
+tsv=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/short_K5_copy.tsv
+rows=778
+cols=59
+rows_including_header=779
+sha256:59a7fdf26dcd729cdc95aa6b864d4bd7e64b123d1ff4195cc5c878c885cc0dec  /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/short_K5_copy.tsv

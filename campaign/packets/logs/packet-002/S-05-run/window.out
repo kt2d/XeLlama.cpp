@@ -1,0 +1,216 @@
+[WIN 2026-12-15T11:13:18Z] WINDOW START (llama-server confirmed not running)
+[WIN 2026-12-15T11:13:18Z] START arm=baseline phase=accuracy
+fixtures written under /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/fixtures (code=KX-7391-QZ)
+[baseline] === accuracy phase (greedy corpus + needle 3 arms; D5: first) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline/accuracy/conditions.txt
+[baseline] starting server (production shape, ub=2048 debug=plain)
+[baseline] server healthy
+RES id=greedy-a wall=139.506 prompt_n=773 cache_n=0 pred_n=56 tps=26.75431705227745 sha=c1a52bcedcb2 lp=- code=-
+RES id=greedy-b wall=32.388 prompt_n=3818 cache_n=0 pred_n=59 tps=5.150379538572169 sha=397f53c79c5c lp=- code=-
+RES id=greedy-c wall=63.59 prompt_n=11358 cache_n=0 pred_n=58 tps=21.212001676120273 sha=8b2ffda911cc lp=- code=-
+RES id=needle-early-short wall=39.518 prompt_n=4119 cache_n=0 pred_n=10 tps=24.000576013824332 sha=473020b79dea lp=- code=True
+RES id=needle-late-long wall=183.85 prompt_n=33989 cache_n=0 pred_n=10 tps=15.77657564166839 sha=473020b79dea lp=- code=True
+RES id=needle-early-long wall=230.072 prompt_n=33989 cache_n=0 pred_n=10 tps=15.802892280462709 sha=473020b79dea lp=- code=True
+[baseline] server stopped
+accuracy summary -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline/accuracy/summary.txt
+assert/UR error lines: 0
+[baseline] needle early-long is the known anomaly zone: judged by BOTH-ARMS AGREEMENT in compare, not must-PASS (R1)
+[WIN 2026-12-15T11:27:34Z] END arm=baseline phase=accuracy rc=0
+[WIN 2026-12-15T11:27:34Z] START arm=after phase=accuracy
+[after] === accuracy phase (greedy corpus + needle 3 arms; D5: first) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/after/accuracy/conditions.txt
+[after] starting server (production shape, ub=2048 debug=plain)
+[after] server healthy
+RES id=greedy-a wall=137.611 prompt_n=773 cache_n=0 pred_n=56 tps=27.461060216612843 sha=c1a52bcedcb2 lp=- code=-
+RES id=greedy-b wall=23.227 prompt_n=3818 cache_n=0 pred_n=59 tps=24.362695001321047 sha=397f53c79c5c lp=- code=-
+RES id=greedy-c wall=62.511 prompt_n=11358 cache_n=0 pred_n=58 tps=21.677026003304032 sha=8b2ffda911cc lp=- code=-
+RES id=needle-early-short wall=39.152 prompt_n=4119 cache_n=0 pred_n=10 tps=24.42260882307448 sha=473020b79dea lp=- code=True
+RES id=needle-late-long wall=179.937 prompt_n=33989 cache_n=0 pred_n=10 tps=16.12478433100957 sha=473020b79dea lp=- code=True
+RES id=needle-early-long wall=226.226 prompt_n=33989 cache_n=0 pred_n=10 tps=16.094881112478184 sha=473020b79dea lp=- code=True
+[after] server stopped
+accuracy summary -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/after/accuracy/summary.txt
+assert/UR error lines: 0
+[after] needle early-long is the known anomaly zone: judged by BOTH-ARMS AGREEMENT in compare, not must-PASS (R1)
+[WIN 2026-12-15T11:39:44Z] END arm=after phase=accuracy rc=0
+[WIN 2026-12-15T11:39:44Z] ACCURACY CHECKPOINT begin (stop condition = both-arms divergence)
+CHECK id=greedy-a base=c1a52bcedcb2 after=c1a52bcedcb2 OK
+CHECK id=greedy-b base=397f53c79c5c after=397f53c79c5c OK
+CHECK id=greedy-c base=8b2ffda911cc after=8b2ffda911cc OK
+CHECK id=needle-early-long base=473020b79dea after=473020b79dea OK
+CHECK id=needle-early-short base=473020b79dea after=473020b79dea OK
+CHECK id=needle-late-long base=473020b79dea after=473020b79dea OK
+CHECK n_ids=6 diverging=0
+[WIN 2026-12-15T11:39:44Z] ACCURACY CHECKPOINT PASS - continuing with mechanism/speed/capacity
+[WIN 2026-12-15T11:39:44Z] START arm=baseline phase=fallback
+[baseline] === fallback phase (separate run, GGML_SYCL_DEBUG=1; D4) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline/fallback/conditions.txt
+[baseline] starting server (production shape, ub=2048 debug=debug)
+[baseline] server healthy
+RES id=fb-short wall=25.626 prompt_n=3818 cache_n=0 pred_n=24 tps=5.040293862280764 sha=8fa802daa868 lp=- code=-
+RES id=fb-append wall=56.37 prompt_n=11358 cache_n=0 pred_n=24 tps=15.561443344167706 sha=8fa802daa868 lp=- code=-
+[baseline] server stopped
+[baseline] top_k_mask SYCL-op lines: 320 ; total [SYCL][OP] calls: 298788
+[baseline] expected: baseline topk_hits=0 (op invisible on SYCL = CPU fallback); after topk_hits>0
+[WIN 2026-12-15T11:41:31Z] END arm=baseline phase=fallback rc=0
+[WIN 2026-12-15T11:41:31Z] START arm=after phase=fallback
+[after] === fallback phase (separate run, GGML_SYCL_DEBUG=1; D4) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/after/fallback/conditions.txt
+[after] starting server (production shape, ub=2048 debug=debug)
+[after] server healthy
+RES id=fb-short wall=22.511 prompt_n=3818 cache_n=0 pred_n=24 tps=13.622388573303555 sha=8fa802daa868 lp=- code=-
+RES id=fb-append wall=55.277 prompt_n=11358 cache_n=0 pred_n=24 tps=17.56563245823389 sha=8fa802daa868 lp=- code=-
+[after] server stopped
+[after] top_k_mask SYCL-op lines: 3328 ; total [SYCL][OP] calls: 260516
+[after] expected: baseline topk_hits=0 (op invisible on SYCL = CPU fallback); after topk_hits>0
+[WIN 2026-12-15T11:43:13Z] END arm=after phase=fallback rc=0
+[WIN 2026-12-15T11:43:13Z] START arm=baseline phase=session
+[baseline] === session phase (initial prefill + >=2 appends + decode) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline/session/conditions.txt
+[baseline] starting server (production shape, ub=2048 debug=plain)
+[baseline] server healthy
+RES id=step0 wall=351.277 prompt_n=61961 cache_n=0 pred_n=128 tps=11.661759392192774 sha=521e718fd2f5 lp=- code=-
+acc-snap step=step0 rate=0.59259 accepted=80 generated=135 meanlen=2.74
+RES id=step1 wall=121.078 prompt_n=77478 cache_n=59909 pred_n=27 tps=11.014162942679329 sha=4da1cb1772ae lp=- code=-
+acc-snap step=step1 rate=0.66667 accepted=18 generated=27 meanlen=3.00
+RES id=step2 wall=129.04 prompt_n=92958 cache_n=75426 pred_n=27 tps=11.040077178631845 sha=24aa68069837 lp=- code=-
+acc-snap step=step2 rate=0.79167 accepted=19 generated=24 meanlen=3.38
+RES id=step3 wall=138.244 prompt_n=108438 cache_n=90906 pred_n=27 tps=8.899979632738917 sha=bbcb3832e70c lp=- code=-
+acc-snap step=step3 rate=0.62963 accepted=17 generated=27 meanlen=2.89
+[baseline] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline/session/session_summary.txt
+[baseline] cache_n column is the incremental-prefill (KV reuse) evidence; acceptance/mean len are per-step deltas
+[WIN 2026-12-15T11:55:50Z] END arm=baseline phase=session rc=0
+[WIN 2026-12-15T11:55:50Z] START arm=after phase=session
+[after] === session phase (initial prefill + >=2 appends + decode) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/after/session/conditions.txt
+[after] starting server (production shape, ub=2048 debug=plain)
+[after] server healthy
+RES id=step0 wall=342.846 prompt_n=61961 cache_n=0 pred_n=128 tps=12.180710722411098 sha=bbdc4739fcc6 lp=- code=-
+acc-snap step=step0 rate=0.61654 accepted=82 generated=133 meanlen=2.82
+RES id=step1 wall=117.558 prompt_n=77478 cache_n=59909 pred_n=27 tps=11.142787102481071 sha=4da1cb1772ae lp=- code=-
+acc-snap step=step1 rate=0.66667 accepted=18 generated=27 meanlen=3.00
+RES id=step2 wall=124.819 prompt_n=92958 cache_n=75426 pred_n=27 tps=12.692368713311122 sha=24aa68069837 lp=- code=-
+acc-snap step=step2 rate=0.95238 accepted=20 generated=21 meanlen=3.86
+RES id=step3 wall=133.557 prompt_n=108438 cache_n=90906 pred_n=27 tps=10.103255268847624 sha=f95bc86d61fc lp=- code=-
+acc-snap step=step3 rate=0.79167 accepted=19 generated=24 meanlen=3.38
+[after] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/after/session/session_summary.txt
+[after] cache_n column is the incremental-prefill (KV reuse) evidence; acceptance/mean len are per-step deltas
+[WIN 2026-12-15T12:08:05Z] END arm=after phase=session rc=0
+[WIN 2026-12-15T12:08:05Z] START arm=baseline phase=vram
+[baseline] === vram phase (slope KiB/token at ub: 2048 1024 512; R5: VRAM at every load start/end) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline/vram/ub2048/conditions.txt
+[baseline] --- VRAM level ub=2048 (load-start sample) ---
+[baseline] VRAM at load start: 62021632 bytes
+[baseline] starting server (production shape, ub=2048 debug=plain)
+[baseline] server healthy
+[baseline] VRAM after load: 37778526208 bytes
+RES id=probe-2048 wall=19.727 prompt_n=3564 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-8192 wall=68.449 prompt_n=14256 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-16384 wall=141.833 prompt_n=28539 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+[baseline] server stopped
+[baseline] VRAM after stop: 62021632 bytes (should return near pre_load)
+slope=17.074 KiB/token n=3 r2=0.675408
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline/vram/ub1024/conditions.txt
+[baseline] --- VRAM level ub=1024 (load-start sample) ---
+[baseline] VRAM at load start: 62021632 bytes
+[baseline] starting server (production shape, ub=1024 debug=plain)
+[baseline] server healthy
+[baseline] VRAM after load: 33951551488 bytes
+RES id=probe-2048 wall=19.126 prompt_n=3564 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-8192 wall=66.056 prompt_n=14256 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-16384 wall=137.053 prompt_n=28539 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+[baseline] server stopped
+[baseline] VRAM after stop: 62021632 bytes (should return near pre_load)
+slope=10.808 KiB/token n=3 r2=0.681031
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline/vram/ub512/conditions.txt
+[baseline] --- VRAM level ub=512 (load-start sample) ---
+[baseline] VRAM at load start: 62017536 bytes
+[baseline] starting server (production shape, ub=512 debug=plain)
+[baseline] server healthy
+[baseline] VRAM after load: 32252190720 bytes
+RES id=probe-2048 wall=64.753 prompt_n=3564 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-8192 wall=69.71 prompt_n=14256 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-16384 wall=144.505 prompt_n=28539 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+[baseline] server stopped
+[baseline] VRAM after stop: 62021632 bytes (should return near pre_load)
+slope=1.030 KiB/token n=3 r2=0.675178
+[WIN 2026-12-15T12:21:24Z] END arm=baseline phase=vram rc=0
+[WIN 2026-12-15T12:21:24Z] START arm=after phase=vram
+[after] === vram phase (slope KiB/token at ub: 2048 1024 512; R5: VRAM at every load start/end) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/after/vram/ub2048/conditions.txt
+[after] --- VRAM level ub=2048 (load-start sample) ---
+[after] VRAM at load start: 62021632 bytes
+[after] starting server (production shape, ub=2048 debug=plain)
+[after] server healthy
+[after] VRAM after load: 35168219136 bytes
+RES id=probe-2048 wall=19.557 prompt_n=3564 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-8192 wall=67.666 prompt_n=14256 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-16384 wall=139.911 prompt_n=28539 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+[after] server stopped
+[after] VRAM after stop: 62021632 bytes (should return near pre_load)
+slope=17.074 KiB/token n=3 r2=0.675408
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/after/vram/ub1024/conditions.txt
+[after] --- VRAM level ub=1024 (load-start sample) ---
+[after] VRAM at load start: 62025728 bytes
+[after] starting server (production shape, ub=1024 debug=plain)
+[after] server healthy
+[after] VRAM after load: 32918753280 bytes
+RES id=probe-2048 wall=18.974 prompt_n=3564 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-8192 wall=65.28 prompt_n=14256 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-16384 wall=135.081 prompt_n=28539 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+[after] server stopped
+[after] VRAM after stop: 62017536 bytes (should return near pre_load)
+slope=10.808 KiB/token n=3 r2=0.681009
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/after/vram/ub512/conditions.txt
+[after] --- VRAM level ub=512 (load-start sample) ---
+[after] VRAM at load start: 62021632 bytes
+[after] starting server (production shape, ub=512 debug=plain)
+[after] server healthy
+[after] VRAM after load: 31760338944 bytes
+RES id=probe-2048 wall=63.342 prompt_n=3564 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-8192 wall=68.306 prompt_n=14256 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+RES id=probe-16384 wall=141.29 prompt_n=28539 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+[after] server stopped
+[after] VRAM after stop: 62021632 bytes (should return near pre_load)
+slope=1.030 KiB/token n=3 r2=0.675297
+[WIN 2026-12-15T12:34:31Z] END arm=after phase=vram rc=0
+[WIN 2026-12-15T12:34:31Z] START compare (offline)
+[arm] compare /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline vs /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/after -> /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/compare (offline, no GPU)
+[PASS] accuracy: greedy corpus + needle 3 arms - both-arms agreement (anomaly arm judged by agreement, not must-PASS)
+    greedy-a: AGREE sha1=c1a52bcedcb2.. sha2=c1a52bcedcb2.. -
+    greedy-b: AGREE sha1=397f53c79c5c.. sha2=397f53c79c5c.. -
+    greedy-c: AGREE sha1=8b2ffda911cc.. sha2=8b2ffda911cc.. -
+    needle-early-long: AGREE sha1=473020b79dea.. sha2=473020b79dea.. -
+    needle-early-short: AGREE sha1=473020b79dea.. sha2=473020b79dea.. -
+    needle-late-long: AGREE sha1=473020b79dea.. sha2=473020b79dea.. -
+[INFO] needle code presence:
+    needle-early-long: code baseline=True after=True
+    needle-early-short: code baseline=True after=True
+    needle-late-long: code baseline=True after=True
+[FAIL] mechanism: SYCL top_k_mask op executions baseline=320 -> after=3328 (baseline 0 = CPU fallback; after >0 = fused kernel)
+    sycl_op_calls baseline=298788 after=260516 (workload identity check)
+    op histograms: /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/baseline/fallback/op_histogram.txt vs /mnt/nvme/XeLlama.cpp/.packet002/s05-window/run/after/fallback/op_histogram.txt
+[PASS] speed: session total time 739.6s -> 718.8s (-2.82%, limit +2.0%)
+    includes initial prefill + >=2 incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+[PASS] capacity: VRAM slope unchanged within 1.0 KiB/token (expected unchanged; moved => sel-mask cut-out report)
+    ub1024: 10.81 -> 10.81 KiB/token  delta=-0.00
+    ub2048: 17.07 -> 17.07 KiB/token  delta=+0.00
+    ub512: 1.03 -> 1.03 KiB/token  delta=+0.00
+
+compare exit: REVIEW (1 non-PASS gate(s))
+[WIN 2026-12-15T12:34:31Z] compare rc=1
+[WIN 2026-12-15T12:34:31Z] assert/UR aggregation (all server logs):
+  run/after/accuracy/server.log: 0
+  run/after/fallback/server.log: 0
+  run/after/session/server.log: 0
+  run/after/vram/ub1024/server.log: 0
+  run/after/vram/ub2048/server.log: 0
+  run/after/vram/ub512/server.log: 0
+  run/baseline/accuracy/server.log: 0
+  run/baseline/fallback/server.log: 0
+  run/baseline/session/server.log: 0
+  run/baseline/vram/ub1024/server.log: 0
+  run/baseline/vram/ub2048/server.log: 0
+  run/baseline/vram/ub512/server.log: 0
+[WIN 2026-12-15T12:34:31Z] WINDOW PHASES DONE

@@ -1,0 +1,15 @@
+# registry w4-h3-131k-r16-20261212 created 2026-12-12T16:11:27Z
+2026-12-12T16:11:47Z registry leg=anchor_head_pp131 pid=98135 face=100/5 mono_start_ns=148681644453339
+2026-12-12T16:29:16Z registry leg=anchor_head_pp131 mono_end_ns=149731621215696 post_count=0 escalation=none
+2026-12-12T16:29:17Z registry leg=anchor_head_tg131 pid=100002 face=100/5 mono_start_ns=149731684626640
+2026-12-12T16:39:32Z registry leg=anchor_head_tg131 mono_end_ns=150347079682734 post_count=0 escalation=none
+2026-12-12T16:39:32Z registry leg=arm_ts73 pid=101283 face=100/5 mono_start_ns=150347146400020
+2026-12-12T16:49:47Z registry leg=arm_ts73 mono_end_ns=150962710533941 post_count=0 escalation=none
+2026-12-12T16:49:48Z registry leg=arm_ts64 pid=102473 face=100/5 mono_start_ns=150962777425362
+2026-12-12T17:00:00Z registry leg=arm_ts64 mono_end_ns=151575812923408 post_count=0 escalation=none
+2026-12-12T17:00:01Z registry leg=arm_ts55 pid=103751 face=100/5 mono_start_ns=151575880102272
+2026-12-12T17:11:25Z registry leg=arm_ts55 mono_end_ns=152260825830081 post_count=0 escalation=none
+2026-12-12T17:11:26Z registry leg=anchor_tail_pp131 pid=105062 face=100/5 mono_start_ns=152260890197435
+2026-12-12T17:28:55Z registry leg=anchor_tail_pp131 mono_end_ns=153310867283387 post_count=0 escalation=none
+2026-12-12T17:28:56Z registry leg=anchor_tail_tg131 pid=107065 face=100/5 mono_start_ns=153310929276643
+2026-12-12T17:39:11Z registry leg=anchor_tail_tg131 mono_end_ns=153926121518510 post_count=0 escalation=none

@@ -1,0 +1,5 @@
+w3_needle_gate-needle-early-short prompt_tokens=4119 completion=10 found=True wall_s=32.0 [control]
+w3_needle_gate-needle-late-long prompt_tokens=33989 completion=10 found=True wall_s=265.7 [control]
+w3_needle_gate-needle-early-long prompt_tokens=33989 completion=10 found=True wall_s=311.8 [anomaly(early,>28672)]
+NEEDLE_VERDICT: PASS
+needle_rc=0

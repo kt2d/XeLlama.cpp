@@ -1,0 +1,157 @@
+[P003] GGML_SYCL_DEVICE_ARCH before unset = [UNSET]; JIT (owner-confirmed 2026-12-16), explicit unset as defense
+[P003] PHASE1 (<=34k repeat-control) start | UTC 2026-12-16T02:27:44Z
+[P003] bin ok: /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server sha=3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed | UTC 2026-12-16T02:27:44Z
+[P003] bin ok: /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server sha=3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f | UTC 2026-12-16T02:27:44Z
+[P003] harness on-host selftest before first use (S-09 operational rule; no GPU) | UTC 2026-12-16T02:27:44Z
+[arm] selftest (no GPU, no llama-server)
+fixtures written under /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp/fixtures (code=KX-7391-QZ)
+total 1644
+-rw-rw-r-- 1 opencode opencode  43434 Dec 16 11:27 fb-append.txt
+-rw-rw-r-- 1 opencode opencode  14574 Dec 16 11:27 fb-short.txt
+-rw-rw-r-- 1 opencode opencode   2919 Dec 16 11:27 greedy-a.txt
+-rw-rw-r-- 1 opencode opencode  14574 Dec 16 11:27 greedy-b.txt
+-rw-rw-r-- 1 opencode opencode  43434 Dec 16 11:27 greedy-c.txt
+-rw-rw-r-- 1 opencode opencode 130056 Dec 16 11:27 needle-early-long.txt
+-rw-rw-r-- 1 opencode opencode  15726 Dec 16 11:27 needle-early-short.txt
+-rw-rw-r-- 1 opencode opencode 130056 Dec 16 11:27 needle-late-long.txt
+-rw-rw-r-- 1 opencode opencode 231280 Dec 16 11:27 session-step0.txt
+-rw-rw-r-- 1 opencode opencode 289259 Dec 16 11:27 session-step1.txt
+-rw-rw-r-- 1 opencode opencode 347051 Dec 16 11:27 session-step2.txt
+-rw-rw-r-- 1 opencode opencode 404843 Dec 16 11:27 session-step3.txt
+[PASS] accuracy: greedy corpus + needle 3 arms - both-arms agreement (anomaly arm judged by agreement, not must-PASS)
+    greedy-a: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    greedy-b: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    greedy-c: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    needle-early-long: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+    needle-early-short: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+    needle-late-long: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+[INFO] needle code presence:
+    needle-early-long: code baseline=True after=True
+    needle-early-short: code baseline=True after=True
+    needle-late-long: code baseline=True after=True
+[PASS] mechanism: CPU fallback lines baseline=3 -> after=0 (expect >0 -> 0); fused SYCL executions baseline=0 -> after=3 (expect 0 -> >0)
+    topk_hits baseline=5 after=12 (line-shape diagnostic only, never a gate input: matches -> false decision lines too)
+    sycl_op_calls baseline=1234 after=1234 (workload identity check)
+    op histograms: /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp/tree/baseline/fallback/op_histogram.txt vs /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp/tree/after/fallback/op_histogram.txt
+[PASS] speed: session total time 100.0s -> 101.0s (+1.00%, limit +2.0%)
+    includes initial prefill + >=2 incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+[PASS] capacity: VRAM slope unchanged within 1.0 KiB/token (expected unchanged; moved => sel-mask cut-out report)
+    ub2048: 42.60 -> 42.58 KiB/token  delta=-0.02
+
+compare exit: PASS (0 non-PASS gate(s))
+compare selftest exit=0 (expect 0)
+MOD drv=0 dev=0 mod=0 size=25669140480 free=25623138304 keep=1
+MOD drv=1 dev=0 mod=0 size=17079205888 free=17063190528 keep=1
+OK used=62017536 total=42748346368
+SELFTEST OK (tree left at /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp)
+greedy-a.txt: OK
+greedy-b.txt: OK
+greedy-c.txt: OK
+needle-early-short.txt: OK
+needle-late-long.txt: OK
+needle-early-long.txt: OK
+session-step0.txt: OK
+[P003] fixtures OK: 6 accuracy + session-step0 == S-05 bundle bytes | UTC 2026-12-16T02:27:45Z
+[P003] guards[bb_rep1] OK: service=inactive pgrep=none fuser=empty L0_used=62017536 who=[] | UTC 2026-12-16T02:27:45Z
+[P003] ==== bb_rep1 accuracy START | UTC 2026-12-16T02:27:45Z
+[bb_rep1] === accuracy phase (greedy corpus + needle 3 arms; D5: first) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/bb_rep1/accuracy/conditions.txt
+[bb_rep1] starting server (production shape, ub=2048 debug=plain)
+[bb_rep1] server healthy
+RES id=greedy-a wall=8.352 prompt_n=773 cache_n=0 pred_n=56 tps=26.55066760446843 sha=c1a52bcedcb2 lp=- code=-
+RES id=greedy-b wall=23.596 prompt_n=3818 cache_n=0 pred_n=59 tps=23.473484877612083 sha=397f53c79c5c lp=- code=-
+RES id=greedy-c wall=63.406 prompt_n=11358 cache_n=0 pred_n=58 tps=20.81892140455401 sha=8b2ffda911cc lp=- code=-
+RES id=needle-early-short wall=39.418 prompt_n=4119 cache_n=0 pred_n=10 tps=24.09722426751132 sha=473020b79dea lp=- code=True
+RES id=needle-late-long wall=183.215 prompt_n=33989 cache_n=0 pred_n=10 tps=15.789529086066967 sha=473020b79dea lp=- code=True
+RES id=needle-early-long wall=229.394 prompt_n=33989 cache_n=0 pred_n=10 tps=15.816750641896462 sha=473020b79dea lp=- code=True
+[bb_rep1] server stopped
+accuracy summary -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/bb_rep1/accuracy/summary.txt
+assert/UR error lines: 0
+[bb_rep1] needle early-long is the known anomaly zone: judged by BOTH-ARMS AGREEMENT in compare, not must-PASS (R1)
+[P003] ==== bb_rep1 accuracy END rc=0 | UTC 2026-12-16T02:37:28Z
+[P003] guards[bb_rep2] OK: service=inactive pgrep=none fuser=empty L0_used=62021632 who=[] | UTC 2026-12-16T02:37:43Z
+[P003] ==== bb_rep2 accuracy START | UTC 2026-12-16T02:37:43Z
+[bb_rep2] === accuracy phase (greedy corpus + needle 3 arms; D5: first) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/bb_rep2/accuracy/conditions.txt
+[bb_rep2] starting server (production shape, ub=2048 debug=plain)
+[bb_rep2] server healthy
+RES id=greedy-a wall=8.085 prompt_n=773 cache_n=0 pred_n=56 tps=26.858576895861482 sha=c1a52bcedcb2 lp=- code=-
+RES id=greedy-b wall=23.529 prompt_n=3818 cache_n=0 pred_n=59 tps=24.073192466418934 sha=397f53c79c5c lp=- code=-
+RES id=greedy-c wall=63.298 prompt_n=11358 cache_n=0 pred_n=58 tps=21.247607314395626 sha=8b2ffda911cc lp=- code=-
+RES id=needle-early-short wall=39.363 prompt_n=4119 cache_n=0 pred_n=10 tps=24.12092624356775 sha=473020b79dea lp=- code=True
+RES id=needle-late-long wall=183.082 prompt_n=33989 cache_n=0 pred_n=10 tps=15.802254103757601 sha=473020b79dea lp=- code=True
+RES id=needle-early-long wall=229.294 prompt_n=33989 cache_n=0 pred_n=10 tps=15.791967152708324 sha=473020b79dea lp=- code=True
+[bb_rep2] server stopped
+accuracy summary -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/bb_rep2/accuracy/summary.txt
+assert/UR error lines: 0
+[bb_rep2] needle early-long is the known anomaly zone: judged by BOTH-ARMS AGREEMENT in compare, not must-PASS (R1)
+[P003] ==== bb_rep2 accuracy END rc=0 | UTC 2026-12-16T02:47:08Z
+== p003 phase1 verdict (<=34k accuracy repeat-control) ==
+rule: stop iff within-arm run-to-run instability (packet-003 stop condition / 10_plan.md D5)
+bbase id=greedy-a: SAME sha1=c1a52bcedcb2.. sha2=c1a52bcedcb2.. prompt_n=773/773
+bbase id=greedy-b: SAME sha1=397f53c79c5c.. sha2=397f53c79c5c.. prompt_n=3818/3818
+bbase id=greedy-c: SAME sha1=8b2ffda911cc.. sha2=8b2ffda911cc.. prompt_n=11358/11358
+bbase id=needle-early-short: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=4119/4119
+bbase id=needle-late-long: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=33989/33989
+bbase id=needle-early-long: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=33989/33989
+bbase: within-arm run-to-run = STABLE (6/6 identical)
+OVERALL=STABLE (exit 0: >=62k phase2 allowed)
+[P003] guards[af_rep1] OK: service=inactive pgrep=none fuser=empty L0_used=62021632 who=[] | UTC 2026-12-16T02:47:23Z
+[P003] ==== af_rep1 accuracy START | UTC 2026-12-16T02:47:23Z
+[af_rep1] === accuracy phase (greedy corpus + needle 3 arms; D5: first) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/af_rep1/accuracy/conditions.txt
+[af_rep1] starting server (production shape, ub=2048 debug=plain)
+[af_rep1] server healthy
+RES id=greedy-a wall=8.123 prompt_n=773 cache_n=0 pred_n=56 tps=27.350406949191395 sha=c1a52bcedcb2 lp=- code=-
+RES id=greedy-b wall=23.301 prompt_n=3818 cache_n=0 pred_n=59 tps=24.481447073010848 sha=397f53c79c5c lp=- code=-
+RES id=greedy-c wall=62.681 prompt_n=11358 cache_n=0 pred_n=58 tps=21.717413021760848 sha=8b2ffda911cc lp=- code=-
+RES id=needle-early-short wall=39.131 prompt_n=4119 cache_n=0 pred_n=10 tps=24.528240180527845 sha=473020b79dea lp=- code=True
+RES id=needle-late-long wall=180.778 prompt_n=33989 cache_n=0 pred_n=10 tps=16.089069086462658 sha=473020b79dea lp=- code=True
+RES id=needle-early-long wall=226.84 prompt_n=33989 cache_n=0 pred_n=10 tps=16.158105264669764 sha=473020b79dea lp=- code=True
+[af_rep1] server stopped
+accuracy summary -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/af_rep1/accuracy/summary.txt
+assert/UR error lines: 0
+[af_rep1] needle early-long is the known anomaly zone: judged by BOTH-ARMS AGREEMENT in compare, not must-PASS (R1)
+[P003] ==== af_rep1 accuracy END rc=0 | UTC 2026-12-16T02:56:41Z
+[P003] guards[af_rep2] OK: service=inactive pgrep=none fuser=empty L0_used=62021632 who=[] | UTC 2026-12-16T02:56:56Z
+[P003] ==== af_rep2 accuracy START | UTC 2026-12-16T02:56:56Z
+[af_rep2] === accuracy phase (greedy corpus + needle 3 arms; D5: first) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/af_rep2/accuracy/conditions.txt
+[af_rep2] starting server (production shape, ub=2048 debug=plain)
+[af_rep2] server healthy
+RES id=greedy-a wall=8.074 prompt_n=773 cache_n=0 pred_n=56 tps=27.42225789885674 sha=c1a52bcedcb2 lp=- code=-
+RES id=greedy-b wall=23.299 prompt_n=3818 cache_n=0 pred_n=59 tps=24.705272488506722 sha=397f53c79c5c lp=- code=-
+RES id=greedy-c wall=62.737 prompt_n=11358 cache_n=0 pred_n=58 tps=21.646846510186553 sha=8b2ffda911cc lp=- code=-
+RES id=needle-early-short wall=39.165 prompt_n=4119 cache_n=0 pred_n=10 tps=24.46150710063192 sha=473020b79dea lp=- code=True
+RES id=needle-late-long wall=180.749 prompt_n=33989 cache_n=0 pred_n=10 tps=16.107382550335572 sha=473020b79dea lp=- code=True
+RES id=needle-early-long wall=226.968 prompt_n=33989 cache_n=0 pred_n=10 tps=16.125102125646798 sha=473020b79dea lp=- code=True
+[af_rep2] server stopped
+accuracy summary -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/af_rep2/accuracy/summary.txt
+assert/UR error lines: 0
+[af_rep2] needle early-long is the known anomaly zone: judged by BOTH-ARMS AGREEMENT in compare, not must-PASS (R1)
+[P003] ==== af_rep2 accuracy END rc=0 | UTC 2026-12-16T03:06:14Z
+== p003 phase1 verdict (<=34k accuracy repeat-control) ==
+rule: stop iff within-arm run-to-run instability (packet-003 stop condition / 10_plan.md D5)
+bbase id=greedy-a: SAME sha1=c1a52bcedcb2.. sha2=c1a52bcedcb2.. prompt_n=773/773
+bbase id=greedy-b: SAME sha1=397f53c79c5c.. sha2=397f53c79c5c.. prompt_n=3818/3818
+bbase id=greedy-c: SAME sha1=8b2ffda911cc.. sha2=8b2ffda911cc.. prompt_n=11358/11358
+bbase id=needle-early-short: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=4119/4119
+bbase id=needle-late-long: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=33989/33989
+bbase id=needle-early-long: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=33989/33989
+bbase: within-arm run-to-run = STABLE (6/6 identical)
+after id=greedy-a: SAME sha1=c1a52bcedcb2.. sha2=c1a52bcedcb2.. prompt_n=773/773
+after id=greedy-b: SAME sha1=397f53c79c5c.. sha2=397f53c79c5c.. prompt_n=3818/3818
+after id=greedy-c: SAME sha1=8b2ffda911cc.. sha2=8b2ffda911cc.. prompt_n=11358/11358
+after id=needle-early-short: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=4119/4119
+after id=needle-late-long: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=33989/33989
+after id=needle-early-long: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=33989/33989
+after: within-arm run-to-run = STABLE (6/6 identical)
+crossarm id=greedy-a: AGREE
+crossarm id=greedy-b: AGREE
+crossarm id=greedy-c: AGREE
+crossarm id=needle-early-short: AGREE
+crossarm id=needle-late-long: AGREE
+crossarm id=needle-early-long: AGREE
+crossarm bbase_rep1 vs after_rep1: AGREE (information only: the stop condition is within-arm run-to-run, see header)
+OVERALL=STABLE (exit 0: >=62k phase2 allowed)
+[P003] PHASE1 done OVERALL=STABLE (verdict: /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/phase1_verdict.txt) | UTC 2026-12-16T03:06:29Z

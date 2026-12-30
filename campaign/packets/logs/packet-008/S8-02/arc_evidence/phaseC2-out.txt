@@ -1,0 +1,60 @@
+guard: llama-server procs=0 (expect 0)
+
+=== ARM 1+2: OFF probe (no probe env, no census) x2 ===
+--- ARM off1: env: -u GGML_SYCL_FA_PROBE -u GGML_SYCL_GRAPH_CENSUS ---
+neo_before: 398 731680
+rc=0 stdout_bytes=79 stderr_bytes=2607
+neo_after: 398 731680
+--- ARM off2: env: -u GGML_SYCL_FA_PROBE -u GGML_SYCL_GRAPH_CENSUS ---
+neo_before: 398 731680
+rc=0 stdout_bytes=79 stderr_bytes=2607
+neo_after: 398 731680
+off1 stdout == off2 stdout: identical
+
+=== ARM 3+4: fail-CLOSED invalid env ===
+--- ARM bad3: env: -u GGML_SYCL_GRAPH_CENSUS GGML_SYCL_FA_PROBE=3 ---
+neo_before: 398 731680
+/mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/s802_phaseC_arc.sh: line 24: 473457 Aborted                    (core dumped) ( cd /home/opencode && env "$@" timeout 120 "$P" ) > "$S/$n.out" 2> "$S/$n.err"
+rc=134 stdout_bytes=0 stderr_bytes=1426
+neo_after: 398 731680
+
+=== ARM 4b: bad env WITH census path (abort must precede census file creation) ===
+/mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/s802_phaseC_arc.sh: line 47: 473494 Aborted                    (core dumped) ( cd /home/opencode && env GGML_SYCL_GRAPH_CENSUS="$S/bad4census.tsv" GGML_SYCL_FA_PROBE=abc timeout 120 "$P" ) > "$S/bad4.out" 2> "$S/bad4.err"
+bad4 rc=134
+bad4: census file NOT created: OK
+
+=== ARM 5: census ON, probe OFF (53-col control) ===
+ctrl rc=0
+ctrl header == census2 golden: BYTE-IDENTICAL
+ctrl rows=2 wrong-field rows=0
+ctrl P008 banner lines (expect 0): 0
+
+=== ARM 6: probe ON1 (level 1) ===
+on1 rc=0
+on1: startup banner present
+on1 header cols=64
+MACHINE VERIFY: ON header cols1-53 == golden
+on1 rows=2 wrong64 rows=0
+on1 FA cols (seq|branch sparse q_rows n_kv n_kv_eff sel_cap digest anom):
+0|9 0 1 300 300 2051 8cfe86ca33a38d65 0
+1|1 1 1 6000 2560 2051 5dcc2cf4b4ff7340 0
+ON1 EXPECT: PASS
+
+=== ARM 7: probe ON2 (level 2, mask sampling) ===
+on2 rc=0
+on2 mask cols (rows finite nonzero):
+0|2 84 0
+1|1 2051 0
+ON2 EXPECT: PASS
+
+=== ARM 8: probe ON + census OFF (binding gate: zero output expected) ===
+onc0 rc=0
+onc0 census output lines (expect 0): 1
+
+=== JIT cache final sweep ===
+398 731680
+
+=== ALL-ARMS neo distinct snapshots (must be one identical line) ===
+      6 neo_after: 398 731680
+      6 neo_before: 398 731680
+=== PHASE_C_DONE FAIL=0 ===

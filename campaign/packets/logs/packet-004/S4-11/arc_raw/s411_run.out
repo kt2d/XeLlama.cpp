@@ -1,0 +1,42 @@
+[S411 2026-12-17T00:14:26Z] === PRE-AUDIT (read-only) ===
+[S411 2026-12-17T00:14:26Z] harness ok sha=e7640305d9207feb5ab9756715af7892b29fad497a0819a4bb230866d0baec37 (copied to /mnt/nvme/XeLlama.cpp/.packet002/s411/run-p004-replay.sh)
+[S411 2026-12-17T00:14:26Z] p004log bin sha RE-VERIFIED ok: 47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554
+[S411 2026-12-17T00:14:26Z] bbase sha unchanged: 3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed
+[S411 2026-12-17T00:14:26Z] bafter-p003 sha unchanged: 3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f
+nest HEAD=0adf435ae9795fbd725f1ae4fe9fb4d578f93cad branch= ref_p004capacity=0adf435ae9795fbd725f1ae4fe9fb4d578f93cad
+[S411 2026-12-17T00:14:26Z] nest clone HEAD ok: 0adf435ae9795fbd725f1ae4fe9fb4d578f93cad (ref p004-capacity)
+[S411 2026-12-17T00:14:26Z] shared tree HEAD unchanged: 431b7ccf488da084f5689ec07ee78adc39789754 (zero git writes)
+[S411 2026-12-17T00:14:26Z] disk: /dev/nvme0n1    234G  135G   88G  61% /mnt/nvme
+[S411 2026-12-17T00:14:27Z] toolchain ready; JIT confirmed (ARCH unset)
+[S411 2026-12-17T00:14:27Z] === harness selftest (offline) ===
+[S411 2026-12-17T00:14:28Z] selftest PASS (tools at /mnt/nvme/XeLlama.cpp/.packet002/s411/run/tools)
+[S411 2026-12-17T00:14:28Z] guards[pre-armE] OK: service=inactive pgrep=none fuser=empty L0_used=62025728 (idle; baseline ~62 MB)
+[S411 2026-12-17T00:14:28Z] === ARM E START (ub=1 load-only -lv 4, ctx 262144) ===
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama.so.1(_ZN13llama_context6decodeERK15llama_batch_ext+0x54f) [0x7b54b16e44df]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama-common.so.1(_Z23common_init_from_paramsR13common_paramsb+0x8a8) [0x7b54b204d9e8]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama-server-impl.so(_ZN19server_context_impl10load_modelER13common_params+0xabe) [0x7b54b25aa8ee]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama-server-impl.so(+0xbb5ea) [0x7b54b24bb5ea]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/libllama-server-impl.so(_Z12llama_serveriPPc+0xd8) [0x7b54b249b9c8]
+/usr/lib/x86_64-linux-gnu/libc.so.6(+0x2a641) [0x7b54adc2a641]
+/usr/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x88) [0x7b54adc2a758]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server() [0x409415]
+[S411 2026-12-17T00:14:37Z] armE ub=1 FAILED to load (raw kept, renamed _FAILED) - fallback ub=128
+[S411 2026-12-17T00:14:37Z] guards[pre-armE-fallback] OK: service=inactive pgrep=none fuser=empty L0_used=62025728 (idle; baseline ~62 MB)
+[S411 2026-12-17T00:14:37Z] === ARM E (fallback) START (ub=128) ===
+[S411 2026-12-17T00:14:56Z] armE fallback loaded: OK used=30891573248 total=42748346368
+[S411 2026-12-17T00:14:56Z] ub-info breakdown/f01_ub128: BEGIN=3 kind=node=8497 END=3 log=8964 lines
+[S411 2026-12-17T00:15:01Z] === ARM E (fallback ub=128) DONE ===
+[S411 2026-12-17T00:15:01Z] guards[between-arms] OK: service=inactive pgrep=none fuser=empty L0_used=62025728 (idle; baseline ~62 MB)
+[S411 2026-12-17T00:15:01Z] === ARM F START (ctx=131072 ub=2048 load+probes [2048 8192] -lv 4) ===
+[S411 2026-12-17T00:15:01Z] F VRAM at load start: 62021632
+[S411 2026-12-17T00:15:16Z] F VRAM after load: 27657719808
+RES id=probe-2048 wall=19.47 prompt_n=3564 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+[S411 2026-12-17T00:15:35Z] F probe-2048 done (vram_used=28831858688)
+RES id=probe-8192 wall=67.135 prompt_n=14256 cache_n=0 pred_n=1 tps=0.0 sha=3bd51ab9c14f lp=- code=-
+[S411 2026-12-17T00:16:43Z] F probe-8192 done (vram_used=29293498368)
+[S411 2026-12-17T00:16:48Z] F VRAM after stop: 62021632 (should return near pre_load)
+slope=42.164 KiB/token n=2 r2=1.000000
+[S411 2026-12-17T00:16:48Z] ub-info run/f02_ctx131k_ub2048: BEGIN=4 kind=node=15612 END=4 log=16158 lines
+[S411 2026-12-17T00:16:48Z] === ARM F DONE ===
+[S411 2026-12-17T00:16:48Z] post-run: service=inactive pgrep=0 fuser=[] L0=[OK used=62017536 total=42748346368]
+[S411 2026-12-17T00:16:48Z] === S4-11 WINDOW DONE (arm E ub=128 + arm F ctx=131072) rc=0 ===

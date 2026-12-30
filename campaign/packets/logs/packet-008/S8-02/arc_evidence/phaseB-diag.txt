@@ -1,0 +1,20 @@
+== warnings mentioning our files ==
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/ggml/src/ggml-sycl/../ggml-sycl/common.hpp:1193:18: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/ggml/src/ggml-sycl/../ggml-sycl/dequantize.hpp:1136:14: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/ggml/src/ggml-sycl/../ggml-sycl/dequantize.hpp:1225:14: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/ggml/src/ggml-sycl/ggml-sycl.cpp:2572:14: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/ggml/src/ggml-sycl/ggml-sycl.cpp:2600:26: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+count=15336
+== why 15336 matched old pattern ==
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/ggml/src/ggml-sycl/../ggml-sycl/common.hpp:1193:18: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/ggml/src/ggml-sycl/../ggml-sycl/dequantize.hpp:1136:14: warning: 'barrier' is deprecated: use sycl::group_barrier() free function instead [-Wdeprecated-declarations]
+== probe compile full error ==
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008_probe/probe/s802_probe.cpp: In function ‘int main()’:
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008_probe/probe/s802_probe.cpp:68:41: error: too few arguments to function ‘ggml_tensor* ggml_new_tensor_4d(ggml_context*, ggml_type, int64_t, int64_t, int64_t, int64_t)’
+   68 |     ggml_tensor * m = ggml_new_tensor_4d(ctx, GGML_TYPE_F16, N_KV, 1, 1);
+      |                       ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/p008_probe/probe/s802_probe.cpp:31:
+/mnt/nvme/XeLlama.cpp/.packet002/wt-p008probe/ggml/include/ggml.h:693:35: note: declared here
+  693 |     GGML_API struct ggml_tensor * ggml_new_tensor_4d(
+      |                                   ^~~~~~~~~~~~~~~~~~
+probe compile FAILED

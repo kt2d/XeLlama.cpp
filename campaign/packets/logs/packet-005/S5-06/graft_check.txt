@@ -1,0 +1,5 @@
+# S5-06 graft detector (review S5-05 4.1 / S5-04 lesson): by-sha --depth=2 fetch grafts the whole nest clone
+expected rev-list --count HEAD: 12978
+measured after fetch: count=12978 boundaries_on_HEAD_chain=0
+no repair needed (count intact, HEAD chain complete)
+is-shallow-repository: true (pre-existing research-chain-only boundaries, S5-04 state)

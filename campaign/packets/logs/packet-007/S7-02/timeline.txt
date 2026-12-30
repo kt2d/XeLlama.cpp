@@ -1,0 +1,44 @@
+2026-12-18T12:29:25.954Z BATCH_START runs='short_verify_on short_decode_on k40_verify_on k40_decode_on short_verify_off short_decode_off k40_verify_off'
+2026-12-18T12:29:27.661Z short_verify_on start variant=dflash census=1 npred=64 fixture_sha=57c39b389001a01e
+2026-12-18T12:29:43.781Z short_verify_on server_healthy variant=dflash load_s=16 pid=357498
+2026-12-18T12:29:43.789Z short_verify_on request_send npred=64
+2026-12-18T12:29:54.737Z short_verify_on request_done rc=0 wall_total_s=11
+2026-12-18T12:30:00.284Z short_verify_on end rc=0
+2026-12-18T12:30:00.295Z BATCH_ARMRC run=short_verify_on rc=0
+2026-12-18T12:30:01.811Z short_decode_on start variant=nospec census=1 npred=64 fixture_sha=57c39b389001a01e
+2026-12-18T12:30:15.918Z short_decode_on server_healthy variant=nospec load_s=14 pid=358373
+2026-12-18T12:30:15.926Z short_decode_on request_send npred=64
+2026-12-18T12:30:28.384Z short_decode_on request_done rc=0 wall_total_s=13
+2026-12-18T12:30:33.828Z short_decode_on end rc=0
+2026-12-18T12:30:33.839Z BATCH_ARMRC run=short_decode_on rc=0
+2026-12-18T12:30:35.355Z k40_verify_on start variant=dflash census=1 npred=32 fixture_sha=136579bd7f13aca8
+2026-12-18T12:30:51.476Z k40_verify_on server_healthy variant=dflash load_s=16 pid=359220
+2026-12-18T12:30:51.484Z k40_verify_on request_send npred=32
+2026-12-18T12:35:53.825Z k40_verify_on request_done rc=0 wall_total_s=302
+2026-12-18T12:35:59.405Z k40_verify_on end rc=0
+2026-12-18T12:35:59.416Z BATCH_ARMRC run=k40_verify_on rc=0
+2026-12-18T12:36:00.944Z k40_decode_on start variant=nospec census=1 npred=32 fixture_sha=136579bd7f13aca8
+2026-12-18T12:36:15.514Z k40_decode_on server_healthy variant=nospec load_s=15 pid=360165
+2026-12-18T12:36:15.594Z k40_decode_on request_send npred=32
+2026-12-18T12:41:06.514Z k40_decode_on request_done rc=0 wall_total_s=291
+2026-12-18T12:41:11.996Z k40_decode_on end rc=0
+2026-12-18T12:41:12.819Z BATCH_ARMRC run=k40_decode_on rc=0
+2026-12-18T12:41:13.536Z short_verify_off start variant=dflash census=0 npred=64 fixture_sha=57c39b389001a01e
+2026-12-18T12:41:27.642Z short_verify_off server_healthy variant=dflash load_s=14 pid=361052
+2026-12-18T12:41:27.650Z short_verify_off request_send npred=64
+2026-12-18T12:41:35.947Z short_verify_off request_done rc=0 wall_total_s=8
+2026-12-18T12:41:41.486Z short_verify_off end rc=0
+2026-12-18T12:41:41.497Z BATCH_ARMRC run=short_verify_off rc=0
+2026-12-18T12:41:43.230Z short_decode_off start variant=nospec census=0 npred=64 fixture_sha=57c39b389001a01e
+2026-12-18T12:41:57.130Z short_decode_off server_healthy variant=nospec load_s=14 pid=361914
+2026-12-18T12:41:57.138Z short_decode_off request_send npred=64
+2026-12-18T12:42:05.821Z short_decode_off request_done rc=0 wall_total_s=8
+2026-12-18T12:42:11.267Z short_decode_off end rc=0
+2026-12-18T12:42:11.279Z BATCH_ARMRC run=short_decode_off rc=0
+2026-12-18T12:42:12.793Z k40_verify_off start variant=dflash census=0 npred=32 fixture_sha=136579bd7f13aca8
+2026-12-18T12:42:26.899Z k40_verify_off server_healthy variant=dflash load_s=14 pid=362758
+2026-12-18T12:42:26.908Z k40_verify_off request_send npred=32
+2026-12-18T12:45:52.581Z k40_verify_off request_done rc=0 wall_total_s=206
+2026-12-18T12:45:58.158Z k40_verify_off end rc=0
+2026-12-18T12:45:58.170Z BATCH_ARMRC run=k40_verify_off rc=0
+2026-12-18T12:45:58.174Z BATCH_DONE all-ok

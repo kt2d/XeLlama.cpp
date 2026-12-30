@@ -1,0 +1,5 @@
+LLAMA_RESERVE_TENSOR_LOG=1  (non-empty string per F-01; ON for BOTH arms; no ON/OFF mixing by design)
+source: exported by orch_p004_s403.sh; inherited by llama-server child
+patch: [TAG_P004_RESERVE_TENSOR_LOG] llama_log_reserve_tensors (src/llama-context.cpp @0adf435ae)
+ON confirmation this arm: BEGIN graph nodes lines present = 0
+0

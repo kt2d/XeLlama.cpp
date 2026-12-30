@@ -1,0 +1,17 @@
+== measurement conditions (packet-009 W1 / S9-02 canon tuple ENV + env9) ==
+run=OFF_n_short date=2026-12-20T14:37:38Z
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf (variant=nospec)
+bin=/mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/llama-server
+bin_identity=version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64| libllama.so=sha256:1dca57401f7fe82622c1362bb4f7b1d09b1480c612a9749a299d580b0d56a875 libllama-common.so=sha256:6e0e9609b8cf5f531bd48b7465c30def09a78594664e76204211f266ee88dd6a libggml.so=sha256:4694aba65896bc91b9b86faedbb11bffb5edf71e7a230210aee2771a7db59350 libggml-sycl.so=sha256:3b28d033a12d70a874a52c1444144d03eb057f0c4057e491fdd44d3c476cac9b llama-server=sha256:7950c0580911994e3f169435a085a73334bede55de566fd9b04496520872683b
+build_mode=JIT (owner-confirmed 2026-12-16; GGML_SYCL_DEVICE_ARCH unset)
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192 (-mg 0 omitted = default 0)
+dflash=NONE (normal decode arm)
+env9=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_SPARSE_FA_QMAX=4 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0 ZES_ENABLE_SYSMAN=1 (per-command env only, C7; effective values dumped post-load in qmax_dump.txt)
+census=unset (instrument OFF arm)
+p009=all P009_* unset + ENVU tripwire unsets
+P009_SKIP unused - design §11-3 leading-round gate not mounted (K3-B/K5-B not executed; substitute = harness kill + sub-stream seq audit)
+GGML_SYCL_ENABLE_GRAPH=unset->default0
+verbosity=-lv 4 (declared deviation inherited from S7-02/S8 lineage)
+fixture=short(57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626)

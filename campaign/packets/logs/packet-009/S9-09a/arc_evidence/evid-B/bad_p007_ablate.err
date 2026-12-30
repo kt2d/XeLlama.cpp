@@ -1,0 +1,5 @@
+
+[P009_PROBE] CONFIG ERROR: P007_ABLATE="fa" is set on the p009-probe build,
+where it has NO effect (p007 ablation lives on p007-ablate). Aborting
+fail-CLOSED instead of running a silently un-ablated arm.
+

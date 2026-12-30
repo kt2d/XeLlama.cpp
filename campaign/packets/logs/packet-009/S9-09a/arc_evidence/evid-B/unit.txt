@@ -1,0 +1,221 @@
+[P009_ABLATE_TEST] scenario=off
+[P009_ABLATE_TEST] startup_check passed (active=0 bits=0)
+ok: inactive with no env
+ok: bits 0 when OFF
+ok: OFF: note_boundary does not arm
+ok: OFF: FA not skipped
+scenario=off rc=0 expect=0 ok
+[P009_ABLATE][TAG_P009_ABLATE][MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY] armed: mask=fa (fa kernel launches are SKIPPED after the B1 request boundary; dst stale; model output invalid by design)
+[P009_ABLATE_TEST] scenario=fa
+[P009_ABLATE_TEST] startup_check passed (active=1 bits=32)
+ok: active after valid P009_ABLATE
+ok: bits == 32 (CLS_FA bit only)
+ok: canonical == "fa"
+ok: only the CLS_FA mask slot is set
+ok: exactly one class masked
+ok: parse(nullptr) = inactive
+ok: parse("") = inactive
+ok: parse trim/case/dedup/empty-fields = active
+ok: canonical/dedup exact
+ok: lm_head rejected
+ok: lm_head message names the ruling
+ok: copy rejected (R3)
+ok: idx_topk rejected (R3/D4-3)
+ok: gdn_conv rejected (desk-closed)
+ok: small rejected (desk-closed)
+ok: "(".",") -> no valid token
+ok: unknown token rejected
+ok: class_of(FA) == CLS_FA
+ok: not armed before boundary
+ok: pre-B1: FA NOT skipped
+ok: pre-B1: CPY not skipped
+ok: zero-count row does NOT arm
+ok: B1: row with n_idx_topk>0 arms
+ok: post-B1: FA skips (returns CLS_FA)
+ok: post-B1: CPY never skips (class not masked)
+ok: post-B1: GET_ROWS never skips
+ok: post-B1: MUL_MAT never skips
+ok: arming is sticky (no disarm path)
+ok: post-B1: FA still skips
+[P009_ABLATE_TEST] fa: PASS (0 failures)
+scenario=fa rc=0 expect=0 ok
+[P009_ABLATE][TAG_P009_ABLATE][MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY] armed: mask=fa (fa kernel launches are SKIPPED after the B1 request boundary; dst stale; model output invalid by design)
+[P009_ABLATE_TEST] scenario=fa_ws
+[P009_ABLATE_TEST] startup_check passed (active=1 bits=32)
+ok: active after valid P009_ABLATE
+ok: bits == 32 (CLS_FA bit only)
+ok: canonical == "fa"
+ok: only the CLS_FA mask slot is set
+ok: exactly one class masked
+ok: parse(nullptr) = inactive
+ok: parse("") = inactive
+ok: parse trim/case/dedup/empty-fields = active
+ok: canonical/dedup exact
+ok: lm_head rejected
+ok: lm_head message names the ruling
+ok: copy rejected (R3)
+ok: idx_topk rejected (R3/D4-3)
+ok: gdn_conv rejected (desk-closed)
+ok: small rejected (desk-closed)
+ok: "(".",") -> no valid token
+ok: unknown token rejected
+ok: class_of(FA) == CLS_FA
+ok: not armed before boundary
+ok: pre-B1: FA NOT skipped
+ok: pre-B1: CPY not skipped
+ok: zero-count row does NOT arm
+ok: B1: row with n_idx_topk>0 arms
+ok: post-B1: FA skips (returns CLS_FA)
+ok: post-B1: CPY never skips (class not masked)
+ok: post-B1: GET_ROWS never skips
+ok: post-B1: MUL_MAT never skips
+ok: arming is sticky (no disarm path)
+ok: post-B1: FA still skips
+[P009_ABLATE_TEST] fa_ws: PASS (0 failures)
+scenario=fa_ws rc=0 expect=0 ok
+[P009_ABLATE][TAG_P009_ABLATE][MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY] armed: mask=fa (fa kernel launches are SKIPPED after the B1 request boundary; dst stale; model output invalid by design)
+[P009_ABLATE_TEST] scenario=fa_emptyfld
+[P009_ABLATE_TEST] startup_check passed (active=1 bits=32)
+ok: active after valid P009_ABLATE
+ok: bits == 32 (CLS_FA bit only)
+ok: canonical == "fa"
+ok: only the CLS_FA mask slot is set
+ok: exactly one class masked
+ok: parse(nullptr) = inactive
+ok: parse("") = inactive
+ok: parse trim/case/dedup/empty-fields = active
+ok: canonical/dedup exact
+ok: lm_head rejected
+ok: lm_head message names the ruling
+ok: copy rejected (R3)
+ok: idx_topk rejected (R3/D4-3)
+ok: gdn_conv rejected (desk-closed)
+ok: small rejected (desk-closed)
+ok: "(".",") -> no valid token
+ok: unknown token rejected
+ok: class_of(FA) == CLS_FA
+ok: not armed before boundary
+ok: pre-B1: FA NOT skipped
+ok: pre-B1: CPY not skipped
+ok: zero-count row does NOT arm
+ok: B1: row with n_idx_topk>0 arms
+ok: post-B1: FA skips (returns CLS_FA)
+ok: post-B1: CPY never skips (class not masked)
+ok: post-B1: GET_ROWS never skips
+ok: post-B1: MUL_MAT never skips
+ok: arming is sticky (no disarm path)
+ok: post-B1: FA still skips
+[P009_ABLATE_TEST] fa_emptyfld: PASS (0 failures)
+scenario=fa_emptyfld rc=0 expect=0 ok
+
+[P009_ABLATE] CONFIG ERROR (fail-CLOSED, refusing to run):
+  'lm_head' is EXCLUDED by the S7-04 desk selection + owner ruling 2026-12-18 (K1 has no mask on ANY branch; U_prod_max 2.8% vs the 5% gate)
+  P009_ABLATE=<class csv> accepts exactly one class: fa (K2 ceiling,
+  W4/W5). Requires GGML_SYCL_GRAPH_CENSUS (the skip counters live in
+  census columns; un-accounted ablation is refused). Must NOT be combined
+  with P009_SKIP (one skip mechanism per process). Any other value or
+  combination aborts by design.
+  P009_ABLATE="lm_head" P009_SKIP="(unset)" GGML_SYCL_GRAPH_CENSUS="/tmp/s909a_census_unused.tsv"
+
+scenario=bad_lm_head rc=134 expect=134 ok
+
+[P009_ABLATE] CONFIG ERROR (fail-CLOSED, refusing to run):
+  'copy' is not maskable on p009-ablate (S7-06 R3 request-mid ggml_abort via get_sub_batch garbage token; excluded by F-09 probe precedence)
+  P009_ABLATE=<class csv> accepts exactly one class: fa (K2 ceiling,
+  W4/W5). Requires GGML_SYCL_GRAPH_CENSUS (the skip counters live in
+  census columns; un-accounted ablation is refused). Must NOT be combined
+  with P009_SKIP (one skip mechanism per process). Any other value or
+  combination aborts by design.
+  P009_ABLATE="copy" P009_SKIP="(unset)" GGML_SYCL_GRAPH_CENSUS="/tmp/s909a_census_unused.tsv"
+
+scenario=bad_copy rc=134 expect=134 ok
+
+[P009_ABLATE] CONFIG ERROR (fail-CLOSED, refusing to run):
+  'idx_topk' is not maskable on p009-ablate (S7-06 R3 LOAD hang both ctx, root cause unresolved; excluded by F-09 probe precedence per plan D4-3)
+  P009_ABLATE=<class csv> accepts exactly one class: fa (K2 ceiling,
+  W4/W5). Requires GGML_SYCL_GRAPH_CENSUS (the skip counters live in
+  census columns; un-accounted ablation is refused). Must NOT be combined
+  with P009_SKIP (one skip mechanism per process). Any other value or
+  combination aborts by design.
+  P009_ABLATE="idx_topk" P009_SKIP="(unset)" GGML_SYCL_GRAPH_CENSUS="/tmp/s909a_census_unused.tsv"
+
+scenario=bad_idx_topk rc=134 expect=134 ok
+
+[P009_ABLATE] CONFIG ERROR (fail-CLOSED, refusing to run):
+  'gdn_conv' is not maskable on p009-ablate (closed at desk by owner with band values per S9-08; no ablation window planned)
+  P009_ABLATE=<class csv> accepts exactly one class: fa (K2 ceiling,
+  W4/W5). Requires GGML_SYCL_GRAPH_CENSUS (the skip counters live in
+  census columns; un-accounted ablation is refused). Must NOT be combined
+  with P009_SKIP (one skip mechanism per process). Any other value or
+  combination aborts by design.
+  P009_ABLATE="gdn_conv" P009_SKIP="(unset)" GGML_SYCL_GRAPH_CENSUS="/tmp/s909a_census_unused.tsv"
+
+scenario=bad_gdn_conv rc=134 expect=134 ok
+
+[P009_ABLATE] CONFIG ERROR (fail-CLOSED, refusing to run):
+  'small' is not maskable on p009-ablate (closed at desk by owner with band values per S9-08; no ablation window planned)
+  P009_ABLATE=<class csv> accepts exactly one class: fa (K2 ceiling,
+  W4/W5). Requires GGML_SYCL_GRAPH_CENSUS (the skip counters live in
+  census columns; un-accounted ablation is refused). Must NOT be combined
+  with P009_SKIP (one skip mechanism per process). Any other value or
+  combination aborts by design.
+  P009_ABLATE="small" P009_SKIP="(unset)" GGML_SYCL_GRAPH_CENSUS="/tmp/s909a_census_unused.tsv"
+
+scenario=bad_small rc=134 expect=134 ok
+
+[P009_ABLATE] CONFIG ERROR (fail-CLOSED, refusing to run):
+  unknown class token 'zzz' (the only valid value is: fa)
+  P009_ABLATE=<class csv> accepts exactly one class: fa (K2 ceiling,
+  W4/W5). Requires GGML_SYCL_GRAPH_CENSUS (the skip counters live in
+  census columns; un-accounted ablation is refused). Must NOT be combined
+  with P009_SKIP (one skip mechanism per process). Any other value or
+  combination aborts by design.
+  P009_ABLATE="zzz" P009_SKIP="(unset)" GGML_SYCL_GRAPH_CENSUS="/tmp/s909a_census_unused.tsv"
+
+scenario=bad_unknown rc=134 expect=134 ok
+
+[P009_ABLATE] CONFIG ERROR (fail-CLOSED, refusing to run):
+  P009_ABLATE is set but has no valid class token (the only valid value is: fa)
+  P009_ABLATE=<class csv> accepts exactly one class: fa (K2 ceiling,
+  W4/W5). Requires GGML_SYCL_GRAPH_CENSUS (the skip counters live in
+  census columns; un-accounted ablation is refused). Must NOT be combined
+  with P009_SKIP (one skip mechanism per process). Any other value or
+  combination aborts by design.
+  P009_ABLATE="," P009_SKIP="(unset)" GGML_SYCL_GRAPH_CENSUS="/tmp/s909a_census_unused.tsv"
+
+scenario=bad_no_token rc=134 expect=134 ok
+
+[P009_ABLATE] CONFIG ERROR (fail-CLOSED, refusing to run):
+  'copy' is not maskable on p009-ablate (S7-06 R3 request-mid ggml_abort via get_sub_batch garbage token; excluded by F-09 probe precedence)
+  P009_ABLATE=<class csv> accepts exactly one class: fa (K2 ceiling,
+  W4/W5). Requires GGML_SYCL_GRAPH_CENSUS (the skip counters live in
+  census columns; un-accounted ablation is refused). Must NOT be combined
+  with P009_SKIP (one skip mechanism per process). Any other value or
+  combination aborts by design.
+  P009_ABLATE="fa,copy" P009_SKIP="(unset)" GGML_SYCL_GRAPH_CENSUS="/tmp/s909a_census_unused.tsv"
+
+scenario=bad_mix rc=134 expect=134 ok
+[P009_ABLATE][TAG_P009_ABLATE][MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY] armed: mask=fa (fa kernel launches are SKIPPED after the B1 request boundary; dst stale; model output invalid by design)
+
+[P009_ABLATE] CONFIG ERROR (fail-CLOSED, refusing to run):
+  P009_ABLATE interlock violated (missing census, or P009_SKIP set)
+  P009_ABLATE=<class csv> accepts exactly one class: fa (K2 ceiling,
+  W4/W5). Requires GGML_SYCL_GRAPH_CENSUS (the skip counters live in
+  census columns; un-accounted ablation is refused). Must NOT be combined
+  with P009_SKIP (one skip mechanism per process). Any other value or
+  combination aborts by design.
+  P009_ABLATE="fa" P009_SKIP="(unset)" GGML_SYCL_GRAPH_CENSUS="(unset)"
+
+scenario=bad_no_census rc=134 expect=134 ok
+[P009_ABLATE][TAG_P009_ABLATE][MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY] armed: mask=fa (fa kernel launches are SKIPPED after the B1 request boundary; dst stale; model output invalid by design)
+
+[P009_ABLATE] CONFIG ERROR (fail-CLOSED, refusing to run):
+  P009_ABLATE interlock violated (missing census, or P009_SKIP set)
+  P009_ABLATE=<class csv> accepts exactly one class: fa (K2 ceiling,
+  W4/W5). Requires GGML_SYCL_GRAPH_CENSUS (the skip counters live in
+  census columns; un-accounted ablation is refused). Must NOT be combined
+  with P009_SKIP (one skip mechanism per process). Any other value or
+  combination aborts by design.
+  P009_ABLATE="fa" P009_SKIP="1" GGML_SYCL_GRAPH_CENSUS="/tmp/s909a_census_unused.tsv"
+
+scenario=bad_with_skip rc=134 expect=134 ok

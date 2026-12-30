@@ -1,0 +1,6 @@
+== C1 firing signature (arm=k40_K3_idx_topk; expected abl_mask=64; class=idx_topk) ==
+rows=258 col_count_set=[59] all_abl_mask_as_expected=yes
+abl_skip_sums: fa=0 idx_topk=96 gdn_conv=0 copy=0 small=0
+cov_gap_nonzero_rows=0 sum_class_eq_n_computed_all_rows=True
+VERDICT: PASS-FIRING
+three_point_check: banner='[P007_ABLATE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY: ablation ON mask=idx_topk (kernel launches of these op-classes are SKIPPED; dst stale; model output invalid by design)' | abl_mask_column==64 | run_table_token='idx_topk'

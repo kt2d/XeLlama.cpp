@@ -1,0 +1,299 @@
+namespace p006_census {
+
+    enum fuse_kind : int {
+        FUSE_ALPHA      = 0, // ADD + UNARY(SOFTPLUS) + MUL (the delta-net alpha gate)
+        FUSE_CONVWIN    = 1, // conv window fusion (ggml_sycl_ssm_conv_window fired)
+        FUSE_GDN_CACHE  = 2, // ggml_sycl_try_gdn_cache_fusion returned > 0
+        FUSE_UNARY_MUL  = 3, // generic UNARY + MUL fusion (informative: catches the alpha
+                             // gate's tail at one token, before the 3-op branch can)
+        FUSE_KINDS      = 4,
+    };
+
+    struct state {
+        bool             enabled  = false;
+        bool             do_wait  = false;
+        std::string      path;
+        std::mutex       mtx;                                        // guards out/rows
+        std::atomic<uint64_t> run_seq { 0 };                         // monotonic per-process row key
+        std::atomic<uint64_t> rows { 0 };                            // rows written by this process
+        std::atomic<uint64_t> fuse[FUSE_KINDS] = {};                 // cumulative firings
+        FILE *           out      = nullptr;
+        std::string      phys[GGML_SYCL_MAX_DEVICES];                // physical device names
+
+        // runs once, from the first census call (magic static). Unset/empty env returns
+        // with enabled=false and touches nothing else.
+        state() {
+            const char * v = std::getenv("GGML_SYCL_GRAPH_CENSUS");
+            if (v == nullptr || v[0] == '\0') {
+                return;
+            }
+            enabled = true;
+            do_wait = (g_ggml_sycl_enable_graph == 0);
+            path    = v;
+            for (int i = 0; i < GGML_SYCL_MAX_DEVICES; ++i) {
+                phys[i] = "unknown";
+            }
+            try {
+                for (int i = 0; i < ggml_sycl_info().device_count && i < GGML_SYCL_MAX_DEVICES; ++i) {
+                    phys[i] = dpct::get_device(i).get_info<sycl::info::device::name>();
+                }
+            } catch (...) {
+                // keep whatever was fetched; "unknown" is a valid TSV field
+            }
+            out = std::fopen(path.c_str(), "a");
+            if (out == nullptr) {
+                std::fprintf(stderr, "[P006_CENSUS] cannot open GGML_SYCL_GRAPH_CENSUS=%s, census off\n", path.c_str());
+                enabled = false;
+                return;
+            }
+            std::fprintf(stderr, "[P006_CENSUS] on: path=%s wall=%s\n", path.c_str(),
+                         do_wait ? "entry+wait" : "enqueue-only (GGML_SYCL_ENABLE_GRAPH set: no wait on a recording queue)");
+            std::fflush(stderr);
+        }
+        ~state() {
+            if (out != nullptr) {
+                std::fclose(out);
+            }
+        }
+    };
+
+    inline state & get() {
+        static state s;
+        return s;
+    }
+
+    // per-call snapshot; st == nullptr (default) means inactive
+    struct run {
+        state * st = nullptr;
+        // entry
+        long long  epoch_ns = 0;
+        uint64_t   seq      = 0;
+        int        dev      = -1;
+        std::string dev_name;
+        uint64_t   fuse_snap[FUSE_KINDS] = {};
+        std::chrono::steady_clock::time_point t0;
+        // graph prepass (as-built node census, independent of what fusion later skips)
+        int      n_nodes_total = 0;
+        int      n_computed    = 0;
+        int      n_gdn         = 0;
+        int      n_gdn_replay  = 0; // GATED_DELTA_NET with src[6] (rs_replay path)
+        int      n_ssm_conv    = 0;
+        int      n_cpy         = 0;
+        int      n_get_rows    = 0;
+        int      n_cont        = 0;
+        int      n_concat      = 0;
+        uint64_t copy_bytes    = 0; // sum of ggml_nbytes(dst) over computed CPY nodes
+        int64_t  max_ne1       = 0; // ubatch-token proxy
+        int64_t  gdn_tokens_max = 0; // max GDN src[2]->ne[2] (n_tokens) in the split
+
+        // ---- [TAG_P007_CENSUS2] census v2 class profile (all zero while the census is inactive) ----
+        uint64_t n_cls[p007_census2::CLS_COUNT]   = {}; // per-op-class node counts (exactly one class per computed node)
+        uint64_t wb[p007_census2::CLS_COUNT]      = {}; // weight bytes ggml_nbytes(src[1]) — matmul classes only
+        uint64_t host_us[p007_census2::CLS_COUNT] = {}; // host wall µs of dispatch iterations, attributed to the head-node class
+        uint64_t n_rope = 0;                            // informational: ROPE count (a member of CLS_OTHER), for the residual disclosure
+    };
+
+    // [TAG_P007_CENSUS2] count one node into the class profile (prepass: every node that was
+    // counted into n_computed lands in exactly one class — partition by construction in
+    // p007_census2_classify.hpp; the end() row self-checks sum(n_cls) - n_computed as cov_gap).
+    inline void p007_count_node(run & r, const ggml_tensor * node) {
+        const int c = p007_census2::class_of(node);
+        r.n_cls[c]++;
+        if (p007_census2::class_counts_weight_bytes(c) && node->src[1] != nullptr) {
+            r.wb[c] += ggml_nbytes(node->src[1]);
+        }
+        if (node->op == GGML_OP_ROPE) {
+            r.n_rope++;
+        }
+    }
+
+    // [TAG_P007_CENSUS2] host launch timing: wall clock of ONE dispatch-loop iteration,
+    // attributed to the class of the loop head node. Known approximations (disclosed in
+    // p007_census2/README.md): the timed region also contains the fusion matcher probes of
+    // that iteration, and nodes consumed by a fusion (i += skip) are never visited again, so
+    // their host cost lands in the head node's class. Host time, not device time (the launches
+    // are async; plan §D3 item 2). Zero-cost when the census is inactive (st == nullptr).
+    struct launch_timer {
+        run * r = nullptr;
+        int   c = -1;
+        std::chrono::steady_clock::time_point t0;
+        launch_timer(run & rr, const ggml_tensor * node) {
+            if (rr.st == nullptr) {
+                return;
+            }
+            r = &rr;
+            c = p007_census2::class_of(node);
+            t0 = std::chrono::steady_clock::now();
+        }
+        launch_timer(const launch_timer &) = delete;
+        launch_timer & operator=(const launch_timer &) = delete;
+        ~launch_timer() {
+            if (r != nullptr) {
+                const long long dt = std::chrono::duration_cast<std::chrono::microseconds>(
+                    std::chrono::steady_clock::now() - t0).count();
+                r->host_us[c] += (uint64_t) (dt > 0 ? dt : 0);
+            }
+        }
+    };
+
+    inline long long now_ns() {
+        return std::chrono::duration_cast<std::chrono::nanoseconds>(
+            std::chrono::system_clock::now().time_since_epoch()).count();
+    }
+
+    static void sanitize(std::string & s) {
+        for (char & c : s) {
+            if (c == '\t' || c == '\n' || c == '\r') {
+                c = ' ';
+            }
+        }
+    }
+
+    inline void begin(run & r, ggml_backend_sycl_context * sycl_ctx, const ggml_cgraph * cgraph) {
+        state & s = get();
+        if (!s.enabled) {
+            return;
+        }
+        r.st        = &s;
+        r.epoch_ns  = now_ns();
+        r.t0        = std::chrono::steady_clock::now();
+        r.seq       = s.run_seq.fetch_add(1, std::memory_order_relaxed);
+        r.dev       = sycl_ctx->device;
+        r.dev_name  = sycl_ctx->name;
+        sanitize(r.dev_name);
+        for (int k = 0; k < FUSE_KINDS; ++k) {
+            r.fuse_snap[k] = s.fuse[k].load(std::memory_order_relaxed);
+        }
+        r.n_nodes_total = cgraph->n_nodes;
+        for (int i = 0; i < cgraph->n_nodes; i++) {
+            const ggml_tensor * node = cgraph->nodes[i];
+            if (ggml_sycl_is_view_or_noop(node) || (node->flags & GGML_TENSOR_FLAG_COMPUTE) == 0) {
+                continue;
+            }
+            r.n_computed++;
+            p007_count_node(r, node); // [TAG_P007_CENSUS2] exactly one class per computed node
+            if (node->ne[1] > r.max_ne1) {
+                r.max_ne1 = node->ne[1];
+            }
+            switch (node->op) {
+                case GGML_OP_GATED_DELTA_NET:
+                    r.n_gdn++;
+                    if (node->src[6] != nullptr) {
+                        r.n_gdn_replay++;
+                    }
+                    if (node->src[2] != nullptr && node->src[2]->ne[2] > r.gdn_tokens_max) {
+                        r.gdn_tokens_max = node->src[2]->ne[2];
+                    }
+                    break;
+                case GGML_OP_SSM_CONV:  r.n_ssm_conv++;  break;
+                case GGML_OP_CPY:
+                    r.n_cpy++;
+                    if (node->src[1] != nullptr) {
+                        r.copy_bytes += ggml_nbytes(node->src[1]); // dst footprint
+                    }
+                    break;
+                case GGML_OP_GET_ROWS:  r.n_get_rows++;  break;
+                case GGML_OP_CONT:      r.n_cont++;      break;
+                case GGML_OP_CONCAT:    r.n_concat++;    break;
+                default: break;
+            }
+        }
+    }
+
+    inline void fire(run & r, fuse_kind k) {
+        if (r.st != nullptr) {
+            r.st->fuse[k].fetch_add(1, std::memory_order_relaxed);
+        }
+    }
+
+    inline void end(run & r, ggml_backend_sycl_context * sycl_ctx) try {
+        if (r.st == nullptr) {
+            return;
+        }
+        state & s = *r.st;
+        if (s.do_wait) {
+            // D2 wall time: entry -> this split's device work drained. Census-on only.
+            (sycl_ctx->stream())->wait();
+        }
+        const long long wall_us = std::chrono::duration_cast<std::chrono::microseconds>(
+            std::chrono::steady_clock::now() - r.t0).count();
+        const char * label =
+            r.n_computed == 0      ? "empty"  :
+            r.n_gdn_replay > 0     ? "verify" : // rs_replay GDN present: DFlash verify round
+            r.max_ne1 <= 8         ? "decode" : // <= 8 ubatch tokens (decode / draft passes)
+                                     "prefill";
+        std::lock_guard<std::mutex> lock(s.mtx);
+        if (s.out == nullptr) {
+            return;
+        }
+        if (s.rows.load(std::memory_order_relaxed) == 0) {
+            std::fputs("seq\tepoch_ns\tdev_id\tdev_name\tdev_phys\tn_nodes_total\tn_computed\t"
+                       "n_gdn\tn_gdn_replay\tn_ssm_conv\tn_cpy\tn_get_rows\tn_cont\tn_concat\t"
+                       "copy_bytes\tmax_ne1\tgdn_tokens_max\twall_us\t"
+                       "fuse_alpha\tfuse_convwin\tfuse_gdn_cache\tfuse_unary_mul\tlabel\t"
+                       // [TAG_P007_CENSUS2] v2 columns appended here (the 23 columns above: order and semantics unchanged)
+                       "n_mv_q4k\tn_mv_q6k\tn_mv_f16\tn_mv_other\tn_lm_head\tn_fa\tn_idx_topk\t"
+                       "n_gdn_conv\tn_copy\tn_small\tn_other\t"
+                       "wb_mv_q4k\twb_mv_q6k\twb_mv_f16\twb_mv_other\twb_lm_head\t"
+                       "host_us_mv_q4k\thost_us_mv_q6k\thost_us_mv_f16\thost_us_mv_other\thost_us_lm_head\t"
+                       "host_us_fa\thost_us_idx_topk\thost_us_gdn_conv\thost_us_copy\thost_us_small\thost_us_other\t"
+                       "cov_gap\tn_rope\trow_kind\n", s.out);
+        }
+        std::string phys = (r.dev >= 0 && r.dev < GGML_SYCL_MAX_DEVICES) ? s.phys[r.dev] : std::string("unknown");
+        sanitize(phys);
+        // [TAG_P007_CENSUS2] coverage self-check + provisional row_kind fingerprint (definition:
+        // p007_census2/README.md; S7-02 finalizes the drafter fingerprint from W1 data).
+        uint64_t p007_cls_total = 0;
+        for (int c = 0; c < p007_census2::CLS_COUNT; ++c) {
+            p007_cls_total += r.n_cls[c];
+        }
+        const int64_t p007_cov_gap = (int64_t) r.n_computed - (int64_t) p007_cls_total; // expected 0
+        const char * row_kind =
+            r.n_computed == 0                                                        ? "empty"  :
+            (r.n_gdn > 0 ||
+             r.n_cls[p007_census2::CLS_FA] > 0 ||
+             r.n_cls[p007_census2::CLS_IDX_TOPK] > 0 ||
+             r.n_cls[p007_census2::CLS_LM_HEAD] > 0)                                 ? "target" : "other";
+        std::fprintf(s.out,
+                     "%" PRIu64 "\t%lld\t%d\t%s\t%s\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t"
+                     "%" PRIu64 "\t%" PRId64 "\t%" PRId64 "\t%lld\t"
+                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%s\t"
+                     // [TAG_P007_CENSUS2] v2 columns (appended after label; see header above)
+                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t"
+                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t"
+                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t"
+                      "%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t""%" PRIu64 "\t"
+                     "%" PRId64 "\t%" PRIu64 "\t%s\n",
+                     r.seq, r.epoch_ns, r.dev, r.dev_name.c_str(), phys.c_str(),
+                     r.n_nodes_total, r.n_computed,
+                     r.n_gdn, r.n_gdn_replay, r.n_ssm_conv, r.n_cpy, r.n_get_rows, r.n_cont, r.n_concat,
+                     r.copy_bytes, r.max_ne1, r.gdn_tokens_max, wall_us,
+                     s.fuse[FUSE_ALPHA].load(std::memory_order_relaxed)     - r.fuse_snap[FUSE_ALPHA],
+                     s.fuse[FUSE_CONVWIN].load(std::memory_order_relaxed)   - r.fuse_snap[FUSE_CONVWIN],
+                     s.fuse[FUSE_GDN_CACHE].load(std::memory_order_relaxed) - r.fuse_snap[FUSE_GDN_CACHE],
+                     s.fuse[FUSE_UNARY_MUL].load(std::memory_order_relaxed) - r.fuse_snap[FUSE_UNARY_MUL],
+                     label,
+                     // [TAG_P007_CENSUS2] v2 values (order = the appended header)
+                     r.n_cls[p007_census2::CLS_MV_Q4K],   r.n_cls[p007_census2::CLS_MV_Q6K],
+                     r.n_cls[p007_census2::CLS_MV_F16],   r.n_cls[p007_census2::CLS_MV_OTHER],
+                     r.n_cls[p007_census2::CLS_LM_HEAD],  r.n_cls[p007_census2::CLS_FA],
+                     r.n_cls[p007_census2::CLS_IDX_TOPK], r.n_cls[p007_census2::CLS_GDN_CONV],
+                     r.n_cls[p007_census2::CLS_COPY],     r.n_cls[p007_census2::CLS_SMALL],
+                     r.n_cls[p007_census2::CLS_OTHER],
+                     r.wb[p007_census2::CLS_MV_Q4K],  r.wb[p007_census2::CLS_MV_Q6K],
+                     r.wb[p007_census2::CLS_MV_F16],  r.wb[p007_census2::CLS_MV_OTHER],
+                     r.wb[p007_census2::CLS_LM_HEAD],
+                     r.host_us[p007_census2::CLS_MV_Q4K],   r.host_us[p007_census2::CLS_MV_Q6K],
+                     r.host_us[p007_census2::CLS_MV_F16],   r.host_us[p007_census2::CLS_MV_OTHER],
+                     r.host_us[p007_census2::CLS_LM_HEAD],  r.host_us[p007_census2::CLS_FA],
+                     r.host_us[p007_census2::CLS_IDX_TOPK], r.host_us[p007_census2::CLS_GDN_CONV],
+                     r.host_us[p007_census2::CLS_COPY],     r.host_us[p007_census2::CLS_SMALL],
+                     r.host_us[p007_census2::CLS_OTHER],
+                     p007_cov_gap, r.n_rope, row_kind);
+        std::fflush(s.out);
+        s.rows.fetch_add(1, std::memory_order_relaxed);
+    } catch (...) {
+        // the census is observational: a failed wait or write must never take the server down
+    }
+
+} // namespace p006_census

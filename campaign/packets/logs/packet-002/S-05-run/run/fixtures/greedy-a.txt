@@ -1,0 +1,28 @@
+Entry 20000: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20001: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20002: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20003: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20004: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20005: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20006: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20007: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20008: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20009: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20010: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20011: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20012: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20013: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20014: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20015: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20016: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20017: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20018: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20019: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20020: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20021: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20022: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20023: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+Entry 20024: the warehouse ledger lists crates, barrels, and pallets moved between the north and south depots.
+
+Question: of all entries listed above, what is moved between the depots according to entry 20000? Summarize in exactly three sentences.
+Answer:

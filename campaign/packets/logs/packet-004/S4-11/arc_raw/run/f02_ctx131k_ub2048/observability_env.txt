@@ -1,0 +1,2 @@
+LLAMA_RESERVE_TENSOR_LOG=1 (non-empty; S4-02 F-01)
+ON confirmation this arm: BEGIN graph nodes lines present = 4

@@ -1,0 +1,241 @@
+== census v2 class coverage table: full op universe (offline node enumeration) ==
+op_index	op_name	class
+0	NONE	other
+1	DUP	other
+2	ADD	small
+3	ADD_ID	small
+4	ACC	other
+5	SUB	small
+6	MUL	small
+7	DIV	small
+8	SQR	small
+9	SQRT	small
+10	LOG	small
+11	SIN	small
+12	COS	small
+13	SUM	small
+14	SUM_ROWS	small
+15	CUMSUM	small
+16	MEAN	small
+17	ARGMAX	other
+18	COUNT_EQUAL	small
+19	REPEAT	other
+20	REPEAT_BACK	other
+21	CONCAT	copy
+22	SILU_BACK	other
+23	NORM	small
+24	RMS_NORM	small
+25	RMS_NORM_BACK	other
+26	GROUP_NORM	small
+27	L2_NORM	small
+28	MUL_MAT	mv_other
+29	MUL_MAT_ID	other
+30	OUT_PROD	other
+31	SCALE	small
+32	SET	other
+33	CPY	copy
+34	CONT	copy
+35	RESHAPE	other
+36	VIEW	other
+37	PERMUTE	other
+38	TRANSPOSE	other
+39	GET_ROWS	copy
+40	GET_ROWS_BACK	other
+41	SET_ROWS	other
+42	DIAG	other
+43	SOFT_MAX	small
+44	SOFT_MAX_BACK	other
+45	ROPE	other
+46	ROPE_BACK	other
+47	CLAMP	small
+48	CONV_TRANSPOSE_1D	other
+49	IM2COL	other
+50	IM2COL_BACK	other
+51	IM2COL_3D	other
+52	COL2IM_1D	other
+53	CONV_2D	other
+54	CONV_3D	other
+55	CONV_2D_DW	other
+56	CONV_TRANSPOSE_2D	other
+57	POOL_1D	other
+58	POOL_2D	other
+59	POOL_2D_BACK	other
+60	UPSCALE	other
+61	PAD	other
+62	PAD_REFLECT_1D	other
+63	ROLL	other
+64	ARANGE	other
+65	TIMESTEP_EMBEDDING	other
+66	ARGSORT	other
+67	TOP_K	idx_topk
+68	LEAKY_RELU	small
+69	TRI	other
+70	FILL	other
+71	FLASH_ATTN_EXT	fa
+72	FLASH_ATTN_BACK	other
+73	SSM_CONV	gdn_conv
+74	SSM_SCAN	other
+75	WIN_PART	other
+76	WIN_UNPART	other
+77	GET_REL_POS	other
+78	ADD_REL_POS	other
+79	RWKV_WKV6	other
+80	GATED_LINEAR_ATTN	other
+81	RWKV_WKV7	other
+82	SOLVE_TRI	other
+83	GATED_DELTA_NET	gdn_conv
+84	LIGHTNING_INDEXER	idx_topk
+85	DSV4_HC_COMB	other
+86	DSV4_HC_PRE	other
+87	DSV4_HC_POST	other
+88	TOP_K_MASK	idx_topk
+89	UNARY	small
+90	MAP_CUSTOM1	other
+91	MAP_CUSTOM2	other
+92	MAP_CUSTOM3	other
+93	CUSTOM	other
+94	CROSS_ENTROPY_LOSS	other
+95	CROSS_ENTROPY_LOSS_BACK	other
+96	OPT_STEP_ADAMW	other
+97	OPT_STEP_SGD	other
+98	GLU	small
+99	SLEEP	other
+100	SIGMOID_BACK	other
+
+== MUL_MAT sub-classification (weight type x out-dim) ==
+weight_type	out_dim	class	expect
+f32	5120	mv_f16	mv_f16
+f32	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+f16	5120	mv_f16	mv_f16
+f16	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q4_0	5120	mv_q4k	mv_q4k
+q4_0	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q4_1	5120	mv_q4k	mv_q4k
+q4_1	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+4	REMOVED	SKIPPED (removed placeholder type)
+5	REMOVED	SKIPPED (removed placeholder type)
+q5_0	5120	mv_other	mv_other
+q5_0	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q5_1	5120	mv_other	mv_other
+q5_1	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q8_0	5120	mv_other	mv_other
+q8_0	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q8_1	5120	mv_other	mv_other
+q8_1	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q2_K	5120	mv_other	mv_other
+q2_K	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q3_K	5120	mv_other	mv_other
+q3_K	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q4_K	5120	mv_q4k	mv_q4k
+q4_K	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q5_K	5120	mv_other	mv_other
+q5_K	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q6_K	5120	mv_q6k	mv_q6k
+q6_K	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q8_K	5120	mv_other	mv_other
+q8_K	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+iq2_xxs	5120	mv_other	mv_other
+iq2_xxs	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+iq2_xs	5120	mv_other	mv_other
+iq2_xs	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+iq3_xxs	5120	mv_other	mv_other
+iq3_xxs	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+iq1_s	5120	mv_other	mv_other
+iq1_s	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+iq4_nl	5120	mv_other	mv_other
+iq4_nl	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+iq3_s	5120	mv_other	mv_other
+iq3_s	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+iq2_s	5120	mv_other	mv_other
+iq2_s	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+iq4_xs	5120	mv_other	mv_other
+iq4_xs	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+i8	5120	mv_other	mv_other
+i8	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+i16	5120	mv_other	mv_other
+i16	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+i32	5120	mv_other	mv_other
+i32	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+i64	5120	mv_other	mv_other
+i64	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+f64	5120	mv_other	mv_other
+f64	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+iq1_m	5120	mv_other	mv_other
+iq1_m	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+bf16	5120	mv_f16	mv_f16
+bf16	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+TYPE_Q4_0_4_4 REMOVED, use Q4_0 with runtime repacking	5120	mv_other	mv_other
+TYPE_Q4_0_4_4 REMOVED, use Q4_0 with runtime repacking	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+TYPE_Q4_0_4_8 REMOVED, use Q4_0 with runtime repacking	5120	mv_other	mv_other
+TYPE_Q4_0_4_8 REMOVED, use Q4_0 with runtime repacking	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+TYPE_Q4_0_8_8 REMOVED, use Q4_0 with runtime repacking	5120	mv_other	mv_other
+TYPE_Q4_0_8_8 REMOVED, use Q4_0 with runtime repacking	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+tq1_0	5120	mv_other	mv_other
+tq1_0	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+tq2_0	5120	mv_other	mv_other
+tq2_0	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+TYPE_IQ4_NL_4_4 REMOVED, use IQ4_NL with runtime repacking	5120	mv_other	mv_other
+TYPE_IQ4_NL_4_4 REMOVED, use IQ4_NL with runtime repacking	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+TYPE_IQ4_NL_4_8 REMOVED, use IQ4_NL with runtime repacking	5120	mv_other	mv_other
+TYPE_IQ4_NL_4_8 REMOVED, use IQ4_NL with runtime repacking	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+TYPE_IQ4_NL_8_8 REMOVED, use IQ4_NL with runtime repacking	5120	mv_other	mv_other
+TYPE_IQ4_NL_8_8 REMOVED, use IQ4_NL with runtime repacking	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+mxfp4	5120	mv_other	mv_other
+mxfp4	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+nvfp4	5120	mv_other	mv_other
+nvfp4	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q1_0	5120	mv_other	mv_other
+q1_0	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+q2_0	5120	mv_other	mv_other
+q2_0	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+f8_e4m3	5120	mv_other	mv_other
+f8_e4m3	151936	lm_head	lm_head
+null	5120	mv_other	mv_other
+
+== summary ==
+ops_enumerated=101 (GGML_OP_COUNT-1=100)
+ops_in_explicit_class=36 ops_in_residual_other=65 (residual is disclosed, not dropped)
+mul_mat_cases=126
+weight_bytes_classes_apply=5 (mv buckets + lm head)
+PASS: partition total+exclusive by construction; per-row runtime self-check = cov_gap column

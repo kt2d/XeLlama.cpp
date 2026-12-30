@@ -1,0 +1,1 @@
+neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T23:56:16Z expect_baseline=400/734272 note=kernel-cache-compilation-not-drift

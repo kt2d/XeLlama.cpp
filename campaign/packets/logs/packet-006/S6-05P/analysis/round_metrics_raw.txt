@@ -1,0 +1,16 @@
+=== decode-window verify rounds (48-row), per device ===
+probe     B60 rows=1152 rounds=24(rem0) wall_sum_ms=273.286 wall_per_round_ms=11.387 span_med_ms=141.75 span_sum_ms(n-1=23)=3307.6 cpy={'1': 1152} get_rows={'4': 1152} gtm={'4': 1104, '2': 48} MB=183.6
+probe     A770 rows=1152 rounds=24(rem0) wall_sum_ms=514.053 wall_per_round_ms=21.419 span_med_ms=141.76 span_sum_ms(n-1=23)=3307.5 cpy={'1': 1152} get_rows={'4': 1152} gtm={'4': 1104, '2': 48} MB=142.8
+base      B60 rows=912 rounds=19(rem0) wall_sum_ms=241.090 wall_per_round_ms=12.689 span_med_ms=143.94 span_sum_ms(n-1=18)=2637.8 cpy={'6': 912} get_rows={'4': 912} gtm={'4': 912} MB=1828.9
+base      A770 rows=912 rounds=19(rem0) wall_sum_ms=426.489 wall_per_round_ms=22.447 span_med_ms=143.95 span_sum_ms(n-1=18)=2637.6 cpy={'6': 912} get_rows={'4': 912} gtm={'4': 912} MB=1422.5
+S604orig  B60 rows=912 rounds=19(rem0) wall_sum_ms=241.747 wall_per_round_ms=12.724 span_med_ms=144.06 span_sum_ms(n-1=18)=2641.8 cpy={'6': 912} get_rows={'4': 912} gtm={'4': 912} MB=1828.9
+S604orig  A770 rows=912 rounds=19(rem0) wall_sum_ms=426.718 wall_per_round_ms=22.459 span_med_ms=144.06 span_sum_ms(n-1=18)=2641.6 cpy={'6': 912} get_rows={'4': 912} gtm={'4': 912} MB=1422.5
+
+=== savings 1 - probe/baseline ===
+B60 wall_sum_savings=-13.35%  per_round=+10.26%  span_savings(n-1 spans)=+1.87%
+A770 wall_sum_savings=-20.53%  per_round=+4.58%  span_savings(n-1 spans)=+1.86%
+COMBINED wall_sum_savings=-17.94% (probe rounds 24/24 vs base 19/19)
+COMBINED per_round(dev-round unit)=+6.63%
+=== day-over-day sanity (base re-run vs S6-04 original) ===
+B60 wall_sum 241.1 vs 241.7 ms -> delta +0.27% (negative=base re-run faster)
+A770 wall_sum 426.5 vs 426.7 ms -> delta +0.05% (negative=base re-run faster)

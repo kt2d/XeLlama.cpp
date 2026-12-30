@@ -1,0 +1,14 @@
+# p005s2 attempt 1 (pre-trait-fix): FULL build reached 79% then LINK failure
+# undefined references: ggml_sycl_grouped_gemm_esimd<{12 dropped types}, T, NW>
+# failing consumers: fused-gemm.cpp:1170-1173 (if constexpr has<> gate) + :1293 covered query
+undefined ref count: 56
+undefined types touched:
+      8 block_mxfp4
+      8 block_nvfp4
+      8 block_q1_0
+      8 block_q2_0
+      8 block_q4_1
+      8 block_q5_0
+      8 block_q5_1
+caa8ccc17600ee7b6875e86196d5246084ba6486840b2c90c070585dd8331ba0  p005s2-configure.log
+21adc93892671894f87cf94c83f5a2ca522fc791d9b520dd86f0787a5b46b1f5  p005s2-build.log

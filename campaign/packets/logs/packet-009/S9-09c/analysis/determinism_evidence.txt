@@ -1,0 +1,30 @@
+# S9-09c determinism / re-proof evidence (desk, 2026-12-20T23:02:43Z)
+
+## inputs (raw, read-only) sha256
+c9b073a43aa5e75c237aebae4190baf10aab02709939e901a8412a723c88ca89  ../S9-07/arc_evidence/census/W3_d_k108-20261220T171225Z.tsv
+a3fdf695d7a4bf7005bc0664e332b5ef0d90403c87b6b50a42761f64a7898ba4  ../S9-07/arc_evidence/census/W3_n_k108-20261220T172936Z.tsv
+1fefb714bdcc66674d4801212c61c954e608c7364547e6c982be04a7edbce20f  ../S9-08/analysis/s908_analyze.py
+9dd38ae7b1601132364a3e1d252188f24adffab1eed35579a5df87a12f1cf863  ../S9-08/analysis/analysis-out.txt
+7761dd6fad14326776a0e284629aa8dcffaf9e2cd6dc6a1f4a894fa9416e1aa2  ../S9-09b/analysis/s909b_ceiling.py
+7159fec2050e78806b06d9907a9067e9d72142f6c7a910d0a5df22eb65cbc1bc  ../S9-09b/analysis/ceiling_w4.txt
+
+## (1) s908_analyze.py re-execution x2 (committed-output diff test)
+$ python3 S9-08/analysis/s908_analyze.py > rerun_r1  (rc=0)
+$ python3 S9-08/analysis/s908_analyze.py > rerun_r2  (rc=0)
+$ diff analysis-out.txt rerun_r1  -> 0 lines (diff=0)
+$ diff rerun_r1 rerun_r2          -> 0 lines (diff=0)
+9dd38ae7b1601132364a3e1d252188f24adffab1eed35579a5df87a12f1cf863  s909c_rerun_r1.txt
+9dd38ae7b1601132364a3e1d252188f24adffab1eed35579a5df87a12f1cf863  s909c_rerun_r2.txt
+(rerun sha == committed analysis-out.txt sha 9dd38ae7b160... => canonical 20.46% line reproduced)
+
+## (2) s909b_ceiling.py re-execution (W4 values re-match)
+$ python3 S9-09b/analysis/s909b_ceiling.py > rerun  (rc=0)
+$ diff ceiling_w4.txt rerun -> 0 lines (diff=0)
+7159fec2050e78806b06d9907a9067e9d72142f6c7a910d0a5df22eb65cbc1bc  s909b_rerun.txt
+(== committed ceiling_w4.txt sha 7159fec2050e...)
+grep-confirmed W4 values: fa@40k ceiling_med=15.23% (sens 15.18/15.17, both dev) | fa@short REF 5.04% (sens 4.99) | AUDIT VERDICT: PASS all arms
+
+## (3) independent recount scripts/s909c_recount.py x2
+runA-vs-runB diff=0
+runB-vs-runC diff=0
+a3b4230c9f2cfc1c21595615364486beb468a598a4d155b5f654f58f231af10d  analysis/w5_recount.txt

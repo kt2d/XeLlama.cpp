@@ -1,0 +1,42 @@
+[2026-12-18T07:02:05Z] bundle sha256: 61cbdec648ec3890498c9aa2aef0d192be624887c99cbfc56cf60f096172d9f9
+[2026-12-18T07:02:05Z] nest state before: branch=p006-gdn-fuse HEAD=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce tracked-dirty=0
+[2026-12-18T07:02:05Z] bundle verify exit=0
+/mnt/nvme/XeLlama.cpp/.packet002/s605p/p006-probe.bundle is okay
+The bundle contains this ref:
+8e27b0df467477a2b922ce679ad51f6657f92976 refs/heads/p006-probe
+The bundle requires this ref:
+[2026-12-18T07:02:05Z] fetch --no-tags exit=0
+From /mnt/nvme/XeLlama.cpp/.packet002/s605p/p006-probe.bundle
+ * branch                p006-probe -> FETCH_HEAD
+[2026-12-18T07:02:05Z] FETCH_HEAD=8e27b0df467477a2b922ce679ad51f6657f92976 (expect 8e27b0df467477a2b922ce679ad51f6657f92976)
+[2026-12-18T07:02:05Z] graft detector: bounded range count nest side = 1 (expect 1)
+[2026-12-18T07:02:05Z] checkout -b p006-probe exit=0
+Switched to a new branch 'p006-probe'
+[2026-12-18T07:02:05Z] marker lines: 1 | active cpy-expand in replay fn: 2
+[2026-12-18T07:02:05Z] === full build p006probe (same cmake flags as p006census) ===
+[2026-12-18T07:02:06Z] toolchain: cmake version 4.3.4 | Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+[2026-12-18T07:02:06Z] JIT: GGML_SYCL_DEVICE_ARCH=[<unset>]
+[2026-12-18T07:02:09Z] configure exit=0 in 3s
+[2026-12-18T07:06:12Z] BUILD exit=0 in 243s | errors: 0 | warnings: 15824
+[2026-12-18T07:06:12Z] delta-net-base TU warnings/errors: 0
+[2026-12-18T07:06:12Z] === bin identity (probe) ===
+version: 1.1.0-dev (build 12988, commit 8e27b0df4)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+ac956dd91ca6e35d92eb2efc9f4ca9476849d1a20b17c12d3c8886457405db61  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/bin/llama-server
+107d9b08bb5cb0822e9a966e0b19b0c2f27d443dd799c27b153a357f782dc701  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/bin/libllama.so
+107d9b08bb5cb0822e9a966e0b19b0c2f27d443dd799c27b153a357f782dc701  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/bin/libllama.so.1
+107d9b08bb5cb0822e9a966e0b19b0c2f27d443dd799c27b153a357f782dc701  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/bin/libllama.so.1.1.0
+5e57f07d887a5f7378366e98b18c7154c811819afe36729a880d23bbc206f8c7  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/bin/libggml-sycl.so
+5e57f07d887a5f7378366e98b18c7154c811819afe36729a880d23bbc206f8c7  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/bin/libggml-sycl.so.1
+5e57f07d887a5f7378366e98b18c7154c811819afe36729a880d23bbc206f8c7  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006probe/bin/libggml-sycl.so.1.1.1
+[2026-12-18T07:06:12Z] === census bin (baseline) re-check ===
+version: 1.1.0-dev (build 12987, commit bba7cbd4e)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+baseline libllama.so 062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libllama.so
+[2026-12-18T07:06:12Z] probe libllama vs p006base: DIFFERS (expect DIFFERS: src/ edit)
+[2026-12-18T07:06:12Z] === restore nest HEAD -> p006-gdn-fuse ===
+[2026-12-18T07:06:12Z] restore exit=0 branch=p006-gdn-fuse HEAD=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce
+    * p006-gdn-fuse
+      p006-probe
+[2026-12-18T07:06:12Z] service after: systemctl=inactive pgrep=0
+[2026-12-18T07:06:12Z] === PHASE B DONE (build exit 0) ===

@@ -1,0 +1,5 @@
+purpose=greedy content sha lineage (D5-2 exact-match discipline; CR carry 1; mode=hard)
+content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630
+genealogy_base_expect=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630 (source: packet-007/S7-02 short_* requests.jsonl, seed 1234, npred 64 (structurally OFF -> hard))
+GREEDY_MODE: hard
+GREEDY_VERDICT: MATCH

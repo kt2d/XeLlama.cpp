@@ -1,0 +1,6 @@
+H,mode,selfcheck,device,B60,T,2048,S,1,K,1,KDA,0,keep_rs,0,stateface,fused_cache,slot_stride,0,seed,20261214,warmup,5,reps,25,mix,0.4000,footprint,0,nflops,1024
+R,0,30989.0
+R,1,31359.0
+R,2,30006.0
+R,3,30257.0
+R,4,30006.0

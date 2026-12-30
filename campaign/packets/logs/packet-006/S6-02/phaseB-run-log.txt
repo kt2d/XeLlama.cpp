@@ -1,0 +1,47 @@
+[2026-12-18T03:06:43Z] start: branch=p006-gdn-fuse HEAD=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce
+[2026-12-18T03:06:44Z] toolchain: cmake version 4.3.4 | Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+[2026-12-18T03:06:44Z] JIT: GGML_SYCL_DEVICE_ARCH=[<unset>]
+[2026-12-18T03:06:44Z] === microbench build first (fast TU check before 4-min full build) ===
+[2026-12-18T03:06:47Z] microbench build exit=0
+toolchain: Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+microbench build exit=0 out=/mnt/nvme/XeLlama.cpp/.packet002/s602/microbench_sycl
+-rwxrwxr-x 1 opencode opencode 98768 Dec 18 12:06 /mnt/nvme/XeLlama.cpp/.packet002/s602/microbench_sycl
+[2026-12-18T03:06:47Z] NOT running microbench (GPU window S6-04 only)
+[2026-12-18T03:06:47Z] configure p006census (same flags as p006base) ...
+[2026-12-18T03:06:50Z] configure exit=0 in 3s
+CMAKE_BUILD_TYPE=Release
+-- GGML_SYCL_TARGET=INTEL
+[2026-12-18T03:06:50Z] build -j 8 (precedent full ~242s) ...
+[2026-12-18T03:10:51Z] BUILD exit=0 in 241s (acceptance: exit 0)
+[2026-12-18T03:10:51Z] build errors: 0 | warnings: 15814
+[100%] Linking CXX executable ../bin/llama
+[100%] Built target llama-app
+[2026-12-18T03:10:51Z] === bin identity (standing practice: --version + libllama.so sha256) ===
+[2026-12-18T03:10:52Z] version exit=0
+version: 1.1.0-dev (build 12987, commit bba7cbd4e)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+5dc1d0da5aadf2cd1c8934a75ca31d849d0725f83227e82051fca1b9e0f38838  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/llama-server
+062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libllama.so
+062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libllama.so.1
+062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libllama.so.1.1.0
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so.1
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so.1.1.1
+[2026-12-18T03:10:52Z] === vs p006base (expect: libllama.so identical [patch touches only ggml-sycl.cpp], libggml-sycl.so changed) ===
+[2026-12-18T03:10:52Z] libllama.so.1: DIFFERS p006base=3335f32d6e333ffad927b00f7989229e23b95dafbedf2d6021d37a30d0419916 census=062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4
+[2026-12-18T03:10:52Z] libllama.so.1.1.0: DIFFERS p006base=3335f32d6e333ffad927b00f7989229e23b95dafbedf2d6021d37a30d0419916 census=062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4
+0ae3bb5a3f19c04ccd0972bcf292b5810e172913dcbe0d192cd7a7e42b6f6815  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006base/bin/libggml-sycl.so
+0ae3bb5a3f19c04ccd0972bcf292b5810e172913dcbe0d192cd7a7e42b6f6815  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006base/bin/libggml-sycl.so.1
+0ae3bb5a3f19c04ccd0972bcf292b5810e172913dcbe0d192cd7a7e42b6f6815  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006base/bin/libggml-sycl.so.1.1.1
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so.1
+0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libggml-sycl.so.1.1.1
+3eb4dfbeed1a8087db2220bcd944bc5b632c207f385d55dc2466599b69b44d2a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census-configure.log
+77cceca9a5e93fdaaf1853921d981bc756e1fbe4fb53d8b1c419db8d37a861d7  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census-build.log
+[2026-12-18T03:10:52Z] === post-state ===
+[2026-12-18T03:10:52Z] assets drift diff: EMPTY (unchanged PASS)
+[2026-12-18T03:10:52Z] shared tree HEAD: 79ab8b248104ee353ba9d19885c6c218e90b613f
+[2026-12-18T03:10:52Z] nest git state: branch=p006-gdn-fuse HEAD=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce tracked-dirty=0
+[2026-12-18T03:10:52Z] census build dir size: 252M
+[2026-12-18T03:10:52Z] service after: systemctl=inactive pgrep=0
+[2026-12-18T03:10:52Z] === ALL DONE (build exit 0) ===

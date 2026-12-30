@@ -1,0 +1,39 @@
+2026-12-20T22:20:46Z S909b pre-window guards GREEN, launching W4 batch
+2026-12-20T22:20:47.560Z W4_b_short begin mode=base variant=dflash fixture=short role=D2-canon base + matched-base for ceiling
+2026-12-20T22:20:48.122Z W4_b_short JIT_SNAP mode=before [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T22:20:48Z]
+2026-12-20T22:21:04.312Z W4_b_short server_healthy variant=dflash load_s=16 pid=679256
+2026-12-20T22:21:04.686Z W4_b_short ask_begin cap=300
+2026-12-20T22:21:15.577Z W4_b_short ask_end rc=0 wall_s=11
+2026-12-20T22:21:20.937Z W4_b_short JIT_SNAP mode=after [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T22:21:20Z]
+2026-12-20T22:21:21.162Z W4_b_short end wall_s=33
+2026-12-20T22:21:22.347Z W4_fa_short begin mode=abl variant=dflash fixture=short role=reference ablation arm (fa@short; transcribed 5.15 keep per S9-08; no gate on it)
+2026-12-20T22:21:22.905Z W4_fa_short JIT_SNAP mode=before [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T22:21:22Z]
+2026-12-20T22:21:39.970Z W4_fa_short server_healthy variant=dflash load_s=17 pid=680268
+2026-12-20T22:21:39.472Z W4_fa_short ask_begin cap=300
+2026-12-20T22:21:55.855Z W4_fa_short ask_end rc=0 wall_s=16
+2026-12-20T22:22:01.259Z W4_fa_short FIRING rc=0 verdict=VERDICT: PASS-FIRING
+2026-12-20T22:22:01.314Z W4_fa_short JIT_SNAP mode=after [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T22:22:01Z]
+2026-12-20T22:22:01.544Z W4_fa_short end wall_s=39
+2026-12-20T22:22:02.721Z W4_off_short begin mode=off variant=dflash fixture=short role=instrument inertness probe
+2026-12-20T22:22:03.274Z W4_off_short JIT_SNAP mode=before [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T22:22:03Z]
+2026-12-20T22:22:17.451Z W4_off_short server_healthy variant=dflash load_s=14 pid=681279
+2026-12-20T22:22:17.821Z W4_off_short ask_begin cap=300
+2026-12-20T22:22:26.113Z W4_off_short ask_end rc=0 wall_s=9
+2026-12-20T22:22:31.466Z W4_off_short JIT_SNAP mode=after [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T22:22:31Z]
+2026-12-20T22:22:31.695Z W4_off_short end wall_s=28
+2026-12-20T22:22:32.867Z W4_b_k40 begin mode=base variant=dflash fixture=k40 role=D2-canon base + matched-base for ceiling
+2026-12-20T22:22:33.410Z W4_b_k40 JIT_SNAP mode=before [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T22:22:33Z]
+2026-12-20T22:22:49.599Z W4_b_k40 server_healthy variant=dflash load_s=16 pid=682282
+2026-12-20T22:22:49.973Z W4_b_k40 ask_begin cap=720
+2026-12-20T22:27:51.687Z W4_b_k40 ask_end rc=0 wall_s=302
+2026-12-20T22:27:57.134Z W4_b_k40 JIT_SNAP mode=after [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T22:27:57Z]
+2026-12-20T22:27:57.383Z W4_b_k40 end wall_s=324
+2026-12-20T22:27:58.561Z W4_fa_k40 begin mode=abl variant=dflash fixture=k40 role=PRIMARY ablation arm (fa@40k gate candidate)
+2026-12-20T22:27:59.104Z W4_fa_k40 JIT_SNAP mode=before [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T22:27:59Z]
+2026-12-20T22:28:15.294Z W4_fa_k40 server_healthy variant=dflash load_s=16 pid=684006
+2026-12-20T22:28:15.693Z W4_fa_k40 ask_begin cap=720
+2026-12-20T22:32:45.489Z W4_fa_k40 ask_end rc=0 wall_s=270
+2026-12-20T22:32:50.933Z W4_fa_k40 FIRING rc=0 verdict=VERDICT: PASS-FIRING
+2026-12-20T22:32:50.989Z W4_fa_k40 JIT_SNAP mode=after [neo_cache_files=400 neo_cache_kb=734272 at=2026-12-20T22:32:50Z]
+2026-12-20T22:32:51.210Z W4_fa_k40 end wall_s=292
+2026-12-20T22:36:59Z S909b post-window snapshot taken

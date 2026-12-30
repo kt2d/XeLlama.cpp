@@ -1,0 +1,25 @@
+== extended sha ledger (both bins) ==
+llama-server DIFF base=bee0637e6d50fc51bca7893686347a1e00216fc526936e770dde77f68856bfd0 census=5dc1d0da5aadf2cd1c8934a75ca31d849d0725f83227e82051fca1b9e0f38838
+libllama.so.1.1.0 DIFF base=3335f32d6e333ffad927b00f7989229e23b95dafbedf2d6021d37a30d0419916 census=062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4
+libllama-common.so.1.1.0 DIFF base=d68842b94d086e32b1f8efdc59364214640bb174c00e514ed2a63fa9680babf9 census=9f1e951cf6b6932c86b4868cbdbebf378854deb1ab94ba86a249560ba5b5d8ff
+libggml.so.0.13.2 MISSING-BASE
+libggml-base.so.0.13.2 MISSING-BASE
+libggml-sycl.so.1.1.1 DIFF base=0ae3bb5a3f19c04ccd0972bcf292b5810e172913dcbe0d192cd7a7e42b6f6815 census=0bcfa4a977568ff61d605c6b31f600f96684a7bcd9dcb6732af187681759353d
+== libllama.so forensics: base vs census ==
+size: 3704296 vs 3704296
+differing bytes: 53338
+text size: 2133292 vs 2133292
+rodata size: 244232 vs 244232
+dynamic symbol set diff lines: 0
+build-id base: 
+build-id census: 
+-- first/last differing byte offsets --
+     97 360 370
+    105 360 370
+3702905  20  30
+3702913  20  30
+-- grep commit/census strings in libllama (expect 0) --
+0
+0
+-- build-info style strings near version stamp in libllama-common (census) --
+bba7cbd4e

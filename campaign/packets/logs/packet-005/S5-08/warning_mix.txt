@@ -1,0 +1,9 @@
+# warning mix p005s3 (stage2 p005s2 total 15770; esimd.hpp 710 stable; xmx-compat 0)
+total: 15764
+esimd.hpp: 714
+xmx-compat.hpp: 0
+xmx.hpp: 0
+lightning-indexer.cpp: 0
+fused-gemm.cpp: 0
+layout.hpp: 0
+AOT-SG grep in build log (expect 0, design-memo 4.4): 0

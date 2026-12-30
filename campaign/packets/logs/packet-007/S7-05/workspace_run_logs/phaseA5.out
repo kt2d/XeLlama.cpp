@@ -1,0 +1,82 @@
+[2026-12-18T17:40:54Z] start: bundle sha256: 681e0434b6c611d1ca6befcf594f816a48324cedcb85afdaad8a568b7b125c94
+[2026-12-18T17:40:54Z] bundle sha256 verified against workspace manifest
+[2026-12-18T17:40:54Z] bundle verify exit=0
+/mnt/nvme/XeLlama.cpp/.packet002/s705/p007-s705.bundle is okay
+The bundle contains this ref:
+7eca679bb94f32ce10cc2a048a5bd41638aa1458 refs/heads/p007-ablate
+The bundle requires this ref:
+54dfcb425089ee7ff5104aa758c6c2d5db0596d3 
+The bundle uses this hash algorithm: sha1
+nest before: branch=p007-census2 HEAD=54dfcb425089ee7ff5104aa758c6c2d5db0596d3
+[2026-12-18T17:40:54Z] tracked dirty before: 0
+[2026-12-18T17:40:54Z] rev-list --count HEAD before (receiving side): 12988
+[2026-12-18T17:40:54Z] fetch --no-tags exit=0
+From /mnt/nvme/XeLlama.cpp/.packet002/s705/p007-s705.bundle
+ * branch                p007-ablate -> FETCH_HEAD
+[2026-12-18T17:40:54Z] FETCH_HEAD=7eca679bb94f32ce10cc2a048a5bd41638aa1458 (expect 7eca679bb94f32ce10cc2a048a5bd41638aa1458)
+[2026-12-18T17:40:54Z] graft detector: bounded range count nest side = 1 (expect 1)
+[2026-12-18T17:40:54Z] is-ancestor BASE..PATCH: OK
+[2026-12-18T17:40:54Z] rev-list --count HEAD after: 12989 (delta 1, expect +1; expect 12989 -> p007ablate build number)
+[2026-12-18T17:40:54Z] === Arc-side static gates (mirror of the workspace gates) ===
+[2026-12-18T17:40:54Z] diff p007-census2..p007-ablate deleted lines in ggml-sycl.cpp: 3 (expect 3 = declared trio)
+41	3	ggml/src/ggml-sycl/ggml-sycl.cpp
+218	0	ggml/src/ggml-sycl/p007_ablate.hpp
+104	0	p007_ablate/README.md
+19	0	p007_ablate/build_test.sh
+26	0	p007_ablate/probe/build_probe.sh
+103	0	p007_ablate/probe/s705_probe.cpp
+153	0	p007_ablate/test_ablate.cpp
+[2026-12-18T17:40:54Z] marker lines in p007_ablate.hpp: 4 (expect >=4)
+[2026-12-18T17:40:54Z] marker lines in added ggml-sycl.cpp lines: 4 (expect >=4)
+[2026-12-18T17:40:54Z] getenv(P007_ABLATE) sites: 1 (expect 1)
+[2026-12-18T17:40:54Z] skip_class call sites: 1 (expect 1)
+[2026-12-18T17:40:54Z] K1 lm_head refusal: present
+[2026-12-18T17:40:54Z] maskable classes: 5 (expect 5)
+[2026-12-18T17:40:54Z] bash -n branch scripts: OK
+[2026-12-18T17:40:54Z] === skip-site line references (for the class->skip table) ===
+68:#include "ggml-sycl/p007_ablate.hpp"           // [TAG_P007_ABLATE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY: env-gated class ablation (header-only)
+6881:        // ---- [TAG_P007_ABLATE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY ----------------
+7002:    // [TAG_P007_ABLATE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY: record one dispatch-iteration
+7042:                       // [TAG_P007_ABLATE] 6 columns appended (53 -> 59); the 53 above keep their
+7071:                     // [TAG_P007_ABLATE] measurement-only appended columns (mask bits + per-class skip counters)
+7099:                     // [TAG_P007_ABLATE] measurement-only columns: mask bits + per-class skip counters
+7125:        // [TAG_P007_ABLATE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY (plan 10_plan.md v1
+7132:        const int p007ab_cls = p007_ablate::skip_class(node);
+7133:        if (p007ab_cls >= 0) {
+7134:            p006_census::abl_skipped(p006c, p007ab_cls);
+13:// candidates that can reach 5% + top candidates — do NOT blind-measure K1..K6"):
+14://   K2 fa        CLS_FA        = FLASH_ATTN_EXT
+15://   K3 idx_topk  CLS_IDX_TOPK  = LIGHTNING_INDEXER, TOP_K, TOP_K_MASK
+16://   K4 gdn_conv  CLS_GDN_CONV  = GATED_DELTA_NET, SSM_CONV
+17://   K5 copy      CLS_COPY      = CPY, GET_ROWS, CONT, CONCAT
+18://   K6 small     CLS_SMALL     = the norm/elementwise small-kernel list (identical membership
+52:    // maskable classes == the ablation keeps from the S7-04 selection (K2..K6). The entry order
+62:            { "fa",       "K2", p007_census2::CLS_FA },
+        // [TAG_P007_ABLATE] MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY (plan 10_plan.md v1
+        // §D5, S7-04 selection + owner ruling 2026-12-18: K2..K6 only, K1 lm_head excluded).
+        // Skip the ENTIRE dispatch iteration (kernel launch + fusion matcher probes below) of
+        // nodes whose census class is selected by P007_ABLATE=<class csv>: dst stays stale, the
+        // model output is invalid by design. Class membership = p007_census2::class_of() (the
+        // single source of truth shared with the census). With P007_ABLATE unset/empty/invalid
+        // this is a single bool load per node: nothing is skipped, nothing is printed.
+        const int p007ab_cls = p007_ablate::skip_class(node);
+        if (p007ab_cls >= 0) {
+            p006_census::abl_skipped(p006c, p007ab_cls);
+            continue;
+        }
+[2026-12-18T17:40:54Z] === offline parser/state test (CPU-only, no GPU, no server) ===
+test exit=0; log: /mnt/nvme/XeLlama.cpp/.packet002/s705/test-ablate.txt (8 lines)
+== p007_ablate parse table ==
+== process-state construction (child processes) ==
+child P007_ABLATE=<unset>              -> ACTIVE=0 BITS=0 CANONICAL=
+child P007_ABLATE=fa                   -> ACTIVE=1 BITS=32 CANONICAL=fa
+child P007_ABLATE=copy,small           -> ACTIVE=1 BITS=768 CANONICAL=copy,small
+child P007_ABLATE=lm_head              -> ACTIVE=0 BITS=0 CANONICAL=
+child P007_ABLATE=nonsense             -> ACTIVE=0 BITS=0 CANONICAL=
+PASS: p007_ablate parse + state semantics (unset OFF, fail-closed, K1 refused)
+[2026-12-18T17:40:54Z] test_ablate exit=0 (expect 0)
+[2026-12-18T17:40:54Z] === post-state ===
+[2026-12-18T17:40:54Z] service: systemctl=inactive pgrep=0
+[2026-12-18T17:40:54Z] nest: branch=campaign-2026-12 HEAD=7eca679bb94f32ce10cc2a048a5bd41638aa1458 tracked-dirty=0
+[2026-12-18T17:40:54Z] === PHASE A DONE ===
+PHASEA_RC=0

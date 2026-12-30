@@ -1,0 +1,12 @@
+[2026-12-17T11:23:08Z] stage2 tip: 980f9bbeae85726c9c8dd2f39ae5674e28c4fe6c
+[2026-12-17T11:23:09Z] rev-list HEAD: 12979 (must be 12979 = 12978 + 1)
+[2026-12-17T11:23:09Z] service before: systemctl=inactive pgrep=0
+[2026-12-17T11:23:10Z] JIT: GGML_SYCL_DEVICE_ARCH=[<unset>] | cmake version 4.3.4 | Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+[2026-12-17T11:23:10Z] === 1. configure p005s2 (new dir) ===
+[2026-12-17T11:23:13Z] configure exit=0 in 3s
+[2026-12-17T11:23:13Z] === 2. FULL build ===
+[2026-12-17T11:27:03Z] BUILD exit=2 in 230s | errors: 2 | warnings: 15768
+[ 83%] Built target server-context
+gmake: *** [Makefile:136: all] Error 2
+280010:icpx: error: linker command failed with exit code 1 (use -v to see invocation)
+280050:icpx: error: linker command failed with exit code 1 (use -v to see invocation)

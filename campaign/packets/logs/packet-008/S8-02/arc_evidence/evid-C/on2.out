@@ -1,0 +1,2 @@
+PROBE_COMPUTED dev=SYCL0 A:fa_nodes=2,n_kv=300 B:fa_nodes=1,n_kv=6000
+PROBE_OK

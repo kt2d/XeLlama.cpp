@@ -1,0 +1,36 @@
+# S9-05FU shape check — K5A sub arms at production shape (evidence greps, 2026-12-21)
+
+## conditions.txt: split mode (identical all 4 K5A arms) + drafter device
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+
+## dflash line per arm:
+dflash=NONE (normal decode arm)
+dflash=NONE (normal decode arm)
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+
+## LLAMA_DFLASH_DEV=0 in env9 per arm:
+      4 LLAMA_DFLASH_DEV=0
+
+## server.log device mapping (measured binary):
+-- K5A_sv_short
+0.00.222.331 I llama_prepare_model_devices: - device 0: SYCL0 (Intel(R) Arc(TM) Pro B60 Graphics)
+0.00.222.332 I llama_prepare_model_devices: - device 1: SYCL1 (Intel(R) Arc(TM) A770 Graphics)
+-- K5A_nov_short
+0.00.221.451 I llama_prepare_model_devices: - device 0: SYCL0 (Intel(R) Arc(TM) Pro B60 Graphics)
+0.00.221.451 I llama_prepare_model_devices: - device 1: SYCL1 (Intel(R) Arc(TM) A770 Graphics)
+-- K5A_sv_40k
+0.00.217.565 I llama_prepare_model_devices: - device 0: SYCL0 (Intel(R) Arc(TM) Pro B60 Graphics)
+0.00.217.565 I llama_prepare_model_devices: - device 1: SYCL1 (Intel(R) Arc(TM) A770 Graphics)
+-- K5A_nov_40k
+0.00.220.761 I llama_prepare_model_devices: - device 0: SYCL0 (Intel(R) Arc(TM) Pro B60 Graphics)
+0.00.220.762 I llama_prepare_model_devices: - device 1: SYCL1 (Intel(R) Arc(TM) A770 Graphics)
+
+## probe armed (mode=SUB) per K5A arm (server.log):
+K5A_sv_short: 1
+K5A_nov_short: 1
+K5A_sv_40k: 1
+K5A_nov_40k: 1
+
+## h_nextn_dev device buffer never allocated (no allocation log in any K5A arm):
+(zero files match — confirmed)

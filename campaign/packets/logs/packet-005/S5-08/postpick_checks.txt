@@ -1,0 +1,73 @@
+# S5-08 postpick checks @ 341a3e925489ee4b873edfcb99bf9adcd74bda04 (parent e2a32859139e80a43042838fe6f9cc8f7fdb6062)
+## 1. LOCAL-ONLY 5 externs survival in common.hpp after UNION (expect all 5):
+169:extern int g_ggml_sycl_fa_dpas_sg8;
+170:extern int g_ggml_sycl_dpas_gemm;
+171:extern int g_ggml_sycl_xmx_sg8;
+172:extern int g_ggml_sycl_xmx_sg8_grf;
+173:extern int g_ggml_sycl_fa_sg8_probe;
+## upstream lightning-indexer block co-existing (entry extern + enum + defaults):
+174:extern int g_ggml_sycl_lightning_indexer;
+180:static constexpr int GGML_SYCL_LIGHTNING_INDEXER_XMX_TYPES_DEFAULT = 7;
+181:extern int g_ggml_sycl_lightning_indexer_xmx_types;
+182:extern int g_ggml_sycl_lightning_indexer_xmx_shapes;
+## ggml-sycl.cpp: 5 LOCAL-ONLY definitions + 3 indexer definitions co-existing (union x3 sites):
+5
+111:int g_ggml_sycl_lightning_indexer = 0;
+## deleted-type names in added lines OUTSIDE common.hpp comments: per-file counts (transparency, not revival):
+  0  docs/backend/SYCL.md
+  0  ggml/src/ggml-sycl/common.hpp
+  0  ggml/src/ggml-sycl/fused-gemm.cpp
+  0  ggml/src/ggml-sycl/fused-gemm.hpp
+  0  ggml/src/ggml-sycl/ggml-sycl.cpp
+  0  ggml/src/ggml-sycl/lightning-indexer.cpp
+  0  ggml/src/ggml-sycl/xmx.hpp
+  0  tests/test-backend-ops.cpp
+## 2. revival greps on ADDED lines (5 defined axes + inherited; all expect 0 hits):
+  convert dequant-table IQ1/IQ2 case additions: 0 (file untouched by 31313)
+  mmvq main op switch IQ1/IQ2 cases: 0 (file untouched)
+  tests added-line deleted-type tokens: 0
+  fused-gemm-esimd.* added lines (expect 0): 0
+  deleted-OP revival: 0 hits
+  fattn added lines (F-11(a) continuity, expect 0): 0
+## conflict marker residue tree-wide (anchored; expect none):
+  none
+## 3. CR-06-01 progression check (review 4.2, 1-line depth):
+  fg_visit_type case count: stage2=18 stage3=18 (expect equal; case SET identical if equal - body diff below must be empty)
+  fg_visit_type body: IDENTICAL (no CR-06-01 progression)
+  xmx_gather_type_enabled: common.hpp bit defs & inline fn changed by 31313? (context below must show only the 'see xmx.hpp' comment line + indexer externs):
+-// Which joint_matrix combinations the XMX dequant-GEMM paths may use, one bit each (see fused-gemm.cpp).
++// Which joint_matrix combinations the XMX dequant-GEMM paths may use, one bit each (see xmx.hpp).
++extern int g_ggml_sycl_lightning_indexer;
++enum ggml_sycl_lightning_indexer_xmx_type {
++    GGML_SYCL_LIGHTNING_INDEXER_XMX_F32  = 1 << 0,
++    GGML_SYCL_LIGHTNING_INDEXER_XMX_F16  = 1 << 1,
++    GGML_SYCL_LIGHTNING_INDEXER_XMX_BF16 = 1 << 2,
++};
++static constexpr int GGML_SYCL_LIGHTNING_INDEXER_XMX_TYPES_DEFAULT = 7;
++extern int g_ggml_sycl_lightning_indexer_xmx_types;
++extern int g_ggml_sycl_lightning_indexer_xmx_shapes;
+## 4. xmx.hpp new-file byte identity (expect 3914bab2e55114438f813ff669169f8a9df7f3c9ac22fd619419ede93e5b604a = upstream object):
+3914bab2e55114438f813ff669169f8a9df7f3c9ac22fd619419ede93e5b604a  ggml/src/ggml-sycl/xmx.hpp
+  upstream object: 3914bab2e55114438f813ff669169f8a9df7f3c9ac22fd619419ede93e5b604a
+## 5. include chain survival (acceptance: xmx.hpp -> xmx-compat.hpp; layout.hpp edge):
+4:#include "xmx-compat.hpp"
+5:#include "layout.hpp"
+ggml/src/ggml-sycl/fused-gemm.hpp:6:#include "xmx.hpp"
+ggml/src/ggml-sycl/fused-gemm.cpp:4:#include "xmx.hpp"
+ggml/src/ggml-sycl/lightning-indexer.cpp:3:#include "xmx.hpp"
+## 6. combo machinery relocated not deleted (design-memo 4):
+18:// FG_AOT_SG: the sub-group size of the XMX combinations of an AOT target (XMX_AOT_SG, xmx.hpp).
+19:#if defined(XMX_AOT_SG)
+20:#    define FG_AOT_SG XMX_AOT_SG
+  xmx.hpp XMX_N_COMBOS mentions: 5
+40:    xmx_visit_combo(idx, [&](auto s) { f(fg_combo<decltype(s)>{}); });
+44:    return xmx_pick_combo(stream, src0_type, src1_type, src1_prec, g_ggml_sycl_xmx_gather_shapes);
+725:    if constexpr (xmx_built<S::SG>()) {
+## 7. D9 non-inclusion greps (all expect 0 / absent):
+  _ESIMD_NW: 0 tree-wide
+  fused-gemm-esimd-xe2.cpp absent (xe2 split TU not imported)
+  W8 word hits in ggml/src/ggml-sycl/: 0
+## 8. opt-in gate defaults (source 突合; full battery in opt_in_invariance.txt):
+473:        g_ggml_sycl_lightning_indexer = ggml_sycl_get_env("GGML_SYCL_LIGHTNING_INDEXER", 0);
+180:static constexpr int GGML_SYCL_LIGHTNING_INDEXER_XMX_TYPES_DEFAULT = 7;
+559:    if (g_ggml_sycl_lightning_indexer && aligned && small_shape) {

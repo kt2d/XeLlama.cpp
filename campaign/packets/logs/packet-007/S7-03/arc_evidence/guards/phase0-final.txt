@@ -1,0 +1,39 @@
+[2026-12-18T14:57:17Z] === guards (production protection, read-only) ===
+svc_is_active=inactive
+pgrep_llama_server=0
+fuser_devdri=[]
+L0=OK used=62021632 total=42748346368
+[2026-12-18T14:57:17Z] === idle per-device VRAM (MOD lines; size 25.67 GB=B60 / 17.08 GB=A770) ===
+MOD drv=0 dev=0 mod=0 size=25669140480 free=25623138304 keep=1
+MOD drv=1 dev=0 mod=0 size=17079205888 free=17063190528 keep=1
+[2026-12-18T14:57:17Z] === modules (level_zero :gpu count + lspci BDF) ===
+[level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+[level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+lz_gpu_count=2
+06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T14:57:17Z] === bin identity (p007census2: --version + libllama.so sha) ===
+version: 1.1.0-dev (build 12988, commit 54dfcb425)
+libllama_sha=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef expect=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+[2026-12-18T14:57:17Z] === fixture 108k + ask.py ===
+a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02  /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt
+  expect s701-108k   = a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02
+189320e8cc42bb45d4c13071b98f28b365a4dff073813006e5696c0ae379cdec  /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s703/tools/ask.py
+  expect ask.py      = 189320e8cc42bb45d4c13071b98f28b365a4dff073813006e5696c0ae379cdec
+[2026-12-18T14:57:17Z] === JIT cache + page cache baseline ===
+neo_cache_files=398 neo_cache_kb=731680
+               total        used        free      shared  buff/cache   available
+Mem:           30990        1417        6162           3       23879       29573
+Swap:           8191          85        8106
+[2026-12-18T14:57:17Z] === nest clone git state (no writes) ===
+branch=p007-census2
+HEAD=54dfcb425089ee7ff5104aa758c6c2d5db0596d3
+tracked_dirty_lines=0
+branch_p006-gdn-fuse=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce
+branch_p006-probe=8e27b0df467477a2b922ce679ad51f6657f92976
+branch_p007-census2=54dfcb425089ee7ff5104aa758c6c2d5db0596d3
+[2026-12-18T14:57:17Z] === ports / census dir ===
+ports 18099/18088 free
+census_dir_files_before=2
+/dev/nvme0n1    234G  138G   85G  62% /mnt/nvme
+[2026-12-18T14:57:17Z] === PHASE 0 VERDICT fail=0 ===

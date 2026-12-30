@@ -1,0 +1,7 @@
+bba7cbd4ea63ca58dda87f36d586e4733f41b3ce Fri Dec 18 03:01:15 2026 +0000 packet-006 S6-02: temporary graph census instrument [TAG_P006_CENSUS] + D3 microbench
+
+ ggml/src/ggml-sycl/ggml-sycl.cpp | 241 +++++++++++++++++++++++++++++++++++++++
+ p006_census/README.md            | 112 ++++++++++++++++++
+ p006_census/build_microbench.sh  |  17 +++
+ p006_census/microbench_sycl.cpp  | 198 ++++++++++++++++++++++++++++++++
+ 4 files changed, 568 insertions(+)

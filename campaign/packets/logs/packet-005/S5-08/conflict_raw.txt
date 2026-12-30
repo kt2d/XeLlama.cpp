@@ -1,0 +1,57 @@
+===== FILE: ggml/src/ggml-sycl/common.hpp =====
+169: <<<<<<< HEAD
+170: extern int g_ggml_sycl_fa_dpas_sg8;
+171: extern int g_ggml_sycl_dpas_gemm;
+172: extern int g_ggml_sycl_xmx_sg8;
+173: extern int g_ggml_sycl_xmx_sg8_grf;
+174: extern int g_ggml_sycl_fa_sg8_probe;
+175: =======
+176: extern int g_ggml_sycl_lightning_indexer;
+177: enum ggml_sycl_lightning_indexer_xmx_type {
+178:     GGML_SYCL_LIGHTNING_INDEXER_XMX_F32  = 1 << 0,
+179:     GGML_SYCL_LIGHTNING_INDEXER_XMX_F16  = 1 << 1,
+180:     GGML_SYCL_LIGHTNING_INDEXER_XMX_BF16 = 1 << 2,
+181: };
+182: static constexpr int GGML_SYCL_LIGHTNING_INDEXER_XMX_TYPES_DEFAULT = 7;
+183: extern int g_ggml_sycl_lightning_indexer_xmx_types;
+184: extern int g_ggml_sycl_lightning_indexer_xmx_shapes;
+185: >>>>>>> d6affb538 (sycl: lightning indexer VEC and XMX optimization (#31313))
+----
+===== FILE: ggml/src/ggml-sycl/ggml-sycl.cpp =====
+106: <<<<<<< HEAD
+107: int g_ggml_sycl_fa_dpas_sg8 = 0;
+108: int g_ggml_sycl_dpas_gemm = 1;
+109: int g_ggml_sycl_xmx_sg8 = 0;
+110: int g_ggml_sycl_xmx_sg8_grf = 128;
+111: int g_ggml_sycl_fa_sg8_probe = 0;
+112: =======
+113: int g_ggml_sycl_lightning_indexer = 0;
+114: int g_ggml_sycl_lightning_indexer_xmx_types = GGML_SYCL_LIGHTNING_INDEXER_XMX_TYPES_DEFAULT;
+115: int g_ggml_sycl_lightning_indexer_xmx_shapes = GGML_SYCL_XMX_GATHER_SHAPES_DEFAULT;
+116: >>>>>>> d6affb538 (sycl: lightning indexer VEC and XMX optimization (#31313))
+----
+471: <<<<<<< HEAD
+472:         g_ggml_sycl_fa_dpas_sg8 = ggml_sycl_get_env("GGML_SYCL_FA_DPAS_SG8", 0);
+473:         g_ggml_sycl_dpas_gemm = ggml_sycl_get_env("GGML_SYCL_DPAS_GEMM", 1);
+474:         g_ggml_sycl_xmx_sg8 = ggml_sycl_get_env("GGML_SYCL_XMX_SG8", 0);
+475:         g_ggml_sycl_xmx_sg8_grf = ggml_sycl_get_env("GGML_SYCL_XMX_SG8_GRF", 128) == 256 ? 256 : 128;
+476:         g_ggml_sycl_fa_sg8_probe = ggml_sycl_get_env_fa_sg8_probe("GGML_SYCL_FA_SG8_PROBE");
+477: =======
+478:         g_ggml_sycl_lightning_indexer = ggml_sycl_get_env("GGML_SYCL_LIGHTNING_INDEXER", 0);
+479:         g_ggml_sycl_lightning_indexer_xmx_types = ggml_sycl_get_env("GGML_SYCL_LIGHTNING_INDEXER_XMX_TYPES", GGML_SYCL_LIGHTNING_INDEXER_XMX_TYPES_DEFAULT);
+480:         g_ggml_sycl_lightning_indexer_xmx_shapes = ggml_sycl_get_env("GGML_SYCL_LIGHTNING_INDEXER_XMX_SHAPES", GGML_SYCL_XMX_GATHER_SHAPES_DEFAULT);
+481: >>>>>>> d6affb538 (sycl: lightning indexer VEC and XMX optimization (#31313))
+----
+619: <<<<<<< HEAD
+620:         GGML_LOG_INFO("  GGML_SYCL_FA_DPAS_SG8: %d\n", g_ggml_sycl_fa_dpas_sg8);
+621:         GGML_LOG_INFO("  GGML_SYCL_DPAS_GEMM: %d\n", g_ggml_sycl_dpas_gemm);
+622:         GGML_LOG_INFO("  GGML_SYCL_XMX_SG8: %d\n", g_ggml_sycl_xmx_sg8);
+623:         GGML_LOG_INFO("  GGML_SYCL_XMX_SG8_GRF: %d\n", g_ggml_sycl_xmx_sg8_grf);
+624:         GGML_LOG_INFO("  GGML_SYCL_FA_SG8_PROBE: %s\n",
+625:                       g_ggml_sycl_fa_sg8_probe == 1 ? "full" : g_ggml_sycl_fa_sg8_probe == 2 ? "bare" : "off");
+626: =======
+627:         GGML_LOG_INFO("  GGML_SYCL_LIGHTNING_INDEXER: %d\n", g_ggml_sycl_lightning_indexer);
+628:         GGML_LOG_INFO("  GGML_SYCL_LIGHTNING_INDEXER_XMX_TYPES: %d\n", g_ggml_sycl_lightning_indexer_xmx_types);
+629:         GGML_LOG_INFO("  GGML_SYCL_LIGHTNING_INDEXER_XMX_SHAPES: %d\n", g_ggml_sycl_lightning_indexer_xmx_shapes);
+630: >>>>>>> d6affb538 (sycl: lightning indexer VEC and XMX optimization (#31313))
+----

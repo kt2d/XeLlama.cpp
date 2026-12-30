@@ -1,0 +1,5 @@
+BEGIN n_nodes=None  parsed node lines=0  empty-name nodes=0  END nodes_total_MiB=None
+parsed nbytes sum=0 (=0.00 MiB)  [upper bound: ggml-alloc alignment/reuse NOT reflected, F-03]
+parsed_sum / ub = 0.00 KiB/token (nominal per-token reserve upper bound at this ub)
+top-20 node tensors by nbytes:
+by-op totals (MiB):

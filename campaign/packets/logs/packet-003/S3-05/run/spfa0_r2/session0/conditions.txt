@@ -1,0 +1,11 @@
+== measurement conditions (premise-sheet v1 hard gate 3) ==
+arm=spfa0_r2 phase=session0 ub=2048
+date=2026-12-16T06:21:32Z
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf
+bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server bin_sha=3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed
+build_mode=JIT (owner-confirmed 2026-12-16) notes=SINGLE DEVIATION from production shape: GGML_SYCL_SPARSE_FA=0 (sparse FA off; remaining 6 env vars unchanged = production). bin=bbase@714a139ec (sha 3047c467..) = same binary as the >=62k reference samples. All other knobs = production (rep r2, ctx 262144) PROD-DIFF(info): prod has ZES_ENABLE_SYSMAN=1 (free-mem query only, docs/backend/SYCL.md:841); runs keep v3.1/S-05/S-09 baseline shape by design (S3-03 F-02)
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=0 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0

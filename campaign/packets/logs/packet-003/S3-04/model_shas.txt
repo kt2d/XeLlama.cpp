@@ -1,0 +1,2 @@
+7f2b57d244fe53ee2d5d80a82615cef962c357bd76bf02b68417a6292d30dce5  /mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+ad3c5c992f02270539dab7f4d5ea617b293a8b5dede3311a0d2f70bb0e4c9aad  /mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf

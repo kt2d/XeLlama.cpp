@@ -1,0 +1,1 @@
+-- note on raw server.log: raw (uncompressed) server logs and the live batch/4th-arm logs remain on the Arc host at .packet002/p007-run/s703/ (repo .gitignore excludes *.log; server.log.gz committed; batch log committed as batch-report.txt, 4th-arm log as arm4-verify-off-report.txt) --

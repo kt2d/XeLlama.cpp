@@ -1,0 +1,4 @@
+census_file_exists=NO
+sub_file_exists=NO
+p009_banner_lines=0 (expect 0)
+OFF_VERDICT: PASS

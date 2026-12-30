@@ -1,0 +1,18 @@
+[2026-12-18T07:16:32Z] [S605P] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T07:16:32Z] [S605P] modules OK: level_zero :gpu count=2
+[2026-12-18T07:16:32Z] [S605P] bin re-check MATCH: /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census libllama=062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4
+    version: 1.1.0-dev (build 12987, commit bba7cbd4e)
+[2026-12-18T07:16:32Z] [S605P] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s605p/runs/base/conditions.txt
+[2026-12-18T07:16:32Z] [S605P] ==== base START (bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p006census)
+[2026-12-18T07:16:48Z] [S605P] server healthy load_s=16 pid=329021
+RES id=base wall=10.825 prompt_n=761 cache_n=0 pred_n=64 tps=20.6824961080795 sha=ae691a6e9137 lp=- code=-
+[2026-12-18T07:16:59Z] [S605P] request rc=0 wall_total_s=11
+[2026-12-18T07:17:00Z] [S605P] server stopped; draining 5 s
+[2026-12-18T07:17:05Z] [S605P] census ON evidence: banner present rows=5717
+[2026-12-18T07:17:05Z] [S605P] acceptance last: 0.26.904.247 I slot print_timing: id  0 | task 0 | draft acceptance = 0.77193 (   44 accepted /    57 generated), mean l
+assert_or_UR=0
+dev0 gdn_replay_rows=1056 cpy_sum=6528
+dev1 gdn_replay_rows=1056 cpy_sum=6528
+[2026-12-18T07:17:05Z] [S605P] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T07:17:05Z] [S605P] modules OK: level_zero :gpu count=2
+[2026-12-18T07:17:05Z] [S605P] ==== base END rc=0

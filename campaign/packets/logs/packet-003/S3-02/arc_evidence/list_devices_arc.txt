@@ -1,0 +1,8 @@
+[P003] GGML_SYCL_DEVICE_ARCH before unset = [UNSET]; JIT (owner-confirmed 2026-12-16), explicit unset as defense
+[P003] bin ok: /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server sha=3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed | UTC 2026-12-16T00:58:21Z
+[P003] bin ok: /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server sha=3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f | UTC 2026-12-16T00:58:21Z
+[P003] device enumeration via '/mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server --list-devices' (backend init only; no model load, no kernel, no port binding)
+Available devices:
+  SYCL0: Intel(R) Arc(TM) Pro B60 Graphics (24480 MiB, 24400 MiB free)
+  SYCL1: Intel(R) Arc(TM) A770 Graphics (16288 MiB, 16258 MiB free)
+[P003] confirm which index is the 24 GB Arc B60 and set DEV_TARGET accordingly (default SYCL0)

@@ -1,0 +1,5 @@
+purpose=greedy content sha lineage (D5-2 exact-match discipline; CR carry 1; mode=soft)
+content_sha256=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8
+genealogy_base_expect=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8 (source: matched partner w3_k40_base (D5-2 exact-match discipline; mismatch -> README sec.5-1 control))
+GREEDY_MODE: soft
+GREEDY_VERDICT: MATCH

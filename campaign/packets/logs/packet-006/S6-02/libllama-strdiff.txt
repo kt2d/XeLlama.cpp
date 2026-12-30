@@ -1,0 +1,37 @@
+== bin dir listings (base) ==
+libggml-base.so
+libggml-base.so.1
+libggml-base.so.1.1.1
+libggml-cpu.so
+libggml-cpu.so.1
+libggml-cpu.so.1.1.1
+libggml.so
+libggml.so.1
+libggml.so.1.1.1
+libggml-sycl.so
+libggml-sycl.so.1
+libggml-sycl.so.1.1.1
+libllama-batched-bench-impl.so
+libllama-bench-impl.so
+libllama-cli-impl.so
+libllama-common.so
+libllama-common.so.1
+libllama-common.so.1.1.0
+libllama-completion-impl.so
+libllama-fit-params-impl.so
+== string diff of libllama.so (base vs census) ==
+3867c3867
+< /mnt/nvme/XeLlama.cpp/.packet002/repo/p006base/bin:
+---
+> /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin:
+== string diff line count ==
+2
+== string diff of libllama-common (base vs census) ==
+5156c5156
+< /mnt/nvme/XeLlama.cpp/.packet002/repo/p006base/bin:
+---
+> /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin:
+74031c74031
+< 79ab8b248
+---
+> bba7cbd4e

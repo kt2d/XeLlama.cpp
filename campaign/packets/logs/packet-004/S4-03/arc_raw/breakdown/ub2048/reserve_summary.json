@@ -1,0 +1,440 @@
+{
+ "log": "server.log",
+ "n_blocks": 3,
+ "blocks": [
+  {
+   "block": 0,
+   "begin_line": 234,
+   "end_line": 7350,
+   "BEGIN_n_nodes": 7115,
+   "parsed_nodes": 7115,
+   "parsed_MiB": 213743.49,
+   "END_nodes_total_MiB": 213743.49,
+   "top15": [
+    [
+     "indexer_sel-3",
+     "TOP_K_MASK",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "kq_mask_qsa-3",
+     "RESHAPE",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "indexer_sel-7",
+     "TOP_K_MASK",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "kq_mask_qsa-7",
+     "RESHAPE",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "indexer_sel-11",
+     "TOP_K_MASK",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "kq_mask_qsa-11",
+     "RESHAPE",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "indexer_sel-15",
+     "TOP_K_MASK",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "kq_mask_qsa-15",
+     "RESHAPE",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "indexer_sel-19",
+     "TOP_K_MASK",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "kq_mask_qsa-19",
+     "RESHAPE",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "indexer_sel-23",
+     "TOP_K_MASK",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "kq_mask_qsa-23",
+     "RESHAPE",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "indexer_sel-27",
+     "TOP_K_MASK",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "kq_mask_qsa-27",
+     "RESHAPE",
+     "262144,2048,1,1",
+     1073741824
+    ],
+    [
+     "indexer_sel-31",
+     "TOP_K_MASK",
+     "262144,2048,1,1",
+     1073741824
+    ]
+   ],
+   "by_op_MiB": {
+    "VIEW": 38230.4,
+    "MUL_MAT": 32064.4,
+    "RESHAPE": 31249.09,
+    "TOP_K_MASK": 16384.0,
+    "MUL": 11962.16,
+    "RMS_NORM": 10408.16,
+    "SET_ROWS": 8872.0,
+    "GLU": 8568.27,
+    "LIGHTNING_INDEXER": 8200.0,
+    "PERMUTE": 7424.0,
+    "UNARY": 6948.0,
+    "ADD": 6594.16,
+    "CONT": 5125.62,
+    "CONCAT": 3877.62,
+    "TRANSPOSE": 3845.62,
+    "SSM_CONV": 3840.0,
+    "GET_ROWS": 2809.48,
+    "GATED_DELTA_NET": 2448.0,
+    "SCALE": 2048.0,
+    "ROPE": 1472.0,
+    "FLASH_ATTN_EXT": 768.0,
+    "CPY": 312.82,
+    "FILL": 187.7,
+    "TOP_K": 64.0,
+    "DUP": 40.0
+   }
+  },
+  {
+   "block": 1,
+   "begin_line": 7532,
+   "end_line": 8224,
+   "BEGIN_n_nodes": 691,
+   "parsed_nodes": 691,
+   "parsed_MiB": 3404.58,
+   "END_nodes_total_MiB": 3404.58,
+   "top15": [
+    [
+     "result_output",
+     "MUL_MAT",
+     "248320,256,1,1",
+     254279680
+    ],
+    [
+     "result_output (reshaped)",
+     "RESHAPE",
+     "1,248320,256,1",
+     254279680
+    ],
+    [
+     "ffn_gate-0",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_up-0",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_swiglu-0",
+     "GLU",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_gate-1",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_up-1",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_swiglu-1",
+     "GLU",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_gate-2",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_up-2",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_swiglu-2",
+     "GLU",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_gate-3",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_up-3",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_swiglu-3",
+     "GLU",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_gate-4",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ]
+   ],
+   "by_op_MiB": {
+    "RESHAPE": 831.45,
+    "VIEW": 599.57,
+    "MUL_MAT": 505.26,
+    "ADD": 350.01,
+    "MUL": 280.09,
+    "CONT": 212.51,
+    "REPEAT": 200.1,
+    "PAD": 100.14,
+    "GLU": 85.0,
+    "RMS_NORM": 80.0,
+    "PERMUTE": 65.0,
+    "SET_ROWS": 45.0,
+    "ROPE": 25.0,
+    "FLASH_ATTN_EXT": 20.0,
+    "GET_ROWS": 5.22,
+    "CONCAT": 0.2,
+    "FILL": 0.02,
+    "TOP_K": 0.02,
+    "CPY": 0.0
+   }
+  },
+  {
+   "block": 2,
+   "begin_line": 8236,
+   "end_line": 8928,
+   "BEGIN_n_nodes": 691,
+   "parsed_nodes": 691,
+   "parsed_MiB": 3404.58,
+   "END_nodes_total_MiB": 3404.58,
+   "top15": [
+    [
+     "result_output",
+     "MUL_MAT",
+     "248320,256,1,1",
+     254279680
+    ],
+    [
+     "result_output (reshaped)",
+     "RESHAPE",
+     "1,248320,256,1",
+     254279680
+    ],
+    [
+     "ffn_gate-0",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_up-0",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_swiglu-0",
+     "GLU",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_gate-1",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_up-1",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_swiglu-1",
+     "GLU",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_gate-2",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_up-2",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_swiglu-2",
+     "GLU",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_gate-3",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_up-3",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_swiglu-3",
+     "GLU",
+     "17408,256,1,1",
+     17825792
+    ],
+    [
+     "ffn_gate-4",
+     "MUL_MAT",
+     "17408,256,1,1",
+     17825792
+    ]
+   ],
+   "by_op_MiB": {
+    "RESHAPE": 831.45,
+    "VIEW": 599.57,
+    "MUL_MAT": 505.26,
+    "ADD": 350.01,
+    "MUL": 280.09,
+    "CONT": 212.51,
+    "REPEAT": 200.1,
+    "PAD": 100.14,
+    "GLU": 85.0,
+    "RMS_NORM": 80.0,
+    "PERMUTE": 65.0,
+    "SET_ROWS": 45.0,
+    "ROPE": 25.0,
+    "FLASH_ATTN_EXT": 20.0,
+    "GET_ROWS": 5.22,
+    "CONCAT": 0.2,
+    "FILL": 0.02,
+    "TOP_K": 0.02,
+    "CPY": 0.0
+   }
+  }
+ ],
+ "existing_sched_reserve_lines": [
+  [
+   227,
+   "0.07.127.496 I sched_reserve: reserving ..."
+  ],
+  [
+   7351,
+   "0.07.168.014 I sched_reserve:     Meta() compute buffer size =  3245.12 MiB"
+  ],
+  [
+   7352,
+   "0.07.168.014 I sched_reserve:        CPU compute buffer size =   420.13 MiB"
+  ],
+  [
+   7353,
+   "0.07.168.016 I sched_reserve: graph: nodes = 7115, splits = 2, input objects = 5, input tensors = 19"
+  ],
+  [
+   7354,
+   "0.07.168.017 I sched_reserve: reserve took 40.52 ms, sched copies = 1"
+  ],
+  [
+   7527,
+   "0.13.767.858 I sched_reserve: reserving ..."
+  ],
+  [
+   8225,
+   "0.13.770.740 I sched_reserve:      SYCL0 compute buffer size =   274.90 MiB"
+  ],
+  [
+   8226,
+   "0.13.770.740 I sched_reserve:  SYCL_Host compute buffer size =     6.13 MiB"
+  ],
+  [
+   8227,
+   "0.13.770.742 I sched_reserve: graph (pp bs=256, tg bs=1): nodes = 691 / 471, splits = 2 / 2, input objects = 3 / 3, input tensors = 5 / 5"
+  ],
+  [
+   8228,
+   "0.13.770.742 I sched_reserve: reserve took 2.88 ms, sched copies = 1"
+  ],
+  [
+   8235,
+   "0.13.775.738 I sched_reserve: reserving ..."
+  ],
+  [
+   8929,
+   "0.13.777.565 I sched_reserve:      SYCL0 compute buffer size =   274.90 MiB"
+  ],
+  [
+   8930,
+   "0.13.777.565 I sched_reserve:  SYCL_Host compute buffer size =     6.13 MiB"
+  ],
+  [
+   8931,
+   "0.13.777.567 I sched_reserve: graph (pp bs=256, tg bs=1): nodes = 691 / 471, splits = 2 / 2, input objects = 3 / 3, input tensors = 5 / 5"
+  ],
+  [
+   8932,
+   "0.13.777.568 I sched_reserve: reserve took 1.82 ms, sched copies = 1"
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+== S6-04 GPU-window-1 orchestrator timeline (Arc host clock is JST=UTC+9; UTC shown) ==
+All GPU-touching phases serial, one llama-server process each. Guards (svc/pgrep/fuser/L0)
++ module audit (level_zero :gpu x2 + lspci BDF) + bin re-check ran BEFORE and AFTER every
+run; all green (production llama-server never active, L0 used ~62 MB, no /dev/dri consumer).
+
+UTC        phase                              wall
+04:17:20   phase0 inventory (read-only)       ~10 s
+04:24:02   C-5 build-log scan (no GPU)        ~3 s
+04:24:15   microbench (first run ever)        2 s   (80 rows = 2 phys GPUs x 2 runtimes)
+04:25:34   R1 short_verify_on   (census ON)   32 s  load 16 s warm; request wall 10.9 s
+04:26:24   R2 short_verify_off  (C-4 probe)   30 s  load 16 s; request wall 8.3 s; probe green
+04:27:22   R3 short_decode_on   (census ON)   32 s  load 14 s; request wall 12.4 s
+04:28:27   R4 k40_verify_on     (census ON)  323 s  load 16 s; request wall 302.1 s  <- LONGEST SILENCE 302 s (~5.0 min)
+04:34:04   R5 k40_verify_off    (C-4 probe)  225 s  load 16 s; request wall 205.7 s; probe green
+04:38:31   R6 k40_decode_on     (census ON)  311 s  load 14 s; request wall 291.3 s
+04:43:42   guards final green; window GPU time ends
+GPU window total (micro first touch -> R6 guards-end): ~19.5 min (estimate 40-60 min; longest
+silence estimate 6-7 min -> actual 5.0 min at R4 request phase). Loads all ~14-16 s (warm page
+cache); 40k prefill ON 299 s / OFF 203 s (census ON inflates prefill ~47%, see D9 notes).
+Timeline source: per-phase UTC stamps recorded by the orchestrator (L() log lines) +
+artifact mtimes on Arc (requests.jsonl / conditions.txt / census tsv / server.log.gz),
+cross-checked; both agree within seconds.
+
+Evidence tar (Arc -> workspace): cf97ae346d9d9ba252262f5d5262b1655d2a135225e7e9a9f5acb39643c241ee

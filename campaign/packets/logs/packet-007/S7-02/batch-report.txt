@@ -1,0 +1,172 @@
+[2026-12-18T12:29:27Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T12:29:27Z] [S702] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-18T12:29:27Z] [S702] bin re-check MATCH: p007census2 libllama=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+    version: 1.1.0-dev (build 12988, commit 54dfcb425)
+[2026-12-18T12:29:27Z] [S702] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+[2026-12-18T12:29:27Z] [S702] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/runs/short_verify_on/conditions.txt
+[2026-12-18T12:29:27.665Z] TL short_verify_on start variant=dflash census=1 npred=64 fixture_sha=57c39b389001a01e
+[2026-12-18T12:29:27Z] [S702] ==== short_verify_on START variant=dflash census=1 npred=64
+[2026-12-18T12:29:43Z] [S702] server healthy (variant=dflash) load_s=16 pid=357498
+[2026-12-18T12:29:43.785Z] TL short_verify_on server_healthy variant=dflash load_s=16 pid=357498
+[2026-12-18T12:29:43.793Z] TL short_verify_on request_send npred=64
+RES id=short_verify_on wall=10.901 prompt_n=761 cache_n=0 pred_n=64 tps=20.614906671736406 sha=ae691a6e9137 lp=- code=-
+[2026-12-18T12:29:54.742Z] TL short_verify_on request_done rc=0 wall_total_s=11
+[2026-12-18T12:29:54Z] [S702] request rc=0 wall_total_s=11
+[2026-12-18T12:29:55Z] [S702] server stopped; draining 5 s
+[2026-12-18T12:30:00Z] [S702] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/census/short_verify_on.tsv wall=entry+wait' rows=5717 cols=53
+[2026-12-18T12:30:00Z] [S702] acceptance lines: 1 (last: 0.26.994.511 I slot print_timing: id  0 | task 0 | draft acceptance = 0.77193 (   44 accepted /    57 generated), mean l)
+assert_or_UR=0
+[2026-12-18T12:30:00Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T12:30:00.288Z] TL short_verify_on end rc=0
+[2026-12-18T12:30:00Z] [S702] ==== short_verify_on END rc=0
+[2026-12-18T12:30:01Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T12:30:01Z] [S702] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-18T12:30:01Z] [S702] bin re-check MATCH: p007census2 libllama=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+    version: 1.1.0-dev (build 12988, commit 54dfcb425)
+[2026-12-18T12:30:01Z] [S702] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+[2026-12-18T12:30:01Z] [S702] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/runs/short_decode_on/conditions.txt
+[2026-12-18T12:30:01.815Z] TL short_decode_on start variant=nospec census=1 npred=64 fixture_sha=57c39b389001a01e
+[2026-12-18T12:30:01Z] [S702] ==== short_decode_on START variant=nospec census=1 npred=64
+[2026-12-18T12:30:15Z] [S702] server healthy (variant=nospec) load_s=14 pid=358373
+[2026-12-18T12:30:15.922Z] TL short_decode_on server_healthy variant=nospec load_s=14 pid=358373
+[2026-12-18T12:30:15.931Z] TL short_decode_on request_send npred=64
+RES id=short_decode_on wall=12.41 prompt_n=761 cache_n=0 pred_n=64 tps=11.013061840964394 sha=ae691a6e9137 lp=- code=-
+[2026-12-18T12:30:28.388Z] TL short_decode_on request_done rc=0 wall_total_s=13
+[2026-12-18T12:30:28Z] [S702] request rc=0 wall_total_s=13
+[2026-12-18T12:30:28Z] [S702] server stopped; draining 5 s
+[2026-12-18T12:30:33Z] [S702] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/census/short_decode_on.tsv wall=entry+wait' rows=17284 cols=53
+assert_or_UR=0
+[2026-12-18T12:30:33Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T12:30:33.832Z] TL short_decode_on end rc=0
+[2026-12-18T12:30:33Z] [S702] ==== short_decode_on END rc=0
+[2026-12-18T12:30:34Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T12:30:35Z] [S702] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-18T12:30:35Z] [S702] bin re-check MATCH: p007census2 libllama=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+    version: 1.1.0-dev (build 12988, commit 54dfcb425)
+[2026-12-18T12:30:35Z] [S702] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt sha256=136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd
+[2026-12-18T12:30:35Z] [S702] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/runs/k40_verify_on/conditions.txt
+[2026-12-18T12:30:35.359Z] TL k40_verify_on start variant=dflash census=1 npred=32 fixture_sha=136579bd7f13aca8
+[2026-12-18T12:30:35Z] [S702] ==== k40_verify_on START variant=dflash census=1 npred=32
+[2026-12-18T12:30:51Z] [S702] server healthy (variant=dflash) load_s=16 pid=359220
+[2026-12-18T12:30:51.480Z] TL k40_verify_on server_healthy variant=dflash load_s=16 pid=359220
+[2026-12-18T12:30:51.488Z] TL k40_verify_on request_send npred=32
+RES id=k40_verify_on wall=302.292 prompt_n=40087 cache_n=0 pred_n=32 tps=10.964574873368 sha=d17ff43c0e7d lp=- code=-
+[2026-12-18T12:35:53.830Z] TL k40_verify_on request_done rc=0 wall_total_s=302
+[2026-12-18T12:35:53Z] [S702] request rc=0 wall_total_s=302
+[2026-12-18T12:35:54Z] [S702] server stopped; draining 5 s
+[2026-12-18T12:35:59Z] [S702] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/census/k40_verify_on.tsv wall=entry+wait' rows=8655 cols=53
+[2026-12-18T12:35:59Z] [S702] acceptance lines: 1 (last: 5.18.393.880 I slot print_timing: id  0 | task 0 | draft acceptance = 0.64516 (   20 accepted /    31 generated), mean l)
+assert_or_UR=0
+[2026-12-18T12:35:59Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[2026-12-18T12:35:59.409Z] TL k40_verify_on end rc=0
+[2026-12-18T12:35:59Z] [S702] ==== k40_verify_on END rc=0
+[2026-12-18T12:36:00Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T12:36:00Z] [S702] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-18T12:36:00Z] [S702] bin re-check MATCH: p007census2 libllama=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+    version: 1.1.0-dev (build 12988, commit 54dfcb425)
+[2026-12-18T12:36:00Z] [S702] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt sha256=136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd
+[2026-12-18T12:36:00Z] [S702] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/runs/k40_decode_on/conditions.txt
+[2026-12-18T12:36:00.948Z] TL k40_decode_on start variant=nospec census=1 npred=32 fixture_sha=136579bd7f13aca8
+[2026-12-18T12:36:00Z] [S702] ==== k40_decode_on START variant=nospec census=1 npred=32
+[2026-12-18T12:36:15Z] [S702] server healthy (variant=nospec) load_s=15 pid=360165
+[2026-12-18T12:36:15.554Z] TL k40_decode_on server_healthy variant=nospec load_s=15 pid=360165
+[2026-12-18T12:36:15.635Z] TL k40_decode_on request_send npred=32
+RES id=k40_decode_on wall=291.407 prompt_n=40087 cache_n=0 pred_n=32 tps=10.509689425116598 sha=d17ff43c0e7d lp=- code=-
+[2026-12-18T12:41:06.518Z] TL k40_decode_on request_done rc=0 wall_total_s=291
+[2026-12-18T12:41:06Z] [S702] request rc=0 wall_total_s=291
+[2026-12-18T12:41:06Z] [S702] server stopped; draining 5 s
+[2026-12-18T12:41:11Z] [S702] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/census/k40_decode_on.tsv wall=entry+wait' rows=13892 cols=53
+assert_or_UR=0
+[2026-12-18T12:41:11Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T12:41:12.583Z] TL k40_decode_on end rc=0
+[2026-12-18T12:41:12Z] [S702] ==== k40_decode_on END rc=0
+[2026-12-18T12:41:13Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T12:41:13Z] [S702] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-18T12:41:13Z] [S702] bin re-check MATCH: p007census2 libllama=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+    version: 1.1.0-dev (build 12988, commit 54dfcb425)
+[2026-12-18T12:41:13Z] [S702] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+[2026-12-18T12:41:13Z] [S702] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/runs/short_verify_off/conditions.txt
+[2026-12-18T12:41:13.540Z] TL short_verify_off start variant=dflash census=0 npred=64 fixture_sha=57c39b389001a01e
+[2026-12-18T12:41:13Z] [S702] ==== short_verify_off START variant=dflash census=0 npred=64
+[2026-12-18T12:41:27Z] [S702] server healthy (variant=dflash) load_s=14 pid=361052
+[2026-12-18T12:41:27.646Z] TL short_verify_off server_healthy variant=dflash load_s=14 pid=361052
+[2026-12-18T12:41:27.654Z] TL short_verify_off request_send npred=64
+RES id=short_verify_off wall=8.248 prompt_n=761 cache_n=0 pred_n=64 tps=27.694754569524605 sha=ae691a6e9137 lp=- code=-
+[2026-12-18T12:41:35.951Z] TL short_verify_off request_done rc=0 wall_total_s=8
+[2026-12-18T12:41:35Z] [S702] request rc=0 wall_total_s=8
+[2026-12-18T12:41:36Z] [S702] server stopped; draining 5 s
+[2026-12-18T12:41:41Z] [S702] census OFF probe: new_files=[] banner_lines=0 completion_tokens=64
+[2026-12-18T12:41:41Z] [S702] acceptance lines: 1 (last: 0.22.336.561 I slot print_timing: id  0 | task 0 | draft acceptance = 0.77193 (   44 accepted /    57 generated), mean l)
+assert_or_UR=0
+[2026-12-18T12:41:41Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T12:41:41.489Z] TL short_verify_off end rc=0
+[2026-12-18T12:41:41Z] [S702] ==== short_verify_off END rc=0
+[2026-12-18T12:41:42Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T12:41:42Z] [S702] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-18T12:41:42Z] [S702] bin re-check MATCH: p007census2 libllama=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+    version: 1.1.0-dev (build 12988, commit 54dfcb425)
+[2026-12-18T12:41:42Z] [S702] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+[2026-12-18T12:41:43Z] [S702] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/runs/short_decode_off/conditions.txt
+[2026-12-18T12:41:43.271Z] TL short_decode_off start variant=nospec census=0 npred=64 fixture_sha=57c39b389001a01e
+[2026-12-18T12:41:43Z] [S702] ==== short_decode_off START variant=nospec census=0 npred=64
+[2026-12-18T12:41:57Z] [S702] server healthy (variant=nospec) load_s=14 pid=361914
+[2026-12-18T12:41:57.134Z] TL short_decode_off server_healthy variant=nospec load_s=14 pid=361914
+[2026-12-18T12:41:57.142Z] TL short_decode_off request_send npred=64
+RES id=short_decode_off wall=8.634 prompt_n=761 cache_n=0 pred_n=64 tps=17.088490169506972 sha=ae691a6e9137 lp=- code=-
+[2026-12-18T12:42:05.826Z] TL short_decode_off request_done rc=0 wall_total_s=8
+[2026-12-18T12:42:05Z] [S702] request rc=0 wall_total_s=8
+[2026-12-18T12:42:06Z] [S702] server stopped; draining 5 s
+[2026-12-18T12:42:11Z] [S702] census OFF probe: new_files=[] banner_lines=0 completion_tokens=64
+assert_or_UR=0
+[2026-12-18T12:42:11Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T12:42:11.271Z] TL short_decode_off end rc=0
+[2026-12-18T12:42:11Z] [S702] ==== short_decode_off END rc=0
+[2026-12-18T12:42:12Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-18T12:42:12Z] [S702] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-18T12:42:12Z] [S702] bin re-check MATCH: p007census2 libllama=cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+    version: 1.1.0-dev (build 12988, commit 54dfcb425)
+[2026-12-18T12:42:12Z] [S702] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt sha256=136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd
+[2026-12-18T12:42:12Z] [S702] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/runs/k40_verify_off/conditions.txt
+[2026-12-18T12:42:12.797Z] TL k40_verify_off start variant=dflash census=0 npred=32 fixture_sha=136579bd7f13aca8
+[2026-12-18T12:42:12Z] [S702] ==== k40_verify_off START variant=dflash census=0 npred=32
+[2026-12-18T12:42:26Z] [S702] server healthy (variant=dflash) load_s=14 pid=362758
+[2026-12-18T12:42:26.904Z] TL k40_verify_off server_healthy variant=dflash load_s=14 pid=362758
+[2026-12-18T12:42:26.912Z] TL k40_verify_off request_send npred=32
+RES id=k40_verify_off wall=205.624 prompt_n=40087 cache_n=0 pred_n=32 tps=13.770476365198363 sha=d17ff43c0e7d lp=- code=-
+[2026-12-18T12:45:52.585Z] TL k40_verify_off request_done rc=0 wall_total_s=206
+[2026-12-18T12:45:52Z] [S702] request rc=0 wall_total_s=206
+[2026-12-18T12:45:52Z] [S702] server stopped; draining 5 s
+[2026-12-18T12:45:57Z] [S702] census OFF probe: new_files=[] banner_lines=0 completion_tokens=32
+[2026-12-18T12:45:57Z] [S702] acceptance lines: 1 (last: 3.39.713.733 I slot print_timing: id  0 | task 0 | draft acceptance = 0.64516 (   20 accepted /    31 generated), mean l)
+assert_or_UR=0
+[2026-12-18T12:45:58Z] [S702] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[2026-12-18T12:45:58.162Z] TL k40_verify_off end rc=0
+[2026-12-18T12:45:58Z] [S702] ==== k40_verify_off END rc=0

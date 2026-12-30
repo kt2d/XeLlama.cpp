@@ -1,0 +1,44 @@
+# S5-06 recovery log (three incidents during phase A/B; all resolved before final commit)
+
+Final stage2 commit: e2a32859139e80a43042838fe6f9cc8f7fdb6062 (parent d54627ec7, verified
+15-file diff, -x trailer intact). Superseded/tainted commits never reached any surviving ref.
+
+## Incident 1 — `git add -A` in s506_phaseA2.sh attempt 1 (tainted commit 44b996995)
+- The nested repo working tree carries untracked build dirs (p005s1/, p005base/, ...).
+  `git add -A` during conflict resolution staged 200+ p005s1/ui/** build artifacts into the
+  cherry-pick commit (44b996995 "sycl: XMX enablement 2/4 ... (#32730)").
+- Detected immediately after by the numstat dump (p005s1 paths in the commit).
+- Recovery: `git reset d54627ec7` (mixed) + `git restore .`; verified tracked-dirty 0, all six
+  build dirs intact, p005s1/bin/libllama.so sha256 = stage1 handoff
+  398088a0682fe6677d3e8a01586e752af58e5d0e6763e9f7e8364f03caecb037.
+- Script fix: path-scoped `git add` of only the 5 resolved files + hard guard
+  `files in commit == 15` (exit 49 otherwise).
+
+## Incident 2 — leftover untracked layout.hpp blocked retry (exit 128)
+- reset --mixed of the tainted commit left 32730's new file ggml/src/ggml-sycl/layout.hpp on
+  disk as untracked; the retry cherry-pick aborted with
+  "The following untracked working tree files would be overwritten by merge: layout.hpp".
+- Recovery: `rm ggml/src/ggml-sycl/layout.hpp` (content is reproduced by the cherry-pick
+  itself; byte-identity vs upstream ref verified post-facto: `git diff refs/research/p005-32730..HEAD
+  -- ggml/src/ggml-sycl/layout.hpp` empty).
+
+## Incident 3 — link failure of p005s2 attempt 1 (56 undefined refs) -> Phase A3 trait fix
+- Dropping the 12 deleted-type GROUPED_GEMM_ESIMD_INSTANCE lines left them still *referenced*
+  via fused-gemm.cpp:1170-1173/:1293, gated by the compile-time trait
+  ggml_sycl_grouped_gemm_esimd_has<> (fused-gemm-esimd.hpp hunk adds exactly the same 15 types).
+  7 of the 12 dropped types are dispatched in fused-gemm.cpp (q4_1/q5_0/q5_1/q1_0/q2_0/mxfp4/
+  nvfp4) -> 56 undefined refs at {half,bf16}x{NW8,NW16}x2 link stages. See linkfail_attempt1*.txt.
+- Fix (same deletion-side policy, design arbitration recorded in report.md section 4): drop the
+  same 12 entries from the has<> trait, keep adopted q4_0 + sycl::half + sycl::ext::oneapi::bfloat16.
+  `if constexpr` then elides esimd calls; :1293 `covered = ...has<type>` correctly reports
+  uncovered -> joint_matrix fallback path.
+- Amended into the cherry-pick commit (`git commit --amend --no-edit`, message + -x trailer
+  preserved): 980f9bbea85726c9c8dd2f39ae5674e28c4fe6c -> e2a32859139e80a43042838fe6f9cc8f7fdb6062.
+- Full attempt-1 logs preserved on Arc (sha256 in linkfail_attempt1_excerpt.txt); build dir
+  removed and reconfigured fresh for attempt 2 (BUILD exit 0).
+
+## Cosmetic
+- s506_phaseA2.sh line using `xargs -I{} say ...` failed ("No such file or directory") because
+  `say` is a shell function not visible to xargs; the residual-marker=0 guard that ran just
+  before it is the binding check. Unmerged-remaining was separately verified 0 (cherry-pick
+  --continue exit 0). Script corrected for archival after the run.

@@ -1,0 +1,11 @@
+== measurement conditions (premise-sheet v1 hard gate 3) ==
+arm=probe phase=session ub=2048
+date=2026-12-16T00:58:12Z
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf
+bin=/mnt/nvme/XeLlama.cpp/.packet002/p003-run/argvprobe/p003_spfa0/fake-bin bin_sha=c4776e06d2aefe2c43a01bfa844ca55c4212b20e091aa2e754707768f32f3b0e
+build_mode=JIT (owner-confirmed 2026-12-16) notes=
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=0 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0

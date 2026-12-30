@@ -1,0 +1,3 @@
+content_sha256=a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72
+expect=a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72 (S7-03/S9-07 108k lineage (lineage_canon S9-02 S2; chain closed in W3))
+GREEDY_VERDICT: MATCH

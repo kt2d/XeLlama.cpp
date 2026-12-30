@@ -1,0 +1,77 @@
+[2026-12-18T23:54:50Z] [S707] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T23:54:50Z] [S707] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-18T23:54:50Z] [S707] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt sha256=a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02
+[2026-12-18T23:54:51Z] [S707] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707/runs/k108_warm/conditions.txt
+[2026-12-18T23:54:51Z] [S707] jit before: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-18T23:54:51Z
+[2026-12-18T23:54:51Z] [S707] page cache before load: buff/cache=24869400 kB
+[2026-12-18T23:54:51Z] [S707] ==== k108_warm START ablate=NONE census=0 npred=32 (P007_ABLATE=unset)
+[2026-12-18T23:54:51.116Z] TL k108_warm start ablate=base census=0 npred=32 mask=0 fixture_sha=a2324a90c3bbe5f2
+[2026-12-18T23:54:51Z] [S707] vram poller started pid=429379 -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707/runs/k108_warm/vram_poll.tsv
+[2026-12-18T23:55:07Z] [S707] server healthy load_s=16 pid=429386
+[2026-12-18T23:55:07.229Z] TL k108_warm server_healthy load_s=16 pid=429386
+[2026-12-18T23:55:07Z] [S707] vram post-load: OK used=35172839424 total=42748346368
+[2026-12-18T23:55:07.363Z] TL k108_warm request_send npred=32
+RES id=k108_warm wall=663.305 prompt_n=109158 cache_n=0 pred_n=32 tps=8.634250903532578 sha=a2433232ff18 lp=- code=-
+[2026-12-19T00:06:10.717Z] TL k108_warm request_done rc=0 wall_total_s=663
+[2026-12-19T00:06:10Z] [S707] request rc=0 wall_total_s=663
+[2026-12-19T00:06:11Z] [S707] server stopped; draining 5 s
+[2026-12-19T00:06:16Z] [S707] vram poller stopped
+[2026-12-19T00:06:16Z] [S707] jit after: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T00:06:16Z
+[2026-12-19T00:06:16Z] [S707] census OFF probe: new_files=[] banner_lines=0 completion_tokens=32
+[2026-12-19T00:06:16Z] [S707] acceptance lines: 1 (last: 11.19.511.347 I slot print_timing: id  0 | task 0 | draft acceptance = 0.66667 (   20 accepted /    30 generated), mean )
+assert_or_UR=0
+[2026-12-19T00:06:16Z] [S707] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-19T00:06:16.326Z] TL k108_warm end rc=0
+[2026-12-19T00:06:16Z] [S707] ==== k108_warm END rc=0
+[2026-12-19T00:06:17Z] [S707] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-19T00:06:17Z] [S707] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-19T00:06:17Z] [S707] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt sha256=a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02
+[2026-12-19T00:06:17Z] [S707] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707/runs/k108_base/conditions.txt
+[2026-12-19T00:06:17Z] [S707] jit before: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T00:06:17Z
+[2026-12-19T00:06:17Z] [S707] page cache before load: buff/cache=24870580 kB
+[2026-12-19T00:06:17Z] [S707] ==== k108_base START ablate=NONE census=1 npred=32 (P007_ABLATE=unset)
+[2026-12-19T00:06:17.684Z] TL k108_base start ablate=base census=1 npred=32 mask=0 fixture_sha=a2324a90c3bbe5f2
+[2026-12-19T00:06:17Z] [S707] vram poller started pid=435002 -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707/runs/k108_base/vram_poll.tsv
+[2026-12-19T00:06:33Z] [S707] server healthy load_s=16 pid=435009
+[2026-12-19T00:06:33.805Z] TL k108_base server_healthy load_s=16 pid=435009
+[2026-12-19T00:06:33Z] [S707] vram post-load: OK used=35247026176 total=42748346368
+[2026-12-19T00:06:33.938Z] TL k108_base request_send npred=32
+RES id=k108_base wall=1009.003 prompt_n=109158 cache_n=0 pred_n=32 tps=7.19087695760027 sha=a2433232ff18 lp=- code=-
+[2026-12-19T00:23:22.990Z] TL k108_base request_done rc=0 wall_total_s=1009
+[2026-12-19T00:23:22Z] [S707] request rc=0 wall_total_s=1009
+[2026-12-19T00:23:23Z] [S707] server stopped; draining 5 s
+[2026-12-19T00:23:28Z] [S707] vram poller stopped
+[2026-12-19T00:23:28Z] [S707] jit after: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T00:23:28Z
+[2026-12-19T00:23:28Z] [S707] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707/census/k108_base.tsv wall=entry+wait' rows=17628 cols=59
+[2026-12-19T00:23:28Z] [S707] acceptance lines: 1 (last: 17.05.224.481 I slot print_timing: id  0 | task 0 | draft acceptance = 0.66667 (   20 accepted /    30 generated), mean )
+assert_or_UR=0
+[2026-12-19T00:23:28Z] [S707] C1 check rc=0 -> VERDICT: PASS-BASE
+[2026-12-19T00:23:28Z] [S707] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-19T00:23:28.808Z] TL k108_base end rc=0
+[2026-12-19T00:23:28Z] [S707] ==== k108_base END rc=0
+[2026-12-19T00:23:29Z] [S707] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-19T00:23:30Z] [S707] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-19T00:23:30Z] [S707] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt sha256=a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02
+[2026-12-19T00:23:30Z] [S707] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707/runs/k108_K2_fa/conditions.txt
+[2026-12-19T00:23:30Z] [S707] jit before: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T00:23:30Z
+[2026-12-19T00:23:30Z] [S707] page cache before load: buff/cache=24877072 kB
+[2026-12-19T00:23:30Z] [S707] ==== k108_K2_fa START ablate=fa census=1 npred=32 (P007_ABLATE=fa)
+[2026-12-19T00:23:30.140Z] TL k108_K2_fa start ablate=fa census=1 npred=32 mask=32 fixture_sha=a2324a90c3bbe5f2
+[2026-12-19T00:23:30Z] [S707] vram poller started pid=444465 -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707/runs/k108_K2_fa/vram_poll.tsv
+[2026-12-19T00:23:46Z] [S707] server healthy load_s=16 pid=444472
+[2026-12-19T00:23:46.260Z] TL k108_K2_fa server_healthy load_s=16 pid=444472
+[2026-12-19T00:23:46Z] [S707] vram post-load: OK used=35226370048 total=42748346368
+[2026-12-19T00:23:46.417Z] TL k108_K2_fa request_send npred=32
+RES id=k108_K2_fa wall=818.822 prompt_n=109158 cache_n=0 pred_n=32 tps=6.060241142859824 sha=1992c1b0e969 lp=- code=-
+[2026-12-19T00:37:25.289Z] TL k108_K2_fa request_done rc=0 wall_total_s=819
+[2026-12-19T00:37:25Z] [S707] request rc=0 wall_total_s=819
+[2026-12-19T00:37:25Z] [S707] server stopped; draining 5 s
+[2026-12-19T00:37:30Z] [S707] vram poller stopped
+[2026-12-19T00:37:30Z] [S707] jit after: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-19T00:37:30Z
+[2026-12-19T00:37:30Z] [S707] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s707/census/k108_K2_fa.tsv wall=entry+wait' rows=22828 cols=59
+[2026-12-19T00:37:30Z] [S707] acceptance lines: 1 (last: 13.55.069.915 I slot print_timing: id  0 | task 0 | draft acceptance = 0.00000 (    0 accepted /    87 generated), mean )
+assert_or_UR=0
+[2026-12-19T00:37:30Z] [S707] C1 check rc=0 -> VERDICT: PASS-FIRING
+[2026-12-19T00:37:31Z] [S707] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-19T00:37:31.630Z] TL k108_K2_fa end rc=0
+[2026-12-19T00:37:31Z] [S707] ==== k108_K2_fa END rc=0

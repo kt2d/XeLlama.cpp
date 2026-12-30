@@ -1,0 +1,1 @@
+17.05.224.481 I slot print_timing: id  0 | task 0 | draft acceptance = 0.66667 (   20 accepted /    30 generated), mean len =  3.00

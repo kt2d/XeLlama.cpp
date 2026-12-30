@@ -1,0 +1,1 @@
+79ab8b248104ee353ba9d19885c6c218e90b613f campaign: premise sheet v1 record completion (indexer_k type, reserve ctx-slice)

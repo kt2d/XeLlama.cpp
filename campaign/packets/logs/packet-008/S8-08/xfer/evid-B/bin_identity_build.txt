@@ -1,0 +1,10 @@
+f4bb1f5e62a34ef1296818060ec94835738c255b987d6b44e963685348b32784  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/llama-server
+a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama.so
+a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama.so.1
+a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama.so.1.1.0
+303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libggml-sycl.so
+303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libggml-sycl.so.1
+303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libggml-sycl.so.1.1.1
+e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama-common.so
+e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama-common.so.1
+e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa  /mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/libllama-common.so.1.1.0

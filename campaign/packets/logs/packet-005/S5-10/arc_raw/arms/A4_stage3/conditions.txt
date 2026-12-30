@@ -1,0 +1,11 @@
+== measurement conditions (premise-sheet v1 hard gate 3) ==
+arm=A4_stage3 phase=accuracy ub=2048
+date=2026-12-17T15:23:12Z
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf
+bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p005s3/bin/llama-server bin_sha=218cd5b2e4406199eb233b97eff14de2bf50ebb5d3e38e22af664cc00a151f44
+build_mode=JIT (owner-confirmed 2026-12-16) notes=bin=p005s3@build 12980@341a3e925 (stage3, S5-08) libllama=520106fb49155346771b640a4dee75e3a0f17c991f139d372051c31dc1dfff30; VERB=4; accuracy phase only
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0

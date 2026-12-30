@@ -1,0 +1,6 @@
+banner_lines_p006=1 banner_lines_p008=1
+tsv=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s803/census/w1_short_verify_on.tsv
+rows=5717
+cols=64
+rows_including_header=5718
+sha256:7af8c86d14b6883ac8e392f4afc7c11fa78f70f434ccf319f7814090ed404e05  /mnt/nvme/XeLlama.cpp/.packet002/p008-run/s803/census/w1_short_verify_on.tsv

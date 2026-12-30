@@ -1,0 +1,37 @@
+[2026-12-18T03:06:32Z] start: bundle sha256: a055a46c481f896034e998dceceaa7db53c0293260c805630591d17c33745a09
+p006-s602.bundle: OK
+[2026-12-18T03:06:32Z] bundle verify exit=0
+/mnt/nvme/XeLlama.cpp/.packet002/s602/p006-s602.bundle is okay
+The bundle contains this ref:
+bba7cbd4ea63ca58dda87f36d586e4733f41b3ce refs/heads/p006-gdn-fuse
+The bundle requires this ref:
+79ab8b248104ee353ba9d19885c6c218e90b613f 
+[2026-12-18T03:06:32Z] nest state before: branch=p006-gdn-fuse HEAD=79ab8b248104ee353ba9d19885c6c218e90b613f
+[2026-12-18T03:06:32Z] tracked dirty before: 0
+[2026-12-18T03:06:32Z] fetch --no-tags exit=0
+From /mnt/nvme/XeLlama.cpp/.packet002/s602/p006-s602.bundle
+ * branch                p006-gdn-fuse -> FETCH_HEAD
+[2026-12-18T03:06:32Z] FETCH_HEAD=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce (expect bba7cbd4ea63ca58dda87f36d586e4733f41b3ce)
+[2026-12-18T03:06:32Z] graft detector: bounded range count nest side = 1 (expect 1)
+[2026-12-18T03:06:32Z] ff-only merge exit=0
+Updating 79ab8b248..bba7cbd4e
+Fast-forward
+ ggml/src/ggml-sycl/ggml-sycl.cpp | 241 +++++++++++++++++++++++++++++++++++++++
+ p006_census/README.md            | 112 ++++++++++++++++++
+ p006_census/build_microbench.sh  |  17 +++
+ p006_census/microbench_sycl.cpp  | 198 ++++++++++++++++++++++++++++++++
+ 4 files changed, 568 insertions(+)
+ create mode 100644 p006_census/README.md
+ create mode 100755 p006_census/build_microbench.sh
+ create mode 100644 p006_census/microbench_sycl.cpp
+[2026-12-18T03:06:33Z] HEAD count after: 12987 (was 12986 at BASE; +1 expected)
+[2026-12-18T03:06:33Z] === static census gates (S6-02 acceptance) ===
+[2026-12-18T03:06:33Z] census block lines: 206
+[2026-12-18T03:06:33Z] fopen occurrences inside census block: 1 (expect 1)
+[2026-12-18T03:06:33Z] getenv(GGML_SYCL_GRAPH_CENSUS) occurrences in file: 1 (expect 1)
+[2026-12-18T03:06:33Z] ctor lines: unset-guard=3 enabled=true@6 fopen@19 (guard returns before fopen)
+[2026-12-18T03:06:33Z] diff numstat (BASE..HEAD, ggml-sycl.cpp): 241	0	ggml/src/ggml-sycl/ggml-sycl.cpp
+[2026-12-18T03:06:33Z] purely additive diff (0 deleted lines): PASS
+[2026-12-18T03:06:33Z] service state before: systemctl=inactive pgrep=0
+[2026-12-18T03:06:33Z] nest state after: HEAD=bba7cbd4ea63ca58dda87f36d586e4733f41b3ce tracked-dirty=0
+[2026-12-18T03:06:33Z] === PHASE A DONE (gates PASS) ===

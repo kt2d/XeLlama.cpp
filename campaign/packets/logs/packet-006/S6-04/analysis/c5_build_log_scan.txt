@@ -1,0 +1,10 @@
+77cceca9a5e93fdaaf1853921d981bc756e1fbe4fb53d8b1c419db8d37a861d7  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census-build.log
+total_lines=282223
+total_warnings=15814
+total_errors=0
+-- warnings attributed to ggml-sycl.cpp inside the census line regions --
+   (instrumented-file regions: namespace 6785-6990; call sites 6993-6995/7018/7044/7084/7096/7138-7139)
+census_region_warning_lines_count=0
+-- any warning/error mentioning census identifiers or the microbench TU --
+census_identifier_warning_error_count=0
+C5_DONE

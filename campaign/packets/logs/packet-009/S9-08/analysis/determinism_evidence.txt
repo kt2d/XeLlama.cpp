@@ -1,0 +1,7 @@
+# S9-08 determinism evidence (2026-12-20T19:22Z)
+# command: python3 s908_analyze.py   (run 3x; diffs below must all be empty)
+diff(analysis-out.txt, rerun1):
+(empty)
+diff(analysis-out.txt, rerun2):
+(empty)
+sha256 analysis-out.txt: 9dd38ae7b1601132364a3e1d252188f24adffab1eed35579a5df87a12f1cf863

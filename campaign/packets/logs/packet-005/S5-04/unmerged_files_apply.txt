@@ -1,0 +1,2 @@
+ggml/src/ggml-sycl/esimd.hpp
+ggml/src/ggml-sycl/ggml-sycl.cpp

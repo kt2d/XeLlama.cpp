@@ -1,0 +1,212 @@
+# S8-05 発火・読み量表 -- raw recount generator (fa_reads.py)
+# KV 名目 26.0 KiB/token [cited P:33]; FA 層 16 [cited P:31] -> 1664 B/row/FA-layer [logical 分解]
+# arithmetic self-check: 1024 elem/layer/token (D=256 x head_kv=4 [cited FD]) x 1.625 B (q8_0 1.0625 + q4_0 0.5625 incl. block scale) x 16 layers = 26624 B = 26.0 KiB == premise nominal: OK
+
+== 1) raw row recount + schema (asserted against S8-03/S8-04 canon) ==
+  w1_short_verify_on   rows= 5717 (canon  5717) cols=64  [measured]
+  w1_short_decode_on   rows=17284 (canon 17284) cols=64  [measured]
+  w1_k40_verify_on     rows= 8655 (canon  8655) cols=64  [measured]
+  w1_k40_decode_on     rows=13892 (canon 13892) cols=64  [measured]
+  w2_k108_verify_on    rows=17628 (canon 17628) cols=64  [measured]
+  w2_k108_decode_on    rows=22596 (canon 22596) cols=64  [measured]
+
+== 2) round windows (S7-02 definitions ported via s803/s804) + span/busy/gap/F-wall [measured] ==
+  arm                  dev    nR(exp)      span med  busy%   gap%  | F n  F wall/R mean   median  share%
+  w1_short_verify_on   dev0(B60) nR=20(exp 20 OK) span= 144.5  37.3%  62.7% | 319     7.03 ms     6.97 ms   4.4% cov0=Y
+  w1_short_verify_on   dev1(A770) nR=20(exp 20 OK) span= 144.5  45.3%  54.7% | 319    13.95 ms    13.98 ms   8.8% cov0=Y
+  w1_short_decode_on   dev0(B60) nR=64(exp 64 OK) span=  89.6  49.3%  50.7% | 1023     6.52 ms     6.44 ms   7.1% cov0=Y
+  w1_short_decode_on   dev1(A770) nR=64(exp 64 OK) span=  89.6  40.4%  59.6% | 1023     8.27 ms     8.17 ms   9.0% cov0=Y
+  w1_k40_verify_on     dev0(B60) nR=12(exp 12 OK) span= 232.5  26.6%  73.4% | 191    17.17 ms    16.68 ms   6.7% cov0=Y
+  w1_k40_verify_on     dev1(A770) nR=12(exp 12 OK) span= 232.5  57.9%  42.1% | 191    92.23 ms    91.45 ms  35.7% cov0=Y
+  w1_k40_decode_on     dev0(B60) nR=32(exp 32 OK) span=  93.7  47.5%  52.5% | 511     9.68 ms     9.07 ms   9.7% cov0=Y
+  w1_k40_decode_on     dev1(A770) nR=32(exp 32 OK) span=  93.7  43.3%  56.7% | 511    13.90 ms    10.25 ms  14.0% cov0=Y
+  w2_k108_verify_on    dev0(B60) nR=12(exp 12 OK) span= 389.6  21.1%  78.9% | 191    31.91 ms    32.75 ms   8.1% cov0=Y
+  w2_k108_verify_on    dev1(A770) nR=12(exp 12 OK) span= 389.7  68.5%  31.5% | 191   213.78 ms   228.78 ms  54.2% cov0=Y
+  w2_k108_decode_on    dev0(B60) nR=32(exp 32 OK) span=  98.9  46.4%  53.6% | 511    13.07 ms    12.09 ms  12.0% cov0=Y
+  w2_k108_decode_on    dev1(A770) nR=32(exp 32 OK) span=  98.9  45.0%  55.0% | 511    20.05 ms    12.14 ms  18.3% cov0=Y
+
+== 2b) S7-02/S7-03 raw census: per-round F wall mean/median [measured S7 raw; for sec 7 delta explanation] ==
+  k108_decode_on     dev0(B60) nR=32 F wall/R mean=  13.10 median=  12.09 max-round=  42.16 ms
+  k108_decode_on     dev1(A770) nR=32 F wall/R mean=  20.87 median=  12.14 max-round= 290.07 ms
+  k108_verify_on     dev0(B60) nR=12 F wall/R mean=  31.89 median=  32.73 max-round=  40.66 ms
+  k108_verify_on     dev1(A770) nR=12 F wall/R mean= 213.81 median= 228.93 max-round= 260.94 ms
+  k40_decode_on      dev0(B60) nR=32 F wall/R mean=   9.69 median=   9.06 max-round=  26.20 ms
+  k40_decode_on      dev1(A770) nR=32 F wall/R mean=  13.88 median=  10.21 max-round= 125.98 ms
+  k40_verify_on      dev0(B60) nR=12 F wall/R mean=  17.12 median=  16.66 max-round=  25.43 ms
+  k40_verify_on      dev1(A770) nR=12 F wall/R mean=  92.19 median=  91.58 max-round= 129.07 ms
+  short_decode_on    dev0(B60) nR=64 F wall/R mean=   6.51 median=   6.43 max-round=   8.86 ms
+  short_decode_on    dev1(A770) nR=64 F wall/R mean=   8.30 median=   8.20 max-round=  13.92 ms
+  short_verify_on    dev0(B60) nR=20 F wall/R mean=   7.04 median=   6.98 max-round=   8.22 ms
+  short_verify_on    dev1(A770) nR=20 F wall/R mean=  13.96 median=  13.98 max-round=  14.45 ms
+
+== 3) FA firing matrix (in-round buckets, recount) [measured] ==
+  w1_short_verify_on dev0(B60) FA-row buckets: warm=33 pre=0 rnd=338 (prod=319 tail=0) post=1 drafter=19 pfshaped=16
+    prod:
+    b=4 (Xe2(DPAS)  ) sp=0 q=4     n_kv=1024    eff=1024   cap=1027  x255
+    b=4 (Xe2(DPAS)  ) sp=0 q=4     n_kv=768     eff=768    cap=771   x48
+    b=4 (Xe2(DPAS)  ) sp=0 q=4     n_kv=768     eff=768    cap=1027  x16
+    drafter: TILE sp=0 q=4 n_kv=768 x3; TILE sp=0 q=4 n_kv=1024 x16
+  w1_short_verify_on dev1(A770) FA-row buckets: warm=32 pre=0 rnd=319 (prod=319 tail=0) post=1 drafter=0 pfshaped=16
+    prod:
+    b=9 (TILE       ) sp=0 q=4     n_kv=1024    eff=1024   cap=1027  x255
+    b=9 (TILE       ) sp=0 q=4     n_kv=768     eff=768    cap=771   x48
+    b=9 (TILE       ) sp=0 q=4     n_kv=768     eff=768    cap=1027  x16
+  w1_short_decode_on dev0(B60) FA-row buckets: warm=45 pre=3 rnd=1023 (prod=1007 tail=16) post=1 drafter=0 pfshaped=16
+    prod:
+    b=4 (Xe2(DPAS)  ) sp=0 q=1     n_kv=1024    eff=1024   cap=1027  x895
+    b=4 (Xe2(DPAS)  ) sp=0 q=1     n_kv=768     eff=768    cap=771   x96
+    b=4 (Xe2(DPAS)  ) sp=0 q=1     n_kv=768     eff=768    cap=1027  x16
+    tail(in-round): Xe2(DPAS) sp=0 q=4 n_kv=768 eff=768 cap=771 x16
+  w1_short_decode_on dev1(A770) FA-row buckets: warm=45 pre=3 rnd=1023 (prod=1007 tail=16) post=1 drafter=0 pfshaped=16
+    prod:
+    b=5 (sg8        ) sp=0 q=1     n_kv=1024    eff=1024   cap=1027  x895
+    b=5 (sg8        ) sp=0 q=1     n_kv=768     eff=768    cap=771   x96
+    b=5 (sg8        ) sp=0 q=1     n_kv=768     eff=768    cap=1027  x16
+    tail(in-round): TILE sp=0 q=4 n_kv=768 eff=768 cap=771 x16
+  w1_k40_verify_on dev0(B60) FA-row buckets: warm=337 pre=0 rnd=202 (prod=191 tail=0) post=1 drafter=11 pfshaped=320
+    prod:
+    b=4 (Xe2(DPAS)  ) sp=0 q=4     n_kv=40192   eff=40192  cap=2051  x176
+    b=4 (Xe2(DPAS)  ) sp=0 q=2     n_kv=40192   eff=40192  cap=2051  x15
+    drafter: TILE sp=0 q=4 n_kv=2304 x11
+  w1_k40_verify_on dev1(A770) FA-row buckets: warm=336 pre=0 rnd=191 (prod=191 tail=0) post=1 drafter=0 pfshaped=320
+    prod:
+    b=9 (TILE       ) sp=0 q=4     n_kv=40192   eff=40192  cap=2051  x176
+    b=8 (VEC        ) sp=0 q=2     n_kv=40192   eff=40192  cap=2051  x15
+  w1_k40_decode_on dev0(B60) FA-row buckets: warm=351 pre=1 rnd=511 (prod=495 tail=16) post=1 drafter=0 pfshaped=320
+    prod:
+    b=1 (sparse->Xe2) sp=1 q=1     n_kv=40192   eff=2560   cap=2051  x495
+    tail(in-round): Xe2(DPAS) sp=0 q=4 n_kv=40192 eff=40192 cap=2051 x16
+  w1_k40_decode_on dev1(A770) FA-row buckets: warm=351 pre=1 rnd=511 (prod=495 tail=16) post=1 drafter=0 pfshaped=320
+    prod:
+    b=2 (sparse->sg8) sp=1 q=1     n_kv=40192   eff=2560   cap=2051  x495
+    tail(in-round): TILE sp=0 q=4 n_kv=40192 eff=40192 cap=2051 x16
+  w2_k108_verify_on dev0(B60) FA-row buckets: warm=881 pre=0 rnd=201 (prod=191 tail=0) post=1 drafter=10 pfshaped=864
+    prod:
+    b=4 (Xe2(DPAS)  ) sp=0 q=4     n_kv=109312  eff=109312 cap=2051  x176
+    b=1 (sparse->Xe2) sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x15
+    drafter: TILE sp=0 q=4 n_kv=2304 x10
+  w2_k108_verify_on dev1(A770) FA-row buckets: warm=880 pre=0 rnd=191 (prod=191 tail=0) post=1 drafter=0 pfshaped=864
+    prod:
+    b=9 (TILE       ) sp=0 q=4     n_kv=109312  eff=109312 cap=2051  x176
+    b=2 (sparse->sg8) sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x15
+  w2_k108_decode_on dev0(B60) FA-row buckets: warm=896 pre=0 rnd=511 (prod=495 tail=16) post=1 drafter=0 pfshaped=864
+    prod:
+    b=1 (sparse->Xe2) sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x495
+    tail(in-round): Xe2(DPAS) sp=0 q=4 n_kv=109312 eff=109312 cap=2051 x16
+  w2_k108_decode_on dev1(A770) FA-row buckets: warm=895 pre=1 rnd=511 (prod=495 tail=16) post=1 drafter=0 pfshaped=864
+    prod:
+    b=2 (sparse->sg8) sp=1 q=1     n_kv=109312  eff=2560   cap=2051  x495
+    tail(in-round): TILE sp=0 q=4 n_kv=109312 eff=109312 cap=2051 x16
+
+== 4) hypothesis -> measured (12 cells) + R1/C1 anomaly checks [measured vs cited FD/PS] ==
+  short x verify x B60  hypo DPAS-Xe2 dense   -> measured Xe2(DPAS)                 CONFIRMED
+  short x verify x A770  hypo TILE/VEC dense   -> measured TILE                      CONFIRMED
+  short x decode x B60  hypo DPAS-Xe2 dense   -> measured Xe2(DPAS)                 CONFIRMED
+  short x decode x A770  hypo DPAS-sg8 dense   -> measured sg8                       CONFIRMED
+  40k   x verify x B60  hypo Xe2 dense        -> measured Xe2(DPAS)                 CONFIRMED
+  40k   x verify x A770  hypo TILE/VEC dense   -> measured TILE+VEC                  CONFIRMED
+  40k   x decode x B60  hypo sparse->Xe2      -> measured sparse->Xe2               CONFIRMED
+  40k   x decode x A770  hypo sparse->sg8      -> measured sparse->sg8               CONFIRMED
+  108k  x verify x B60  hypo Xe2 dense        -> measured Xe2(DPAS) +15 sparse q=1 tail rows  CONFIRMED
+  108k  x verify x A770  hypo TILE/VEC dense   -> measured TILE +15 sparse q=1 tail rows  CONFIRMED
+  108k  x decode x B60  hypo sparse->Xe2      -> measured sparse->Xe2               CONFIRMED
+  108k  x decode x A770  hypo sparse->sg8      -> measured sparse->sg8               CONFIRMED
+  R1/C1 anomaly recount (whole files): FA rows=10635 FAanom!=0=0 non-FA anom not in {0,16}=0 sparse-with-bad-branch=0 dense-with-bad-branch=0
+
+== 4b) digest families (prod rows; MEASURED-CORRECTION vs probe_spec '1 組') [measured] ==
+  w1_short_verify_on   dev0(B60) prod fams=1eb5c447bb31x160 496657d35f8ax159 | drafter=478863865c4e
+  w1_short_verify_on   dev1(A770) prod fams=1eb5c447bb31x160 f6d39b264e10x159
+  w1_short_decode_on   dev0(B60) prod fams=1eb5c447bb31x504 496657d35f8ax503
+  w1_short_decode_on   dev1(A770) prod fams=1eb5c447bb31x504 f6d39b264e10x503
+  w1_k40_verify_on     dev0(B60) prod fams=1eb5c447bb31x96 496657d35f8ax95 | drafter=478863865c4e
+  w1_k40_verify_on     dev1(A770) prod fams=1eb5c447bb31x96 f6d39b264e10x95
+  w1_k40_decode_on     dev0(B60) prod fams=1eb5c447bb31x248 496657d35f8ax247
+  w1_k40_decode_on     dev1(A770) prod fams=1eb5c447bb31x248 f6d39b264e10x247
+  w2_k108_verify_on    dev0(B60) prod fams=1eb5c447bb31x96 496657d35f8ax95 | drafter=478863865c4e
+  w2_k108_verify_on    dev1(A770) prod fams=1eb5c447bb31x96 f6d39b264e10x95
+  w2_k108_decode_on    dev0(B60) prod fams=1eb5c447bb31x248 496657d35f8ax247
+  w2_k108_decode_on    dev1(A770) prod fams=1eb5c447bb31x248 f6d39b264e10x247
+
+== 5) top-k selection rows + mask density per ctx x pass x dev [measured shape + logical density] ==
+  arm                  dev    n_kv(med)  sel rows/call  mask dens   rows read/call  within-gather  waste x
+  w1_short_verify_on   dev0(B60) 1024       1024          1.0000 (=1: mask structurally FULL)     1024            -              1.000
+  w1_short_verify_on   dev1(A770) 1024       1024          1.0000 (=1: mask structurally FULL)     1024            -              1.000
+  w1_short_decode_on   dev0(B60) 1024       1024          1.0000 (=1: mask structurally FULL)     1024            -              1.000
+  w1_short_decode_on   dev1(A770) 1024       1024          1.0000 (=1: mask structurally FULL)     1024            -              1.000
+  w1_k40_verify_on     dev0(B60) 40192      2051          0.0510     40192           -              19.596
+  w1_k40_verify_on     dev1(A770) 40192      2051          0.0510     40192           -              19.596
+  w1_k40_decode_on     dev0(B60) 40192      2051          0.0510     2560            0.801          1.248  [sparse gather]
+  w1_k40_decode_on     dev1(A770) 40192      2051          0.0510     2560            0.801          1.248  [sparse gather]
+  w2_k108_verify_on    dev0(B60) 109312     2051          0.0188     109312          -              53.297
+  w2_k108_verify_on    dev1(A770) 109312     2051          0.0188     109312          -              53.297
+  w2_k108_decode_on    dev0(B60) 109312     2051          0.0188     2560            0.801          1.248  [sparse gather]
+  w2_k108_decode_on    dev1(A770) 109312     2051          0.0188     2560            0.801          1.248  [sparse gather]
+
+== 6) 論理読取 KV バイト (D2 運用的定義) + 無駄読み倍率 -- per round (prod rows only) ==
+  KV bytes/row/FA-layer = 1664 B [logical 分解 of 名目 26.0 KiB / 16 layers, cited P]; 16 FA calls/round (asserted in sec 2)
+  arm                  dev    rows/round    論理 bytes/round  sel bytes/round  無駄読み倍率   note
+  w1_short_verify_on   dev0(B60)     15514            24.6 MiB         26.00 MiB       1.00     
+  w1_short_verify_on   dev1(A770)     15514            24.6 MiB         26.00 MiB       1.00     
+  w1_short_decode_on   dev0(B60)     15664            24.9 MiB         26.00 MiB       1.00     
+      +in-round tail rows (prod 外): 16 行 (q=4 dense full-read, prefill-tail ubatch・S8-03 補正1 同級) = +0.3 MiB/round
+  w1_short_decode_on   dev1(A770)     15664            24.9 MiB         26.00 MiB       1.00     
+      +in-round tail rows (prod 外): 16 行 (q=4 dense full-read, prefill-tail ubatch・S8-03 補正1 同級) = +0.3 MiB/round
+  w1_k40_verify_on     dev0(B60)    639723          1015.2 MiB         52.08 MiB      19.60     
+  w1_k40_verify_on     dev1(A770)    639723          1015.2 MiB         52.08 MiB      19.60     
+  w1_k40_decode_on     dev0(B60)     39600            62.8 MiB         52.08 MiB       1.25     
+      +in-round tail rows (prod 外): 16 行 (q=4 dense full-read, prefill-tail ubatch・S8-03 補正1 同級) = +31.9 MiB/round
+  w1_k40_decode_on     dev1(A770)     39600            62.8 MiB         52.08 MiB       1.25     
+      +in-round tail rows (prod 外): 16 行 (q=4 dense full-read, prefill-tail ubatch・S8-03 補正1 同級) = +31.9 MiB/round
+  w2_k108_verify_on    dev0(B60)   1606443          2549.3 MiB         52.08 MiB      53.30     MEASURED-CORRECTION-2 tail: 15/191 prod rows sparse (q=1 full-reject round; dispatch keys on q_rows only)
+  w2_k108_verify_on    dev1(A770)   1606443          2549.3 MiB         52.08 MiB      53.30     MEASURED-CORRECTION-2 tail: 15/191 prod rows sparse (q=1 full-reject round; dispatch keys on q_rows only)
+  w2_k108_decode_on    dev0(B60)     39600            62.8 MiB         52.08 MiB       1.25     
+      +in-round tail rows (prod 外): 16 行 (q=4 dense full-read, prefill-tail ubatch・S8-03 補正1 同級) = +86.7 MiB/round
+  w2_k108_decode_on    dev1(A770)     39600            62.8 MiB         52.08 MiB       1.25     
+      +in-round tail rows (prod 外): 16 行 (q=4 dense full-read, prefill-tail ubatch・S8-03 補正1 同級) = +86.7 MiB/round
+
+== 7) FA slice time [measured] + 片側待ち (busy/gap asymmetry) + S7-04 desk cross-check [cited S7] ==
+  arm                  dev    F wall/R mean  median   span    busy%  gap%   S7 mean  S7 med  d-mean%   d-med%
+  w1_short_verify_on   dev0(B60)       7.03 ms    6.97   144.5   37.3%  62.7%     7.04    6.98    -0.19%   -0.20%
+  w1_short_verify_on   dev1(A770)      13.95 ms   13.98   144.5   45.3%  54.7%    13.96   13.98    -0.07%   -0.01%
+  w1_short_decode_on   dev0(B60)       6.52 ms    6.44    89.6   49.3%  50.7%     6.51    6.43    +0.11%   +0.03%
+  w1_short_decode_on   dev1(A770)       8.27 ms    8.17    89.6   40.4%  59.6%     8.30    8.20    -0.38%   -0.31%
+  w1_k40_verify_on     dev0(B60)      17.17 ms   16.68   232.5   26.6%  73.4%    17.12   16.66    +0.32%   +0.16%
+  w1_k40_verify_on     dev1(A770)      92.23 ms   91.45   232.5   57.9%  42.1%    92.19   91.58    +0.05%   -0.14%
+  w1_k40_decode_on     dev0(B60)       9.68 ms    9.07    93.7   47.5%  52.5%     9.69    9.06    -0.10%   +0.02%
+  w1_k40_decode_on     dev1(A770)      13.90 ms   10.25    93.7   43.3%  56.7%    13.88   10.21    +0.14%   +0.35%
+  w2_k108_verify_on    dev0(B60)      31.91 ms   32.75   389.6   21.1%  78.9%    31.89   32.73    +0.06%   +0.06%
+  w2_k108_verify_on    dev1(A770)     213.78 ms  228.78   389.7   68.5%  31.5%   213.81  228.93    -0.02%   -0.07%
+  w2_k108_decode_on    dev0(B60)      13.07 ms   12.09    98.9   46.4%  53.6%    13.10   12.09    -0.26%   +0.01%
+  w2_k108_decode_on    dev1(A770)      20.05 ms   12.14    98.9   45.0%  55.0%    20.87   12.14    -3.94%   -0.01%
+  片側待ち読み: 108k verify span は同期共通 (~390 ms/round) に対し busy A770 68.5% vs B60 21.1%
+  -> B60 gap 78.9% = 片側待ち（A770 律速で B60 が待っている）。FA slice share 54.2% (A770) vs 8.1% (B60) が律速の実体。
+     busy/gap は census-ON の host 側待ちの上_limit 含む値（D4。census fprintf 代込み。S7-04 注と同文）。
+
+== 8) 整合検算: 論理 bytes/round (全モデル上界) / [F slice wall] <= microbench 帯域? (D2 裏取り) ==
+  前提: [cited P:33] KV 名目 26.0 KiB/token（-ctk q8_0 -ctv q4_0）。分子は全モデル論理（-ts 6,4 の head 按分を掛けない上界）;
+  分母の F slice wall は co-slice (idx_topk 等) を含む = FA 時間の上界 -> 検算は「物理的に不可能でない」ことの裏取り（方向は意図的に緩い）。
+  microbench: copy_pipe 1MiB bucket [cited MB]: A770 183.2 / B60 205.6 GB/s
+  w1_short_verify_on   dev0(B60) 論理     24.6 MiB/round / F wall    7.03 ms -> implied    3.7 GB/s  <= 205.6 GB/s  PASS (margin 55.96x)
+  w1_short_verify_on   dev1(A770) 論理     24.6 MiB/round / F wall   13.95 ms -> implied    1.9 GB/s  <= 183.2 GB/s  PASS (margin 99.00x)
+  w1_short_decode_on   dev0(B60) 論理     24.9 MiB/round / F wall    6.52 ms -> implied    4.0 GB/s  <= 205.6 GB/s  PASS (margin 51.41x)
+  w1_short_decode_on   dev1(A770) 論理     24.9 MiB/round / F wall    8.27 ms -> implied    3.2 GB/s  <= 183.2 GB/s  PASS (margin 58.11x)
+  w1_k40_verify_on     dev0(B60) 論理   1015.2 MiB/round / F wall   17.17 ms -> implied   62.0 GB/s  <= 205.6 GB/s  PASS (margin 3.32x)
+  w1_k40_verify_on     dev1(A770) 論理   1015.2 MiB/round / F wall   92.23 ms -> implied   11.5 GB/s  <= 183.2 GB/s  PASS (margin 15.87x)
+  w1_k40_decode_on     dev0(B60) 論理     62.8 MiB/round / F wall    9.68 ms -> implied    6.8 GB/s  <= 205.6 GB/s  PASS (margin 30.21x)
+  w1_k40_decode_on     dev1(A770) 論理     62.8 MiB/round / F wall   13.90 ms -> implied    4.7 GB/s  <= 183.2 GB/s  PASS (margin 38.64x)
+  w2_k108_verify_on    dev0(B60) 論理   2549.3 MiB/round / F wall   31.91 ms -> implied   83.8 GB/s  <= 205.6 GB/s  PASS (margin 2.45x)
+  w2_k108_verify_on    dev1(A770) 論理   2549.3 MiB/round / F wall  213.78 ms -> implied   12.5 GB/s  <= 183.2 GB/s  PASS (margin 14.65x)
+  w2_k108_decode_on    dev0(B60) 論理     62.8 MiB/round / F wall   13.07 ms -> implied    5.0 GB/s  <= 205.6 GB/s  PASS (margin 40.77x)
+  w2_k108_decode_on    dev1(A770) 論理     62.8 MiB/round / F wall   20.05 ms -> implied    3.3 GB/s  <= 183.2 GB/s  PASS (margin 55.74x)
+
+== 9) 早期終了分岐の判定（数値のみ） ==
+  条件(i) 無駄読み倍率 ≒ 1: gate 対象セルの倍率 = 108k verify 53.3 / 40k verify 19.6 (decode は 1.25 — gather 済み)。
+    verify dense が full n_kv を読む実測（sec 5/6）により 条件(i) は 成立しない（該当なし）。
+  条件(ii) いかなる 4 案もゲート到達見込みなし の証明: FA 皿 = 108k verify span の 54.2% (A770) / 40k 35.7% ->
+    ゲート (108k >=10%%, 40k >=5%%) は FA 皿の数〜半分未満の削減で到達圏。見込みなしを数値で示せない -> 条件(ii) も該当なし。
+  判定: 早期終了分岐 = 該当なし。S8-06 は正設計メモ（4 案比較）で継続。
+  S8-06 参照アンカー（実測）: 同一 108k ctx で A770 の verify dense(TILE) F slice 213.78 ms/round に対し decode sparse(sg8) 20.05 ms/round
+    -> verify FA 皿の理論的な縮小余地の上限 ≈ 193.7 ms/round (span の 49.7%)。ただし q=1 と q=2-4 の kernel 差を含む粗い上限であり、
+       S8-06 の各案期待値はここから別途按分すること（本表は上界のみを置く）。
+
+== FAIL COUNT = 0 ==

@@ -1,0 +1,2 @@
+3eb4dfbeed1a8087db2220bcd944bc5b632c207f385d55dc2466599b69b44d2a  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census-configure.log
+77cceca9a5e93fdaaf1853921d981bc756e1fbe4fb53d8b1c419db8d37a861d7  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census-build.log

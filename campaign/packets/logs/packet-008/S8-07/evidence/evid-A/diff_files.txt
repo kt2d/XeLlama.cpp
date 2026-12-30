@@ -1,0 +1,6 @@
+ggml/src/ggml-sycl/fattn-sparse-gate.hpp
+ggml/src/ggml-sycl/fattn-sparse.cpp
+ggml/src/ggml-sycl/ggml-sycl.cpp
+p008_fa/README.md
+p008_fa/build_test.sh
+p008_fa/test_s807_gate.cpp

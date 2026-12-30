@@ -1,0 +1,4 @@
+0.00.250.703 I llama_model_loader: - kv  50:        qwen35.attention.indexer.head_count u32              = 4
+0.00.250.703 I llama_model_loader: - kv  51:        qwen35.attention.indexer.key_length u32              = 128
+0.00.250.704 I llama_model_loader: - kv  52:             qwen35.attention.indexer.top_k u32              = 2048
+0.07.028.478 I operator(): creating indexer KV cache, size = 262144 cells

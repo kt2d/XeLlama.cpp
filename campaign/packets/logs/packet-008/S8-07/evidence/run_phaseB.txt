@@ -1,0 +1,51 @@
+# S8-07 Phase B (Arc) console log - FINAL amended-build run (p008-fa @ fa6f0e67f)
+# transcript of bash /mnt/nvme/XeLlama.cpp/.packet002/xfer-s807/s807_phaseB_arc.sh
+# after the owner-ruling amend (see run_phaseD.log for the amendment chain;
+# an earlier identical-shape run at 16:12-16:16Z covered tip 8a1ab2662 and was
+# superseded by this one).
+
+guard: llama-server procs=0 (expect 0)
+fa6f0e67fee5cc83670b77a8fb6fecf1fa4e9714
+
+=== neo cache prebuild ===
+398
+731680	/home/opencode/.cache/neo_compiler_cache
+
+=== cmake configure (fresh) ===
+[2026-12-19T16:27:21Z] configure rc=0
+
+=== build -j8 ===
+[2026-12-19T16:31:21Z] build rc=0
+
+=== warning hygiene ===
+total warning lines (band ~15.8k): 15828
+new-file warnings (expect 0): 0
+changed-file non-deprecated warnings: 0
+
+=== bin identity ===
+version: 1.1.0-dev (build 13008, commit fa6f0e67f)
+built with IntelLLVM 2026.2.0 for Linux x86_64
+1f06011156401db900a5eb96a95560e5814d6fee66c164a23a628516b1a5de72  llama-server
+7153f1992df51d39a0108128c8896d9c871a074dd6746336f983effecb6d42fb  libllama.so{,.1,.1.1.0}
+f32056554bf9664be109709db7b791c57433f0a60df5c18db8b5fd52a8223765  libggml-sycl.so{,.1,.1.1.1}
+
+=== neo cache postbuild (expect unchanged) ===
+398
+731680	/home/opencode/.cache/neo_compiler_cache
+
+=== smoke binary build (evidence tool) ===
+smoke built OK
+[2026-12-19T16:31:21Z] PHASE-B-DONE
+
+# identity addendum (see bin_identity_addendum.txt):
+# llama_commit()/LLAMA_BUILD_NUMBER live in libllama-common.so.1.1.0
+# (aefe831a3e06...), NOT in libllama.so - the two S8-07 builds (8a1ab2662 /
+# fa6f0e67f) legitimately share libllama.so 7153f199... because the delta is
+# (comment + README) only; the code-affecting artifact is libggml-sycl.so
+# (e09d16c6... -> f3205655...) and the commit string is proven by
+# --version + libllama-common. The 2-point protocol (--version + libllama.so)
+# remains satisfied; libggml-sycl + libllama-common shas are recorded as
+# belt-and-braces.
+# identity vs baseline: p008-probe build12989@9d4a7a986 libllama f92408ee...
+# -> different build (campaign-tip lineage + S8-07, no probe/census);
+# measurement arms = p008-fa-meas (README sec.6, F-09).

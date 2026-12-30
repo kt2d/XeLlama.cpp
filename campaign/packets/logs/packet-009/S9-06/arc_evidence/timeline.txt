@@ -1,0 +1,52 @@
+2026-12-20T16:01:39Z S906 pre-window guards GREEN, launching batch
+2026-12-20T16:01:40.699Z W2_d_short begin mode=base variant=dflash fixture=short
+2026-12-20T16:01:41.332Z W2_d_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:01:41Z]
+2026-12-20T16:01:57.532Z W2_d_short server_healthy variant=dflash load_s=16 pid=632797
+2026-12-20T16:01:57.904Z W2_d_short ask_begin
+2026-12-20T16:02:08.808Z W2_d_short ask_end rc=0 wall_s=11
+2026-12-20T16:02:14.161Z W2_d_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:14Z]
+2026-12-20T16:02:14.390Z W2_d_short end wall_s=33
+2026-12-20T16:02:15.593Z OFF_d_short begin mode=off variant=dflash fixture=short
+2026-12-20T16:02:16.141Z OFF_d_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:16Z]
+2026-12-20T16:02:30.315Z OFF_d_short server_healthy variant=dflash load_s=14 pid=633772
+2026-12-20T16:02:30.687Z OFF_d_short ask_begin
+2026-12-20T16:02:39.266Z OFF_d_short ask_end rc=0 wall_s=9
+2026-12-20T16:02:44.388Z OFF_d_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:44Z]
+2026-12-20T16:02:44.609Z OFF_d_short end wall_s=28
+2026-12-20T16:02:45.803Z W2_n_short begin mode=base variant=nospec fixture=short
+2026-12-20T16:02:46.360Z W2_n_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:46Z]
+2026-12-20T16:03:00.532Z W2_n_short server_healthy variant=nospec load_s=14 pid=634744
+2026-12-20T16:03:00.902Z W2_n_short ask_begin
+2026-12-20T16:03:13.293Z W2_n_short ask_end rc=0 wall_s=13
+2026-12-20T16:03:18.556Z W2_n_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:18Z]
+2026-12-20T16:03:18.776Z W2_n_short end wall_s=32
+2026-12-20T16:03:19.978Z OFF_n_short begin mode=off variant=nospec fixture=short
+2026-12-20T16:03:20.535Z OFF_n_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:20Z]
+2026-12-20T16:03:34.712Z OFF_n_short server_healthy variant=nospec load_s=14 pid=635704
+2026-12-20T16:03:35.865Z OFF_n_short ask_begin
+2026-12-20T16:03:43.802Z OFF_n_short ask_end rc=0 wall_s=8
+2026-12-20T16:03:49.532Z OFF_n_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:49Z]
+2026-12-20T16:03:49.280Z OFF_n_short end wall_s=29
+2026-12-20T16:03:50.477Z W2_d_k40 begin mode=base variant=dflash fixture=k40
+2026-12-20T16:03:51.320Z W2_d_k40 JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:51Z]
+2026-12-20T16:04:07.223Z W2_d_k40 server_healthy variant=dflash load_s=16 pid=636666
+2026-12-20T16:04:07.594Z W2_d_k40 ask_begin
+2026-12-20T16:09:09.294Z W2_d_k40 ask_end rc=0 wall_s=302
+2026-12-20T16:09:14.675Z W2_d_k40 JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:09:14Z]
+2026-12-20T16:09:14.907Z W2_d_k40 end wall_s=323
+2026-12-20T16:09:16.104Z OFF_d_k40 begin mode=off variant=dflash fixture=k40
+2026-12-20T16:09:16.649Z OFF_d_k40 JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:09:16Z]
+2026-12-20T16:09:30.823Z OFF_d_k40 server_healthy variant=dflash load_s=14 pid=637782
+2026-12-20T16:09:31.198Z OFF_d_k40 ask_begin
+2026-12-20T16:12:56.142Z OFF_d_k40 ask_end rc=0 wall_s=205
+2026-12-20T16:13:01.523Z OFF_d_k40 JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:13:01Z]
+2026-12-20T16:13:01.754Z OFF_d_k40 end wall_s=225
+2026-12-20T16:13:02.950Z W2_n_k40 begin mode=base variant=nospec fixture=k40
+2026-12-20T16:13:03.495Z W2_n_k40 JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:13:03Z]
+2026-12-20T16:13:17.672Z W2_n_k40 server_healthy variant=nospec load_s=14 pid=638886
+2026-12-20T16:13:18.443Z W2_n_k40 ask_begin
+2026-12-20T16:18:09.369Z W2_n_k40 ask_end rc=0 wall_s=291
+2026-12-20T16:18:14.656Z W2_n_k40 JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:18:14Z]
+2026-12-20T16:18:14.888Z W2_n_k40 end wall_s=311
+2026-12-20T16:19:34Z S906 post-window snapshot taken
+2026-12-20T16:20:01Z S906 post-window snapshot taken

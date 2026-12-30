@@ -1,0 +1,24 @@
+== p003 phase1 verdict (<=34k accuracy repeat-control) ==
+rule: stop iff within-arm run-to-run instability (packet-003 stop condition / 10_plan.md D5)
+bbase id=greedy-a: SAME sha1=c1a52bcedcb2.. sha2=c1a52bcedcb2.. prompt_n=773/773
+bbase id=greedy-b: SAME sha1=397f53c79c5c.. sha2=397f53c79c5c.. prompt_n=3818/3818
+bbase id=greedy-c: SAME sha1=8b2ffda911cc.. sha2=8b2ffda911cc.. prompt_n=11358/11358
+bbase id=needle-early-short: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=4119/4119
+bbase id=needle-late-long: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=33989/33989
+bbase id=needle-early-long: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=33989/33989
+bbase: within-arm run-to-run = STABLE (6/6 identical)
+after id=greedy-a: SAME sha1=c1a52bcedcb2.. sha2=c1a52bcedcb2.. prompt_n=773/773
+after id=greedy-b: SAME sha1=397f53c79c5c.. sha2=397f53c79c5c.. prompt_n=3818/3818
+after id=greedy-c: SAME sha1=8b2ffda911cc.. sha2=8b2ffda911cc.. prompt_n=11358/11358
+after id=needle-early-short: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=4119/4119
+after id=needle-late-long: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=33989/33989
+after id=needle-early-long: SAME sha1=473020b79dea.. sha2=473020b79dea.. prompt_n=33989/33989
+after: within-arm run-to-run = STABLE (6/6 identical)
+crossarm id=greedy-a: AGREE
+crossarm id=greedy-b: AGREE
+crossarm id=greedy-c: AGREE
+crossarm id=needle-early-short: AGREE
+crossarm id=needle-late-long: AGREE
+crossarm id=needle-early-long: AGREE
+crossarm bbase_rep1 vs after_rep1: AGREE (information only: the stop condition is within-arm run-to-run, see header)
+OVERALL=STABLE (exit 0: >=62k phase2 allowed)

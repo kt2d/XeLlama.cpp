@@ -1,0 +1,151 @@
+== 1) [COV] class-coverage raw recount: sum(11 class columns) == n_computed, per run x device ==
+  W2_d_short   dev0 Intel(R) Arc(TM) Pro B60 Graphics    rows= 2880  sum_class=    72744 n_computed=    72744 cov_gap_abs_sum=0  MATCH
+  W2_d_short   dev1 Intel(R) Arc(TM) A770 Graphics       rows= 2837  sum_class=    65025 n_computed=    65025 cov_gap_abs_sum=0  MATCH
+  W2_n_short   dev0 Intel(R) Arc(TM) Pro B60 Graphics    rows= 8642  sum_class=   167346 n_computed=   167346 cov_gap_abs_sum=0  MATCH
+  W2_n_short   dev1 Intel(R) Arc(TM) A770 Graphics       rows= 8642  sum_class=   167346 n_computed=   167346 cov_gap_abs_sum=0  MATCH
+  W2_d_k40     dev0 Intel(R) Arc(TM) Pro B60 Graphics    rows= 4418  sum_class=   107388 n_computed=   107388 cov_gap_abs_sum=0  MATCH
+  W2_d_k40     dev1 Intel(R) Arc(TM) A770 Graphics       rows= 4237  sum_class=    96865 n_computed=    96865 cov_gap_abs_sum=0  MATCH
+  W2_n_k40     dev0 Intel(R) Arc(TM) Pro B60 Graphics    rows= 6946  sum_class=   134794 n_computed=   134794 cov_gap_abs_sum=0  MATCH
+  W2_n_k40     dev1 Intel(R) Arc(TM) A770 Graphics       rows= 6946  sum_class=   134794 n_computed=   134794 cov_gap_abs_sum=0  MATCH
+  COVERAGE VERDICT: PASS (all arms, all devices, raw recount)
+
+== 2) [VR] verify-round revalidation (acceptance ③; QMAX=4 vs S7-02 rounds = FINDINGS, accept) ==
+  W2_d_short   dev0 gdn_total=1056 window= 960(%48=0) rounds=20 | acc-derived=20 (completion 64 - accepted 44) MATCH | S7-02 rounds=20 (short_verify_on acc 0.77193) same | fp_all_rows=True gtm_hist={4: 960} | span_ms med=144.4 mean=159.4 min=126.5 max=412.9
+  W2_d_short   dev1 gdn_total=1056 window= 960(%48=0) rounds=20 | acc-derived=20 (completion 64 - accepted 44) MATCH | S7-02 rounds=20 (short_verify_on acc 0.77193) same | fp_all_rows=True gtm_hist={4: 960} | span_ms med=144.4 mean=159.4 min=126.7 max=412.9
+  W2_d_k40     dev0 gdn_total=1584 window= 576(%48=0) rounds=12 | acc-derived=12 (completion 32 - accepted 20) MATCH | S7-02 rounds=12 (k40_verify_on acc 0.64516) same | fp_all_rows=True gtm_hist={4: 528, 2: 48} | span_ms med=168.5 mean=193.7 min=122.8 max=484.7
+  W2_d_k40     dev1 gdn_total=1584 window= 576(%48=0) rounds=12 | acc-derived=12 (completion 32 - accepted 20) MATCH | S7-02 rounds=12 (k40_verify_on acc 0.64516) same | fp_all_rows=True gtm_hist={4: 528, 2: 48} | span_ms med=168.5 mean=193.7 min=122.8 max=484.7
+
+== 3) [PD] plain decode round definition: 4 checks x 2 contexts (acceptance ③; S7-02 definition verbatim) ==
+  DEFINITION (S7-02 finalized, reused): a plain-decode round = 48 consecutive rows per device with row_kind==target AND n_gdn==1 AND n_gdn_replay==0 AND epoch_ns inside the request decode window [t0+prompt_ms-1s, t0+wall_s+1s]; one round per emitted token; gdn_tokens_max==1 for steady steps; rows of the same round consecutive in seq. v1 label column NOT used (disclosed artifact).
+  W2_n_short   dev0 gdn_total=3216(%48=0) window_rows=3072 rounds=64 | C1=True C2(toks=64)=True C3(p90/p10=1.01)=True C4=True
+       window gtm hist={4: 48, 1: 3024}  pre-window gtm hist={2: 96, 757: 42}  span_ms med=89.4 mean=90.7 p10=89.1 p90=89.9
+  W2_n_short   dev1 gdn_total=3216(%48=0) window_rows=3072 rounds=64 | C1=True C2(toks=64)=True C3(p90/p10=1.01)=True C4=True
+       window gtm hist={4: 48, 1: 3024}  pre-window gtm hist={2: 96, 757: 42}  span_ms med=89.4 mean=90.7 p10=89.1 p90=89.8
+  W2_n_k40     dev0 gdn_total=2592(%48=0) window_rows=1536 rounds=32 | C1=True C2(toks=32)=True C3(p90/p10=1.01)=True C4=True
+       window gtm hist={4: 48, 1: 1488}  pre-window gtm hist={2: 96, 2048: 911, 1171: 48}  span_ms med=93.5 mean=97.2 p10=93.4 p90=93.9
+  W2_n_k40     dev1 gdn_total=2592(%48=0) window_rows=1536 rounds=32 | C1=True C2(toks=32)=True C3(p90/p10=1.01)=True C4=True
+       window gtm hist={4: 48, 1: 1488}  pre-window gtm hist={2: 96, 2048: 911, 1171: 48}  span_ms med=93.5 mean=97.2 p10=93.4 p90=93.9
+  4x2 VERDICT: PASS
+
+== 4) [OFF] OFF probes (acceptance S9-05①-series inertness) ==
+  OFF_d_short  census_file=NO banner=0 verdict=PASS(zero-output) (workload executed: completion_tokens=64)
+  OFF_n_short  census_file=NO banner=0 verdict=PASS(zero-output) (workload executed: completion_tokens=64)
+  OFF_d_k40    census_file=NO banner=0 verdict=PASS(zero-output) (workload executed: completion_tokens=32)
+  OFF VERDICT: PASS x3
+
+== 5) [RATIO] ON/OFF perturbation ratios (acceptance ④) vs S7 series [1.343/1.552/1.256] ==
+  short-verify  W2: ON tps=20.614 wall=10.855s | OFF tps=27.634 wall=8.290s | r=tps_OFF/tps_ON=1.341 | req-wall ratio 1.309 (disclosure) | greedy identical=True
+               S7-02 raw recompute: r=1.343 (short_verify_on/short_verify_off) | delta W2-vs-S7 = -0.2%
+  short-decode  W2: ON tps=11.088 wall=12.343s | OFF tps=17.090 wall=8.667s | r=tps_OFF/tps_ON=1.541 | req-wall ratio 1.424 (disclosure) | greedy identical=True
+               S7-02 raw recompute: r=1.552 (short_decode_on/short_decode_off) | delta W2-vs-S7 = -0.7%
+  40k-verify    W2: ON tps=14.607 wall=301.650s | OFF tps=19.319 wall=204.896s | r=tps_OFF/tps_ON=1.323 | req-wall ratio 1.472 (disclosure) | greedy identical=True
+               S7-02 raw recompute: r=1.256 (k40_verify_on/k40_verify_off) | delta W2-vs-S7 = +5.3%
+  NOTE: 40k-decode leg has no same-arm OFF probe (as in S7-02). Downstream proxy = max measured (1.552 series or W2 max, see report).
+
+== 6) [CLASS] class-wise data: per-round medians inside decode window (count / weight bytes / host us) ==
+-- W2_d_short
+   dev0 rounds=20 window_ms=3187 rows=2614 (labels={'verify': 960, 'decode': 1297, 'prefill': 357} row_kinds={'target': 1317, 'other': 1297})
+     GDN-block-only per-round medians: mv_q4k=0  mv_q6k=0  mv_f16=240  mv_other=0  lm_head=0  fa=0  idx_topk=0  gdn_conv=96  copy=576  small=767  other=0
+     per-round weight bytes (MB, round mean): mv_q4k=0.00  mv_q6k=0.00  mv_f16=54.88  mv_other=0.00  lm_head=0.15
+     per-round host us (mean): mv_q4k=0us  mv_q6k=0us  mv_f16=5495us  mv_other=0us  lm_head=19us  fa=312us  idx_topk=222us  gdn_conv=404us  copy=2310us  small=2688us  other=840us
+     row_kind slice-wall share (census-ON serialized): target=17.2%  other=20.2%
+     window row-level coverage recount: sum_class=65510 n_computed=65510
+   dev1 rounds=20 window_ms=3187 rows=2576 (labels={'verify': 960, 'decode': 1297, 'prefill': 319} row_kinds={'target': 1298, 'other': 1278})
+     GDN-block-only per-round medians: mv_q4k=0  mv_q6k=0  mv_f16=240  mv_other=0  lm_head=0  fa=0  idx_topk=0  gdn_conv=96  copy=576  small=767  other=0
+     per-round weight bytes (MB, round mean): mv_q4k=0.00  mv_q6k=0.00  mv_f16=43.94  mv_other=0.00  lm_head=0.07
+     per-round host us (mean): mv_q4k=0us  mv_q6k=0us  mv_f16=3974us  mv_other=0us  lm_head=7us  fa=273us  idx_topk=195us  gdn_conv=387us  copy=2271us  small=2454us  other=570us
+     row_kind slice-wall share (census-ON serialized): target=24.3%  other=21.0%
+     window row-level coverage recount: sum_class=58271 n_computed=58271
+-- W2_n_short
+   dev0 rounds=64 window_ms=5806 rows=8252 (labels={'prefill': 4095, 'decode': 4157} row_kinds={'target': 4158, 'other': 4094})
+     GDN-block-only per-round medians: mv_q4k=0  mv_q6k=0  mv_f16=240  mv_other=0  lm_head=0  fa=0  idx_topk=0  gdn_conv=96  copy=144  small=767  other=0
+     per-round weight bytes (MB, round mean): mv_q4k=0.00  mv_q6k=0.00  mv_f16=12.90  mv_other=0.00  lm_head=0.02
+     per-round host us (mean): mv_q4k=0us  mv_q6k=0us  mv_f16=3733us  mv_other=0us  lm_head=5us  fa=206us  idx_topk=198us  gdn_conv=461us  copy=671us  small=2247us  other=605us
+     row_kind slice-wall share (census-ON serialized): target=20.3%  other=29.3%
+     window row-level coverage recount: sum_class=158971 n_computed=158971
+   dev1 rounds=64 window_ms=5805 rows=8252 (labels={'prefill': 4095, 'decode': 4157} row_kinds={'target': 4158, 'other': 4094})
+     GDN-block-only per-round medians: mv_q4k=0  mv_q6k=0  mv_f16=240  mv_other=0  lm_head=0  fa=0  idx_topk=0  gdn_conv=96  copy=144  small=767  other=0
+     per-round weight bytes (MB, round mean): mv_q4k=0.00  mv_q6k=0.00  mv_f16=11.51  mv_other=0.00  lm_head=0.02
+     per-round host us (mean): mv_q4k=0us  mv_q6k=0us  mv_f16=3106us  mv_other=0us  lm_head=4us  fa=207us  idx_topk=198us  gdn_conv=386us  copy=671us  small=2356us  other=583us
+     row_kind slice-wall share (census-ON serialized): target=21.0%  other=19.7%
+     window row-level coverage recount: sum_class=158971 n_computed=158971
+-- W2_d_k40
+   dev0 rounds=12 window_ms=2325 rows=1566 (labels={'verify': 576, 'decode': 777, 'prefill': 213} row_kinds={'target': 789, 'other': 777})
+     GDN-block-only per-round medians: mv_q4k=0  mv_q6k=0  mv_f16=240  mv_other=0  lm_head=0  fa=0  idx_topk=0  gdn_conv=96  copy=576  small=767  other=0
+     per-round weight bytes (MB, round mean): mv_q4k=0.00  mv_q6k=0.00  mv_f16=52.63  mv_other=0.00  lm_head=0.15
+     per-round host us (mean): mv_q4k=0us  mv_q6k=0us  mv_f16=5851us  mv_other=0us  lm_head=14us  fa=1444us  idx_topk=228us  gdn_conv=410us  copy=2384us  small=2813us  other=852us
+     row_kind slice-wall share (census-ON serialized): target=17.8%  other=16.0%
+     window row-level coverage recount: sum_class=39126 n_computed=39126
+   dev1 rounds=12 window_ms=2325 rows=1544 (labels={'verify': 576, 'decode': 777, 'prefill': 191} row_kinds={'target': 778, 'other': 766})
+     GDN-block-only per-round medians: mv_q4k=0  mv_q6k=0  mv_f16=240  mv_other=0  lm_head=0  fa=0  idx_topk=0  gdn_conv=96  copy=576  small=767  other=0
+     per-round weight bytes (MB, round mean): mv_q4k=0.00  mv_q6k=0.00  mv_f16=42.11  mv_other=0.00  lm_head=0.07
+     per-round host us (mean): mv_q4k=0us  mv_q6k=0us  mv_f16=4155us  mv_other=0us  lm_head=7us  fa=4232us  idx_topk=197us  gdn_conv=402us  copy=2341us  small=2589us  other=610us
+     row_kind slice-wall share (census-ON serialized): target=30.3%  other=17.0%
+     window row-level coverage recount: sum_class=34935 n_computed=34935
+-- W2_n_k40
+   dev0 rounds=32 window_ms=3111 rows=4124 (labels={'prefill': 2047, 'decode': 2077} row_kinds={'target': 2078, 'other': 2046})
+     GDN-block-only per-round medians: mv_q4k=0  mv_q6k=0  mv_f16=240  mv_other=0  lm_head=0  fa=0  idx_topk=0  gdn_conv=96  copy=144  small=767  other=0
+     per-round weight bytes (MB, round mean): mv_q4k=0.00  mv_q6k=0.00  mv_f16=13.47  mv_other=0.00  lm_head=0.02
+     per-round host us (mean): mv_q4k=0us  mv_q6k=0us  mv_f16=3815us  mv_other=0us  lm_head=5us  fa=814us  idx_topk=202us  gdn_conv=437us  copy=697us  small=2319us  other=604us
+     row_kind slice-wall share (census-ON serialized): target=22.0%  other=26.5%
+     window row-level coverage recount: sum_class=79451 n_computed=79451
+   dev1 rounds=32 window_ms=3111 rows=4124 (labels={'prefill': 2047, 'decode': 2077} row_kinds={'target': 2078, 'other': 2046})
+     GDN-block-only per-round medians: mv_q4k=0  mv_q6k=0  mv_f16=240  mv_other=0  lm_head=0  fa=0  idx_topk=0  gdn_conv=96  copy=144  small=767  other=0
+     per-round weight bytes (MB, round mean): mv_q4k=0.00  mv_q6k=0.00  mv_f16=12.02  mv_other=0.00  lm_head=0.02
+     per-round host us (mean): mv_q4k=0us  mv_q6k=0us  mv_f16=3190us  mv_other=0us  lm_head=4us  fa=1645us  idx_topk=201us  gdn_conv=421us  copy=683us  small=2407us  other=584us
+     row_kind slice-wall share (census-ON serialized): target=23.6%  other=18.7%
+     window row-level coverage recount: sum_class=79451 n_computed=79451
+
+== 7) [MEANS] per-round class means over ALL in-window rows (device-level) ==
+-- W2_d_short in-window class totals (both dev): {'fa': 735, 'idx_topk': 1939, 'lm_head': 59, 'mv_f16': 24845, 'gdn_conv': 3840, 'copy': 27821, 'small': 56155, 'other': 8677}
+   pre-window class totals (both dev): {'fa': 69, 'idx_topk': 193, 'lm_head': 3, 'mv_f16': 2409, 'gdn_conv': 384, 'copy': 3466, 'small': 5445, 'other': 1729}
+   dev0 nR=20 rows=2622 | count/round: mv_f16=650 lm_head=2 fa=21 idx_topk=49 gdn_conv=96 copy=733 small=1478 other=258
+         wb MB/round: mv_f16=66.63 lm_head=0.16 | host us/round: mv_f16=5985 lm_head=20 fa=312 idx_topk=222 gdn_conv=404 copy=2312 small=2698 other=854
+   dev1 nR=20 rows=2580 | count/round: mv_f16=592 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=658 small=1330 other=176
+         wb MB/round: mv_f16=43.99 lm_head=0.08 | host us/round: mv_f16=3980 lm_head=8 fa=273 idx_topk=196 gdn_conv=387 copy=2272 small=2457 other=572
+-- W2_n_short in-window class totals (both dev): {'fa': 2054, 'idx_topk': 6162, 'lm_head': 128, 'mv_f16': 75950, 'gdn_conv': 12312, 'copy': 29042, 'small': 170618, 'other': 22618}
+   pre-window class totals (both dev): {'fa': 90, 'idx_topk': 270, 'lm_head': 4, 'mv_f16': 3372, 'gdn_conv': 552, 'copy': 2390, 'small': 7588, 'other': 1542}
+   dev0 nR=64 rows=8275 | count/round: mv_f16=593 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=227 small=1333 other=177
+         wb MB/round: mv_f16=34.05 lm_head=0.02 | host us/round: mv_f16=3766 lm_head=5 fa=206 idx_topk=198 gdn_conv=462 copy=674 small=2254 other=608
+   dev1 nR=64 rows=8275 | count/round: mv_f16=593 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=227 small=1333 other=177
+         wb MB/round: mv_f16=30.04 lm_head=0.02 | host us/round: mv_f16=3136 lm_head=4 fa=208 idx_topk=198 gdn_conv=387 copy=677 small=2367 other=586
+-- W2_d_k40 in-window class totals (both dev): {'fa': 439, 'idx_topk': 1163, 'lm_head': 35, 'mv_f16': 14912, 'gdn_conv': 2304, 'copy': 16661, 'small': 33663, 'other': 5212}
+   pre-window class totals (both dev): {'fa': 677, 'idx_topk': 2017, 'lm_head': 3, 'mv_f16': 26474, 'gdn_conv': 4032, 'copy': 28394, 'small': 57555, 'other': 10712}
+   dev0 nR=12 rows=1575 | count/round: mv_f16=651 lm_head=2 fa=21 idx_topk=49 gdn_conv=96 copy=730 small=1475 other=258
+         wb MB/round: mv_f16=78.95 lm_head=0.15 | host us/round: mv_f16=6004 lm_head=15 fa=1447 idx_topk=229 gdn_conv=410 copy=2386 small=2834 other=881
+   dev1 nR=12 rows=1548 | count/round: mv_f16=592 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=658 small=1330 other=176
+         wb MB/round: mv_f16=42.15 lm_head=0.07 | host us/round: mv_f16=4166 lm_head=8 fa=4235 idx_topk=198 gdn_conv=402 copy=2343 small=2595 other=613
+-- W2_n_k40 in-window class totals (both dev): {'fa': 1026, 'idx_topk': 3078, 'lm_head': 64, 'mv_f16': 37927, 'gdn_conv': 6148, 'copy': 14480, 'small': 85202, 'other': 11286}
+   pre-window class totals (both dev): {'fa': 702, 'idx_topk': 2106, 'lm_head': 4, 'mv_f16': 25889, 'gdn_conv': 4220, 'copy': 11000, 'small': 58158, 'other': 8298}
+   dev0 nR=32 rows=4132 | count/round: mv_f16=593 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=226 small=1331 other=176
+         wb MB/round: mv_f16=35.50 lm_head=0.02 | host us/round: mv_f16=3830 lm_head=5 fa=847 idx_topk=203 gdn_conv=437 copy=698 small=2323 other=606
+   dev1 nR=32 rows=4133 | count/round: mv_f16=593 lm_head=1 fa=16 idx_topk=48 gdn_conv=96 copy=226 small=1331 other=176
+         wb MB/round: mv_f16=34.57 lm_head=0.02 | host us/round: mv_f16=3207 lm_head=4 fa=4693 idx_topk=201 gdn_conv=421 copy=685 small=2414 other=586
+
+== 8) [TIME] GPU time and longest silence ==
+  batch span: 2026-12-20T16:01:39Z .. 2026-12-20T16:20:01Z = 18.4 min wall (window incl. guards/loads)
+  top timeline gaps (operator-visible silence):
+    301.7 s  after [W2_d_k40 ask_begin] before [W2_d_k40 ask_end rc=0 wall_s=302]
+    290.9 s  after [W2_n_k40 ask_begin] before [W2_n_k40 ask_end rc=0 wall_s=291]
+    204.9 s  after [OFF_d_k40 ask_begin] before [OFF_d_k40 ask_end rc=0 wall_s=205]
+    79.1 s  after [W2_n_k40 end wall_s=311] before [S906 post-window snapshot taken]
+    27.0 s  after [S906 post-window snapshot taken] before [S906 post-window snapshot taken]
+  W2_d_short   census row epoch max gap =   2676.7 ms | request wall = 11 s (prompt_ms=7792 predicted_ms=3056)
+  W2_n_short   census row epoch max gap =   1608.1 ms | request wall = 12 s (prompt_ms=6654 predicted_ms=5682)
+  W2_d_k40     census row epoch max gap =   2693.9 ms | request wall = 302 s (prompt_ms=299500 predicted_ms=2122)
+  W2_n_k40     census row epoch max gap =   1608.6 ms | request wall = 291 s (prompt_ms=288328 predicted_ms=2921)
+
+== 9) [W1] cross-window match vs W1 same-setup arms (A0_short/A0_k40) ==
+  W2_d_short vs A0_short: content_sha equal=True | census rows 5717 vs 5717 (delta +0, 0.00%) | wall 10.855 vs 11.041 s | prompt_ms 7792 vs 7938 | tps 20.614 vs 20.389 (+1.10%) | acceptance 44/57 vs 44/57
+     (cross-window comparison, same day; W1 window 2026-12-20 14:10-14:51Z. NOT matched-window: treat deltas as day/cache-level corroboration)
+  W2_d_k40 vs A0_k40: content_sha equal=True | census rows 8655 vs 8655 (delta +0, 0.00%) | wall 301.650 vs 301.661 s | prompt_ms 299500 vs 299508 | tps 14.607 vs 14.588 (+0.13%) | acceptance 20/31 vs 20/31
+     (cross-window comparison, same day; W1 window 2026-12-20 14:10-14:51Z. NOT matched-window: treat deltas as day/cache-level corroboration)
+
+== 10) [LINEAGE] greedy sha genealogy table (acceptance ⑤, D2 chain continuation) ==
+  W2_d_short   ctx=short content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630 MATCH
+  W2_n_short   ctx=short content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630 MATCH
+  W2_d_k40     ctx=k40   content_sha256=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8 MATCH
+  W2_n_k40     ctx=k40   content_sha256=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8 MATCH
+  OFF_d_short  ctx=short content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630 MATCH
+  OFF_n_short  ctx=short content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630 MATCH
+  OFF_d_k40    ctx=k40   content_sha256=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8 MATCH

@@ -1,0 +1,32 @@
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index 0408ca4b9..bf8e183ac 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -767,11 +767,15 @@ void llama_context::sched_new(const sched_params & params) {
+ 
+ // [TAG_P004_RESERVE_TENSOR_LOG] packet-004 work 1: optional per-tensor breakdown log for the reserved
+ // worst-case pp graph. Observability only - enabled by setting env LLAMA_RESERVE_TENSOR_LOG to a
+-// non-empty value. Default off: no new log lines, allocation logic untouched, behavior unchanged.
++// non-empty value (an empty string keeps the log disabled). Default off: no new log lines,
++// allocation logic untouched, behavior unchanged.
+ // Enumerates node tensors (the ggml-alloc compute-buffer occupants) via public accessors only;
+ // struct ggml_cgraph is an incomplete type outside ggml internals, so leaf tensors are not listed.
+ static void llama_log_reserve_tensors(const ggml_cgraph * gf) {
+-    static const bool enable = getenv("LLAMA_RESERVE_TENSOR_LOG") != nullptr;
++    static const bool enable = []() {
++        const char * LLAMA_RESERVE_TENSOR_LOG = getenv("LLAMA_RESERVE_TENSOR_LOG");
++        return LLAMA_RESERVE_TENSOR_LOG != nullptr && LLAMA_RESERVE_TENSOR_LOG[0] != '\0';
++    }();
+     if (!enable || !gf) {
+         return;
+     }
+@@ -929,7 +933,8 @@ void llama_context::sched_reserve() {
+             throw std::runtime_error("failed to allocate compute pp buffers");
+         }
+ 
+-        // [TAG_P004_RESERVE_TENSOR_LOG] observability only - no-op unless LLAMA_RESERVE_TENSOR_LOG is set
++        // [TAG_P004_RESERVE_TENSOR_LOG] observability only - no-op unless LLAMA_RESERVE_TENSOR_LOG
++        // is set to a non-empty value
+         llama_log_reserve_tensors(gf);
+     }
+ 

@@ -1,0 +1,3 @@
+e2a328591 sycl: XMX enablement 2/4 - Complete type support (#32730)
+d54627ec7 sycl: retire the local sg8 mmvq launcher (packet-005 S5-04)
+campaign tip at sync: 832296e1135c8e14d09bdc72c9e37a7d902a74c8

@@ -1,0 +1,13 @@
+[BRK 2026-12-16T14:13:11Z] guards[breakdown-ub2048] OK: service=inactive pgrep=none fuser=empty L0_used=62021632
+[BRK 2026-12-16T14:13:11Z] === BREAKDOWN arm ub2048 START (-lv 4, load-only) ===
+[BRK 2026-12-16T14:13:32Z] ub2048 loaded: OK used=35168227328 total=42748346368
+[BRK 2026-12-16T14:13:32Z] ub2048 breakdown presence: BEGIN=3 kind=node=8497 END=3
+[BRK 2026-12-16T14:13:37Z] ub2048 server stopped; log=8968 lines
+[BRK 2026-12-16T14:13:37Z] guards[between-breakdown-arms] OK: service=inactive pgrep=none fuser=empty L0_used=62017536
+[BRK 2026-12-16T14:13:37Z] guards[breakdown-ub512] OK: service=inactive pgrep=none fuser=empty L0_used=62017536
+[BRK 2026-12-16T14:13:37Z] === BREAKDOWN arm ub512 START (-lv 4, load-only) ===
+[BRK 2026-12-16T14:13:58Z] ub512 loaded: OK used=31760338944 total=42748346368
+[BRK 2026-12-16T14:13:58Z] ub512 breakdown presence: BEGIN=3 kind=node=8497 END=3
+[BRK 2026-12-16T14:14:03Z] ub512 server stopped; log=8968 lines
+[BRK 2026-12-16T14:14:04Z] post-breakdown: service=inactive pgrep=0 L0=[OK used=62017536 total=42748346368]
+[BRK 2026-12-16T14:14:04Z] === BREAKDOWN arms DONE ===

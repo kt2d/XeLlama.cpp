@@ -1,0 +1,1 @@
+RES id=W4_fa_short wall=16.325 prompt_n=761 cache_n=0 pred_n=64 tps=6.993953338785656 sha=02774cef5725 lp=- code=-

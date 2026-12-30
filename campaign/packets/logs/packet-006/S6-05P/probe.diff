@@ -1,0 +1,32 @@
+diff --git a/src/models/delta-net-base.cpp b/src/models/delta-net-base.cpp
+index 4ea6fb757..5fd64719b 100644
+--- a/src/models/delta-net-base.cpp
++++ b/src/models/delta-net-base.cpp
+@@ -277,9 +277,24 @@ ggml_tensor * llm_build_delta_net_base::build_recurrent_attn_replay(
+     ggml_tensor * new_state = ggml_view_2d(ctx0, result, hparams.n_embd_s(), n_seqs,
+             ggml_row_size(result->type, hparams.n_embd_s()),
+             ggml_row_size(result->type, S_v*H_v*n_seq_tokens*n_seqs));
+-    ggml_build_forward_expand(gf, ggml_cpy(ctx0, new_state, state_dst));
+-
+-    store_inputs();
++    // ==== MEASUREMENT ONLY (packet-006 S6-05P timing probe) — NEVER MERGE — NEVER DEPLOY ====
++    // The two forward expansions skipped below are exactly the 5 cpy nodes per GDN layer of the
++    // replay path counted by the P006 census in the production verify shape:
++    //   (a) 1 new_state cpy: ggml_cpy(new_state -> state_dst)            (this line)
++    //   (b) 4 pending-store cpy: store(k/v/g/b -> ck/cv/cgb) via store_inputs()
++    //       (= the 4 ggml_cpy calls inside store_inputs(), lines ~261-264)
++    // census decode-window verify slices: n_cpy 6 -> expected 1 with this probe (removable 5/6).
++    // Rationale: measure the round-time cost of these copies directly (S6-05 finding (b)),
++    // bypassing the microbench envelope / tps scaling / removable-share assumptions.
++    // THIS DELIBERATELY BREAKS SEMANTICS: the recurrent state is never committed and the pending
++    // inputs are never stored, so ALL OUTPUTS OF THIS BUILD ARE INVALID. This commit lives only
++    // on branch p006-probe (workspace + Arc nest clone, never pushed), is never merged into
++    // p006-gdn-fuse or campaign-2026-12, and is never used by the production llama-server.
++    (void) new_state;
++    (void) state_dst;
++    (void) store_inputs;
++    // ggml_build_forward_expand(gf, ggml_cpy(ctx0, new_state, state_dst));  // probe: 1 cpy skipped
++    // store_inputs();                                                        // probe: 4 cpy skipped
+ 
+     return output;
+ }

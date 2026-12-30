@@ -1,0 +1,1 @@
+RES id=W4_fa_k40 wall=269.736 prompt_n=40087 cache_n=0 pred_n=32 tps=6.487763450284688 sha=b14062f67e1f lp=- code=-

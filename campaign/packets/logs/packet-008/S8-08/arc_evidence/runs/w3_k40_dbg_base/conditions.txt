@@ -1,0 +1,19 @@
+== measurement conditions (premise-sheet v1 + S8-07 gate + S7/S8 lineage) ==
+run=w3_k40_dbg_base date=2026-12-19T19:23:33Z
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf (variant=dflash)
+bin=/mnt/nvme/XeLlama.cpp/.packet002/wt-p008fameas/p008fa/bin/llama-server
+bin_identity=version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64| libllama.so=sha256:a7236fb8a5c8c35e90d9c6b78807507a9fc348e96b7c744f2766a509e782572a libggml-sycl.so=sha256:303b4e04c28d09d9ea84de165c2ef3473fb308d23cb32fe4fa7f014ec6fa6edc libllama-common.so=sha256:e555d8b3602a8dfcadf8100117df9c22ed55bfc620d6fc2f2c9b62aa8ffa5dfa llama-server=sha256:f4bb1f5e62a34ef1296818060ec94835738c255b987d6b44e963685348b32784
+build_mode=JIT (owner-confirmed 2026-12-16; GGML_SYCL_DEVICE_ARCH unset)
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192 (-mg 0 omitted = default 0, same interpretation as packet-004 ARM_NOTES)
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0 ZES_ENABLE_SYSMAN=1
+env8_note=source DEFAULT GGML_SYCL_SPARSE_FA=0 (ggml-sycl.cpp); firing depends on this explicit =1 (CR carry C5)
+sparse_fa_qmax=ACTUAL GGML_SYCL_SPARSE_FA_QMAX=unset [unset -> 1 = exact legacy Q==1 gate (D6 base arm)] (server dump line recorded post-launch in qmax_dump.txt, C5 lesson)
+sparse_fa_debug=ACTUAL GGML_SYCL_SPARSE_FA_DEBUG=1
+fa_probe=ACTUAL GGML_SYCL_FA_PROBE=1 [level 1 (measured-arms canon; mask columns must stay 0)]
+census=ACTUAL GGML_SYCL_GRAPH_CENSUS=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s808/census/w3_k40_dbg_base.tsv [census ON: GGML_SYCL_GRAPH_CENSUS=/mnt/nvme/XeLlama.cpp/.packet002/p008-run/s808/census/w3_k40_dbg_base.tsv]
+GGML_SYCL_ENABLE_GRAPH=unset->default0
+verbosity=-lv 4 (same declared deviation as S7-02/S7-03/S8-03/S8-04)
+fixture=/mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt sha256=136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd

@@ -79,7 +79,8 @@ static bool fattn_dpas_sg8_supported(const ggml_tensor * dst) {
     if (!fattn_dpas_head_ok(K->ne[0]) || K->ne[0] != 256 || V->ne[0] != K->ne[0] || Q->ne[0] != K->ne[0]) {
         return false;
     }
-    if (Q->ne[1] != 1 || K->ne[1] < 1) {
+    static const int sg8_qmax = std::max(1, std::min(FA_DPAS_MAX_Q, ggml_sycl_get_env("GGML_SYCL_FA_DPAS_SG8_QMAX", 1)));
+    if (Q->ne[1] < 1 || Q->ne[1] > sg8_qmax || K->ne[1] < 1) {
         return false;
     }
     if (K->ne[2] < 1 || V->ne[2] != K->ne[2] || Q->ne[2] % K->ne[2] != 0 || Q->ne[2] / K->ne[2] > FA_DPAS_MAX_G) {
@@ -130,6 +131,9 @@ static bool fattn_dpas_sg8_supported(const ggml_tensor * dst) {
 #endif // GGML_SYCL_FA_DPAS_SG8_BUILD
 
 bool ggml_sycl_flash_attn_ext_dpas_supported(int device, const ggml_tensor * dst) {
+    if (dst->src[1]->type == GGML_TYPE_F16 && dst->src[2]->type == GGML_TYPE_F16) {
+        return ggml_sycl_flash_attn_ext_dpas_f16_supported(device, dst);
+    }
 #if GGML_SYCL_FA_DPAS_SG8_BUILD
     // ACM devices take the sg8 judgment when its toggle is on; the Xe2 judgment below is unchanged
     if (g_ggml_sycl_fa_dpas && g_ggml_sycl_fa_dpas_sg8 &&
@@ -1282,7 +1286,8 @@ static void fattn_dpas_sg8_dispatch(ggml_backend_sycl_context & ctx, ggml_tensor
                     (uintptr_t) t->data % 16 == 0;
     }
     // supported() has narrowed ACM to this case; anything else reaching here is a wiring bug
-    if (K->ne[0] != 256 || Q->ne[1] != 1 || Q->ne[2] / K->ne[2] > 16 || !aligned16) {
+    static const int sg8_qmax = std::max(1, std::min(FA_DPAS_MAX_Q, ggml_sycl_get_env("GGML_SYCL_FA_DPAS_SG8_QMAX", 1)));
+    if (K->ne[0] != 256 || Q->ne[1] < 1 || Q->ne[1] > sg8_qmax || Q->ne[2] / K->ne[2] > 16 || !aligned16) {
         GGML_ABORT("fattn-dpas sg8: shape outside the v1 staged decode case");
     }
     if (V->type == GGML_TYPE_Q8_0) {
@@ -1295,6 +1300,10 @@ static void fattn_dpas_sg8_dispatch(ggml_backend_sycl_context & ctx, ggml_tensor
 #endif // GGML_SYCL_FA_DPAS_SG8_BUILD
 
 void ggml_sycl_flash_attn_ext_dpas(ggml_backend_sycl_context & ctx, ggml_tensor * dst) {
+    if (dst->src[1]->type == GGML_TYPE_F16 && dst->src[2]->type == GGML_TYPE_F16) {
+        ggml_sycl_flash_attn_ext_dpas_f16(ctx, dst);
+        return;
+    }
 #if GGML_SYCL_FA_DPAS_SG8_BUILD
     if (fattn_dpas_sg8_support_arch(ggml_sycl_info().devices[ctx.device].hw_info.arch)) {
         fattn_dpas_sg8_dispatch(ctx, dst);

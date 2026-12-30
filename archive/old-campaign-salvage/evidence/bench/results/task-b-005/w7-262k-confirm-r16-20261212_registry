@@ -1,0 +1,13 @@
+# registry w7-262k-confirm-r16-20261212 created 2026-12-13T01:17:27Z
+2026-12-13T01:17:46Z registry leg=anchor_head_pp131 pid=137367 face=100/5 mono_start_ns=181441113129588
+2026-12-13T01:35:18Z registry leg=anchor_head_pp131 mono_end_ns=182493104856778 post_count=0 escalation=none
+2026-12-13T01:35:18Z registry leg=anchor_head_tg131 pid=139388 face=100/5 mono_start_ns=182493167586715
+2026-12-13T01:45:34Z registry leg=anchor_head_tg131 mono_end_ns=183109191573702 post_count=0 escalation=none
+2026-12-13T01:45:34Z registry leg=arm_ts73 pid=140656 face=100/5 mono_start_ns=183109260232260
+2026-12-13T02:10:20Z registry leg=arm_ts73 mono_end_ns=184595041829469 post_count=0 escalation=none
+2026-12-13T02:10:20Z registry leg=arm_ts64 pid=143427 face=100/5 mono_start_ns=184595108932520
+2026-12-13T02:35:01Z registry leg=arm_ts64 mono_end_ns=186076266544407 post_count=0 escalation=none
+2026-12-13T02:35:01Z registry leg=arm_ts55 pid=146133 face=100/5 mono_start_ns=186076332157052
+2026-12-13T03:02:28Z registry leg=arm_ts55 mono_end_ns=187723584068720 post_count=0 escalation=none
+2026-12-13T03:02:29Z registry leg=anchor_tail_pp131 pid=149576 face=100/5 mono_start_ns=187723646470103
+2026-12-13T03:20:00Z registry leg=anchor_tail_pp131 mono_end_ns=188775655180802 post_count=0 escalation=none

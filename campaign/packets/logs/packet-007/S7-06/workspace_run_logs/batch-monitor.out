@@ -1,0 +1,169 @@
+[2026-12-18T22:17:39Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T22:17:39Z] [S706] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-18T22:17:39Z] [S706] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+[2026-12-18T22:17:39Z] [S706] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/runs/short_base/conditions.txt
+[2026-12-18T22:17:39.806Z] TL short_base start ablate=base npred=64 mask=0 fixture_sha=57c39b389001a01e
+[2026-12-18T22:17:39Z] [S706] ==== short_base START ablate=NONE(base) census=ON npred=64 (P007_ABLATE=unset)
+[2026-12-18T22:17:55Z] [S706] server healthy load_s=16 pid=415499
+[2026-12-18T22:17:55.924Z] TL short_base server_healthy load_s=16 pid=415499
+[2026-12-18T22:17:55.932Z] TL short_base request_send npred=64
+RES id=short_base wall=10.841 prompt_n=761 cache_n=0 pred_n=64 tps=20.592091264148483 sha=ae691a6e9137 lp=- code=-
+[2026-12-18T22:18:06.821Z] TL short_base request_done rc=0 wall_total_s=11
+[2026-12-18T22:18:06Z] [S706] request rc=0 wall_total_s=11
+[2026-12-18T22:18:07Z] [S706] server stopped; draining 5 s
+[2026-12-18T22:18:12Z] [S706] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/short_base.tsv wall=entry+wait' rows=5717 cols=59
+[2026-12-18T22:18:12Z] [S706] acceptance lines: 1 (last: 0.26.933.277 I slot print_timing: id  0 | task 0 | draft acceptance = 0.77193 (   44 accepted /    57 generated), mean l)
+assert_or_UR=0
+[2026-12-18T22:18:12Z] [S706] C1 check rc=0 -> VERDICT: PASS-BASE
+[2026-12-18T22:18:12Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T22:18:12.440Z] TL short_base end rc=0
+[2026-12-18T22:18:12Z] [S706] ==== short_base END rc=0
+[2026-12-18T22:18:13Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T22:18:13Z] [S706] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-18T22:18:13Z] [S706] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+[2026-12-18T22:18:13Z] [S706] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/runs/short_K2_fa/conditions.txt
+[2026-12-18T22:18:13.734Z] TL short_K2_fa start ablate=fa npred=64 mask=32 fixture_sha=57c39b389001a01e
+[2026-12-18T22:18:13Z] [S706] ==== short_K2_fa START ablate=fa census=ON npred=64 (P007_ABLATE=fa)
+[2026-12-18T22:18:29Z] [S706] server healthy load_s=16 pid=416372
+[2026-12-18T22:18:29.854Z] TL short_K2_fa server_healthy load_s=16 pid=416372
+[2026-12-18T22:18:29.862Z] TL short_K2_fa request_send npred=64
+RES id=short_K2_fa wall=16.362 prompt_n=761 cache_n=0 pred_n=64 tps=6.995040516273963 sha=02774cef5725 lp=- code=-
+[2026-12-18T22:18:46.272Z] TL short_K2_fa request_done rc=0 wall_total_s=17
+[2026-12-18T22:18:46Z] [S706] request rc=0 wall_total_s=17
+[2026-12-18T22:18:46Z] [S706] server stopped; draining 5 s
+[2026-12-18T22:18:51Z] [S706] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/short_K2_fa.tsv wall=entry+wait' rows=17156 cols=59
+[2026-12-18T22:18:51Z] [S706] acceptance lines: 1 (last: 0.32.464.257 I slot print_timing: id  0 | task 0 | draft acceptance = 0.00000 (    0 accepted /   183 generated), mean l)
+assert_or_UR=0
+[2026-12-18T22:18:51Z] [S706] C1 check rc=0 -> VERDICT: PASS-FIRING
+[2026-12-18T22:18:51Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T22:18:51.966Z] TL short_K2_fa end rc=0
+[2026-12-18T22:18:51Z] [S706] ==== short_K2_fa END rc=0
+[2026-12-18T22:18:53Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[2026-12-18T22:18:53Z] [S706] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-18T22:18:53Z] [S706] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+[2026-12-18T22:18:53Z] [S706] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/runs/short_K3_idx_topk/conditions.txt
+[2026-12-18T22:18:53.254Z] TL short_K3_idx_topk start ablate=idx_topk npred=64 mask=64 fixture_sha=57c39b389001a01e
+[2026-12-18T22:18:53Z] [S706] ==== short_K3_idx_topk START ablate=idx_topk census=ON npred=64 (P007_ABLATE=idx_topk)
+[2026-12-18T22:30:56Z] [S706] server stopped; draining 5 s
+[2026-12-18T22:31:01Z] [S706] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/short_K3_idx_topk.tsv wall=entry+wait' rows=258 cols=59
+[2026-12-18T22:31:01Z] [S706] acceptance lines: 0 (last: )
+assert_or_UR=0
+[2026-12-18T22:31:01Z] [S706] C1 check rc=0 -> VERDICT: PASS-FIRING
+[2026-12-18T22:31:01Z] [S706] short_K3_idx_topk: R3 retreat declared (server exited during load (ablation arm)) -> rc=4, window may continue
+[2026-12-18T22:31:01Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[2026-12-18T22:31:01.918Z] TL short_K3_idx_topk end rc=4 r3=1
+[2026-12-18T22:31:03Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T22:31:03Z] [S706] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-18T22:31:03Z] [S706] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+[2026-12-18T22:31:03Z] [S706] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/runs/short_K4_gdn_conv/conditions.txt
+[2026-12-18T22:31:03.208Z] TL short_K4_gdn_conv start ablate=gdn_conv npred=64 mask=128 fixture_sha=57c39b389001a01e
+[2026-12-18T22:31:03Z] [S706] ==== short_K4_gdn_conv START ablate=gdn_conv census=ON npred=64 (P007_ABLATE=gdn_conv)
+[2026-12-18T22:31:19Z] [S706] server healthy load_s=16 pid=419032
+[2026-12-18T22:31:19.327Z] TL short_K4_gdn_conv server_healthy load_s=16 pid=419032
+[2026-12-18T22:31:19.335Z] TL short_K4_gdn_conv request_send npred=64
+RES id=short_K4_gdn_conv wall=16.659 prompt_n=761 cache_n=0 pred_n=64 tps=6.896819745047563 sha=16fbca19cd55 lp=- code=-
+[2026-12-18T22:31:36.416Z] TL short_K4_gdn_conv request_done rc=0 wall_total_s=17
+[2026-12-18T22:31:36Z] [S706] request rc=0 wall_total_s=17
+[2026-12-18T22:31:36Z] [S706] server stopped; draining 5 s
+[2026-12-18T22:31:41Z] [S706] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/short_K4_gdn_conv.tsv wall=entry+wait' rows=17156 cols=59
+[2026-12-18T22:31:41Z] [S706] acceptance lines: 1 (last: 0.32.760.554 I slot print_timing: id  0 | task 0 | draft acceptance = 0.00000 (    0 accepted /   183 generated), mean l)
+assert_or_UR=0
+[2026-12-18T22:31:41Z] [S706] C1 check rc=0 -> VERDICT: PASS-FIRING
+[2026-12-18T22:31:41Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T22:31:41.780Z] TL short_K4_gdn_conv end rc=0
+[2026-12-18T22:31:41Z] [S706] ==== short_K4_gdn_conv END rc=0
+[2026-12-18T22:31:42Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[2026-12-18T22:31:42Z] [S706] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-18T22:31:42Z] [S706] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+[2026-12-18T22:31:43Z] [S706] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/runs/short_K5_copy/conditions.txt
+[2026-12-18T22:31:43.724Z] TL short_K5_copy start ablate=copy npred=64 mask=256 fixture_sha=57c39b389001a01e
+[2026-12-18T22:31:43Z] [S706] ==== short_K5_copy START ablate=copy census=ON npred=64 (P007_ABLATE=copy)
+[2026-12-18T22:31:57Z] [S706] server healthy load_s=14 pid=419830
+[2026-12-18T22:31:57.178Z] TL short_K5_copy server_healthy load_s=14 pid=419830
+[2026-12-18T22:31:57.186Z] TL short_K5_copy request_send npred=64
+RES id=short_K5_copy ERROR RemoteDisconnected('Remote end closed connection without response')
+/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/scripts/s706_lib.sh: line 70: 419830 Aborted                    (core dumped) "$BIN" -m "$MODEL" -md "$DRAFTER" --spec-type draft-dflash --spec-draft-n-max 3 --spec-draft-n-ubatch 256 -devd SYCL0 -ngld 99 -ngl 99 -sm tensor -ts 6,4 -ctk q8_0 -ctv q4_0 -fa on -np 1 -t 6 -b 4096 -ub "$UB" -c "$CTX" --ctx-checkpoints 4 --checkpoint-min-step 8192 --jinja --host 127.0.0.1 --port "$PORT" -lv 4 > "$log" 2>&1
+[2026-12-18T22:32:06.279Z] TL short_K5_copy request_done rc=4 wall_total_s=9
+[2026-12-18T22:32:06Z] [S706] request rc=4 wall_total_s=9
+[2026-12-18T22:32:06Z] [S706] server stopped; draining 5 s
+[2026-12-18T22:32:11Z] [S706] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/short_K5_copy.tsv wall=entry+wait' rows=778 cols=59
+[2026-12-18T22:32:11Z] [S706] acceptance lines: 0 (last: )
+assert_or_UR=0
+[2026-12-18T22:32:11Z] [S706] C1 check rc=0 -> VERDICT: PASS-FIRING
+[2026-12-18T22:32:11Z] [S706] short_K5_copy: R3 retreat declared (server died during request (rc=4)) -> rc=4, window may continue
+[2026-12-18T22:32:11Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T22:32:11.620Z] TL short_K5_copy end rc=4 r3=1
+[2026-12-18T22:32:12Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T22:32:12Z] [S706] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-18T22:32:12Z] [S706] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt sha256=57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626
+[2026-12-18T22:32:12Z] [S706] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/runs/short_K6_small/conditions.txt
+[2026-12-18T22:32:12.915Z] TL short_K6_small start ablate=small npred=64 mask=512 fixture_sha=57c39b389001a01e
+[2026-12-18T22:32:12Z] [S706] ==== short_K6_small START ablate=small census=ON npred=64 (P007_ABLATE=small)
+[2026-12-18T22:32:25Z] [S706] server healthy load_s=12 pid=420634
+[2026-12-18T22:32:25.104Z] TL short_K6_small server_healthy load_s=12 pid=420634
+[2026-12-18T22:32:25.185Z] TL short_K6_small request_send npred=64
+RES id=short_K6_small wall=16.715 prompt_n=761 cache_n=0 pred_n=64 tps=6.982690685644807 sha=79bd7d7fd684 lp=- code=-
+[2026-12-18T22:32:41.782Z] TL short_K6_small request_done rc=0 wall_total_s=16
+[2026-12-18T22:32:41Z] [S706] request rc=0 wall_total_s=16
+[2026-12-18T22:32:42Z] [S706] server stopped; draining 5 s
+[2026-12-18T22:32:47Z] [S706] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/short_K6_small.tsv wall=entry+wait' rows=17156 cols=59
+[2026-12-18T22:32:47Z] [S706] acceptance lines: 1 (last: 0.28.791.988 I slot print_timing: id  0 | task 0 | draft acceptance = 0.00000 (    0 accepted /   183 generated), mean l)
+assert_or_UR=0
+[2026-12-18T22:32:47Z] [S706] C1 check rc=0 -> VERDICT: PASS-FIRING
+[2026-12-18T22:32:47Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T22:32:47.465Z] TL short_K6_small end rc=0
+[2026-12-18T22:32:47Z] [S706] ==== short_K6_small END rc=0
+[2026-12-18T22:32:48Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T22:32:48Z] [S706] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-18T22:32:48Z] [S706] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt sha256=136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd
+[2026-12-18T22:32:48Z] [S706] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/runs/k40_base/conditions.txt
+[2026-12-18T22:32:48.753Z] TL k40_base start ablate=base npred=32 mask=0 fixture_sha=136579bd7f13aca8
+[2026-12-18T22:32:48Z] [S706] ==== k40_base START ablate=NONE(base) census=ON npred=32 (P007_ABLATE=unset)
+[2026-12-18T22:33:04Z] [S706] server healthy load_s=16 pid=421426
+[2026-12-18T22:33:04.898Z] TL k40_base server_healthy load_s=16 pid=421426
+[2026-12-18T22:33:04.906Z] TL k40_base request_send npred=32
+RES id=k40_base wall=302.265 prompt_n=40087 cache_n=0 pred_n=32 tps=10.972740526896843 sha=d17ff43c0e7d lp=- code=-
+[2026-12-18T22:38:07.219Z] TL k40_base request_done rc=0 wall_total_s=303
+[2026-12-18T22:38:07Z] [S706] request rc=0 wall_total_s=303
+[2026-12-18T22:38:07Z] [S706] server stopped; draining 5 s
+[2026-12-18T22:38:12Z] [S706] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/k40_base.tsv wall=entry+wait' rows=8655 cols=59
+[2026-12-18T22:38:12Z] [S706] acceptance lines: 1 (last: 5.18.392.361 I slot print_timing: id  0 | task 0 | draft acceptance = 0.64516 (   20 accepted /    31 generated), mean l)
+assert_or_UR=0
+[2026-12-18T22:38:12Z] [S706] C1 check rc=0 -> VERDICT: PASS-BASE
+[2026-12-18T22:38:12Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[2026-12-18T22:38:12.871Z] TL k40_base end rc=0
+[2026-12-18T22:38:12Z] [S706] ==== k40_base END rc=0
+[2026-12-18T22:38:14Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[2026-12-18T22:38:14Z] [S706] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-18T22:38:14Z] [S706] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt sha256=136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd
+[2026-12-18T22:38:14Z] [S706] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/runs/k40_K2_fa/conditions.txt
+[2026-12-18T22:38:14.164Z] TL k40_K2_fa start ablate=fa npred=32 mask=32 fixture_sha=136579bd7f13aca8
+[2026-12-18T22:38:14Z] [S706] ==== k40_K2_fa START ablate=fa census=ON npred=32 (P007_ABLATE=fa)
+[2026-12-18T22:38:30Z] [S706] server healthy load_s=16 pid=422363
+[2026-12-18T22:38:30.282Z] TL k40_K2_fa server_healthy load_s=16 pid=422363
+[2026-12-18T22:38:30.289Z] TL k40_K2_fa request_send npred=32
+RES id=k40_K2_fa wall=269.012 prompt_n=40087 cache_n=0 pred_n=32 tps=6.4859988208035695 sha=b14062f67e1f lp=- code=-
+[2026-12-18T22:42:59.349Z] TL k40_K2_fa request_done rc=0 wall_total_s=269
+[2026-12-18T22:42:59Z] [S706] request rc=0 wall_total_s=269
+[2026-12-18T22:42:59Z] [S706] server stopped; draining 5 s
+[2026-12-18T22:43:04Z] [S706] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/k40_K2_fa.tsv wall=entry+wait' rows=13854 cols=59
+[2026-12-18T22:43:04Z] [S706] acceptance lines: 1 (last: 4.45.109.218 I slot print_timing: id  0 | task 0 | draft acceptance = 0.00000 (    0 accepted /    87 generated), mean l)
+assert_or_UR=0
+[2026-12-18T22:43:04Z] [S706] C1 check rc=0 -> VERDICT: PASS-FIRING
+[2026-12-18T22:43:05Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-18T22:43:05.442Z] TL k40_K2_fa end rc=0
+[2026-12-18T22:43:05Z] [S706] ==== k40_K2_fa END rc=0
+[2026-12-18T22:43:06Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[2026-12-18T22:43:06Z] [S706] bin re-check MATCH: p007ablate libllama=922346dfea550a4d20eea6ed733331a377fa1fe68f8712da52f4ad35ab615731 | version: 1.1.0-dev (build 12989, commit 7eca679bb)
+[2026-12-18T22:43:06Z] [S706] fixture MATCH /mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/fixtures/s604-40k.txt sha256=136579bd7f13aca84fe12cd85677574a1f513f3d86c8365ec0519cb6f3e038fd
+[2026-12-18T22:43:06Z] [S706] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/runs/k40_K3_idx_topk/conditions.txt
+[2026-12-18T22:43:06.336Z] TL k40_K3_idx_topk start ablate=idx_topk npred=32 mask=64 fixture_sha=136579bd7f13aca8
+[2026-12-18T22:43:06Z] [S706] ==== k40_K3_idx_topk START ablate=idx_topk census=ON npred=32 (P007_ABLATE=idx_topk)
+[2026-12-18T22:55:09Z] [S706] server stopped; draining 5 s
+[2026-12-18T22:55:14Z] [S706] census ON evidence: banner='[P006_CENSUS] on: path=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s706/census/k40_K3_idx_topk.tsv wall=entry+wait' rows=258 cols=59
+[2026-12-18T22:55:14Z] [S706] acceptance lines: 0 (last: )
+assert_or_UR=0
+[2026-12-18T22:55:14Z] [S706] C1 check rc=0 -> VERDICT: PASS-FIRING
+[2026-12-18T22:55:14Z] [S706] k40_K3_idx_topk: R3 retreat declared (server exited during load (ablation arm)) -> rc=4, window may continue
+[2026-12-18T22:55:14Z] [S706] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-18T22:55:14.983Z] TL k40_K3_idx_topk end rc=4 r3=1

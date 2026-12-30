@@ -1,0 +1,3 @@
+census_53col_header_vs_W2_canon: BYTE-MATCH (canon: /mnt/nvme/XeLlama.cpp/.packet002/xfer-s909b/canon53-w2-header.txt == S9-09a bundle canon53-header.txt)
+ablate_armed_banner_lines=0 (expect 0)
+HEADER_VERDICT: PASS

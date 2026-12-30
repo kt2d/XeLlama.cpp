@@ -1,0 +1,54 @@
+== R3 retreat: ablation not possible for this arm (plan 10_plan.md v1 R3; never hack through) ==
+class=copy reason: server died during request (rc=4)
+assert_scan=assert_or_UR=0
+server_log_tail50:
+<|im_start|>assistant
+<think>
+'
+0.13.483.084 I srv          init: init: chat template, thinking = 1
+0.13.483.103 I srv          init: preserve_reasoning kwarg: true
+0.13.483.104 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.13.483.138 I srv  server_run_i: model loaded
+0.13.483.288 I srv  server_on_li: listening on http://127.0.0.1:18099
+0.13.483.327 I srv  update_slots: all slots are idle
+0.14.094.415 I srv  server_strea: conv_id= (empty=1)
+0.14.095.215 I slot       select: id  0 | task -1 |  - skipping, slot is empty
+0.14.095.225 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.14.095.227 I srv  update_promp: updating prompt cache
+0.14.095.231 I srv   find_better:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+0.14.095.237 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 262144 tokens, 8589934592 est)
+0.14.095.239 I srv  update_promp: prompt cache update took 0.01 ms
+0.14.095.268 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.14.095.276 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.14.095.278 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.14.095.291 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 262144, n_keep = 0, task.n_tokens = 761
+0.14.095.297 I slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.14.095.562 I sched_reserve: reserving ...
+0.14.107.071 I sched_reserve:     Meta() compute buffer size =  3405.12 MiB
+0.14.107.074 I sched_reserve:        CPU compute buffer size =   420.13 MiB
+0.14.107.076 I sched_reserve: graph: nodes = 7115, splits = 2, input objects = 5, input tensors = 19
+0.14.107.076 I sched_reserve: reserve took 11.49 ms, sched copies = 1
+0.20.965.377 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    757, progress = 0.99, t =   6.70 s / 112.95 tokens per second
+0.20.965.380 I slot   operator(): id  0 | task 0 | cached n_tokens = 757, memory_seq_rm [757, end)
+0.20.965.486 I slot init_sampler: id  0 | task 0 | init sampler, took 0.08 ms, tokens: text = 761, total = 761
+0.21.629.929 I slot create_check: id  0 | task 0 | created context checkpoint 1 of 4 (pos_min = 756, pos_max = 756, n_tokens = 757, size = 178.000 MiB)
+/mnt/nvme/XeLlama.cpp/.packet002/repo/common/common.cpp:2304: get_sub_batch: failed to add token -2147483648 at index 3 (error -2, n = 4)
+
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-base.so.1(+0x138c8) [0x73f94cb7c8c8]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-base.so.1(+0x138a5) [0x73f94cb7c8a5]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libggml-base.so.1(ggml_abort+0x109) [0x73f94cb7b7e9]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama-common.so.1(_ZN12common_batch13get_sub_batchEii+0x2fd) [0x73f94c0514cd]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama-server-impl.so(_ZNSt17_Function_handlerIFvvEZN19server_context_impl6decodeERiiEUlvE_E9_M_invokeERKSt9_Any_data+0x39) [0x73f94c5cea49]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama-server-impl.so(_ZN12server_queue14yield_to_queueEOSt8functionIFvvEE+0xb1) [0x73f94c54d501]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama-server-impl.so(_ZN19server_context_impl6decodeERii+0x321) [0x73f94c5c3381]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama-server-impl.so(_ZN19server_context_impl12update_slotsEv+0x6b8) [0x73f94c5c21d8]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama-server-impl.so(_ZN12server_queue10start_loopEl+0x155) [0x73f94c54d935]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama-server-impl.so(+0xbe07a) [0x73f94c4be07a]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/libllama-server-impl.so(_Z12llama_serveriPPc+0xd8) [0x73f94c49b9c8]
+/usr/lib/x86_64-linux-gnu/libc.so.6(+0x2a641) [0x73f947c2a641]
+/usr/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x88) [0x73f947c2a758]
+/mnt/nvme/XeLlama.cpp/.packet002/repo/p007ablate/bin/llama-server() [0x409415]

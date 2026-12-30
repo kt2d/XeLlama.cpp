@@ -1,0 +1,3 @@
+content_sha256=a2433232ff18aa7c75d96def82f2a42f24a6edd4d2feef84059a0acbe7f3df72
+expect=NONE (no canon for this arm class (sha recorded only))
+GREEDY_VERDICT: RECORDED

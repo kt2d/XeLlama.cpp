@@ -1,0 +1,6 @@
+/mnt/nvme/XeLlama.cpp/.packet002/s602/p006-s602.bundle is okay
+The bundle contains this ref:
+bba7cbd4ea63ca58dda87f36d586e4733f41b3ce refs/heads/p006-gdn-fuse
+The bundle requires this ref:
+79ab8b248104ee353ba9d19885c6c218e90b613f 
+The bundle uses this hash algorithm: sha1

@@ -1,0 +1,46 @@
+# S3-01 腕バイナリ同一性（Arc ryzen-5600 /mnt/nvme/XeLlama.cpp/.packet002、2026-12-16）
+
+## baseline 腕 bbase（再利用・R4 sha 再確認 = 一致 PASS）
+
+- path: /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server
+- sha256: 3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed
+  - == S-05 baseline / S-09 ctrl1/ctrl2 の conditions.txt bin_sha と完全一致 → **ドリフトなし**
+- --version: `version: 1.1.0-dev (build 12943, commit 714a139ec)` / `built with IntelLLVM 2026.2.0 for Linux x86_64`
+  （== `S-09-control/bbase_version.txt` の 2 行と一致。実行には oneAPI setvars 由来の
+  LD_LIBRARY_PATH が必要 — libiomp5.so。GPU 接触なしの --version のみ実行）
+- mtime: Dec 15 18:35:01 JST (= 09:35Z、S-02 ビルド時刻) — S-02 以来非変更
+- 参考: bbase/bin/libggml-sycl.so.1.1.1 sha256 ec4dd2344117350d9393ce182f85e198423dbbc0defacc49f95b0feacf820deb
+
+## after 腕 bafter-p003（本ステップの新規ビルド @ campaign-2026-12 431b7ccf4）
+
+- path: /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server
+- **sha256: 3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f**
+- --version: `version: 1.1.0-dev (build 12949, commit 431b7ccf4)` / `built with IntelLLVM 2026.2.0 for Linux x86_64`
+  → バイナリが 431b7ccf4 のツリー由来であることの直接証拠（build 12943=bbase と 6 ビルド差分）
+- libggml-sycl.so.1 / .so.1.1.1 sha256: 23613cd299c97484c009bb67f28670610481659a31b7949bc6ac532d0931e902
+- nm -C bin/libggml-sycl.so | grep -c top_k_mask = **31**（S-02 after 腕と同数: op 1 + f32 15 + f16 15）
+- ビルドモード: **JIT (owner-confirmed 2026-12-16)** — GGML_SYCL_DEVICE_ARCH 未設定で
+  configure（unset 前後の記録を p003-summary.txt に保存。configure 出力 `GGML_SYCL_TARGET=INTEL`）
+- ソース: nest clone .packet002/repo を `git checkout --detach 431b7ccf488da…`（HEAD 実測記録）
+- GLOB 注意（S-02 踏襲）: bafter-p003 は 431b7ccf4 ツリーで configure 済み。
+  他コミットへ切り替えて同一ビルドディレクトリを再 configure しないこと
+
+## 参照（変更なしの確認のみ・使用しない）
+
+- bafter（packet-002 after 腕 @9b26302a8）bin sha256:
+  d9874b058e0a98b001007f05bcc08953244a03f3bdd6949ae495e7fa233ba368
+  == S-05 after conditions の bin_sha → checkout 作戦でも非変更であることのスポット確認
+
+## ハーネス正本 v3.1（sha 再確認）
+
+- workspace campaign/run-topk-mask-v3.sh:
+  b1fea5823ac42571857f7ba26f7f140f16d021953ec98d195890944967f51359 == 正本（計画記載 b1fea582…）
+- Arc 機コピー .packet002/s09-control/run-topk-mask-v3.sh: 同一 sha ✓
+
+## S3-02/S3-04 への受け渡し（腕マトリクスの bin 行の値）
+
+```
+arm=baseline  bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server        bin_sha=3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed
+arm=after     bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server  bin_sha=3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f
+build_mode=JIT (owner-confirmed 2026-12-16)   # 全 conditions ヘッダにこの語（10_plan.md Requirements）
+```

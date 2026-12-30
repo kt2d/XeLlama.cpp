@@ -1,0 +1,178 @@
+== 0) header / conditions ==
+  packet-007 S7-06 W3 ablation ceilings. bin identity: build 12989@7eca679bb + libllama.so
+  922346dfea..5731 (MEASUREMENT ONLY - NEVER MERGE; CodeReview pass #67, carries C1-C5 applied).
+  All 9 arms: census v2 ON (59-col TSV), verify (DFlash) production shape, greedy seed 1234,
+  env8 premise-sheet v1, fixtures short=57c39b38.. 40k=136579bd.. (see per-run conditions.txt).
+  P007_ABLATE per arm in section 1 (C5). Output of ablation arms INVALID BY DESIGN.
+  ceiling_c = (span_base - span_arm)/span_base, span = round head->next head (census epoch_ns),
+  per device, NEVER summed across devices (plan D4). Both sides census-ON in the same window
+  (matched): census inflation cancels to first order; residual side stays CONSERVATIVE
+  (plan D4 error direction: ceiling undershoot). Implementation overhead NOT included:
+  real saving <= ceiling (optimistic-ceiling semantics).
+
+== 1) per-run condition tags (C5: P007_ABLATE real values) ==
+  short_base           ctx=short P007_ABLATE=(unset)   expected_abl_mask=  0 rows=  5717 | acceptance=0.77193 accepted=44/57 meanlen=3.32
+  short_K2_fa          ctx=short P007_ABLATE=fa        expected_abl_mask= 32 rows= 17156 | acceptance=0.00000 accepted=0/183 meanlen=1.00
+  short_K3_idx_topk    ctx=short P007_ABLATE=idx_topk  expected_abl_mask= 64 rows=   258 | no acceptance line
+  short_K4_gdn_conv    ctx=short P007_ABLATE=gdn_conv  expected_abl_mask=128 rows= 17156 | acceptance=0.00000 accepted=0/183 meanlen=1.00
+  short_K5_copy        ctx=short P007_ABLATE=copy      expected_abl_mask=256 rows=   778 | no acceptance line
+  short_K6_small       ctx=short P007_ABLATE=small     expected_abl_mask=512 rows= 17156 | acceptance=0.00000 accepted=0/183 meanlen=1.00
+  k40_base             ctx=40k   P007_ABLATE=(unset)   expected_abl_mask=  0 rows=  8655 | acceptance=0.64516 accepted=20/31 meanlen=2.82
+  k40_K2_fa            ctx=40k   P007_ABLATE=fa        expected_abl_mask= 32 rows= 13854 | acceptance=0.00000 accepted=0/87 meanlen=1.00
+  k40_K3_idx_topk      ctx=40k   P007_ABLATE=idx_topk  expected_abl_mask= 64 rows=   258 | no acceptance line
+
+== 2) C1 firing-signature inspection (RECOUNTED from raw TSV, all 9 arms) ==
+  short_base           PASS-BASE   mask_ok=True bad_rows=0 skip[all-zero-required]=0 foreign_skips={} cov_gap=0 cov_ok=True cols=[59] | in-run gate: VERDICT: PASS-BASE
+  short_K2_fa          PASS-FIRING mask_ok=True bad_rows=0 skip[fa]=2427 foreign_skips={} cov_gap=0 cov_ok=True cols=[59] | in-run gate: VERDICT: PASS-FIRING
+                         abl_skip whole-file: fa=2427 idx_topk=0 gdn_conv=0 copy=0 small=0
+  short_K3_idx_topk    PASS-FIRING [R3 retreat: informational only, excluded from window verdict] mask_ok=True bad_rows=0 skip[idx_topk]=96 foreign_skips={} cov_gap=0 cov_ok=True cols=[59] | in-run gate: VERDICT: PASS-FIRING
+                         abl_skip whole-file: fa=0 idx_topk=96 gdn_conv=0 copy=0 small=0
+  short_K4_gdn_conv    PASS-FIRING mask_ok=True bad_rows=0 skip[gdn_conv]=12672 foreign_skips={} cov_gap=0 cov_ok=True cols=[59] | in-run gate: VERDICT: PASS-FIRING
+                         abl_skip whole-file: fa=0 idx_topk=0 gdn_conv=12672 copy=0 small=0
+  short_K5_copy        PASS-FIRING [R3 retreat: informational only, excluded from window verdict] mask_ok=True bad_rows=0 skip[copy]=4861 foreign_skips={} cov_gap=0 cov_ok=True cols=[59] | in-run gate: VERDICT: PASS-FIRING
+                         abl_skip whole-file: fa=0 idx_topk=0 gdn_conv=0 copy=4861 small=0
+  short_K6_small       PASS-FIRING mask_ok=True bad_rows=0 skip[small]=174280 foreign_skips={} cov_gap=0 cov_ok=True cols=[59] | in-run gate: VERDICT: PASS-FIRING
+                         abl_skip whole-file: fa=0 idx_topk=0 gdn_conv=0 copy=0 small=174280
+  k40_base             PASS-BASE   mask_ok=True bad_rows=0 skip[all-zero-required]=0 foreign_skips={} cov_gap=0 cov_ok=True cols=[59] | in-run gate: VERDICT: PASS-BASE
+  k40_K2_fa            PASS-FIRING mask_ok=True bad_rows=0 skip[fa]=1851 foreign_skips={} cov_gap=0 cov_ok=True cols=[59] | in-run gate: VERDICT: PASS-FIRING
+                         abl_skip whole-file: fa=1851 idx_topk=0 gdn_conv=0 copy=0 small=0
+  k40_K3_idx_topk      PASS-FIRING [R3 retreat: informational only, excluded from window verdict] mask_ok=True bad_rows=0 skip[idx_topk]=96 foreign_skips={} cov_gap=0 cov_ok=True cols=[59] | in-run gate: VERDICT: PASS-FIRING
+                         abl_skip whole-file: fa=0 idx_topk=96 gdn_conv=0 copy=0 small=0
+  C1 VERDICT: PASS all arms (no non-firing arm; window valid to continue)
+
+== 3) C4 base reproduction vs W1 (census2 build 12988@54dfcb425, S7-02) ==
+  (OFF-completely-inactive field confirmation + day-cross drift disclosure; p006 precedent +0.05..0.27%)
+  W1 short_verify_on  recomputed here: dev0(B60) med=144.57ms dev1(A770) med=144.57ms
+  W1 k40_verify_on    recomputed here: dev0(B60) med=231.58ms dev1(A770) med=231.58ms
+  W3 short_base dev0(B60) med= 144.71ms vs W1 med= 144.57ms -> divergence +0.098%  rounds 20
+  W3 short_base dev1(A770) med= 144.71ms vs W1 med= 144.57ms -> divergence +0.092%  rounds 20
+  W3 k40_base   dev0(B60) med= 231.81ms vs W1 med= 231.58ms -> divergence +0.099%  rounds 12
+  W3 k40_base   dev1(A770) med= 231.81ms vs W1 med= 231.58ms -> divergence +0.098%  rounds 12
+
+== 4) ceiling table (span-ratio, per device; median primary; acceptance alongside) ==
+  [short] base arm rounds/spans (per device): dev0: nR=20 spans=19 med=144.71ms mean=161.25ms dev1: nR=20 spans=19 med=144.71ms mean=161.24ms
+    short_K2_fa          dev0(B60) med  144.71 ->  137.26 ms  ceiling_med=  5.15%  ceiling_mean= 10.96%  [arm p10/p90=137.0/152.2 nR=64 acc=0.000/0:183 mlen=1.00]
+                           sensitivity (drop first span BOTH sides symmetrically): ceiling_med=  5.12%  ceiling_mean=  5.31%
+    short_K2_fa          dev1(A770) med  144.71 ->  137.26 ms  ceiling_med=  5.15%  ceiling_mean= 10.95%  [arm p10/p90=137.0/152.1 nR=64 acc=0.000/0:183 mlen=1.00]
+                           sensitivity (drop first span BOTH sides symmetrically): ceiling_med=  5.12%  ceiling_mean=  5.31%
+    short_K3_idx_topk    NOT MEASURABLE (insufficient rounds)
+    short_K4_gdn_conv    dev0(B60) med  144.71 ->  139.34 ms  ceiling_med=  3.71%  ceiling_mean=  9.66%  [arm p10/p90=139.0/153.4 nR=64 acc=0.000/0:183 mlen=1.00]
+                           sensitivity (drop first span BOTH sides symmetrically): ceiling_med=  3.68%  ceiling_mean=  3.92%
+    short_K4_gdn_conv    dev1(A770) med  144.71 ->  139.34 ms  ceiling_med=  3.71%  ceiling_mean=  9.66%  [arm p10/p90=139.0/153.3 nR=64 acc=0.000/0:183 mlen=1.00]
+                           sensitivity (drop first span BOTH sides symmetrically): ceiling_med=  3.68%  ceiling_mean=  3.92%
+    short_K5_copy        NOT MEASURABLE (insufficient rounds)
+    short_K6_small       dev0(B60) med  144.71 ->  137.62 ms  ceiling_med=  4.90%  ceiling_mean= 10.78%  [arm p10/p90=137.2/151.7 nR=64 acc=0.000/0:183 mlen=1.00]
+                           sensitivity (drop first span BOTH sides symmetrically): ceiling_med=  4.87%  ceiling_mean=  5.13%
+    short_K6_small       dev1(A770) med  144.71 ->  137.65 ms  ceiling_med=  4.88%  ceiling_mean= 10.78%  [arm p10/p90=137.2/151.6 nR=64 acc=0.000/0:183 mlen=1.00]
+                           sensitivity (drop first span BOTH sides symmetrically): ceiling_med=  4.86%  ceiling_mean=  5.13%
+
+  [40k] base arm rounds/spans (per device): dev0: nR=12 spans=11 med=231.81ms mean=265.18ms dev1: nR=12 spans=11 med=231.81ms mean=265.18ms
+    k40_K2_fa            dev0(B60) med  231.81 ->  144.40 ms  ceiling_med= 37.71%  ceiling_mean= 41.35%  [arm p10/p90=143.8/169.8 nR=32 acc=0.000/0:87 mlen=1.00]
+                           sensitivity (drop first span BOTH sides symmetrically): ceiling_med= 37.68%  ceiling_mean= 38.12%
+    k40_K2_fa            dev1(A770) med  231.81 ->  144.41 ms  ceiling_med= 37.70%  ceiling_mean= 41.35%  [arm p10/p90=143.8/169.9 nR=32 acc=0.000/0:87 mlen=1.00]
+                           sensitivity (drop first span BOTH sides symmetrically): ceiling_med= 37.68%  ceiling_mean= 38.12%
+    k40_K3_idx_topk      NOT MEASURABLE (insufficient rounds)
+
+  NOTES: (i) med/mean span ratio is the plan D4 canon; the _wofirst line is a disclosed
+  sensitivity, NOT the headline. The first round span carries load-adjacent warm-up on every
+  arm (base short 414.5 / k40 542.2 ms) and base has only 19/11 spans vs 63/31 on ablated
+  arms, which is what makes ceiling_mean >> ceiling_med. (ii) dev0/dev1 medians agree to
+  <=0.05% because split-mode decode submits each round synchronously to both GPUs (verified:
+  census rows interleave SYCL0/SYCL1 with distinct epoch_ns -- not a filter duplication.)
+  (iii) ablated arms have ~3.2x more ROUNDS than base for the same nominal completion
+  (acceptance collapses to 0 -> 1 token/round); 'generated' in acceptance lines is proposed
+  DRAFT tokens (instrument semantics), completion_tokens is nominal 64/32 (requests.jsonl).
+== 5) C2 fuse-column + class-count diff vs same-ctx base, NORMALIZED PER ROUND ==
+  (Raw sums scale with round count (base 20/12 rounds vs ablated 64/32), so the C2 test is
+   per-round: identical graph => per-round sums must match up to acceptance-path rounding.
+   F-02 = skipping a fusion head un-fuses/swallows window members asymmetrically; a real
+   per-round diff would mean the span delta carries a mixed-direction component.)
+    short_K2_fa          dev0 rows/round 130.7->130.9 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.03  CLS_DELTA/round {'mv_f16': 1.83, 'lm_head': 0.05, 'fa': 0.13, 'idx_topk': 0.12, 'copy': 1.72, 'small': 4.09, 'other': 2.17}
+                           -> NONZERO per-round diff -> F-02 note in section 7
+    short_K2_fa          dev1 rows/round 128.8->128.9 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.03  CLS_DELTA/round {'mv_f16': 0.55, 'lm_head': 0.03, 'fa': 0.03, 'idx_topk': 0.1, 'copy': 0.24, 'small': 1.03, 'other': 0.38}
+                           -> NONZERO per-round diff -> F-02 note in section 7
+    short_K4_gdn_conv    dev0 rows/round 130.7->130.9 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.03  CLS_DELTA/round {'mv_f16': 1.83, 'lm_head': 0.05, 'fa': 0.13, 'idx_topk': 0.12, 'copy': 1.72, 'small': 4.09, 'other': 2.17}
+                           -> NONZERO per-round diff -> F-02 note in section 7
+    short_K4_gdn_conv    dev1 rows/round 128.8->128.9 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.03  CLS_DELTA/round {'mv_f16': 0.55, 'lm_head': 0.03, 'fa': 0.03, 'idx_topk': 0.1, 'copy': 0.24, 'small': 1.03, 'other': 0.38}
+                           -> NONZERO per-round diff -> F-02 note in section 7
+    short_K6_small       dev0 rows/round 130.7->130.9 fuse_delta/round alpha=-48.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=-63.95  CLS_DELTA/round {'mv_f16': 1.83, 'lm_head': 0.05, 'fa': 0.13, 'idx_topk': 0.12, 'copy': 1.72, 'small': 4.09, 'other': 2.17}
+                           -> NONZERO per-round diff -> F-02 note in section 7
+    short_K6_small       dev1 rows/round 128.8->128.9 fuse_delta/round alpha=-48.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=-63.95  CLS_DELTA/round {'mv_f16': 0.55, 'lm_head': 0.03, 'fa': 0.03, 'idx_topk': 0.1, 'copy': 0.24, 'small': 1.03, 'other': 0.38}
+                           -> NONZERO per-round diff -> F-02 note in section 7
+    k40_K2_fa            dev0 rows/round 130.5->130.8 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.05  CLS_DELTA/round {'mv_f16': 2.41, 'lm_head': 0.07, 'fa': 0.16, 'idx_topk': 0.18, 'copy': 2.01, 'small': 5.12, 'other': 2.77}
+                           -> NONZERO per-round diff -> F-02 note in section 7
+    k40_K2_fa            dev1 rows/round 128.7->128.9 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.05  CLS_DELTA/round {'mv_f16': 0.83, 'lm_head': 0.05, 'fa': 0.05, 'idx_topk': 0.16, 'copy': 0.36, 'small': 1.56, 'other': 0.57}
+                           -> NONZERO per-round diff -> F-02 note in section 7
+  Second check (structural, row-level): per-row class means on GDN rows must equal base's.
+    short_K2_fa          dev0 GDN-row per-row class means equal to base: True
+    short_K2_fa          dev1 GDN-row per-row class means equal to base: True
+    short_K4_gdn_conv    dev0 GDN-row per-row class means equal to base: True
+    short_K4_gdn_conv    dev1 GDN-row per-row class means equal to base: True
+    short_K6_small       dev0 GDN-row per-row class means equal to base: True
+    short_K6_small       dev1 GDN-row per-row class means equal to base: True
+    k40_K2_fa            dev0 GDN-row per-row class means equal to base: True
+    k40_K2_fa            dev1 GDN-row per-row class means equal to base: True
+== 6) C3 row_kind skip attribution (in-window target-class skips, by census row_kind) ==
+    short_K2_fa          dev0(B60) in-window abl_skip_fa: total=1333 other=0 target=1333  | whole-file=2427
+    short_K2_fa          dev1(A770) in-window abl_skip_fa: total=1023 other=0 target=1023  | whole-file=2427
+    short_K4_gdn_conv    dev0(B60) in-window abl_skip_gdn_conv: total=6144 other=0 target=6144  | whole-file=12672
+    short_K4_gdn_conv    dev1(A770) in-window abl_skip_gdn_conv: total=6144 other=0 target=6144  | whole-file=12672
+    short_K6_small       dev0(B60) in-window abl_skip_small: total=88775 other=14701 target=74074  | whole-file=174280
+    short_K6_small       dev1(A770) in-window abl_skip_small: total=80217 other=14575 target=65642  | whole-file=174280
+    k40_K2_fa            dev0(B60) in-window abl_skip_fa: total=661 other=0 target=661  | whole-file=1851
+    k40_K2_fa            dev1(A770) in-window abl_skip_fa: total=511 other=0 target=511  | whole-file=1851
+  K5/K6 ceilings therefore read as 'target+drafter combined optimistic ceiling' (F-03/C3);
+  same caveat applies to K2/K3 drafter slices (drafter graph also loses fa/idx_topk nodes).
+== 7) 5% line classification (per candidate = class x context) ==
+  Rule (plan): median-primary; values list = [med,mean] x [dev0,dev1]. If the MEDIAN pair
+  straddles or sits within 0.5pp of the 5% line, flag MARGINAL (band edge) even when the
+  mechanical min>=5 rule says ABOVE -- span noise (base n=19) is ~+-1pp on medians.
+    fa        @ short: values=['5.15', '10.96', '5.15', '10.95'] -> clearly ABOVE 5% | MARGINAL (median within 0.5pp of line)  [F-02: measured per-round diff present -- see section 5]
+    idx_topk  @ short: values=[] -> NO-DATA
+    gdn_conv  @ short: values=['3.71', '9.66', '3.71', '9.66'] -> BAND straddles 5% -> owner-wait candidate  [F-02: measured per-round diff present -- see section 5]
+    copy      @ short: values=[] -> NO-DATA
+    small     @ short: values=['4.90', '10.78', '4.88', '10.78'] -> BAND straddles 5% -> owner-wait candidate | MARGINAL (median within 0.5pp of line)  [F-02: measured per-round diff present -- see section 5]
+    fa        @ 40k  : values=['37.71', '41.35', '37.70', '41.35'] -> clearly ABOVE 5%  [F-02: measured per-round diff present -- see section 5]
+    idx_topk  @ 40k  : values=[] -> NO-DATA
+  BAND-RESIDUAL candidates: ['gdn_conv@short', 'small@short']
+
+== 8) W4 firing-decision inputs (K2/K3 context trend; decision belongs to owner/next step) ==
+  Known S7-04 desk signal: FA slice wall share rises 8.8 -> 35.8 -> 54.0% (short/40k/108k,
+  A770 verify). W4 condition (owner ruling 2026-12-18): fire if K2/K3 shares RISE with
+  context, or 108k could straddle 5%/band; skip only if decisively below AND falling.
+    fa        dev0(B60) ceiling short=  5.15% -> 40k= 37.71%  (RISES, delta +32.56pp)
+    fa        dev1(A770) ceiling short=  5.15% -> 40k= 37.70%  (RISES, delta +32.56pp)
+    idx_topk: insufficient data for trend
+  (108k extension of the trend is exactly what W4 would measure; not measured in W3 by design.)
+  W4 TRIGGER EVALUATION from W3: K2/fa RISES decisively (+32.6pp short->40k) -> firing
+  condition MET via K2. K3/idx_topk: ablation NOT POSSIBLE on both ctx (R3: server died
+  during LOAD both times) -> no measured trend; K3 remains owner-wait, desk-share only.
+
+== 9) disclosures / deviations ==
+  - Ablated arms' model output invalid by design; acceptance values are instrument readings,
+    not production values (README/S7-05; owner ruling). Convergence/EOS pathology may shorten
+    completion on some arms -> rounds fewer than 64-accepted; round count reported per arm.
+  - Position lag (plan D4): negligible vs ctx (<= npred/ctx = 0.08% at 40k; short disclosed
+    as absolute values in section 4).
+  - Census-ON matched: inflation cancels to first order in the ratio; residual direction
+    conservative (undershoot). Skip-site semantics: co-dispatch leak disclosures in S7-05
+    README + CodeReview F-02/F-03 apply (sections 5-6 quantify per arm).
+  - Final-round shape: spans are head-to-head between existing round heads; no trailing
+    partial round is used (p006 lesson).
+  - ACCEPTANCE-PATH CONFOUNDER (new, from section 5): per-round class deltas base->arm are
+    IDENTICAL across K2/K4/K6 (e.g. small +4.09/round on dev0 for every arm), i.e. they are
+    carried by the accept(77%)->reject(0%) work-path change, NOT by the specific ablated
+    class. Consequence: the RELATIVE ordering/spacing of K2 vs K4 vs K6 ceilings is clean
+    (same work composition), but each absolute ceiling vs base carries this common term.
+    Verify-pass shape (npred fixed) is identical (GDN per-row fingerprints match base).
+  - SCREEN-vs-ABLATION DIVERGENCE (R4 input): measured ceilings land FAR below S7-04 desk
+    U_prod screen shares (K4: 3.7% vs 18.9 screen; K6: 4.9% vs 82.2 co-slice screen only).
+    Consistent with D4 semantics (screen shares over-attribute: co-dispatch + fusion
+    heads), and with plan D4 error direction (undershoot). K2 40k 37.7% matches desk FA
+    slice 35.8% closely (different metric, striking agreement in magnitude).
+  - R3 retreats (never hacked through): idx_topk server died during LOAD on BOTH ctx
+    (reproducible; short arm hung ~12.1 min at load before exit -> window longest-silence
+    overrun vs ~6 min estimate, declared); copy died MID-REQUEST (load OK, RemoteDis-
+    connected). Evidence: runs/<arm>/ablation_not_possible.txt + server.log.gz tail.
+  - K2@short median 5.15% is only 0.15pp above the 5% line (span noise ~1pp at base n=19)
+    -> treated as MARGINAL/band-edge, NOT a clean above. K2@40k 37.7% is a clean above.

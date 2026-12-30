@@ -1,0 +1,5 @@
+probe: census OFF (env unset)
+census_dir=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s702/census
+census_dir_new_files=[]
+server_log_p006_census_lines=0
+workload_executed_completion_tokens=64

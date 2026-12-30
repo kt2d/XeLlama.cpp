@@ -1,0 +1,12 @@
+# graft detectors, re-run post-window against local repo 2026-12-19T20:00Z (same checks executed pre-transfer)
+tip p008-fa-meas = d29ab46d5f72546c16ba4ea5a015961713e28783
+parent          = 9d4a7a986a5dcfbc334a77ac1388774228f931f0 (expect 9d4a7a986 probe tip)
+commits above probe tip: 1
+--- git cherry-pick -x trailer:
+p008-fa-meas = cherry-pick -x of p008-fa@fa6f0e67f onto p008-probe@9d4a7a986
+(cherry picked from commit fa6f0e67fee5cc83670b77a8fb6fecf1fa4e9714)
+--- applied +/- line set identity (S8-08 re-review, done pre-window):
+LINE-IDENTICAL for fattn-sparse.cpp and ggml-sycl.cpp vs original fa6f0e67f diff (rc=0); single include conflict resolved as UNION; mark_sparse/union/debug coexistence verified.
+--- bundle shipped to Arc:
+bundle sha256 = 67fea02ca014af81aed74cae15e9d3145fab3a978873418b2921b5f58766f258 (git bundle, /mnt/nvme/XeLlama.cpp/.packet002/xfer-s808/ on Arc)
+67fea02ca014af81aed74cae15e9d3145fab3a978873418b2921b5f58766f258  s808fameas.bundle

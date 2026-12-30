@@ -1,0 +1,28 @@
+cherry-pick exit=1
+--- output ---
+Auto-merging docs/backend/SYCL.md
+Auto-merging ggml/src/ggml-sycl/common.hpp
+CONFLICT (content): Merge conflict in ggml/src/ggml-sycl/common.hpp
+Auto-merging ggml/src/ggml-sycl/fused-gemm.cpp
+Auto-merging ggml/src/ggml-sycl/fused-gemm.hpp
+Auto-merging ggml/src/ggml-sycl/ggml-sycl.cpp
+CONFLICT (content): Merge conflict in ggml/src/ggml-sycl/ggml-sycl.cpp
+Auto-merging ggml/src/ggml-sycl/lightning-indexer.cpp
+Auto-merging tests/test-backend-ops.cpp
+error: could not apply d6affb538... sycl: lightning indexer VEC and XMX optimization (#31313)
+hint: After resolving the conflicts, mark them with
+hint: "git add/rm <pathspec>", then run
+hint: "git cherry-pick --continue".
+hint: You can instead skip this commit with "git cherry-pick --skip".
+hint: To abort and get back to the state before "git cherry-pick",
+hint: run "git cherry-pick --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+--- status porcelain ---
+M  docs/backend/SYCL.md
+UU ggml/src/ggml-sycl/common.hpp
+M  ggml/src/ggml-sycl/fused-gemm.cpp
+M  ggml/src/ggml-sycl/fused-gemm.hpp
+UU ggml/src/ggml-sycl/ggml-sycl.cpp
+M  ggml/src/ggml-sycl/lightning-indexer.cpp
+A  ggml/src/ggml-sycl/xmx.hpp
+M  tests/test-backend-ops.cpp

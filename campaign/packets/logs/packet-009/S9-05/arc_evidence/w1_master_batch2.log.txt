@@ -1,0 +1,267 @@
+[batch2] start 2026-12-20T14:37:07Z
+
+@@@@@@ ARM BEGIN s905_run.sh OFF_d_short off dflash short recorded @@@@@@
+
+=== run OFF_d_short mode=off variant=dflash fixture=short npred=64 ===
+[2026-12-20T14:37:08.351Z] TL OFF_d_short begin mode=off variant=dflash fixture=short
+[2026-12-20T14:37:08Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T14:37:08Z] [S905] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T14:37:08Z] [S905] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T14:37:08Z] [S905] fixture sha OK (short)
+[2026-12-20T14:37:08Z] [S905] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:37:08Z (baseline 398/731680)
+[2026-12-20T14:37:08.961Z] TL OFF_d_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:37:08Z]
+[2026-12-20T14:37:09Z] [S905] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s905/runs/OFF_d_short/conditions.txt
+[2026-12-20T14:37:23Z] [S905] server healthy (variant=dflash) load_s=14 pid=624624
+[2026-12-20T14:37:23.144Z] TL OFF_d_short server_healthy variant=dflash load_s=14 pid=624624
+[S905] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S905] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S905] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA: 1
+[S905] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S905] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S905] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S905] dump| SMOKE_OK
+
+=== ask (fixture=short npred=64) ===
+[2026-12-20T14:37:23.517Z] TL OFF_d_short ask_begin
+[ask] RES id=OFF_d_short wall=8.266 prompt_n=761 cache_n=0 pred_n=64 tps=27.67699106296779 sha=ae691a6e9137 lp=- code=-
+[2026-12-20T14:37:31.834Z] TL OFF_d_short ask_end rc=0 wall_s=8
+[2026-12-20T14:37:32Z] [S905] server stopped; draining 5 s
+[2026-12-20T14:37:37Z] [S905] off probe PASS (zero instrument files, zero banner)
+[S905] greedy| content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630
+[S905] greedy| expect=NONE (no canon for this arm class (sha recorded only))
+[S905] greedy| GREEDY_VERDICT: RECORDED
+[2026-12-20T14:37:37Z] [S905] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:37:37Z (baseline 398/731680)
+[2026-12-20T14:37:37.174Z] TL OFF_d_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:37:37Z]
+[2026-12-20T14:37:37Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-20T14:37:37Z] [S905] run OFF_d_short END wall_s=28
+[2026-12-20T14:37:37.395Z] TL OFF_d_short end wall_s=28
+@@@@@@ ARM END s905_run.sh OFF_d_short off dflash short recorded rc=0 utc=2026-12-20T14:37:37Z @@@@@@
+
+@@@@@@ ARM BEGIN s905_run.sh OFF_n_short off nospec short recorded @@@@@@
+
+=== run OFF_n_short mode=off variant=nospec fixture=short npred=64 ===
+[2026-12-20T14:37:38.473Z] TL OFF_n_short begin mode=off variant=nospec fixture=short
+[2026-12-20T14:37:38Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T14:37:38Z] [S905] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T14:37:38Z] [S905] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T14:37:38Z] [S905] fixture sha OK (short)
+[2026-12-20T14:37:38Z] [S905] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:37:38Z (baseline 398/731680)
+[2026-12-20T14:37:38.943Z] TL OFF_n_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:37:38Z]
+[2026-12-20T14:37:39Z] [S905] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s905/runs/OFF_n_short/conditions.txt
+[2026-12-20T14:37:53Z] [S905] server healthy (variant=nospec) load_s=14 pid=625578
+[2026-12-20T14:37:53.118Z] TL OFF_n_short server_healthy variant=nospec load_s=14 pid=625578
+[S905] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S905] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S905] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA: 1
+[S905] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S905] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S905] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S905] dump| SMOKE_OK
+
+=== ask (fixture=short npred=64) ===
+[2026-12-20T14:37:53.544Z] TL OFF_n_short ask_begin
+[ask] RES id=OFF_n_short wall=8.641 prompt_n=761 cache_n=0 pred_n=64 tps=17.0676711487816 sha=ae691a6e9137 lp=- code=-
+[2026-12-20T14:38:02.235Z] TL OFF_n_short ask_end rc=0 wall_s=9
+[2026-12-20T14:38:02Z] [S905] server stopped; draining 5 s
+[2026-12-20T14:38:07Z] [S905] off probe PASS (zero instrument files, zero banner)
+[S905] greedy| content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630
+[S905] greedy| expect=NONE (no canon for this arm class (sha recorded only))
+[S905] greedy| GREEDY_VERDICT: RECORDED
+[2026-12-20T14:38:07Z] [S905] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:07Z (baseline 398/731680)
+[2026-12-20T14:38:07.497Z] TL OFF_n_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:07Z]
+[2026-12-20T14:38:07Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[2026-12-20T14:38:07Z] [S905] run OFF_n_short END wall_s=28
+[2026-12-20T14:38:07.715Z] TL OFF_n_short end wall_s=28
+@@@@@@ ARM END s905_run.sh OFF_n_short off nospec short recorded rc=0 utc=2026-12-20T14:38:07Z @@@@@@
+
+@@@@@@ ARM BEGIN s905_run.sh K5A_sv_short k5a dflash short canon @@@@@@
+
+=== run K5A_sv_short mode=k5a variant=dflash fixture=short npred=64 ===
+[2026-12-20T14:38:08.788Z] TL K5A_sv_short begin mode=k5a variant=dflash fixture=short
+[2026-12-20T14:38:08Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T14:38:09Z] [S905] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T14:38:09Z] [S905] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T14:38:09Z] [S905] fixture sha OK (short)
+[2026-12-20T14:38:09Z] [S905] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:09Z (baseline 398/731680)
+[2026-12-20T14:38:09.268Z] TL K5A_sv_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:09Z]
+[2026-12-20T14:38:09Z] [S905] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s905/runs/K5A_sv_short/conditions.txt
+[2026-12-20T14:38:25Z] [S905] server healthy (variant=dflash) load_s=16 pid=626523
+[2026-12-20T14:38:25.461Z] TL K5A_sv_short server_healthy variant=dflash load_s=16 pid=626523
+[S905] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S905] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S905] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA: 1
+[S905] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S905] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S905] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S905] dump| SMOKE_OK
+
+=== ask (fixture=short npred=64) ===
+[2026-12-20T14:38:25.837Z] TL K5A_sv_short ask_begin
+[ask] RES id=K5A_sv_short wall=10.874 prompt_n=761 cache_n=0 pred_n=64 tps=20.453888008145192 sha=ae691a6e9137 lp=- code=-
+[2026-12-20T14:38:36.761Z] TL K5A_sv_short ask_end rc=0 wall_s=11
+[2026-12-20T14:38:37Z] [S905] server stopped; draining 5 s
+awk: cmd. line:2:       if ($1=="P009_SUB")  { sub++; if ($4=="C") c++; if ($4=="T") t++; if ($4=="G") g++ }
+awk: cmd. line:2:                                 ^ syntax error
+[2026-12-20T14:38:42Z] [S905] k5a streams: census_rows=5718 sub_rows=34116 (desk audit later)
+[S905] greedy| content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630
+[S905] greedy| expect=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630 (S7-02 short lineage (lineage_canon S9-02))
+[S905] greedy| GREEDY_VERDICT: MATCH
+[2026-12-20T14:38:42Z] [S905] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:42Z (baseline 398/731680)
+[2026-12-20T14:38:42.130Z] TL K5A_sv_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:42Z]
+[2026-12-20T14:38:42Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-20T14:38:42Z] [S905] run K5A_sv_short END wall_s=33
+[2026-12-20T14:38:42.360Z] TL K5A_sv_short end wall_s=33
+@@@@@@ ARM END s905_run.sh K5A_sv_short k5a dflash short canon rc=0 utc=2026-12-20T14:38:42Z @@@@@@
+
+@@@@@@ ARM BEGIN s905_run.sh K5A_nov_short k5a nospec short recorded @@@@@@
+
+=== run K5A_nov_short mode=k5a variant=nospec fixture=short npred=64 ===
+[2026-12-20T14:38:43.432Z] TL K5A_nov_short begin mode=k5a variant=nospec fixture=short
+[2026-12-20T14:38:43Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T14:38:43Z] [S905] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T14:38:43Z] [S905] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T14:38:43Z] [S905] fixture sha OK (short)
+[2026-12-20T14:38:43Z] [S905] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:43Z (baseline 398/731680)
+[2026-12-20T14:38:43.896Z] TL K5A_nov_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:38:43Z]
+[2026-12-20T14:38:43Z] [S905] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s905/runs/K5A_nov_short/conditions.txt
+[2026-12-20T14:38:58Z] [S905] server healthy (variant=nospec) load_s=15 pid=627481
+[2026-12-20T14:38:58.712Z] TL K5A_nov_short server_healthy variant=nospec load_s=15 pid=627481
+[S905] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S905] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S905] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA: 1
+[S905] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S905] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S905] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S905] dump| SMOKE_OK
+
+=== ask (fixture=short npred=64) ===
+[2026-12-20T14:38:58.436Z] TL K5A_nov_short ask_begin
+[ask] RES id=K5A_nov_short wall=12.405 prompt_n=761 cache_n=0 pred_n=64 tps=10.944766108610994 sha=ae691a6e9137 lp=- code=-
+[2026-12-20T14:39:10.891Z] TL K5A_nov_short ask_end rc=0 wall_s=12
+[2026-12-20T14:39:11Z] [S905] server stopped; draining 5 s
+awk: cmd. line:2:       if ($1=="P009_SUB")  { sub++; if ($4=="C") c++; if ($4=="T") t++; if ($4=="G") g++ }
+awk: cmd. line:2:                                 ^ syntax error
+[2026-12-20T14:39:16Z] [S905] k5a streams: census_rows=17285 sub_rows=40146 (desk audit later)
+[S905] greedy| content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630
+[S905] greedy| expect=NONE (no canon for this arm class (sha recorded only))
+[S905] greedy| GREEDY_VERDICT: RECORDED
+[2026-12-20T14:39:16Z] [S905] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:39:16Z (baseline 398/731680)
+[2026-12-20T14:39:16.170Z] TL K5A_nov_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:39:16Z]
+[2026-12-20T14:39:16Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-20T14:39:16Z] [S905] run K5A_nov_short END wall_s=33
+[2026-12-20T14:39:16.387Z] TL K5A_nov_short end wall_s=33
+@@@@@@ ARM END s905_run.sh K5A_nov_short k5a nospec short recorded rc=0 utc=2026-12-20T14:39:16Z @@@@@@
+
+@@@@@@ ARM BEGIN s905_run.sh K5A_sv_40k k5a dflash k40 canon @@@@@@
+
+=== run K5A_sv_40k mode=k5a variant=dflash fixture=k40 npred=32 ===
+[2026-12-20T14:39:17.462Z] TL K5A_sv_40k begin mode=k5a variant=dflash fixture=k40
+[2026-12-20T14:39:17Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T14:39:17Z] [S905] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T14:39:17Z] [S905] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T14:39:17Z] [S905] fixture sha OK (k40)
+[2026-12-20T14:39:17Z] [S905] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:39:17Z (baseline 398/731680)
+[2026-12-20T14:39:17.918Z] TL K5A_sv_40k JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:39:17Z]
+[2026-12-20T14:39:17Z] [S905] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s905/runs/K5A_sv_40k/conditions.txt
+[2026-12-20T14:39:34Z] [S905] server healthy (variant=dflash) load_s=17 pid=628426
+[2026-12-20T14:39:34.107Z] TL K5A_sv_40k server_healthy variant=dflash load_s=17 pid=628426
+[S905] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S905] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S905] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA: 1
+[S905] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S905] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S905] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S905] dump| SMOKE_OK
+
+=== ask (fixture=k40 npred=32) ===
+[2026-12-20T14:39:34.481Z] TL K5A_sv_40k ask_begin
+[ask] RES id=K5A_sv_40k wall=301.72 prompt_n=40087 cache_n=0 pred_n=32 tps=14.57068190791329 sha=d17ff43c0e7d lp=- code=-
+[2026-12-20T14:44:36.250Z] TL K5A_sv_40k ask_end rc=0 wall_s=302
+[2026-12-20T14:44:36Z] [S905] server stopped; draining 5 s
+awk: cmd. line:2:       if ($1=="P009_SUB")  { sub++; if ($4=="C") c++; if ($4=="T") t++; if ($4=="G") g++ }
+awk: cmd. line:2:                                 ^ syntax error
+[2026-12-20T14:44:41Z] [S905] k5a streams: census_rows=8656 sub_rows=49446 (desk audit later)
+[S905] greedy| content_sha256=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8
+[S905] greedy| expect=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8 (S8-03 k40 lineage (lineage_canon S9-02))
+[S905] greedy| GREEDY_VERDICT: MATCH
+[2026-12-20T14:44:41Z] [S905] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:44:41Z (baseline 398/731680)
+[2026-12-20T14:44:41.640Z] TL K5A_sv_40k JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:44:41Z]
+[2026-12-20T14:44:41Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-20T14:44:41Z] [S905] run K5A_sv_40k END wall_s=324
+[2026-12-20T14:44:41.861Z] TL K5A_sv_40k end wall_s=324
+@@@@@@ ARM END s905_run.sh K5A_sv_40k k5a dflash k40 canon rc=0 utc=2026-12-20T14:44:41Z @@@@@@
+[batch2] complete 2026-12-20T14:44:41Z
+[arm9 gate] elapsed_since_140614 = 579m < 55m -> LAUNCH 2026-12-20T14:45:52Z
+
+=== run K5A_nov_40k mode=k5a variant=nospec fixture=k40 npred=32 ===
+[2026-12-20T14:45:53.665Z] TL K5A_nov_40k begin mode=k5a variant=nospec fixture=k40
+[2026-12-20T14:45:53Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T14:45:54Z] [S905] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T14:45:54Z] [S905] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T14:45:54Z] [S905] fixture sha OK (k40)
+[2026-12-20T14:45:54Z] [S905] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:45:54Z (baseline 398/731680)
+[2026-12-20T14:45:54.216Z] TL K5A_nov_40k JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:45:54Z]
+[2026-12-20T14:45:54Z] [S905] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s905/runs/K5A_nov_40k/conditions.txt
+[2026-12-20T14:46:08Z] [S905] server healthy (variant=nospec) load_s=14 pid=629687
+[2026-12-20T14:46:08.391Z] TL K5A_nov_40k server_healthy variant=nospec load_s=14 pid=629687
+[S905] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S905] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S905] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA: 1
+[S905] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S905] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S905] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S905] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S905] dump| SMOKE_OK
+
+=== ask (fixture=k40 npred=32) ===
+[2026-12-20T14:46:08.762Z] TL K5A_nov_40k ask_begin
+[ask] RES id=K5A_nov_40k wall=291.507 prompt_n=40087 cache_n=0 pred_n=32 tps=10.50228001111209 sha=d17ff43c0e7d lp=- code=-
+[2026-12-20T14:51:00.319Z] TL K5A_nov_40k ask_end rc=0 wall_s=292
+[2026-12-20T14:51:00Z] [S905] server stopped; draining 5 s
+awk: cmd. line:2:       if ($1=="P009_SUB")  { sub++; if ($4=="C") c++; if ($4=="T") t++; if ($4=="G") g++ }
+awk: cmd. line:2:                                 ^ syntax error
+[2026-12-20T14:51:05Z] [S905] k5a streams: census_rows=13893 sub_rows=32466 (desk audit later)
+[S905] greedy| content_sha256=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8
+[S905] greedy| expect=NONE (no canon for this arm class (sha recorded only))
+[S905] greedy| GREEDY_VERDICT: RECORDED
+[2026-12-20T14:51:05Z] [S905] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:51:05Z (baseline 398/731680)
+[2026-12-20T14:51:05.617Z] TL K5A_nov_40k JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T14:51:05Z]
+[2026-12-20T14:51:05Z] [S905] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-20T14:51:05Z] [S905] run K5A_nov_40k END wall_s=311
+[2026-12-20T14:51:05.847Z] TL K5A_nov_40k end wall_s=311
+ARM9_RC=0 2026-12-20T14:45:52Z

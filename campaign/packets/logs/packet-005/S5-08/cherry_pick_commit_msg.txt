@@ -1,0 +1,5 @@
+341a3e925489ee4b873edfcb99bf9adcd74bda04
+sycl: lightning indexer VEC and XMX optimization (#31313)
+Co-authored-by: cwriter <cwriter@localhost>
+(cherry picked from commit d6affb538d63b02a8d7166b8a0ff3a1add18d522)
+

@@ -1,0 +1,11 @@
+# git diff --stat 9b26302a8 431b7ccf4 (workspace /workspaces/XeLlama.cpp, 2026-12-16)
+# full stat tail:
+ 134 files changed, 30493 insertions(+)
+
+# files outside campaign/: 0  (expect 0)
+
+## git diff --stat 9b26302a8 431b7ccf4 -- ggml/ llama/   [EMPTY => acceptance evidence]
+(empty, exit=0)
+
+## name-only, first path component histogram:
+    134 campaign

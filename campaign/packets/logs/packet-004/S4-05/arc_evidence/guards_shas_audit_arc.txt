@@ -1,0 +1,19 @@
+== guards-check:
+[P004R] GGML_SYCL_DEVICE_ARCH before unset = [UNSET]; JIT (owner-confirmed 2026-12-16), explicit unset as defense
+[P004R] guards[manual-check] OK: service=inactive pgrep=none fuser=empty L0_used=62017536 who=[] | UTC 2026-12-16T12:59:48Z
+[P004R] guards-check PASS (read-only; nothing started)
+guards rc=0
+
+== script shas on Arc:
+e7640305d9207feb5ab9756715af7892b29fad497a0819a4bb230866d0baec37  run-p004-replay.sh
+0b5fc4d78b4a5d77c31861b682dab11794f06d89daa6a211f6189f417f8ec594  orch_p004_replay.sh
+
+== L0 idle readout (with ZES inherited):
+MOD drv=1 dev=0 mod=0 size=17079205888 free=17063190528 keep=1
+OK used=62017536 total=42748346368
+
+== nest clone HEAD + shared tree HEAD after:
+0adf435ae9795fbd725f1ae4fe9fb4d578f93cad
+431b7ccf488da084f5689ec07ee78adc39789754
+0
+procs=0

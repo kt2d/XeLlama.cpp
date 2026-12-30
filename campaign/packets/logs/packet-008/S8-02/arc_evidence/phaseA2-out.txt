@@ -1,0 +1,33 @@
+p008probe.bundle: OK
+[2026-12-19T06:58:44Z] worktree removed
+Deleted branch p008-probe (was c4793dde7).
+[2026-12-19T06:58:44Z] old branch deleted
+From /mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/p008probe.bundle
+ * [new branch]          p008-probe -> p008-probe
+[2026-12-19T06:58:44Z] is-ancestor: OK
+[2026-12-19T06:58:44Z] range count (expect 1): 1
+[2026-12-19T06:58:44Z] refs: ablate=7eca679bb94f32ce10cc2a048a5bd41638aa1458 census2=54dfcb425089ee7ff5104aa758c6c2d5db0596d3
+HEAD is now at fbb62f8f6 [TAG_P008_PROBE] packet-008 S8-02 FA probe cols 54-64 on census v2 [MEASUREMENT ONLY - NEVER MERGE - NEVER DEPLOY]
+fbb62f8f63a9b5c650653aea752402354de23fa3
+[2026-12-19T06:58:45Z] unit test rerun:
+test exit=0; log: /mnt/nvme/XeLlama.cpp/.packet002/xfer-s802/unit-test-out.txt (53 lines)
+[CASE] PASS append_row: 11 tab-separated fields
+[CASE] PASS append_row: starts with tab (byte-suffix)
+[CASE] PASS append_row: ends with \n
+[CASE] PASS append_row: branch -1 printed first
+[CASE] PASS append_row: digest as 16 lowercase hex
+TEST_FA_PROBE_OK
+[2026-12-19T06:58:45Z] unit rc=0
+[CASE] PASS agg: bit3 sparse cap<=0
+[CASE] PASS agg: bit4 decode q_rows=5
+[CASE] PASS agg: bit4 not for q_rows=4
+[CASE] PASS agg: bit4 verify without FA calls
+[CASE] PASS agg: prefill without FA calls ok
+[CASE] PASS agg: default row values for a run without FA
+[CASE] PASS append_row: 11 tab-separated fields
+[CASE] PASS append_row: starts with tab (byte-suffix)
+[CASE] PASS append_row: ends with \n
+[CASE] PASS append_row: branch -1 printed first
+[CASE] PASS append_row: digest as 16 lowercase hex
+TEST_FA_PROBE_OK
+[2026-12-19T06:58:45Z] PHASE_A2_DONE rc=0

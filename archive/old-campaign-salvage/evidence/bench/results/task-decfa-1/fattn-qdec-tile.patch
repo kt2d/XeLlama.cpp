@@ -1,0 +1,19 @@
+diff --git a/ggml/src/ggml-sycl/fattn.cpp b/ggml/src/ggml-sycl/fattn.cpp
+index 525e6fd8c..e752b1f9c 100644
+--- a/ggml/src/ggml-sycl/fattn.cpp
++++ b/ggml/src/ggml-sycl/fattn.cpp
+@@ -275,7 +275,13 @@ static best_fattn_kernel ggml_sycl_get_best_fattn_kernel(const int device, const
+             if (Q->ne[1] <= 2) {
+                 // TILE is faster for quantized KV decode on Xe2 (BMG); keep VEC on untested archs
+                 const gpu_arch arch = ggml_sycl_info().devices[device].hw_info.arch;
+-                if (arch == gpu_arch::intel_gpu_bmg_g21 || arch == gpu_arch::intel_gpu_bmg_g31) {
++                // XELLAMA_FA_QDEC_TILE=1 (strict, read once, default OFF): additionally
++                // route quantized KV decode on the validated Arc A770 (ACM-G10) arch to
++                // TILE (DECFA-1). Unset or any other value: dispatch chain unchanged.
++                static const bool xell_fa_qdec_tile =
++                    ggml_sycl_get_env("XELLAMA_FA_QDEC_TILE", 0) == 1;
++                if (arch == gpu_arch::intel_gpu_bmg_g21 || arch == gpu_arch::intel_gpu_bmg_g31 ||
++                    (xell_fa_qdec_tile && arch == gpu_arch::intel_gpu_acm_g10)) {
+                     return BEST_FATTN_KERNEL_TILE;
+                 }
+                 return BEST_FATTN_KERNEL_VEC;

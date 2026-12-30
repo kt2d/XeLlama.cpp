@@ -1,0 +1,1 @@
+disk: /dev/nvme0n1         234   140        83  63% /mnt/nvme

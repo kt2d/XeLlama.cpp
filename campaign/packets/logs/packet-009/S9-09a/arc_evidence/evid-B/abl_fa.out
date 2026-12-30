@@ -1,0 +1,8 @@
+devices=3
+  [0] SYCL0 type=1
+  [1] SYCL1 type=1
+  [2] CPU type=0
+graphFA run1 ok
+graphB(top_k) ok
+graphFA run2 ok
+SMOKE_OK

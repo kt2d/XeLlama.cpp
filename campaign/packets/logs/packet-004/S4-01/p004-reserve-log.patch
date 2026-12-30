@@ -1,0 +1,78 @@
+From 0adf435ae9795fbd725f1ae4fe9fb4d578f93cad Mon Sep 17 00:00:00 2001
+From: tgym <kt.itsmybusiness@gmail.com>
+Date: Wed, 16 Dec 2026 10:41:49 +0000
+Subject: [PATCH] S4-01 packet-004 work1: optional per-tensor reserve breakdown
+ log (LLAMA_RESERVE_TENSOR_LOG)
+
+Observability-only patch for locating the +17 KiB/token remainder (graph reserve part).
+When env LLAMA_RESERVE_TENSOR_LOG is set, llama_context::sched_reserve() logs the
+reserved worst-case pp graph tensor by tensor (name/op/ne/nbytes, machine-readable
+key=value lines) plus node byte total. Default off: zero new log lines.
+Uses public ggml_graph_n_nodes/ggml_graph_nodes accessors (struct ggml_cgraph is
+incomplete outside ggml internals); leaf tensors are not enumerated.
+
+Allocation logic zero-diff: the helper is called after the final pp reserve and only
+reads tensor metadata; no allocator, backend, buffer or API call is touched (R3).
+Build target p004log; not merged (owner-only merge per D6).
+---
+ src/llama-context.cpp | 37 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index 603697802..0408ca4b9 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -765,6 +765,40 @@ void llama_context::sched_new(const sched_params & params) {
+     sched_params_cur = params;
+ }
+ 
++// [TAG_P004_RESERVE_TENSOR_LOG] packet-004 work 1: optional per-tensor breakdown log for the reserved
++// worst-case pp graph. Observability only - enabled by setting env LLAMA_RESERVE_TENSOR_LOG to a
++// non-empty value. Default off: no new log lines, allocation logic untouched, behavior unchanged.
++// Enumerates node tensors (the ggml-alloc compute-buffer occupants) via public accessors only;
++// struct ggml_cgraph is an incomplete type outside ggml internals, so leaf tensors are not listed.
++static void llama_log_reserve_tensors(const ggml_cgraph * gf) {
++    static const bool enable = getenv("LLAMA_RESERVE_TENSOR_LOG") != nullptr;
++    if (!enable || !gf) {
++        return;
++    }
++
++    // read-only usage; the public accessors take non-const pointers
++    ggml_cgraph * g = const_cast<ggml_cgraph *>(gf);
++    const int n_nodes = ggml_graph_n_nodes(g);
++    ggml_tensor ** nodes = ggml_graph_nodes(g);
++
++    LLAMA_LOG_INFO("%s: BEGIN graph nodes = %d (leaf tensors not enumerated)\n", __func__, n_nodes);
++
++    size_t nbytes_nodes = 0;
++
++    for (int i = 0; i < n_nodes; ++i) {
++        const ggml_tensor * t = nodes[i];
++        LLAMA_LOG_INFO("%s: kind=node idx=%d name=%s op=%s ne=[%zu,%zu,%zu,%zu] nbytes=%zu\n",
++                __func__, i, t->name, ggml_op_name(t->op),
++                (size_t) t->ne[0], (size_t) t->ne[1], (size_t) t->ne[2], (size_t) t->ne[3],
++                (size_t) ggml_nbytes(t));
++        nbytes_nodes += ggml_nbytes(t);
++    }
++
++    LLAMA_LOG_INFO("%s: END nodes_total = %.2f MiB (sum of node tensor nbytes;"
++            " ggml-alloc alignment/reuse not reflected)\n",
++            __func__, nbytes_nodes / 1024.0 / 1024.0);
++}
++
+ void llama_context::sched_reserve() {
+     if (!sched_need_reserve) {
+         return;
+@@ -894,6 +928,9 @@ void llama_context::sched_reserve() {
+         if (!gf) {
+             throw std::runtime_error("failed to allocate compute pp buffers");
+         }
++
++        // [TAG_P004_RESERVE_TENSOR_LOG] observability only - no-op unless LLAMA_RESERVE_TENSOR_LOG is set
++        llama_log_reserve_tensors(gf);
+     }
+ 
+     for (size_t i = 0; i < backend_ptrs.size(); ++i) {
+-- 
+2.34.1
+

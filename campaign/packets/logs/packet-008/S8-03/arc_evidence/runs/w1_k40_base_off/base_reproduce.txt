@@ -1,0 +1,4 @@
+purpose=CR carry C2 / acceptance 6: OFF-probe base reproduction at production shape (census ON default procedure)
+content_sha256=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8
+s7_genealogy_base_expect=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8 (source: packet-007 S7-02 k40_* runs/requests.jsonl, seed 1234, npred 32, census-ON binary 12988)
+BASE_GREEDY_VERDICT: MATCH

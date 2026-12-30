@@ -1,0 +1,3 @@
+toolchain: Intel(R) oneAPI DPC++/C++ Compiler 2026.2.0 (2026.2.0.20261001)
+microbench build exit=0 out=/mnt/nvme/XeLlama.cpp/.packet002/s602/microbench_sycl
+-rwxrwxr-x 1 opencode opencode 98768 Dec 18 12:06 /mnt/nvme/XeLlama.cpp/.packet002/s602/microbench_sycl

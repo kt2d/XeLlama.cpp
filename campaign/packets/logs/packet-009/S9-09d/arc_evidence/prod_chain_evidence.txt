@@ -1,0 +1,8 @@
+== production disk-bin chain (C4) ==
+expected: libggml-sycl.so sha256=c4319491505889aa2b3e647d1c784ae621d051a276f920db79d0aaa17fbaf6ed system_fingerprint=b13015-2badfc287 (PREMISE-CORRECTION)
+ExecStart={ path=/home/kent/XeLlama.cpp/start-server.sh ; argv[]=/home/kent/XeLlama.cpp/start-server.sh ; ignore_errors=no ; start_time=[Sun 2026-12-20 21:59:31 JST] ; stop_time=[Sun 2026-12-20 22:13:47 JST] ; pid=609149 ; code=killed ; status=15/TERM }
+ExecMainStartTimestamp=Sun 2026-12-20 21:59:31 JST ExecMainExitTimestamp=Sun 2026-12-20 22:13:47 JST
+ls_home: drwxr-x--- 12 kent kent 4096 Dec 15 16:08 /home/kent
+home_tree=PERMISSION_DENIED (ops account cannot read production bin; same wall as S9-01/S9-05/S9-06/S9-07/S9-09b)
+verdict=OWNER-REPORT GRADE (ruling B: restart + health PASS + fingerprint b13015-2badfc287 confirmed by owner) + indirect unit timestamps above
+measurement-side mechanical chain: instrument 5-sha MATCH + greedy sha == S7 genealogy (D2; 108k closed in W3; re-proved in the W5 base arm)

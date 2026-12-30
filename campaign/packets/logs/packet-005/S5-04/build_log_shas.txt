@@ -1,0 +1,2 @@
+37064aa08c69ea6e6d443fc65ed1cb07ce7c1d334d1eddefe3c134b056eb59fe  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s1-configure.log
+2e8e8866321034f9ae6c0becd893ad4d441860f63f7851aa5c7e9cc785f9f57b  /mnt/nvme/XeLlama.cpp/.packet002/repo/p005s1-build.log

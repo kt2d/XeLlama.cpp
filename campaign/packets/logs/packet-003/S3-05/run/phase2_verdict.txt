@@ -1,0 +1,6 @@
+== p003 phase2 verdict (>=62k step0-only isolation arms) ==
+rule: per-arm STABLE iff both reps' step0 content_sha256 are equal; n=2 is WEAK evidence (10_plan.md D4); CANNOT-EVALUATE keeps the arm with its failed-load evidence (R1)
+dfoff (DFlash off): STABLE sha_r1=bbdc4739fcc6.. sha_r2=bbdc4739fcc6.. prompt_n=61961/61961 [n=2 weak: a STABLE verdict from 2 runs cannot prove determinism]
+sdev (single device (no tensor split)): MOVES sha_r1=bbdc4739fcc6.. sha_r2=84bccc3c64cf.. prompt_n=61961/61961 [n=2 weak: a STABLE verdict from 2 runs cannot prove determinism]
+spfa0 (GGML_SYCL_SPARSE_FA=0): MOVES sha_r1=998035f1916f.. sha_r2=bbdc4739fcc6.. prompt_n=61961/61961 [n=2 weak: a STABLE verdict from 2 runs cannot prove determinism]
+reference: production shape >=62k bbase = existing 3 samples (S-05 baseline + S-09 ctrl1/ctrl2, step0 3/3 distinct = MOVES; D4: not re-run)

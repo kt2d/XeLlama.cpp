@@ -1,0 +1,11 @@
+== W2 post-window snapshot utc=2026-12-20T16:20:01Z ==
+svc=inactive
+pgrep_llama_server=0 fuser=[]
+instrument 5-sha (window tail):
+7950c0580911994e3f169435a085a73334bede55de566fd9b04496520872683b  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/llama-server
+1dca57401f7fe82622c1362bb4f7b1d09b1480c612a9749a299d580b0d56a875  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libllama.so.1.1.0
+6e0e9609b8cf5f531bd48b7465c30def09a78594664e76204211f266ee88dd6a  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libllama-common.so.1.1.0
+4694aba65896bc91b9b86faedbb11bffb5edf71e7a230210aee2771a7db59350  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libggml.so.1.1.1
+3b28d033a12d70a874a52c1444144d03eb057f0c4057e491fdd44d3c476cac9b  /mnt/nvme/XeLlama.cpp/.packet002/wt-p009probe/p009probe/bin/libggml-sycl.so.1.1.1
+L0=OK used=62025728 total=42748346368
+jit: files=398 kb=731680

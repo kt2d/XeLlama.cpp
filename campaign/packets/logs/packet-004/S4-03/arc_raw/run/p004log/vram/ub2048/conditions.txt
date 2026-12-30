@@ -1,0 +1,13 @@
+== measurement conditions (premise-sheet v1 hard gate 3) ==
+arm=p004log phase=vram/ub2048 ub=2048
+date=2026-12-16T13:50:10Z
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf
+bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p004log/bin/llama-server bin_sha=47e6b477117d02f193eb173937ae66b8adb5874c2b049c8df40f4d8739b8c554
+build_mode=JIT (owner-confirmed 2026-12-16) notes=bin=p004log@0adf435ae (sha 47e6b477..b8c554) packet-004 work1 reserve-breakdown run; production shape, NO deviation; -mg 0 omitted from argv = main_gpu default 0 (behavioral no-op, prod sets it explicitly); observability env LLAMA_RESERVE_TENSOR_LOG=1 (non-empty, ON both arms, F-01); END nodes_total is an upper bound (F-03); node lines parse at kind=node + key anchors (F-02)
+git=campaign-2026-12@431b7ccf4
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0 ZES_ENABLE_SYSMAN=1
+env8_note=(R2/D3) 8 production vars incl. ZES_ENABLE_SYSMAN (sheet v1 record completion, owner 2026-12-16). PROD-DIFF vs packet-003 series: those ran env 7 (ZES off in measurement windows; S3-06/S3-08 reservation)

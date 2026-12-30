@@ -1,0 +1,4 @@
+purpose=greedy content sha lineage (CR carry C2 / plan acceptance 6 / D5 absolute)
+content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630
+s7_genealogy_base_expect=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630 (source: packet-007/S7-02 short_* runs/requests.jsonl, seed 1234, npred 64)
+GREEDY_VERDICT: MATCH

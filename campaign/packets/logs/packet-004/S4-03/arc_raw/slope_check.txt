@@ -1,0 +1,2 @@
+ub2048 patched=17.0740 same_instrument_bbase=17.0736 dev=0.0004 absdev=0.0004 tol=1.0 sheet_ref=42.6 dev_vs_sheet=-25.5260
+ub512 patched=1.0302 same_instrument_bbase=1.0299 dev=0.0003 absdev=0.0003 tol=1.0 sheet_ref=37.4 dev_vs_sheet=-36.3698

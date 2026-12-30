@@ -1,0 +1,34 @@
+== bash -n (every attached script; lesson: first thing, quote traps) ==
+PASS: bash -n campaign/packets/logs/packet-007/S7-01/scripts/s701_dbg2_typeprobe.sh
+PASS: bash -n campaign/packets/logs/packet-007/S7-01/scripts/s701_dbg_test.sh
+PASS: bash -n campaign/packets/logs/packet-007/S7-01/scripts/s701_fixture.sh
+PASS: bash -n campaign/packets/logs/packet-007/S7-01/scripts/s701_gates_workspace.sh
+PASS: bash -n campaign/packets/logs/packet-007/S7-01/scripts/s701_phase0.sh
+PASS: bash -n campaign/packets/logs/packet-007/S7-01/scripts/s701_phaseA.sh
+PASS: bash -n campaign/packets/logs/packet-007/S7-01/scripts/s701_phaseB.sh
+PASS: bash -n p007_census2/build_test.sh
+== census block structure (default OFF) ==
+PASS: fopen count in census block = 1 (v2 adds no second file)
+PASS: ctor inactive-guard (env null/empty -> return before fopen) intact
+PASS: env unchanged: exactly 1 getenv(GGML_SYCL_GRAPH_CENSUS)
+PASS: no new env var introduced
+PASS: launch_timer no-ops when census inactive (st == nullptr)
+PASS: class counting only inside census begin() (n_computed path)
+== diff shape vs bba7cbd4ea63ca58dda87f36d586e4733f41b3ce (pure-add intent, declared deviation) ==
+100	3	ggml/src/ggml-sycl/ggml-sycl.cpp
+PASS: deleted lines = 3 (declared)
+PASS: exactly 3 deleted lines
+-                       "fuse_alpha\tfuse_convwin\tfuse_gdn_cache\tfuse_unary_mul\tlabel\n", s.out);
+-                     "%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%s\n",
+-                     label);
+PASS: deleted trio = TSV header literal / fprintf format / args tail (all 'append at end' rewrites)
+PASS: 23-col header preserved byte-prefix-wise in v2 header
+== v2 schema counts from source ==
+header columns = 53 (expect 53)
+fprintf value args = 53 (expect 53; spec/arg parity is compiler-enforced at build)
+PASS: 53-column header + 53 fprintf args
+== classifier totality (structural: every case returns; default = residual) ==
+PASS: classifier is a NEW file (pure addition)
+PASS: residual bucket + default arm (total partition; disclosed in README)
+
+WORKSPACE STATIC GATES: ALL PASS

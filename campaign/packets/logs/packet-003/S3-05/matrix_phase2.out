@@ -1,0 +1,181 @@
+[P003] GGML_SYCL_DEVICE_ARCH before unset = [UNSET]; JIT (owner-confirmed 2026-12-16), explicit unset as defense
+[P003] PHASE2 (>=62k step0-only isolation) start | UTC 2026-12-16T05:44:52Z
+[P003] bin ok: /mnt/nvme/XeLlama.cpp/.packet002/repo/bbase/bin/llama-server sha=3047c467a3999275d4bc00292253338497c40595a9417aa2b235cc94e2ea04ed | UTC 2026-12-16T05:44:52Z
+[P003] bin ok: /mnt/nvme/XeLlama.cpp/.packet002/repo/bafter-p003/bin/llama-server sha=3321b51ee10c9da74afd7e726f46028e7828d05a59d45465f61f0d21b823122f | UTC 2026-12-16T05:44:52Z
+[P003] harness on-host selftest before first use (S-09 operational rule; no GPU) | UTC 2026-12-16T05:44:52Z
+[arm] selftest (no GPU, no llama-server)
+fixtures written under /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp/fixtures (code=KX-7391-QZ)
+total 1644
+-rw-rw-r-- 1 opencode opencode  43434 Dec 16 14:44 fb-append.txt
+-rw-rw-r-- 1 opencode opencode  14574 Dec 16 14:44 fb-short.txt
+-rw-rw-r-- 1 opencode opencode   2919 Dec 16 14:44 greedy-a.txt
+-rw-rw-r-- 1 opencode opencode  14574 Dec 16 14:44 greedy-b.txt
+-rw-rw-r-- 1 opencode opencode  43434 Dec 16 14:44 greedy-c.txt
+-rw-rw-r-- 1 opencode opencode 130056 Dec 16 14:44 needle-early-long.txt
+-rw-rw-r-- 1 opencode opencode  15726 Dec 16 14:44 needle-early-short.txt
+-rw-rw-r-- 1 opencode opencode 130056 Dec 16 14:44 needle-late-long.txt
+-rw-rw-r-- 1 opencode opencode 231280 Dec 16 14:44 session-step0.txt
+-rw-rw-r-- 1 opencode opencode 289259 Dec 16 14:44 session-step1.txt
+-rw-rw-r-- 1 opencode opencode 347051 Dec 16 14:44 session-step2.txt
+-rw-rw-r-- 1 opencode opencode 404843 Dec 16 14:44 session-step3.txt
+[PASS] accuracy: greedy corpus + needle 3 arms - both-arms agreement (anomaly arm judged by agreement, not must-PASS)
+    greedy-a: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    greedy-b: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    greedy-c: AGREE sha1=deadbeefgree.. sha2=deadbeefgree.. -
+    needle-early-long: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+    needle-early-short: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+    needle-late-long: AGREE sha1=deadbeefneed.. sha2=deadbeefneed.. -
+[INFO] needle code presence:
+    needle-early-long: code baseline=True after=True
+    needle-early-short: code baseline=True after=True
+    needle-late-long: code baseline=True after=True
+[PASS] mechanism: CPU fallback lines baseline=3 -> after=0 (expect >0 -> 0); fused SYCL executions baseline=0 -> after=3 (expect 0 -> >0)
+    topk_hits baseline=5 after=12 (line-shape diagnostic only, never a gate input: matches -> false decision lines too)
+    sycl_op_calls baseline=1234 after=1234 (workload identity check)
+    op histograms: /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp/tree/baseline/fallback/op_histogram.txt vs /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp/tree/after/fallback/op_histogram.txt
+[PASS] speed: session total time 100.0s -> 101.0s (+1.00%, limit +2.0%)
+    includes initial prefill + >=2 incremental prefills + decode; per-step table + acceptance/mean len in */session/session_summary.txt (unnamed tok/s comparison is invalid per premise-sheet)
+[PASS] capacity: VRAM slope unchanged within 1.0 KiB/token (expected unchanged; moved => sel-mask cut-out report)
+    ub2048: 42.60 -> 42.58 KiB/token  delta=-0.02
+
+compare exit: PASS (0 non-PASS gate(s))
+compare selftest exit=0 (expect 0)
+MOD drv=0 dev=0 mod=0 size=25669140480 free=25623134208 keep=1
+MOD drv=1 dev=0 mod=0 size=17079205888 free=17063190528 keep=1
+OK used=62021632 total=42748346368
+SELFTEST OK (tree left at /mnt/nvme/XeLlama.cpp/.packet002/p003-run/selftest-tmp)
+greedy-a.txt: OK
+greedy-b.txt: OK
+greedy-c.txt: OK
+needle-early-short.txt: OK
+needle-late-long.txt: OK
+needle-early-long.txt: OK
+session-step0.txt: OK
+[P003] fixtures OK: 6 accuracy + session-step0 == S-05 bundle bytes | UTC 2026-12-16T05:44:52Z
+[P003] guards[dfoff_r1] OK: service=inactive pgrep=none fuser=empty L0_used=62025728 who=[] | UTC 2026-12-16T05:44:52Z
+[P003] ==== dfoff_r1 session0 START ctx=262144 draft_on=0 split=[-sm tensor -ts 6,4] sparse_fa=1 | UTC 2026-12-16T05:44:52Z
+[dfoff_r1] === session0 phase (step0 only; p003 >=62k isolation arms) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/dfoff_r1/session0/conditions.txt
+[dfoff_r1] starting server (production shape, ub=2048 debug=plain)
+[dfoff_r1] server healthy
+RES id=step0 wall=335.993 prompt_n=61961 cache_n=0 pred_n=128 tps=15.74880092101964 sha=bbdc4739fcc6 lp=- code=-
+acc-snap step=step0: no acceptance line yet
+[dfoff_r1] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/dfoff_r1/session0/session_summary.txt
+assert/UR error lines: 0
+[P003] ==== dfoff_r1 session0 END rc=0 | UTC 2026-12-16T05:50:43Z
+[P003] guards[dfoff_r2] OK: service=inactive pgrep=none fuser=empty L0_used=62025728 who=[] | UTC 2026-12-16T05:51:03Z
+[P003] ==== dfoff_r2 session0 START ctx=262144 draft_on=0 split=[-sm tensor -ts 6,4] sparse_fa=1 | UTC 2026-12-16T05:51:03Z
+[dfoff_r2] === session0 phase (step0 only; p003 >=62k isolation arms) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/dfoff_r2/session0/conditions.txt
+[dfoff_r2] starting server (production shape, ub=2048 debug=plain)
+[dfoff_r2] server healthy
+RES id=step0 wall=335.971 prompt_n=61961 cache_n=0 pred_n=128 tps=15.79214846708599 sha=bbdc4739fcc6 lp=- code=-
+acc-snap step=step0: no acceptance line yet
+[dfoff_r2] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/dfoff_r2/session0/session_summary.txt
+assert/UR error lines: 0
+[P003] ==== dfoff_r2 session0 END rc=0 | UTC 2026-12-16T05:56:54Z
+[P003] guards[sdev_r1] OK: service=inactive pgrep=none fuser=empty L0_used=62021632 who=[] | UTC 2026-12-16T05:57:14Z
+[P003] ==== sdev_r1 session0 START ctx=262144 draft_on=1 split=[-sm none -dev SYCL0] sparse_fa=1 | UTC 2026-12-16T05:57:14Z
+[sdev_r1] === session0 phase (step0 only; p003 >=62k isolation arms) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/sdev_r1/session0/conditions.txt
+[sdev_r1] starting server (production shape, ub=2048 debug=plain)
+0.00.601.154 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
+0.00.601.192 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.00.733.771 W model has unused tensor blk.64.attn_norm.weight (size = 20480 bytes) -- ignoring
+0.00.733.777 W model has unused tensor blk.64.post_attention_norm.weight (size = 20480 bytes) -- ignoring
+0.00.733.791 W model has unused tensor blk.64.attn_q.weight (size = 51609600 bytes) -- ignoring
+0.00.733.801 W model has unused tensor blk.64.attn_k.weight (size = 5570560 bytes) -- ignoring
+0.00.733.810 W model has unused tensor blk.64.attn_v.weight (size = 5570560 bytes) -- ignoring
+0.00.733.825 W model has unused tensor blk.64.attn_output.weight (size = 25804800 bytes) -- ignoring
+0.00.733.835 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.733.838 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.733.840 W model has unused tensor blk.64.ffn_gate.weight (size = 73113600 bytes) -- ignoring
+0.00.733.850 W model has unused tensor blk.64.ffn_down.weight (size = 73113600 bytes) -- ignoring
+0.00.733.859 W model has unused tensor blk.64.ffn_up.weight (size = 73113600 bytes) -- ignoring
+0.00.733.872 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 43008000 bytes) -- ignoring
+0.00.733.883 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring
+0.00.733.887 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring
+0.00.733.903 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring
+0.02.842.812 W resolve_fused_ops: layer 3 is assigned to device SYCL0 but fused top-k mask is assigned to device CPU (usually due to missing support)
+0.02.842.815 W resolve_fused_ops: fused top-k mask not supported, set to disabled
+0.02.845.129 E ggml_sycl_free_mem_enough: SYCL0: cannot allocate 4309 MiB: 22789 MiB already allocated, 1543 MiB usable (1543 MiB free of 24480 MiB), set GGML_SYCL_BMG_VRAM_CHECK=0 to disable this check
+0.02.845.135 E [SYCL-MEMTRACE] alloc FAILED:  4309.291 MiB buffer
+0.02.845.135 E ggml_backend_sycl_buffer_type_alloc_buffer: can't allocate 4518619008 Bytes of memory on device
+0.02.845.139 E ggml_gallocr_reserve_n_impl: failed to allocate SYCL0 buffer of size 4518619008
+0.02.845.139 E graph_reserve: failed to allocate compute buffers
+0.02.848.042 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.02.848.045 E cmn  common_init_: failed to create context with model '/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf'
+0.02.848.046 E cmn  common_init_: failed to create context with model '/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf'
+0.02.848.050 E srv    load_model: failed to create_context with model '/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf'
+0.02.848.064 I srv    operator(): operator(): cleaning up before exit...
+0.02.848.288 E srv  server_run_i: exiting due to model loading error
+ABORT: server exited during load
+[P003] ==== sdev_r1 session0 END rc=1 | UTC 2026-12-16T05:57:18Z
+[P003] sdev load failed at ctx=262144; evidence kept at /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/sdev_r1_loadfail_ctx262144; next candidate | UTC 2026-12-16T05:57:18Z
+[P003] guards[sdev_r1] OK: service=inactive pgrep=none fuser=empty L0_used=62025728 who=[] | UTC 2026-12-16T05:57:18Z
+[P003] ==== sdev_r1 session0 START ctx=131072 draft_on=1 split=[-sm none -dev SYCL0] sparse_fa=1 | UTC 2026-12-16T05:57:18Z
+[sdev_r1] === session0 phase (step0 only; p003 >=62k isolation arms) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/sdev_r1/session0/conditions.txt
+[sdev_r1] starting server (production shape, ub=2048 debug=plain)
+[sdev_r1] server healthy
+RES id=step0 ERROR RemoteDisconnected('Remote end closed connection without response')
+ABORT: session step0 failed
+[P003] ==== sdev_r1 session0 END rc=1 | UTC 2026-12-16T05:57:55Z
+[P003] sdev load failed at ctx=131072; evidence kept at /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/sdev_r1_loadfail_ctx131072; next candidate | UTC 2026-12-16T05:57:55Z
+[P003] guards[sdev_r1] OK: service=inactive pgrep=none fuser=empty L0_used=62029824 who=[] | UTC 2026-12-16T05:57:55Z
+[P003] ==== sdev_r1 session0 START ctx=98304 draft_on=1 split=[-sm none -dev SYCL0] sparse_fa=1 | UTC 2026-12-16T05:57:55Z
+[sdev_r1] === session0 phase (step0 only; p003 >=62k isolation arms) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/sdev_r1/session0/conditions.txt
+[sdev_r1] starting server (production shape, ub=2048 debug=plain)
+[sdev_r1] server healthy
+RES id=step0 wall=485.742 prompt_n=61961 cache_n=0 pred_n=128 tps=26.64016913780456 sha=bbdc4739fcc6 lp=- code=-
+acc-snap step=step0 rate=0.63846 accepted=83 generated=130 meanlen=2.89
+[sdev_r1] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/sdev_r1/session0/session_summary.txt
+assert/UR error lines: 0
+[P003] ==== sdev_r1 session0 END rc=0 | UTC 2026-12-16T06:06:10Z
+[P003] guards[sdev_r2] OK: service=inactive pgrep=none fuser=empty L0_used=62017536 who=[] | UTC 2026-12-16T06:06:30Z
+[P003] ==== sdev_r2 session0 START ctx=98304 draft_on=1 split=[-sm none -dev SYCL0] sparse_fa=1 | UTC 2026-12-16T06:06:30Z
+[sdev_r2] === session0 phase (step0 only; p003 >=62k isolation arms) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/sdev_r2/session0/conditions.txt
+[sdev_r2] starting server (production shape, ub=2048 debug=plain)
+[sdev_r2] server healthy
+RES id=step0 wall=485.428 prompt_n=61961 cache_n=0 pred_n=128 tps=28.514431782589806 sha=84bccc3c64cf lp=- code=-
+acc-snap step=step0 rate=0.70492 accepted=86 generated=122 meanlen=3.10
+[sdev_r2] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/sdev_r2/session0/session_summary.txt
+assert/UR error lines: 0
+[P003] ==== sdev_r2 session0 END rc=0 | UTC 2026-12-16T06:14:44Z
+[P003] guards[spfa0_r1] OK: service=inactive pgrep=none fuser=empty L0_used=62021632 who=[] | UTC 2026-12-16T06:15:04Z
+[P003] ==== spfa0_r1 session0 START ctx=262144 draft_on=1 split=[-sm tensor -ts 6,4] sparse_fa=0 | UTC 2026-12-16T06:15:04Z
+[spfa0_r1] === session0 phase (step0 only; p003 >=62k isolation arms) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/spfa0_r1/session0/conditions.txt
+[spfa0_r1] starting server (production shape, ub=2048 debug=plain)
+[spfa0_r1] server healthy
+RES id=step0 wall=350.255 prompt_n=61961 cache_n=0 pred_n=128 tps=13.267989356356255 sha=998035f1916f lp=- code=-
+acc-snap step=step0 rate=0.72269 accepted=86 generated=119 meanlen=3.15
+[spfa0_r1] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/spfa0_r1/session0/session_summary.txt
+assert/UR error lines: 0
+[P003] ==== spfa0_r1 session0 END rc=0 | UTC 2026-12-16T06:21:11Z
+[P003] guards[spfa0_r2] OK: service=inactive pgrep=none fuser=empty L0_used=62021632 who=[] | UTC 2026-12-16T06:21:32Z
+[P003] ==== spfa0_r2 session0 START ctx=262144 draft_on=1 split=[-sm tensor -ts 6,4] sparse_fa=0 | UTC 2026-12-16T06:21:32Z
+[spfa0_r2] === session0 phase (step0 only; p003 >=62k isolation arms) ===
+conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/spfa0_r2/session0/conditions.txt
+[spfa0_r2] starting server (production shape, ub=2048 debug=plain)
+[spfa0_r2] server healthy
+RES id=step0 wall=350.028 prompt_n=61961 cache_n=0 pred_n=128 tps=12.282614645634961 sha=bbdc4739fcc6 lp=- code=-
+acc-snap step=step0 rate=0.63846 accepted=83 generated=130 meanlen=2.89
+[spfa0_r2] server stopped
+session summary -> /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/spfa0_r2/session0/session_summary.txt
+assert/UR error lines: 0
+[P003] ==== spfa0_r2 session0 END rc=0 | UTC 2026-12-16T06:27:38Z
+== p003 phase2 verdict (>=62k step0-only isolation arms) ==
+rule: per-arm STABLE iff both reps' step0 content_sha256 are equal; n=2 is WEAK evidence (10_plan.md D4); CANNOT-EVALUATE keeps the arm with its failed-load evidence (R1)
+dfoff (DFlash off): STABLE sha_r1=bbdc4739fcc6.. sha_r2=bbdc4739fcc6.. prompt_n=61961/61961 [n=2 weak: a STABLE verdict from 2 runs cannot prove determinism]
+sdev (single device (no tensor split)): MOVES sha_r1=bbdc4739fcc6.. sha_r2=84bccc3c64cf.. prompt_n=61961/61961 [n=2 weak: a STABLE verdict from 2 runs cannot prove determinism]
+spfa0 (GGML_SYCL_SPARSE_FA=0): MOVES sha_r1=998035f1916f.. sha_r2=bbdc4739fcc6.. prompt_n=61961/61961 [n=2 weak: a STABLE verdict from 2 runs cannot prove determinism]
+reference: production shape >=62k bbase = existing 3 samples (S-05 baseline + S-09 ctrl1/ctrl2, step0 3/3 distinct = MOVES; D4: not re-run)
+[P003] PHASE2 done (verdict: /mnt/nvme/XeLlama.cpp/.packet002/p003-run/run/phase2_verdict.txt) | UTC 2026-12-16T06:27:58Z

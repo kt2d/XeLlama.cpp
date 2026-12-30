@@ -1,0 +1,81 @@
+gpu_local_idx	device_name	test	size_bytes	iters	median_ns_per_iter	gb_per_s
+0	Intel(R) Arc(TM) A770 Graphics	launch_floor_q	128	20000	5718.0	0.022
+0	Intel(R) Arc(TM) A770 Graphics	launch_floor_sync	128	101	11852.0	0.011
+0	Intel(R) Arc(TM) A770 Graphics	copy_pipe	4096	5	5645.0	0.726
+0	Intel(R) Arc(TM) A770 Graphics	copy_sync	4096	15	11882.0	0.345
+0	Intel(R) Arc(TM) A770 Graphics	copy_pipe	65536	5	5647.2	11.605
+0	Intel(R) Arc(TM) A770 Graphics	copy_sync	65536	15	12163.0	5.388
+0	Intel(R) Arc(TM) A770 Graphics	copy_pipe	262144	5	5786.2	45.305
+0	Intel(R) Arc(TM) A770 Graphics	copy_sync	262144	15	12734.0	20.586
+0	Intel(R) Arc(TM) A770 Graphics	copy_pipe	1048576	5	5723.6	183.203
+0	Intel(R) Arc(TM) A770 Graphics	copy_sync	1048576	15	17102.0	61.313
+0	Intel(R) Arc(TM) A770 Graphics	copy_pipe	4194304	5	6092.1	688.483
+0	Intel(R) Arc(TM) A770 Graphics	copy_sync	4194304	15	44875.0	93.466
+0	Intel(R) Arc(TM) A770 Graphics	copy_pipe	16777216	5	74530.4	225.106
+0	Intel(R) Arc(TM) A770 Graphics	copy_sync	16777216	15	100499.0	166.939
+0	Intel(R) Arc(TM) A770 Graphics	copy_pipe	67108864	5	295910.4	226.788
+0	Intel(R) Arc(TM) A770 Graphics	copy_sync	67108864	15	322997.0	207.769
+0	Intel(R) Arc(TM) A770 Graphics	copy_pipe	134217728	5	589968.2	227.500
+0	Intel(R) Arc(TM) A770 Graphics	copy_sync	134217728	15	625025.0	214.740
+0	Intel(R) Arc(TM) A770 Graphics	copy_pipe	268435456	5	1189276.8	225.713
+0	Intel(R) Arc(TM) A770 Graphics	copy_sync	268435456	15	1337765.0	200.660
+1	Intel(R) Arc(TM) A770 Graphics	launch_floor_q	128	20000	3285.7	0.039
+1	Intel(R) Arc(TM) A770 Graphics	launch_floor_sync	128	101	9217.0	0.014
+1	Intel(R) Arc(TM) A770 Graphics	copy_pipe	4096	5	3397.9	1.205
+1	Intel(R) Arc(TM) A770 Graphics	copy_sync	4096	15	9357.0	0.438
+1	Intel(R) Arc(TM) A770 Graphics	copy_pipe	65536	5	3693.2	17.745
+1	Intel(R) Arc(TM) A770 Graphics	copy_sync	65536	15	9368.0	6.996
+1	Intel(R) Arc(TM) A770 Graphics	copy_pipe	262144	5	3855.7	67.989
+1	Intel(R) Arc(TM) A770 Graphics	copy_sync	262144	15	10330.0	25.377
+1	Intel(R) Arc(TM) A770 Graphics	copy_pipe	1048576	5	3879.2	270.308
+1	Intel(R) Arc(TM) A770 Graphics	copy_sync	1048576	15	13876.0	75.568
+1	Intel(R) Arc(TM) A770 Graphics	copy_pipe	4194304	5	6650.6	630.663
+1	Intel(R) Arc(TM) A770 Graphics	copy_sync	4194304	15	29125.0	144.010
+1	Intel(R) Arc(TM) A770 Graphics	copy_pipe	16777216	5	75692.3	221.650
+1	Intel(R) Arc(TM) A770 Graphics	copy_sync	16777216	15	82425.0	203.545
+1	Intel(R) Arc(TM) A770 Graphics	copy_pipe	67108864	5	297778.9	225.365
+1	Intel(R) Arc(TM) A770 Graphics	copy_sync	67108864	15	303691.0	220.977
+1	Intel(R) Arc(TM) A770 Graphics	copy_pipe	134217728	5	593611.0	226.104
+1	Intel(R) Arc(TM) A770 Graphics	copy_sync	134217728	15	600459.0	223.525
+1	Intel(R) Arc(TM) A770 Graphics	copy_pipe	268435456	5	1184792.5	226.567
+1	Intel(R) Arc(TM) A770 Graphics	copy_sync	268435456	15	1192151.0	225.169
+2	Intel(R) Arc(TM) Pro B60 Graphics	launch_floor_q	128	20000	5154.1	0.025
+2	Intel(R) Arc(TM) Pro B60 Graphics	launch_floor_sync	128	101	8917.0	0.014
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	4096	5	5079.5	0.806
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	4096	15	8706.0	0.470
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	65536	5	5081.8	12.896
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	65536	15	8717.0	7.518
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	262144	5	5064.5	51.761
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	262144	15	8687.0	30.177
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	1048576	5	5100.5	205.583
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	1048576	15	9277.0	113.030
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	4194304	5	6544.5	640.893
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	4194304	15	13145.0	319.080
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	16777216	5	19967.5	840.225
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	16777216	15	26881.0	624.129
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	67108864	5	101592.6	660.569
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	67108864	15	108975.0	615.819
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	134217728	5	201231.2	666.983
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	134217728	15	208572.0	643.508
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	268435456	5	400907.5	669.570
+2	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	268435456	15	408277.0	657.484
+3	Intel(R) Arc(TM) Pro B60 Graphics	launch_floor_q	128	20000	1753.9	0.073
+3	Intel(R) Arc(TM) Pro B60 Graphics	launch_floor_sync	128	101	6031.0	0.021
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	4096	5	2138.4	1.915
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	4096	15	6171.0	0.664
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	65536	5	3082.4	21.262
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	65536	15	6883.0	9.521
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	262144	5	3031.0	86.487
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	262144	15	6793.0	38.590
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	1048576	5	3127.4	335.283
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	1048576	15	8667.0	120.985
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	4194304	5	7563.3	554.561
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	4194304	15	12604.0	332.776
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	16777216	5	21909.0	765.768
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	16777216	15	27753.0	604.519
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	67108864	5	101791.4	659.278
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	67108864	15	107672.0	623.271
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	134217728	5	201485.7	666.140
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	134217728	15	208021.0	645.212
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_pipe	268435456	5	400907.8	669.569
+3	Intel(R) Arc(TM) Pro B60 Graphics	copy_sync	268435456	15	406574.0	660.238

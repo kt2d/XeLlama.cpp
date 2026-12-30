@@ -1,0 +1,5 @@
+e09ad5d126d4aa7d55e4cf37da6569107e32bc28
+sycl: XMX enablement 1/4 - XMX Compat layer (#32728)
+Co-authored-by: cwriter <cwriter@localhost>
+(cherry picked from commit e07f2c6cb5a89f7a6439f39656fc24d2ad80455e)
+

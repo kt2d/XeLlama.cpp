@@ -1,0 +1,306 @@
+[batch] W2 start utc=2026-12-20T16:01:39Z
+
+@@@@@@ ARM BEGIN s906_run.sh W2_d_short base dflash short canon @@@@@@
+
+=== run W2_d_short mode=base variant=dflash fixture=short npred=64 ===
+[2026-12-20T16:01:40.703Z] TL W2_d_short begin mode=base variant=dflash fixture=short
+[2026-12-20T16:01:40Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T16:01:41Z] [S906] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T16:01:41Z] [S906] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T16:01:41Z] [S906] ask.py sha MATCH
+[2026-12-20T16:01:41Z] [S906] fixture sha OK (short)
+[2026-12-20T16:01:41Z] [S906] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:01:41Z (baseline 398/731680)
+[2026-12-20T16:01:41.336Z] TL W2_d_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:01:41Z]
+[2026-12-20T16:01:41Z] [S906] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s906/runs/W2_d_short/conditions.txt
+[2026-12-20T16:01:57Z] [S906] server healthy (variant=dflash) load_s=16 pid=632797
+[2026-12-20T16:01:57.536Z] TL W2_d_short server_healthy variant=dflash load_s=16 pid=632797
+[S906] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S906] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S906] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA: 1
+[S906] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S906] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S906] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S906] dump| SMOKE_OK
+
+=== ask (fixture=short npred=64) ===
+[2026-12-20T16:01:57.908Z] TL W2_d_short ask_begin
+[ask] RES id=W2_d_short wall=10.855 prompt_n=761 cache_n=0 pred_n=64 tps=20.614252366876105 sha=ae691a6e9137 lp=- code=-
+[2026-12-20T16:02:08.812Z] TL W2_d_short ask_end rc=0 wall_s=11
+[2026-12-20T16:02:09Z] [S906] server stopped; draining 5 s
+[S906] greedy| content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630
+[S906] greedy| expect=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630 (S7-02 short lineage (lineage_canon S9-02; chain closed W1 by A0_short MATCH))
+[S906] greedy| GREEDY_VERDICT: MATCH
+[2026-12-20T16:02:14Z] [S906] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:14Z (baseline 398/731680)
+[2026-12-20T16:02:14.165Z] TL W2_d_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:14Z]
+[2026-12-20T16:02:14Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-20T16:02:14Z] [S906] run W2_d_short END wall_s=33
+[2026-12-20T16:02:14.394Z] TL W2_d_short end wall_s=33
+@@@@@@ ARM END s906_run.sh W2_d_short base dflash short canon rc=0 utc=2026-12-20T16:02:14Z @@@@@@
+
+@@@@@@ ARM BEGIN s906_run.sh OFF_d_short off dflash short recorded @@@@@@
+
+=== run OFF_d_short mode=off variant=dflash fixture=short npred=64 ===
+[2026-12-20T16:02:15.597Z] TL OFF_d_short begin mode=off variant=dflash fixture=short
+[2026-12-20T16:02:15Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T16:02:15Z] [S906] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T16:02:16Z] [S906] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T16:02:16Z] [S906] ask.py sha MATCH
+[2026-12-20T16:02:16Z] [S906] fixture sha OK (short)
+[2026-12-20T16:02:16Z] [S906] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:16Z (baseline 398/731680)
+[2026-12-20T16:02:16.145Z] TL OFF_d_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:16Z]
+[2026-12-20T16:02:16Z] [S906] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s906/runs/OFF_d_short/conditions.txt
+[2026-12-20T16:02:30Z] [S906] server healthy (variant=dflash) load_s=14 pid=633772
+[2026-12-20T16:02:30.319Z] TL OFF_d_short server_healthy variant=dflash load_s=14 pid=633772
+[S906] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S906] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S906] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA: 1
+[S906] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S906] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S906] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S906] dump| SMOKE_OK
+
+=== ask (fixture=short npred=64) ===
+[2026-12-20T16:02:30.691Z] TL OFF_d_short ask_begin
+[ask] RES id=OFF_d_short wall=8.29 prompt_n=761 cache_n=0 pred_n=64 tps=27.633675713113316 sha=ae691a6e9137 lp=- code=-
+[2026-12-20T16:02:39.307Z] TL OFF_d_short ask_end rc=0 wall_s=9
+[2026-12-20T16:02:39Z] [S906] server stopped; draining 5 s
+[2026-12-20T16:02:44Z] [S906] off probe PASS (zero census files, zero banner)
+[S906] greedy| content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630
+[S906] greedy| expect=NONE (no canon for this arm class (sha recorded only))
+[S906] greedy| GREEDY_VERDICT: RECORDED
+[2026-12-20T16:02:44Z] [S906] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:44Z (baseline 398/731680)
+[2026-12-20T16:02:44.392Z] TL OFF_d_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:44Z]
+[2026-12-20T16:02:44Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-20T16:02:44Z] [S906] run OFF_d_short END wall_s=28
+[2026-12-20T16:02:44.613Z] TL OFF_d_short end wall_s=28
+@@@@@@ ARM END s906_run.sh OFF_d_short off dflash short recorded rc=0 utc=2026-12-20T16:02:44Z @@@@@@
+
+@@@@@@ ARM BEGIN s906_run.sh W2_n_short base nospec short canon @@@@@@
+
+=== run W2_n_short mode=base variant=nospec fixture=short npred=64 ===
+[2026-12-20T16:02:45.807Z] TL W2_n_short begin mode=base variant=nospec fixture=short
+[2026-12-20T16:02:45Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T16:02:46Z] [S906] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T16:02:46Z] [S906] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T16:02:46Z] [S906] ask.py sha MATCH
+[2026-12-20T16:02:46Z] [S906] fixture sha OK (short)
+[2026-12-20T16:02:46Z] [S906] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:46Z (baseline 398/731680)
+[2026-12-20T16:02:46.364Z] TL W2_n_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:02:46Z]
+[2026-12-20T16:02:46Z] [S906] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s906/runs/W2_n_short/conditions.txt
+[2026-12-20T16:03:00Z] [S906] server healthy (variant=nospec) load_s=14 pid=634744
+[2026-12-20T16:03:00.536Z] TL W2_n_short server_healthy variant=nospec load_s=14 pid=634744
+[S906] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S906] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S906] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA: 1
+[S906] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S906] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S906] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S906] dump| SMOKE_OK
+
+=== ask (fixture=short npred=64) ===
+[2026-12-20T16:03:00.906Z] TL W2_n_short ask_begin
+[ask] RES id=W2_n_short wall=12.343 prompt_n=761 cache_n=0 pred_n=64 tps=11.087861800890513 sha=ae691a6e9137 lp=- code=-
+[2026-12-20T16:03:13.297Z] TL W2_n_short ask_end rc=0 wall_s=13
+[2026-12-20T16:03:13Z] [S906] server stopped; draining 5 s
+[S906] greedy| content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630
+[S906] greedy| expect=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630 (S7-02 short lineage (lineage_canon S9-02; chain closed W1 by A0_short MATCH))
+[S906] greedy| GREEDY_VERDICT: MATCH
+[2026-12-20T16:03:18Z] [S906] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:18Z (baseline 398/731680)
+[2026-12-20T16:03:18.560Z] TL W2_n_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:18Z]
+[2026-12-20T16:03:18Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-20T16:03:18Z] [S906] run W2_n_short END wall_s=32
+[2026-12-20T16:03:18.780Z] TL W2_n_short end wall_s=32
+@@@@@@ ARM END s906_run.sh W2_n_short base nospec short canon rc=0 utc=2026-12-20T16:03:18Z @@@@@@
+
+@@@@@@ ARM BEGIN s906_run.sh OFF_n_short off nospec short recorded @@@@@@
+
+=== run OFF_n_short mode=off variant=nospec fixture=short npred=64 ===
+[2026-12-20T16:03:19.982Z] TL OFF_n_short begin mode=off variant=nospec fixture=short
+[2026-12-20T16:03:20Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T16:03:20Z] [S906] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T16:03:20Z] [S906] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T16:03:20Z] [S906] ask.py sha MATCH
+[2026-12-20T16:03:20Z] [S906] fixture sha OK (short)
+[2026-12-20T16:03:20Z] [S906] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:20Z (baseline 398/731680)
+[2026-12-20T16:03:20.539Z] TL OFF_n_short JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:20Z]
+[2026-12-20T16:03:20Z] [S906] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s906/runs/OFF_n_short/conditions.txt
+[2026-12-20T16:03:34Z] [S906] server healthy (variant=nospec) load_s=14 pid=635704
+[2026-12-20T16:03:34.716Z] TL OFF_n_short server_healthy variant=nospec load_s=14 pid=635704
+[S906] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S906] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S906] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA: 1
+[S906] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S906] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S906] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S906] dump| SMOKE_OK
+
+=== ask (fixture=short npred=64) ===
+[2026-12-20T16:03:35.901Z] TL OFF_n_short ask_begin
+[ask] RES id=OFF_n_short wall=8.667 prompt_n=761 cache_n=0 pred_n=64 tps=17.08989938118288 sha=ae691a6e9137 lp=- code=-
+[2026-12-20T16:03:43.806Z] TL OFF_n_short ask_end rc=0 wall_s=8
+[2026-12-20T16:03:43Z] [S906] server stopped; draining 5 s
+[2026-12-20T16:03:49Z] [S906] off probe PASS (zero census files, zero banner)
+[S906] greedy| content_sha256=ae691a6e91373963d1196fa6ffddf49037d191d99c84e114719abbc5f5cc1630
+[S906] greedy| expect=NONE (no canon for this arm class (sha recorded only))
+[S906] greedy| GREEDY_VERDICT: RECORDED
+[2026-12-20T16:03:49Z] [S906] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:49Z (baseline 398/731680)
+[2026-12-20T16:03:49.572Z] TL OFF_n_short JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:49Z]
+[2026-12-20T16:03:49Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+[2026-12-20T16:03:49Z] [S906] run OFF_n_short END wall_s=29
+[2026-12-20T16:03:49.284Z] TL OFF_n_short end wall_s=29
+@@@@@@ ARM END s906_run.sh OFF_n_short off nospec short recorded rc=0 utc=2026-12-20T16:03:49Z @@@@@@
+
+@@@@@@ ARM BEGIN s906_run.sh W2_d_k40 base dflash k40 canon @@@@@@
+
+=== run W2_d_k40 mode=base variant=dflash fixture=k40 npred=32 ===
+[2026-12-20T16:03:50.481Z] TL W2_d_k40 begin mode=base variant=dflash fixture=k40
+[2026-12-20T16:03:50Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62017536
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T16:03:50Z] [S906] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T16:03:50Z] [S906] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T16:03:50Z] [S906] ask.py sha MATCH
+[2026-12-20T16:03:51Z] [S906] fixture sha OK (k40)
+[2026-12-20T16:03:51Z] [S906] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:51Z (baseline 398/731680)
+[2026-12-20T16:03:51.359Z] TL W2_d_k40 JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:03:51Z]
+[2026-12-20T16:03:51Z] [S906] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s906/runs/W2_d_k40/conditions.txt
+[2026-12-20T16:04:07Z] [S906] server healthy (variant=dflash) load_s=16 pid=636666
+[2026-12-20T16:04:07.227Z] TL W2_d_k40 server_healthy variant=dflash load_s=16 pid=636666
+[S906] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S906] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S906] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA: 1
+[S906] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S906] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S906] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S906] dump| SMOKE_OK
+
+=== ask (fixture=k40 npred=32) ===
+[2026-12-20T16:04:07.598Z] TL W2_d_k40 ask_begin
+[ask] RES id=W2_d_k40 wall=301.65 prompt_n=40087 cache_n=0 pred_n=32 tps=14.607400203184225 sha=d17ff43c0e7d lp=- code=-
+[2026-12-20T16:09:09.297Z] TL W2_d_k40 ask_end rc=0 wall_s=302
+[2026-12-20T16:09:09Z] [S906] server stopped; draining 5 s
+[S906] greedy| content_sha256=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8
+[S906] greedy| expect=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8 (S7-02 k40 lineage (lineage_canon S9-02; chain closed W1 by A0_k40 MATCH))
+[S906] greedy| GREEDY_VERDICT: MATCH
+[2026-12-20T16:09:14Z] [S906] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:09:14Z (baseline 398/731680)
+[2026-12-20T16:09:14.679Z] TL W2_d_k40 JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:09:14Z]
+[2026-12-20T16:09:14Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-20T16:09:14Z] [S906] run W2_d_k40 END wall_s=323
+[2026-12-20T16:09:14.911Z] TL W2_d_k40 end wall_s=323
+@@@@@@ ARM END s906_run.sh W2_d_k40 base dflash k40 canon rc=0 utc=2026-12-20T16:09:14Z @@@@@@
+
+@@@@@@ ARM BEGIN s906_run.sh OFF_d_k40 off dflash k40 recorded @@@@@@
+
+=== run OFF_d_k40 mode=off variant=dflash fixture=k40 npred=32 ===
+[2026-12-20T16:09:16.108Z] TL OFF_d_k40 begin mode=off variant=dflash fixture=k40
+[2026-12-20T16:09:16Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T16:09:16Z] [S906] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T16:09:16Z] [S906] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T16:09:16Z] [S906] ask.py sha MATCH
+[2026-12-20T16:09:16Z] [S906] fixture sha OK (k40)
+[2026-12-20T16:09:16Z] [S906] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:09:16Z (baseline 398/731680)
+[2026-12-20T16:09:16.653Z] TL OFF_d_k40 JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:09:16Z]
+[2026-12-20T16:09:16Z] [S906] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s906/runs/OFF_d_k40/conditions.txt
+[2026-12-20T16:09:30Z] [S906] server healthy (variant=dflash) load_s=14 pid=637782
+[2026-12-20T16:09:30.828Z] TL OFF_d_k40 server_healthy variant=dflash load_s=14 pid=637782
+[S906] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S906] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S906] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA: 1
+[S906] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S906] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S906] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S906] dump| SMOKE_OK
+
+=== ask (fixture=k40 npred=32) ===
+[2026-12-20T16:09:31.202Z] TL OFF_d_k40 ask_begin
+[ask] RES id=OFF_d_k40 wall=204.896 prompt_n=40087 cache_n=0 pred_n=32 tps=19.31890273617982 sha=d17ff43c0e7d lp=- code=-
+[2026-12-20T16:12:56.146Z] TL OFF_d_k40 ask_end rc=0 wall_s=205
+[2026-12-20T16:12:56Z] [S906] server stopped; draining 5 s
+[2026-12-20T16:13:01Z] [S906] off probe PASS (zero census files, zero banner)
+[S906] greedy| content_sha256=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8
+[S906] greedy| expect=NONE (no canon for this arm class (sha recorded only))
+[S906] greedy| GREEDY_VERDICT: RECORDED
+[2026-12-20T16:13:01Z] [S906] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:13:01Z (baseline 398/731680)
+[2026-12-20T16:13:01.527Z] TL OFF_d_k40 JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:13:01Z]
+[2026-12-20T16:13:01Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+[2026-12-20T16:13:01Z] [S906] run OFF_d_k40 END wall_s=225
+[2026-12-20T16:13:01.758Z] TL OFF_d_k40 end wall_s=225
+@@@@@@ ARM END s906_run.sh OFF_d_k40 off dflash k40 recorded rc=0 utc=2026-12-20T16:13:01Z @@@@@@
+
+@@@@@@ ARM BEGIN s906_run.sh W2_n_k40 base nospec k40 canon @@@@@@
+
+=== run W2_n_k40 mode=base variant=nospec fixture=k40 npred=32 ===
+[2026-12-20T16:13:02.954Z] TL W2_n_k40 begin mode=base variant=nospec fixture=k40
+[2026-12-20T16:13:03Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62021632
+    [level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+    [level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+    06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+    10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+[2026-12-20T16:13:03Z] [S906] modules OK: level_zero :gpu count=2 (B60 + A770 above)
+[2026-12-20T16:13:03Z] [S906] bin re-check MATCH 5-point + --version corroboration: version: 1.1.0-dev (build 12990, commit d29ab46d5)|built with IntelLLVM 2026.2.0 for Linux x86_64|
+[2026-12-20T16:13:03Z] [S906] ask.py sha MATCH
+[2026-12-20T16:13:03Z] [S906] fixture sha OK (k40)
+[2026-12-20T16:13:03Z] [S906] jit[before]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:13:03Z (baseline 398/731680)
+[2026-12-20T16:13:03.499Z] TL W2_n_k40 JIT_SNAP mode=before [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:13:03Z]
+[2026-12-20T16:13:03Z] [S906] conditions -> /mnt/nvme/XeLlama.cpp/.packet002/p009-run/s906/runs/W2_n_k40/conditions.txt
+[2026-12-20T16:13:17Z] [S906] server healthy (variant=nospec) load_s=14 pid=638886
+[2026-12-20T16:13:17.676Z] TL W2_n_k40 server_healthy variant=nospec load_s=14 pid=638886
+[S906] dump|   GGML_SYCL_FA_ONEDNN: 0
+[S906] dump|   GGML_SYCL_FA_DPAS_SG8: 1
+[S906] dump|   GGML_SYCL_DPAS_GEMM: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA: 1
+[S906] dump|   GGML_SYCL_SPARSE_FA_DEBUG: 0
+[S906] dump|   GGML_SYCL_SPARSE_FA_MARGIN: 256
+[S906] dump|   GGML_SYCL_SPARSE_FA_PREFILL: 32
+[S906] dump|   GGML_SYCL_SPARSE_FA_QMAX: 4
+[S906] dump| SMOKE_OK
+
+=== ask (fixture=k40 npred=32) ===
+[2026-12-20T16:13:18.485Z] TL W2_n_k40 ask_begin
+[ask] RES id=W2_n_k40 wall=291.276 prompt_n=40087 cache_n=0 pred_n=32 tps=10.613850321428474 sha=d17ff43c0e7d lp=- code=-
+[2026-12-20T16:18:09.373Z] TL W2_n_k40 ask_end rc=0 wall_s=291
+[2026-12-20T16:18:09Z] [S906] server stopped; draining 5 s
+[S906] greedy| content_sha256=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8
+[S906] greedy| expect=d17ff43c0e7de9f1427cf025cd5586978a05685c8d79bb50424b48f3753af5b8 (S7-02 k40 lineage (lineage_canon S9-02; chain closed W1 by A0_k40 MATCH))
+[S906] greedy| GREEDY_VERDICT: MATCH
+[2026-12-20T16:18:14Z] [S906] jit[after]: neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:18:14Z (baseline 398/731680)
+[2026-12-20T16:18:14.661Z] TL W2_n_k40 JIT_SNAP mode=after [neo_cache_files=398 neo_cache_kb=731680 at=2026-12-20T16:18:14Z]
+[2026-12-20T16:18:14Z] [S906] guards OK: svc=inactive pgrep=0 fuser=empty L0_used=62025728
+[2026-12-20T16:18:14Z] [S906] run W2_n_k40 END wall_s=311
+[2026-12-20T16:18:14.892Z] TL W2_n_k40 end wall_s=311
+@@@@@@ ARM END s906_run.sh W2_n_k40 base nospec k40 canon rc=0 utc=2026-12-20T16:18:14Z @@@@@@
+[batch] W2 arms 1-7 complete utc=2026-12-20T16:18:14Z

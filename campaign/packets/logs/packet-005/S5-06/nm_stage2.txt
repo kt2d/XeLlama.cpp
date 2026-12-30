@@ -1,0 +1,40 @@
+# stage2 tip e2a32859139e80a43042838fe6f9cc8f7fdb6062 | p005s2/bin/libggml-sycl.so
+## CR-05-01 fixed survival probe mul_mat_vec_q_xmx (stage1=6, expect >=6):
+6
+## sg8 launcher must stay GONE (expect 0):
+0
+## mmvq op survival (expect >=1):
+1
+## grouped_gemm total (continuation counter; p005base=4409, p005s1=4409; stage2 = +3 adopted INSTANCE lines x4):
+stage2:    6127
+baseline:  4409
+stage1:    4409
+## NW=8 AND NW=16 materialization survival, named types (acceptance 5; q4_K/q8_0 weights + q4_0 KV adopted at stage2 + F-09 existing iq3_xxs/q2_K):
+  block_q4_K                                    NW16=2 NW8=2
+  block_q8_0                                    NW16=2 NW8=2
+  block_q4_0                                    NW16=2 NW8=2
+  block_q5_K                                    NW16=2 NW8=2
+  block_q6_K                                    NW16=2 NW8=2
+  block_q3_K                                    NW16=2 NW8=2
+  block_iq3_xxs                                 NW16=2 NW8=2
+  block_q2_K                                    NW16=2 NW8=2
+  block_iq4_nl                                  NW16=2 NW8=2
+  block_iq4_xs                                  NW16=2 NW8=2
+  block_iq3_s                                   NW16=2 NW8=2
+  sycl::_V1::detail::half_impl::half            NW16=2 NW8=2
+  sycl::_V1::ext::oneapi::bfloat16              NW16=2 NW8=2
+## sample demangled names (q4_0 adopted pair):
+000000000041b6e0 W bool ggml_sycl_grouped_gemm_esimd<block_q4_0, sycl::_V1::ext::oneapi::bfloat16, 16>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::ext::oneapi::bfloat16 const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+000000000041cc10 W bool ggml_sycl_grouped_gemm_esimd<block_q4_0, sycl::_V1::ext::oneapi::bfloat16, 8>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::ext::oneapi::bfloat16 const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+000000000041ac40 W bool ggml_sycl_grouped_gemm_esimd<block_q4_0, sycl::_V1::detail::half_impl::half, 16>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::detail::half_impl::half const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+000000000041c180 W bool ggml_sycl_grouped_gemm_esimd<block_q4_0, sycl::_V1::detail::half_impl::half, 8>(char const*, unsigned long, ggml_sycl_grouped_gemm_tile const*, sycl::_V1::detail::half_impl::half const*, float*, int, int, int, ggml_sycl_grouped_gemm_rows const&, bool, long, sycl::_V1::queue*)
+## fattn sg8 symbols survival (continuity F-11(b), stage1=48):
+48
+## dmmv esimd reorder instantiation (continuity, stage1=680):
+982
+## nm -C | grep -ci xmx: stage2 / stage1 / baseline (informational):
+4700
+4220
+1980
+## CR-05-02: compile_commands.json -DGGML_SYCL_SUPPORT_XMX TU count (replaces failed find probe; stage1=65, 32730 adds no new .cpp):
+65

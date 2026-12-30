@@ -1,0 +1,62 @@
+== phase0 2026-12-18T04:17:20Z host=ryzen-5600 runner=/mnt/nvme/XeLlama.cpp/.packet002/p006-run/s604/scripts/s604_phase0.sh ==
+-- guards (production protection; read-only) --
+svc_is_active=inactive
+pgrep_llama_server=0
+fuser_devdri=[]
+l0_tool=present
+L0=OK used=62017536 total=42748346368
+-- module audit (level_zero :gpu count + lspci BDF) --
+[level_zero:gpu][level_zero:0] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) Pro B60 Graphics 20.1.0 [1.15.39122]
+[level_zero:gpu][level_zero:1] Intel(R) oneAPI Unified Runtime over Level-Zero V2, Intel(R) Arc(TM) A770 Graphics 12.55.8 [1.15.39122]
+lz_gpu_count=2
+06:00.0 VGA compatible controller [0300]: Intel Corporation DG2 [Arc A770] [8086:56a0] (rev 08)
+10:00.0 VGA compatible controller [0300]: Intel Corporation Battlemage G21 [Arc Pro B60] [8086:e211]
+-- bin identity (p006census) --
+062f6b6ddf9ab3163f0a33be60d400da61ebecf0cf12107a9597ed28090769d4  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/libllama.so
+5dc1d0da5aadf2cd1c8934a75ca31d849d0725f83227e82051fca1b9e0f38838  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census/bin/llama-server
+-- microbench binary --
+-- nest clone / shared tree --
+p006-gdn-fuse
+bba7cbd4ea63ca58dda87f36d586e4733f41b3ce
+tracked_dirty_lines=0
+79ab8b248104ee353ba9d19885c6c218e90b613f
+-- build log (C-5 target) --
+-rw-rw-r-- 1 opencode opencode 28655234 Dec 18 12:10 /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census-build.log
+77cceca9a5e93fdaaf1853921d981bc756e1fbe4fb53d8b1c419db8d37a861d7  /mnt/nvme/XeLlama.cpp/.packet002/repo/p006census-build.log
+-- models / fixtures / tools --
+-rw-r--r-- 1 opencode users  2185950880 Dec 15 16:18 /mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf
+-rw-r--r-- 1 opencode users 16674185792 Dec 15 16:18 /mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+fb-append.txt
+fb-short.txt
+greedy-a.txt
+greedy-b.txt
+greedy-c.txt
+needle-early-long.txt
+needle-early-short.txt
+needle-late-long.txt
+session-step0.txt
+session-step1.txt
+session-step2.txt
+session-step3.txt
+57c39b389001a01e67e53f13375e1da353615e3fee5e371936ac31a6906db626  /mnt/nvme/XeLlama.cpp/.packet002/p005-run/s510/fixtures/greedy-a.txt
+ask.py
+compare.py
+fixtures.py
+gate3.py
+l0_vram.py
+__pycache__
+slope.py
+summarize.py
+-- canonical harness (ask.py donor) --
+canon=/mnt/nvme/XeLlama.cpp/.packet002/s09-control/run-topk-mask-v3.sh
+b1fea5823ac42571857f7ba26f7f140f16d021953ec98d195890944967f51359  /mnt/nvme/XeLlama.cpp/.packet002/s09-control/run-topk-mask-v3.sh
+-- env probes --
+GGML_SYCL_ENABLE_GRAPH=[unset] GGML_SYCL_GRAPH_CENSUS=[unset]
+102:int g_ggml_sycl_enable_graph = 0;
+460:        g_ggml_sycl_enable_graph = ggml_sycl_get_env("GGML_SYCL_ENABLE_GRAPH", 0);
+611:        GGML_LOG_INFO("  GGML_SYCL_ENABLE_GRAPH: %d\n", g_ggml_sycl_enable_graph);
+678:        if (g_ggml_sycl_enable_graph) {
+-- ports / disk --
+ports 18099/18088 free
+/dev/nvme0n1    234G  137G   86G  62% /mnt/nvme
+PHASE0_DONE

@@ -1,0 +1,10 @@
+Updating 79ab8b248..bba7cbd4e
+Fast-forward
+ ggml/src/ggml-sycl/ggml-sycl.cpp | 241 +++++++++++++++++++++++++++++++++++++++
+ p006_census/README.md            | 112 ++++++++++++++++++
+ p006_census/build_microbench.sh  |  17 +++
+ p006_census/microbench_sycl.cpp  | 198 ++++++++++++++++++++++++++++++++
+ 4 files changed, 568 insertions(+)
+ create mode 100644 p006_census/README.md
+ create mode 100755 p006_census/build_microbench.sh
+ create mode 100644 p006_census/microbench_sycl.cpp

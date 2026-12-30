@@ -1,0 +1,40 @@
+== S9-09c INDEPENDENT raw recount: FA med-span share (W5 decision inputs) ==
+  Method: s704/s706 canon definitions re-implemented from their declared text (see header).
+  No code reuse from s908_analyze.py / s909b_ceiling.py. READ-ONLY raw inputs.
+
+  [short] W2_d_short (verify) file=S9-06/arc_evidence/census/W2_d_short-20261220T160140Z.tsv rows=5717 cols=[53] completion=64 acceptance=accepted=44/57
+    dev0(B60) nR=20 expect=20 MATCH   spans=19 med= 144.61 mean= 161.09 sens= 144.29 | FA rows(inw)=  319 wall/R=  7.04 ms -> share med= 4.87% mean= 4.37% sens= 4.88% cov_ok=True
+    dev1(A770) nR=20 expect=20 MATCH   spans=19 med= 144.61 mean= 161.08 sens= 144.29 | FA rows(inw)=  319 wall/R= 13.96 ms -> share med= 9.65% mean= 8.67% sens= 9.67% cov_ok=True
+
+  [40k] W2_d_k40 (verify) file=S9-06/arc_evidence/census/W2_d_k40-20261220T160350Z.tsv rows=8655 cols=[53] completion=32 acceptance=accepted=20/31
+    dev0(B60) nR=12 expect=12 MATCH   spans=11 med= 168.51 mean= 200.18 sens= 168.40 | FA rows(inw)=  191 wall/R= 14.15 ms -> share med= 8.40% mean= 7.07% sens= 8.40% cov_ok=True
+    dev1(A770) nR=12 expect=12 MATCH   spans=11 med= 168.51 mean= 200.18 sens= 168.39 | FA rows(inw)=  191 wall/R= 34.23 ms -> share med=20.32% mean=17.10% sens=20.33% cov_ok=True
+
+  [108k] W3_d_k108 (verify) file=S9-07/arc_evidence/census/W3_d_k108-20261220T171225Z.tsv rows=17628 cols=[53] completion=32 acceptance=accepted=20/30
+    dev0(B60) nR=12 expect=12 MATCH   spans=11 med= 179.31 mean= 210.12 sens= 179.24 | FA rows(inw)=  191 wall/R= 20.64 ms -> share med=11.51% mean= 9.82% sens=11.52% cov_ok=True
+    dev1(A770) nR=12 expect=12 MATCH   spans=11 med= 179.31 mean= 210.12 sens= 179.23 | FA rows(inw)=  191 wall/R= 36.68 ms -> share med=20.46% mean=17.46% sens=20.47% cov_ok=True
+
+  [short] W2_n_short (decode) file=S9-06/arc_evidence/census/W2_n_short-20261220T160245Z.tsv rows=17284 cols=[53] completion=64 acceptance=none
+    dev0(B60) nR=64 expect=64 MATCH   spans=63 med=  89.35 mean=  90.83 sens=  89.35 | FA rows(inw)= 1023 wall/R=  6.50 ms -> share med= 7.27% mean= 7.15% sens= 7.27% cov_ok=True
+    dev1(A770) nR=64 expect=64 MATCH   spans=63 med=  89.36 mean=  90.83 sens=  89.35 | FA rows(inw)= 1023 wall/R=  8.27 ms -> share med= 9.25% mean= 9.10% sens= 9.25% cov_ok=True
+
+  [40k] W2_n_k40 (decode) file=S9-06/arc_evidence/census/W2_n_k40-20261220T161302Z.tsv rows=13892 cols=[53] completion=32 acceptance=none
+    dev0(B60) nR=32 expect=32 MATCH   spans=31 med=  93.55 mean=  97.54 sens=  93.54 | FA rows(inw)=  511 wall/R=  9.59 ms -> share med=10.25% mean= 9.83% sens=10.25% cov_ok=True
+    dev1(A770) nR=32 expect=32 MATCH   spans=31 med=  93.55 mean=  97.53 sens=  93.54 | FA rows(inw)=  511 wall/R= 12.01 ms -> share med=12.84% mean=12.31% sens=12.84% cov_ok=True
+
+  [108k] W3_n_k108 (decode) file=S9-07/arc_evidence/census/W3_n_k108-20261220T172936Z.tsv rows=22596 cols=[53] completion=32 acceptance=none
+    dev0(B60) nR=32 expect=32 MATCH   spans=31 med=  98.76 mean= 102.94 sens=  98.75 | FA rows(inw)=  511 wall/R= 12.69 ms -> share med=12.85% mean=12.33% sens=12.85% cov_ok=True
+    dev1(A770) nR=32 expect=32 MATCH   spans=31 med=  98.76 mean= 102.93 sens=  98.75 | FA rows(inw)=  511 wall/R= 13.95 ms -> share med=14.13% mean=13.56% sens=14.13% cov_ok=True
+
+== 5%-line evaluation for the W5 condition clause '108k share crosses/grows past 5%' ==
+  Canonical condition basis (ablation_selection.md section 4): W3_d_k108 dev1 med-span share.
+  W3_d_k108 med-span share recount: dev0=11.51% dev1=20.46% -> crosses 5%: {'0': 'YES', '1': 'YES'} (per device)
+  Robustness sweep (108k-family arms; every device and denominator):
+    min 108k share over {verify,decode} x {dev0,dev1} x {med,mean,sens} = 9.82% at W3_d_k108 dev0(B60) mean
+    -> EVERY 108k share basis stays above 5% (minimum 9.82% = 2.0x the line).
+  Trend short->40k->108k (verify, med-span share, recounted):
+    dev0(B60)  4.87% ->  8.40% -> 11.51% (108k vs 40k: +3.11 pp; 108k vs short: +6.64 pp)
+    dev1(A770)  9.65% -> 20.32% -> 20.46% (108k vs 40k: +0.14 pp; 108k vs short: +10.80 pp)
+  Screen-corrected sensitivity (over-attribution ratio from W4: 15.23/23.4 = 0.651):
+    raw W3 dev1 share x ratio = 13.31% ; still ABOVE 5%
+    ratio needed to push dev1 med-span share under 5%: 0.244 (observed 0.65, i.e. 2.7x margin)

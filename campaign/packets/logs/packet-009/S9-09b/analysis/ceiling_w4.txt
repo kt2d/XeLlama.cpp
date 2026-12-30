@@ -1,0 +1,128 @@
+== 0) header / conditions / identity ==
+  packet-009 S9-09b W4 ablation ceilings. Instrument: Arc p009-ablate@98dc8b9aed54 (parent
+  2449a2a23 = p009-probe) -- MEASUREMENT ONLY / NEVER MERGE; CR-S9-09C verdict=PASS.
+  bin identity 5-sha: llama-server 3a4266ff19c1.. / libllama c5a7e9ebd425.. / libllama-common
+  c7b7508aaec7.. / libggml e9e8ebd451e6.. / libggml-sycl f7cc82b0c2be..62e85; --version
+  12991@2449a2a23 NON-discriminating (sha is the only discriminator; 5-point re-hashed at
+  window head, per arm head, window tail -- see timeline/snapshots).
+  Env: env9 production premise (QMAX=4 etc.) per-command; ablate arms add P009_ABLATE=fa;
+  P009_SKIP removed BY NAME (advisory C2); census path NEW per run. Output of ablate arms
+  INVALID BY DESIGN (armed banner: dst stale). Base arms carry NO P009_* -> 53-col census
+  byte-identical to W2 canon (checked in section 2).
+  ceiling_c = (span_base - span_arm)/span_base; span = round head->next head (census epoch_ns);
+  per device, NEVER summed across devices. Both sides census-ON same window (matched).
+  Algorithm = s706_ceiling.py VERBATIM (round sel: 48 consecutive n_gdn>0 AND n_gdn_replay>0
+  rows in request window; prepass counts invariant under ablation) -> W4 results are directly
+  comparable with the S7-06 table (modulo the QMAX=4 denominator, S9-08: x1.374 at 40k).
+  Rows with abl_skip_fa>0 are read as NON-FA for probe-column purposes (C1 caveat); their
+  host_us_fa DROP is the ablated cost itself, not a coverage failure. n_*/cov_gap stay prepass.
+
+== 1) per-run condition tags + acceptance (recomputed from files) ==
+  W4_b_short   ctx=short kind=base P009_ABLATE=(unset) rows=  5717 completion_tokens=64 | acceptance=0.77193 accepted=44/57 meanlen=3.32 | role: D2 canon short + matched-base
+  W4_fa_short  ctx=short kind=abl  P009_ABLATE=fa     rows= 17156 completion_tokens=64 | acceptance=0.00000 accepted=0/183 meanlen=1.00 | role: REFERENCE (transcribed 5.15 keep operative; no gate)
+  W4_off_short ctx=short kind=off  P009_ABLATE=(unset) rows=     0 completion_tokens=64 | no acceptance line | role: inertness probe (no census)
+  W4_b_k40     ctx=40k   kind=base P009_ABLATE=(unset) rows=  8395 completion_tokens=32 | acceptance=0.72414 accepted=21/29 meanlen=3.10 | role: D2 canon k40 + matched-base (GATE leg)
+  W4_fa_k40    ctx=40k   kind=abl  P009_ABLATE=fa     rows= 13854 completion_tokens=32 | acceptance=0.00000 accepted=0/87 meanlen=1.00 | role: PRIMARY GATE arm fa@40k
+
+== 2) firing / inertness audit RECOMPUTED from raw TSV (CR-S9-09C C1 AND-formula) ==
+  W4_b_short   PASS-BASE OK cols={53}=True header_vs_W2_canon=BYTE-MATCH armed_banner_0=True cov_gap=0 cov_ok=True
+  W4_fa_short  PASS-FIRING mask_ok=True fire_rows=2174 first_idx(index=12,seq=12,kind=target) pre-B1_skip_fa=0 cov_gap=0 cov_ok=True cols=[59] foreign={} | ablate_armed_banner_lines=1 (expect 1 iff mode=abl; 0 otherwise) (corroboration)
+                 abl_skip whole-file: fa=2426 idx_topk=0 gdn_conv=0 copy=0 small=0
+  W4_off_short OFF-INERT PASS  (census_file_exists=NO; p009_banner_lines=0 (expect 0); OFF_VERDICT: PASS)
+  W4_b_k40     PASS-BASE OK cols={53}=True header_vs_W2_canon=BYTE-MATCH armed_banner_0=True cov_gap=0 cov_ok=True
+  W4_fa_k40    PASS-FIRING mask_ok=True fire_rows=1726 first_idx(index=12,seq=12,kind=target) pre-B1_skip_fa=0 cov_gap=0 cov_ok=True cols=[59] foreign={} | ablate_armed_banner_lines=1 (expect 1 iff mode=abl; 0 otherwise) (corroboration)
+                 abl_skip whole-file: fa=1850 idx_topk=0 gdn_conv=0 copy=0 small=0
+  AUDIT VERDICT: PASS all arms (firing AND-formula + arming + inertness; window valid)
+
+== 3) D2 canon re-proof + base reproduction vs W2 canon (matched-continuity) ==
+  W4_b_short   greedy content_sha256 == S7 genealogy: MATCH
+  W4_b_k40     greedy content_sha256 == S7 genealogy: MATCH
+  W2 canon W2_d_short recomputed HERE (same rounds_spans): dev0(B60) med=144.61ms dev1(A770) med=144.61ms
+  W2 canon W2_d_k40   recomputed HERE (same rounds_spans): dev0(B60) med=168.51ms dev1(A770) med=168.51ms
+  W4_b_short   dev0(B60) med= 144.48ms vs W2  144.61ms -> day-cross divergence -0.086%  rounds=20
+  W4_b_short   dev1(A770) med= 144.49ms vs W2  144.61ms -> day-cross divergence -0.085%  rounds=20
+  W4_b_k40     dev0(B60) med= 170.09ms vs W2  168.51ms -> day-cross divergence +0.937%  rounds=11
+  W4_b_k40     dev1(A770) med= 170.09ms vs W2  168.51ms -> day-cross divergence +0.935%  rounds=11
+
+== 4) ceiling table (span-ratio, per device; median primary) ==
+  [short] base W4_b_short per device: dev0: nR=20 spans=19 med=144.48ms mean=161.34ms dev1: nR=20 spans=19 med=144.49ms mean=161.33ms
+    W4_fa_short  dev0(B60) med  144.48 ->  137.21 ms  ceiling_med=  5.04%  ceiling_mean= 10.99%  [arm p10/p90=137.0/151.4 nR=64 acc=0.000/0:183 mlen=1.00]
+                   sensitivity (drop first span BOTH sides): ceiling_med=  4.99%  ceiling_mean=  5.26%
+                   FA host slice in-window (context): base    0.31 ms/R -> arm    0.00 ms/R (ablated cost shows HERE; prepass n_fa unchanged)
+    W4_fa_short  dev1(A770) med  144.49 ->  137.21 ms  ceiling_med=  5.04%  ceiling_mean= 10.99%  [arm p10/p90=137.0/151.3 nR=64 acc=0.000/0:183 mlen=1.00]
+                   sensitivity (drop first span BOTH sides): ceiling_med=  4.99%  ceiling_mean=  5.26%
+                   FA host slice in-window (context): base    0.27 ms/R -> arm    0.00 ms/R (ablated cost shows HERE; prepass n_fa unchanged)
+  [40k] base W4_b_k40 per device: dev0: nR=11 spans=10 med=170.09ms mean=204.16ms dev1: nR=11 spans=10 med=170.09ms mean=204.15ms
+    W4_fa_k40    dev0(B60) med  170.09 ->  144.18 ms  ceiling_med= 15.23%  ceiling_mean= 23.84%  [arm p10/p90=143.9/170.3 nR=32 acc=0.000/0:87 mlen=1.00]
+                   sensitivity (drop first span BOTH sides): ceiling_med= 15.18%  ceiling_mean= 15.22%
+                   FA host slice in-window (context): base    1.63 ms/R -> arm    0.00 ms/R (ablated cost shows HERE; prepass n_fa unchanged)
+    W4_fa_k40    dev1(A770) med  170.09 ->  144.18 ms  ceiling_med= 15.23%  ceiling_mean= 23.84%  [arm p10/p90=143.9/170.4 nR=32 acc=0.000/0:87 mlen=1.00]
+                   sensitivity (drop first span BOTH sides): ceiling_med= 15.17%  ceiling_mean= 15.22%
+                   FA host slice in-window (context): base    3.46 ms/R -> arm    0.00 ms/R (ablated cost shows HERE; prepass n_fa unchanged)
+== 5) rounds / coverage inspection (raw recount) ==
+  fingerprint (QMAX=4 verify shape): every round row row_kind==target AND n_gdn==1 AND
+  n_gdn_replay==1 AND gdn_tokens_max<=4; 48-alignment asserted by construction; coverage:
+  cov_gap=0 per row AND sum(class counts)==n_computed per row (whole file).
+  W4_b_short   dev0 rounds= 20 spans= 19 fp_rows=True gtm={4: 960} acc-derived_rounds=20 (MATCH) cov_gap_sum=0 cov_ok=True
+  W4_b_short   dev1 rounds= 20 spans= 19 fp_rows=True gtm={4: 960} acc-derived_rounds=20 (MATCH) cov_gap_sum=0 cov_ok=True
+  W4_fa_short  dev0 rounds= 64 spans= 63 fp_rows=True gtm={4: 2928, 3: 48, 2: 48, 1: 48} acc-derived_rounds=64 (MATCH) cov_gap_sum=0 cov_ok=True
+  W4_fa_short  dev1 rounds= 64 spans= 63 fp_rows=True gtm={4: 2928, 3: 48, 2: 48, 1: 48} acc-derived_rounds=64 (MATCH) cov_gap_sum=0 cov_ok=True
+  W4_b_k40     dev0 rounds= 11 spans= 10 fp_rows=True gtm={4: 480, 3: 48} acc-derived_rounds=11 (MATCH) cov_gap_sum=0 cov_ok=True
+  W4_b_k40     dev1 rounds= 11 spans= 10 fp_rows=True gtm={4: 480, 3: 48} acc-derived_rounds=11 (MATCH) cov_gap_sum=0 cov_ok=True
+  W4_fa_k40    dev0 rounds= 32 spans= 31 fp_rows=True gtm={4: 1392, 3: 48, 2: 48, 1: 48} acc-derived_rounds=32 (MATCH) cov_gap_sum=0 cov_ok=True
+  W4_fa_k40    dev1 rounds= 32 spans= 31 fp_rows=True gtm={4: 1392, 3: 48, 2: 48, 1: 48} acc-derived_rounds=32 (MATCH) cov_gap_sum=0 cov_ok=True
+
+== 6) row_kind skip attribution (in-window abl_skip_fa by census row_kind; whole-file too) ==
+  W4_fa_short  dev0(B60) in-window abl_skip_fa: total=1333 other=0 target=1333  | whole-file=2426
+  W4_fa_short  dev1(A770) in-window abl_skip_fa: total=1023 other=0 target=1023  | whole-file=2426
+  W4_fa_k40    dev0(B60) in-window abl_skip_fa: total=661 other=0 target=661  | whole-file=1850
+  W4_fa_k40    dev1(A770) in-window abl_skip_fa: total=511 other=0 target=511  | whole-file=1850
+  (target+drafter combined reading caveat inherited from S7-06 F-03: the drafter graph also
+   loses fa nodes after B1 arming; ceiling = optimistic ceiling of the class at this site.)
+
+== 7) per-round diff vs same-ctx base (F-02 mixed-direction screen; s706 C2 method) ==
+  W4_fa_short  dev0 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.03  CLS_DELTA/round {'mv_f16': 1.83, 'lm_head': 0.05, 'fa': 0.13, 'idx_topk': 0.12, 'copy': 1.72, 'small': 4.09, 'other': 2.17}
+  W4_fa_short  dev1 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.03  CLS_DELTA/round {'mv_f16': 0.55, 'lm_head': 0.03, 'fa': 0.03, 'idx_topk': 0.1, 'copy': 0.24, 'small': 1.03, 'other': 0.38}
+  W4_fa_k40    dev0 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.06  CLS_DELTA/round {'mv_f16': 2.97, 'lm_head': 0.09, 'fa': 0.2, 'idx_topk': 0.21, 'copy': 2.66, 'small': 6.51, 'other': 3.48}
+  W4_fa_k40    dev1 fuse_delta/round alpha=+0.00 convwin=+0.00 gdn_cache=+0.00 unary_mul=+0.06  CLS_DELTA/round {'mv_f16': 0.95, 'lm_head': 0.06, 'fa': 0.06, 'idx_topk': 0.18, 'copy': 0.42, 'small': 1.79, 'other': 0.66}
+  NOTE (S7-06 carry): base->ablate per-round class deltas are carried by the accept(77%)->
+  reject(0%) WORK-PATH change, not by the ablated class; relative comparisons stay clean,
+  absolute ceilings carry this common term (disclosed, direction unstatable).
+
+== 8) 5% line classification (per candidate x context) ==
+    fa@short: values=['5.04', '10.99', '5.04', '10.99'] -> clearly ABOVE 5% | MARGINAL (median within 0.5pp of line)
+                          status: REFERENCE ONLY (transcribed 5.15 keep remains operative; no gate; straddle reading -> relay note per PRE_DECLARATION)
+    fa@40k  : values=['15.23', '23.84', '15.23', '23.84'] -> clearly ABOVE 5%
+                          status: GATE arm (S9-08 selected)
+
+== 9) W5 (108k ablation) decision inputs -- decision belongs to the desk/owner ==
+  S9-08 §4: W5 condition ('108k share crosses/grows past 5%') is ALREADY met in W3 raw
+  (med-span FA share 20.46% dev1, census-ON; desk U_prod 24.7%). Inputs this window adds:
+    dev0(B60) W4 measured fa ceiling short=  5.04% -> 40k= 15.23% (delta +10.20pp; S7-06 historical: 5.15 -> 37.71 under the QMAX=49 denominator)
+    dev1(A770) W4 measured fa ceiling short=  5.04% -> 40k= 15.23% (delta +10.19pp; S7-06 historical: 5.15 -> 37.71 under the QMAX=49 denominator)
+    108k desk anchors: FA slice wall/R 36.68 ms (QMAX=4) vs verify med-span 179.3 ms;
+    U_prod(fa@108k)=24.7% (ablation_selection §2). If W4 fa@40k ceiling lands far under the
+    desk U (screen over-attribution precedent K4/K6), read the 108k desk value with the same
+    caveat -- the WINDOW verdict (fire/no-fire) stays with the desk (S9-09).
+
+== 10) disclosures / deviations ==
+  - Ablated arms' output INVALID by design; acceptance values are instrument readings.
+    completion_tokens nominal 64/32 verified per arm (requests.jsonl; section 1).
+  - ACCEPTANCE-PATH CONFOUNDER (S7-06 §9 carry): see section 7 note; ablated arms have ~2-3x
+    rounds for the same nominal completion (acceptance -> 0 -> 1 token/round).
+  - C1 caveat (skipped-row probe-column defaults) is structurally MOOT in this window: the
+    59-col layout carries NO p008 probe block (probe OFF); n_fa/cov_gap stay prepass-true.
+  - Matched census-ON: inflation cancels to first order in the ratio; residual CONSERVATIVE
+    (undershoot). Implementation overhead not included: real saving <= ceiling.
+  - Base arms instrument-OFF: 53-col census BYTE-identical to W2 canon + greedy D2 MATCH
+    (section 2/3) + OFF probe zero-file/zero-banner -> inertness closed in-window.
+  - JIT deltas recorded per arm with the note 'kernel-cache compilation, not bin drift'
+    (CR-S9-09C §4-5; identity = 5-sha re-hash at head/arm/tail).
+  - ask-phase rc captured via timeout (no pipe-swallowed rc; W1-stdout lesson: ask output
+    captured to ask_out.txt); in-request monitor poller 30 s (device alive + L0) -> bounded
+    epoch gap in evidence (R2 in-run health check).
+  - R3 protocol: per-arm caps (ask short 300 s / 40k 720 s; LOAD 720 s); LOAD death = STOP;
+    idx_topk/copy/gdn_conv/small not maskable here (rc=134 fail-CLOSED) -> S7-06 death modes
+    structurally unreachable (CR §1-④). Retreats, if any, listed in the batch DONE line.
+  - QMAX=4 denominator: compare against the S7-06 table only via the S9-08 path proof
+    (short path invariant; 40k verify path x1.374 -- HISTORICAL readings are path-tagged).

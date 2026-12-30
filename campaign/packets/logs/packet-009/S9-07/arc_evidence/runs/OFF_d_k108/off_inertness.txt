@@ -1,0 +1,5 @@
+census_file_exists=NO
+census_dir_new_files=[]
+p009_banner_lines=0 (expect 0)
+p006_census_banner_lines=0 (expect 0)
+OFF_VERDICT: PASS

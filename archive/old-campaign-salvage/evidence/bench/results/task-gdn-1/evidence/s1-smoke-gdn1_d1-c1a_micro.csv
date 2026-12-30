@@ -1,0 +1,10 @@
+H,mode,gdn,device,A770,T,1,S,1,K,1,KDA,0,keep_rs,0,stateface,fused_cache,slot_stride,0,seed,20261214,warmup,3,reps,9,mix,0.4000,footprint,0,nflops,1024
+R,0,122761.0
+R,1,124324.0
+R,2,121598.0
+R,3,122710.0
+R,4,127109.0
+R,5,122009.0
+R,6,123052.0
+R,7,122560.0
+R,8,123603.0

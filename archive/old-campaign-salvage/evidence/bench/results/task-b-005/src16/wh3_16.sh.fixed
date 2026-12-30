@@ -1,0 +1,56 @@
+#!/bin/bash
+# W4r–W6r — H3 placement windows, RECORD #16 under C-R3: D1 tg@131K, the 3
+# predeclared faces (matrix FIXED {7/3, 6/4, 5/5}), Latin-rotated start order
+# per §8.3, r2, head/tail anchors, per-leg C-R3 sampler treatment.
+# DEVIATION D-16-1 (pre-declared here, before any window): the record-#14 draft
+# per-face warmup passes (-p 1024 -n 8, ~205 s each) are NOT run: owner §9.17
+# re-issued cap 95 min carries the recorded minimum fit (min 88: anchors
+# ~2x28.3 + arms 3x10.3 min) WITHOUT warmup passes; adding them would exceed
+# the cap => §9.18-7 no-budget-expansion binds. §5-5 settle+bracketing
+# mitigations retained; each arm leg contains ~9 min continuous pp-fill
+# before the measured decode (dominates DVFS ramp). Design §11 H3 row
+# otherwise unchanged.
+# args: <W-id 4|5|6> [<cap-s>=5700]
+N=$1; CAP=${2:-5700}
+source /tmp/opencode/task-b005/src16/common16.sh
+env_setup
+W="w${N}-h3-131k-r16-20261212"
+case "$N" in
+  4) ORDER="7/3 6/4 5/5";;
+  5) ORDER="6/4 5/5 7/3";;
+  6) ORDER="5/5 7/3 6/4";;
+  *) echo bad; exit 2;;
+esac
+window_init "$W" "$CAP" "H3 window $((N-3))/3 (RE-ISSUE #16, C-R3 face 100/5, B=0.17%): tg@131K placement faces [$ORDER] alternating (r2; Latin rotation §8.3; matrix FIXED) + head/tail anchors pp131+tg131 r2. Deviation D-16-1: draft per-face warmup passes omitted (cap-fit per §9.17 min-88 arithmetic; §9.18-7). D-16-1 face: each arm includes ~9 min pp-fill before measure; settle+brackets retained."
+attest pre || window_abort_invalid attest-pre
+idle_baseline_ok || window_abort_invalid idle-baseline
+identity_block || window_abort_invalid identity-face
+journal_start
+
+cell anchor_head_pp131 1150 -- d1cell anchor_head_pp131 7/3 131072 0 0 2 \
+  || { rc=$?; window_abort_invalid cell-head-pp131-rc$rc; }
+cell anchor_head_tg131 680 -- d1cell anchor_head_tg131 7/3 0 128 131072 2 \
+  || { rc=$?; window_abort_invalid cell-head-tg131-rc$rc; }
+
+for ts_ in $ORDER; do
+  tag=$(echo "$ts_" | tr -d /)
+  cell arm_ts${tag} 700 -- d1cell arm_ts${tag} $ts_ 0 128 131072 2 \
+    || { rc=$?; window_abort_invalid cell-arm${tag}-rc$rc; }
+done
+
+cell anchor_tail_pp131 1150 -- d1cell anchor_tail_pp131 7/3 131072 0 0 2 \
+  || { rc=$?; window_abort_invalid cell-tail-pp131-rc$rc; }
+cell anchor_tail_tg131 680 -- d1cell anchor_tail_tg131 7/3 0 128 131072 2 \
+  || { rc=$?; window_abort_invalid cell-tail-tg131-rc$rc; }
+
+journal_stop
+python3 $R/src16/crl3_verify.py "$E" "$W" >> "$LOG" 2>&1; VRC=$?
+echo "CRL3_VERIFY rc=$VRC $(ts)" >> "$LOG"
+attest post || window_abort_invalid attest-post
+python3 $R/src/drift.py "$E/${W}_anchor_head_pp131.json" "$E/${W}_anchor_tail_pp131.json" \
+  "$E/${W}_anchor_head_tg131.json" "$E/${W}_anchor_tail_tg131.json" >> "$LOG" 2>&1 \
+  || { echo "anchor-drift fired (§8.3)" >> "$LOG"; window_abort_invalid anchor-drift; }
+[ $VRC -eq 0 ] || window_abort_invalid crl3-verify
+window_close 1 ok
+echo H3R_DONE
+tail -8 "$LOG"

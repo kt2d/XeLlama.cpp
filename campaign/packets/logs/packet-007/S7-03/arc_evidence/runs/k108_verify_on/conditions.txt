@@ -1,0 +1,18 @@
+== measurement conditions (premise-sheet v1 hard gate 3 + S6-04 C-2, S7-02 procedure reuse) ==
+run=k108_verify_on date=2026-12-18T13:52:37Z
+run_purpose=measurement verify arm (DFlash production shape)
+model=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-QSA-Unsloth-UD-Q4_K_M.gguf
+drafter=/mnt/nvme/XeLlama.cpp/models/MTP/Qwen3.8-27B-DFlash2-Q4_K_M-ownhead.gguf (variant=dflash)
+bin=/mnt/nvme/XeLlama.cpp/.packet002/repo/p007census2/bin/llama-server
+bin_identity=version: 1.1.0-dev (build 12988, commit 54dfcb425) libllama.so=sha256:cecd3ee728f849fde3fc20bfb375f4c608cff6256dd9a3afcf18bf1457ed57ef
+build_mode=JIT (owner-confirmed 2026-12-16; GGML_SYCL_DEVICE_ARCH unset)
+kv=-ctk q8_0 -ctv q4_0 | -sm tensor -ts 6,4 | -b 4096 -ub 2048 -c 262144
+-np 1 --ctx-checkpoints 4 --checkpoint-min-step 8192 (-mg 0 omitted = default 0, same interpretation as packet-004 ARM_NOTES)
+dflash=draft-dflash n-max 3 draft-ubatch 256 dev SYCL0 (ngld 99)
+env=GGML_SYCL_SPARSE_FA=1 GGML_SYCL_FA_DPAS_SG8=1 GGML_SYCL_SPARSE_FA_PREFILL=32 GGML_SYCL_FA_ONEDNN=0 GGML_SYCL_DPAS_GEMM=0 LLAMA_SERVER_SLOTS_DEBUG=1 LLAMA_DFLASH_DEV=0 ZES_ENABLE_SYSMAN=1
+census=ON: GGML_SYCL_GRAPH_CENSUS=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/s703/census/k108_verify_on.tsv (non-empty value; wall=entry+wait per banner)
+GGML_SYCL_ENABLE_GRAPH=unset->default0 (source ggml-sycl.cpp:102 int g_ggml_sycl_enable_graph = 0; :460 env read)
+verbosity=-lv 4 (same declared deviation as S7-02: per-token timing visibility)
+fixture=/mnt/nvme/XeLlama.cpp/.packet002/p007-run/fixtures/s701-108k.txt sha256=a2324a90c3bbe5f2d11284405e222fe6fe2f386d3ca71216bc94c3ae72ebcd02
+dev_phys_map_note=TSV dev_phys rows are authoritative; sycl-ls level_zero:0=B60/level_zero:1=A770 and lspci 10:00.0 B60 / 06:00.0 A770 measured in phase0 log
+abort_rules=census-ON stall 600s kill / silence alert 1800s / hard kill 2700s (plan est. 108k census-ON prefill ~800 s)

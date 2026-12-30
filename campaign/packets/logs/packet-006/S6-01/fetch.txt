@@ -1,0 +1,2 @@
+From /mnt/nvme/XeLlama.cpp/.packet002/s601/p006-campaign-0375491d.bundle
+ * branch                campaign-2026-12 -> FETCH_HEAD
