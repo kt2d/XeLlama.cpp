@@ -1452,10 +1452,9 @@ static void reorder_mul_mat_vec_q4_k_q8_1_sycl_ncols_impl(
         const void * vx, const void * vy, float * dst,
         const int ncols, const int nrows,
         const int stride_col_y_bytes, const int stride_col_dst,
-        dpct::queue_ptr stream) {
+        dpct::queue_ptr stream, size_t num_subgroups = WARP_SIZE) {
     GGML_ASSERT(ncols % QK_K == 0);
 
-    constexpr size_t num_subgroups = WARP_SIZE;
     const int block_num_y = ceil_div(nrows, GGML_SYCL_MMV_Y * (int) num_subgroups * rows_per_sg);
     const sycl::range<3> block_nums(1, 1, block_num_y);
     const sycl::range<3> block_dims(1, GGML_SYCL_MMV_Y, num_subgroups * WARP_SIZE);
@@ -1498,7 +1497,22 @@ static void reorder_mul_mat_vec_q4_k_q8_1_sycl_switch_ncols(
         case 3: reorder_mul_mat_vec_q4_k_q8_1_sycl_ncols<3>(vx, vy, dst, ncols, nrows, stride_col_y_bytes, stride_col_dst, stream); break;
         case 4: reorder_mul_mat_vec_q4_k_q8_1_sycl_ncols<4>(vx, vy, dst, ncols, nrows, stride_col_y_bytes, stride_col_dst, stream); break;
         case 5: reorder_mul_mat_vec_q4_k_q8_1_sycl_ncols<5>(vx, vy, dst, ncols, nrows, stride_col_y_bytes, stride_col_dst, stream); break;
-        case 6: reorder_mul_mat_vec_q4_k_q8_1_sycl_ncols<6>(vx, vy, dst, ncols, nrows, stride_col_y_bytes, stride_col_dst, stream); break;
+        case 6: {
+            static const int rps = getenv("GGML_SYCL_Q4K_N6_RPS") ? atoi(getenv("GGML_SYCL_Q4K_N6_RPS")) : 1;
+            static const size_t nsg = []() -> size_t {
+                const char * e = getenv("GGML_SYCL_Q4K_N6_NSG");
+                int v = e ? atoi(e) : 0;
+                return (v == 4 || v == 8 || v == 16 || v == 32) ? (size_t) v : (size_t) WARP_SIZE;
+            }();
+            if (rps == 2) {
+                reorder_mul_mat_vec_q4_k_q8_1_sycl_ncols_impl<6, 2>(vx, vy, dst, ncols, nrows, stride_col_y_bytes, stride_col_dst, stream, nsg);
+            } else if (rps == 4) {
+                reorder_mul_mat_vec_q4_k_q8_1_sycl_ncols_impl<6, 4>(vx, vy, dst, ncols, nrows, stride_col_y_bytes, stride_col_dst, stream, nsg);
+            } else {
+                reorder_mul_mat_vec_q4_k_q8_1_sycl_ncols_impl<6, 1>(vx, vy, dst, ncols, nrows, stride_col_y_bytes, stride_col_dst, stream, nsg);
+            }
+            break;
+        }
         case 7: reorder_mul_mat_vec_q4_k_q8_1_sycl_ncols<7>(vx, vy, dst, ncols, nrows, stride_col_y_bytes, stride_col_dst, stream); break;
         case 8: reorder_mul_mat_vec_q4_k_q8_1_sycl_ncols<8>(vx, vy, dst, ncols, nrows, stride_col_y_bytes, stride_col_dst, stream); break;
         default: GGML_ABORT("unsupported ncols_dst=%d for Q4_K reorder multi-col MMVQ", ncols_dst);
@@ -2164,7 +2178,237 @@ static bool ggml_sycl_mul_mat_vec_q_xmx(int                 device,
     return ggml_sycl_mul_mat_vec_q_xmx_type(src0->type, short_rows, src0_dd_i, nullptr, src1_ddq_i, dst_dd_i, ne00,
                                             row_diff, src1_ncols, stride_y_bytes, ldd, 0, stream);
 }
+
+// sg8 XMX mul_mat_vec for reordered Q4_K weights on Xe1 (Arc A-series, 8-wide DPAS, no 2D block loads).
+// Stage 1: 1..8 activation columns, long rows (ne00 >= 4 * QK_K), opt-in via GGML_SYCL_XMX_SG8=1.
+// Tuned on Arc A770: DPAS(Ol, A), on-the-fly (sc, m) unpack from packed (w0,w1,w2,d,dmin), KS_MAX=16, GRF=128.
+static constexpr int XMX_SG8_ROWS   = 8;
+static constexpr int XMX_SG8_KS_MAX = 16;
+
+template <int NC>
+ESIMD_INLINE void xmx_sg8_mul_mat_q4_k(const void * vx,
+                                       const char * vy,
+                                       float *      dst,
+                                       const int    ncols,
+                                       const int    nrows,
+                                       const int    stride_y_bytes,
+                                       const int    ldd,
+                                       const int    tile,
+                                       const int    lid,
+                                       const int    ks) {
+    using namespace sycl::ext::intel::esimd;
+    namespace xmx = ggml_sycl_xmx::esimd;
+
+    constexpr int NT     = XMX_SG8_ROWS;
+    constexpr int KS_MAX = XMX_SG8_KS_MAX;
+
+    if constexpr (KS_MAX > 1) {
+        slm_init<KS_MAX * NC * NT * sizeof(float)>();
+    }
+
+    const int    bpr  = ncols / QK_K;
+    const size_t nb   = (size_t) nrows * bpr;
+    const int    row0 = tile * NT;
+
+    const uint32_t *   qs32 = (const uint32_t *) vx;
+    const uint8_t *    sc   = (const uint8_t *) vx + nb * (QK_K / 2);
+    const sycl::half * dm   = (const sycl::half *) (sc + nb * 12);
+
+    simd<uint32_t, NT> rows;
+#pragma unroll
+    for (int n = 0; n < NT; ++n) {
+        rows[n] = row0 + n < nrows ? row0 + n : nrows - 1;
+    }
+
+    simd<float, NC * NT> Cf = 0.0f;
+
+    for (int sb = lid; sb < bpr; sb += ks) {
+        // Keep packed (w0, w1, w2, d, dmin) = 5 GRFs instead of unpacked s_d[8]+s_m[8] = 16 GRFs
+        const simd<uint32_t, NT> bi   = rows * (uint32_t) bpr + (uint32_t) sb;
+        const simd<uint32_t, NT> w0   = gather<uint32_t, NT>((const uint32_t *) sc, bi * 12);
+        const simd<uint32_t, NT> w1   = gather<uint32_t, NT>((const uint32_t *) sc, bi * 12 + 4);
+        const simd<uint32_t, NT> w2   = gather<uint32_t, NT>((const uint32_t *) sc, bi * 12 + 8);
+        const simd<float, NT>    d    = convert<float>(gather<sycl::half, NT>(dm, bi * 4));
+        const simd<float, NT>    dmin = convert<float>(gather<sycl::half, NT>(dm, bi * 4 + 2));
+
+        // Q8_1 activation scales d for all 8 groups of this super-block: [col * 8 + group]
+        simd<float, NC * 8> d8f;
+#pragma unroll
+        for (int m = 0; m < NC; ++m) {
+            const sycl::half * ydh = (const sycl::half *) (vy + (size_t) m * stride_y_bytes + ncols);
+            simd<sycl::half, 16> dh = block_load<sycl::half, 16>(ydh + sb * 16);
+            d8f.template select<8, 1>(m * 8) = convert<float>(simd<sycl::half, 8>(dh.template select<8, 2>(0)));
+        }
+
+#pragma unroll
+        for (int part = 0; part < 2; ++part) {
+            // Load 64B (16 dwords) per row -> transpose in registers to VNNI [kd=0..7][n=0..7]
+            simd<uint32_t, 64> qa, qb;
+#pragma unroll
+            for (int n = 0; n < NT; ++n) {
+                const size_t r = row0 + n < nrows ? (size_t) (row0 + n) : (size_t) (nrows - 1);
+                const uint32_t * p = qs32 + r * (size_t) (bpr * 32) + sb * 32 + part * 16;
+                simd<uint32_t, 16> v = block_load<uint32_t, 16>(p);
+                qa.template select<8, 8>(n) = v.template select<8, 1>(0);
+                qb.template select<8, 8>(n) = v.template select<8, 1>(8);
+            }
+
+            simd<uint32_t, 16> A_pair[NC];
+#pragma unroll
+            for (int g = 0; g < 4; ++g) {
+                const int gi = 4 * part + g;
+                const int jj = gi % 4;
+                if (g % 2 == 0) {
+#pragma unroll
+                    for (int m = 0; m < NC; ++m) {
+                        const uint32_t * yp = (const uint32_t *) (vy + (size_t) m * stride_y_bytes) + sb * 64 + gi * 8;
+                        A_pair[m] = block_load<uint32_t, 16>(yp);
+                    }
+                }
+                simd<uint32_t, NC * 8> A_u32;
+#pragma unroll
+                for (int m = 0; m < NC; ++m) {
+                    A_u32.template select<8, 1>(m * 8) = A_pair[m].template select<8, 1>((g % 2) * 8);
+                }
+                const simd<int8_t, NC * 32> A = A_u32.template bit_cast_view<int8_t>();
+
+                simd<uint32_t, 64> x = ((g < 2 ? qa : qb) >> (4 * (g & 1))) & 0x0F0F0F0Fu;
+                const simd<int8_t, 256> B  = x.template bit_cast_view<int8_t>();
+                const simd<int8_t, 256> Ol = int8_t(1);
+
+                simd<uint32_t, NT> scj, mj;
+                if (part == 0) {
+                    scj = (w0 >> (8 * jj)) & 63u;
+                    mj  = (w1 >> (8 * jj)) & 63u;
+                } else {
+                    scj = ((w2 >> (8 * jj)) & 0xFu) | (((w0 >> (8 * jj + 6)) & 3u) << 4);
+                    mj  = ((w2 >> (8 * jj + 4)) & 0xFu) | (((w1 >> (8 * jj + 6)) & 3u) << 4);
+                }
+                const simd<float, NT> rd = convert<float>(simd<int, NT>(scj)) * d;
+                const simd<float, NT> rm = convert<float>(simd<int, NT>(mj)) * dmin;
+
+                const simd<int, NC * NT> cd = xmx::dpas<8, NC, int>(B, A);
+                const simd<int, NC * NT> cm = xmx::dpas<8, NC, int>(Ol, A);
+
+                const simd<float, NC * NT> z =
+                    convert<float>(cd) * rd.template replicate<NC>() -
+                    convert<float>(cm) * rm.template replicate<NC>();
+                const simd<float, NC * NT> d8r =
+                    d8f.template select<NC, NC == 1 ? 1 : 8>(gi).template replicate_vs_w_hs<NC, 1, NT, 0>(0);
+
+                Cf += z * d8r;
+            }
+        }
+    }
+
+    if constexpr (KS_MAX > 1) {
+        slm_block_store<float, NC * NT>(lid * NC * NT * sizeof(float), Cf);
+        barrier();
+        if (lid != 0) {
+            return;
+        }
+        Cf = 0.0f;
+#pragma unroll 4
+        for (int j = 0; j < ks; ++j) {
+            Cf += slm_block_load<float, NC * NT>(j * NC * NT * sizeof(float));
+        }
+    }
+
+    if (row0 + NT <= nrows && ldd % 4 == 0 && (uintptr_t) dst % 16 == 0) {
+#pragma unroll
+        for (int m = 0; m < NC; ++m) {
+            block_store<float, NT>(dst + (size_t) m * ldd + row0, Cf.template select<NT, 1>(m * NT));
+        }
+    } else {
+        const simd<uint32_t, NT> lane(0, 1);
+        const simd_mask<NT>      in_rows = (lane + row0) < (uint32_t) nrows;
+#pragma unroll
+        for (int m = 0; m < NC; ++m) {
+            scatter<float, NT>(dst + (size_t) m * ldd + row0, lane * (uint32_t) sizeof(float),
+                               Cf.template select<NT, 1>(m * NT), in_rows);
+        }
+    }
+}
+
+template <int NC>
+static void xmx_sg8_launch_q4_k(const void *    vx,
+                                const char *    vy,
+                                float *         dst,
+                                const int       ncols,
+                                const int       nrows,
+                                const int       stride_y_bytes,
+                                const int       ldd,
+                                dpct::queue_ptr stream) {
+    const size_t n_tiles = (nrows + XMX_SG8_ROWS - 1) / XMX_SG8_ROWS;
+    const int    bpr     = ncols / QK_K;
+    const int    rounds  = (bpr + XMX_SG8_KS_MAX - 1) / XMX_SG8_KS_MAX;
+    const int    ks      = (bpr + rounds - 1) / rounds;
+    stream->submit([&](sycl::handler & cgh) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+        cgh.parallel_for(sycl::nd_range<1>(sycl::range<1>(n_tiles * ks), sycl::range<1>(ks)),
+                         sycl::ext::oneapi::experimental::properties{
+                             sycl::ext::intel::experimental::grf_size<128> },
+                         [=](sycl::nd_item<1> it) [[intel::sycl_explicit_simd]] {
+                             xmx_sg8_mul_mat_q4_k<NC>(vx, vy, dst, ncols, nrows, stride_y_bytes, ldd,
+                                                      (int) it.get_group(0), (int) it.get_local_id(0), ks);
+                         });
+#pragma clang diagnostic pop
+    });
+}
 #endif // GGML_SYCL_MMVQ_HAS_XMX
+
+bool ggml_sycl_mul_mat_vec_q_sg8(int                 device,
+                                 const ggml_tensor * src0,
+                                 const char *        src0_dd_i,
+                                 const char *        src1_ddq_i,
+                                 float *             dst_dd_i,
+                                 int64_t             row_diff,
+                                 int64_t             src1_ncols,
+                                 int64_t             src1_padded_col_size,
+                                 int                 ldd,
+                                 dpct::queue_ptr     stream) {
+#ifdef GGML_SYCL_MMVQ_HAS_XMX
+    const auto * extra = static_cast<const ggml_tensor_extra_gpu *>(src0->extra);
+    if (!ggml_sycl_xmx_sg8_enabled(device) || src0->type != GGML_TYPE_Q4_K || !extra ||
+        !extra->optimized_feature.reorder) {
+        return false;
+    }
+    if (src1_ncols < 1 || src1_ncols > 8) {
+        return false;
+    }
+    const int ne00 = src0->ne[0];
+    if (ne00 < 4 * QK_K || !ggml_sycl_esimd::xmx_supported(src0_dd_i, ne00)) {
+        return false;
+    }
+    const int stride_y_bytes = src1_padded_col_size * sizeof(block_q8_1) / QK8_1;
+    if ((uintptr_t) src1_ddq_i % 16 != 0 || stride_y_bytes % 16 != 0) {
+        return false;
+    }
+    switch ((int) src1_ncols) {
+#define XMX_SG8_CASE(N)                                                                                      \
+    case N:                                                                                                  \
+        xmx_sg8_launch_q4_k<N>(src0_dd_i, src1_ddq_i, dst_dd_i, ne00, (int) row_diff,                        \
+                               stride_y_bytes, ldd, stream);                                                 \
+        return true
+        XMX_SG8_CASE(1);
+        XMX_SG8_CASE(2);
+        XMX_SG8_CASE(3);
+        XMX_SG8_CASE(4);
+        XMX_SG8_CASE(5);
+        XMX_SG8_CASE(6);
+        XMX_SG8_CASE(7);
+        XMX_SG8_CASE(8);
+#undef XMX_SG8_CASE
+        default:
+            return false;
+    }
+#else
+    GGML_UNUSED_VARS(device, src0, src0_dd_i, src1_ddq_i, dst_dd_i, row_diff, src1_ncols, src1_padded_col_size, ldd,
+                     stream);
+    return false;
+#endif // GGML_SYCL_MMVQ_HAS_XMX
+}
 
 bool ggml_sycl_mul_mat_vec_q_glu_xmx(int              device,
                                      enum ggml_type   src0_type,
@@ -2221,6 +2465,10 @@ void ggml_sycl_op_mul_mat_vec_q(ggml_backend_sycl_context & ctx, const ggml_tens
 #ifdef GGML_SYCL_MMVQ_HAS_XMX
     if (ggml_sycl_mul_mat_vec_q_xmx(ctx.device, src0, dst, src0_dd_i, src1_ddq_i, dst_dd_i, row_diff, src1_ncols,
                                     src1_padded_col_size, stream)) {
+        return;
+    }
+    if (ggml_sycl_mul_mat_vec_q_sg8(ctx.device, src0, src0_dd_i, src1_ddq_i, dst_dd_i, row_diff, src1_ncols,
+                                    src1_padded_col_size, dst->ne[0], stream)) {
         return;
     }
 #endif // GGML_SYCL_MMVQ_HAS_XMX

@@ -76,7 +76,7 @@ static bool fattn_dpas_sg8_supported(const ggml_tensor * dst) {
         (V->type != GGML_TYPE_Q4_0 && V->type != GGML_TYPE_Q8_0) || (sinks && sinks->type != GGML_TYPE_F32)) {
         return false;
     }
-    if (!fattn_dpas_head_ok(K->ne[0]) || K->ne[0] != 256 || V->ne[0] != K->ne[0] || Q->ne[0] != K->ne[0]) {
+    if (!fattn_dpas_head_ok(K->ne[0]) || (K->ne[0] != 256 && K->ne[0] != 128) || V->ne[0] != K->ne[0] || Q->ne[0] != K->ne[0]) {
         return false;
     }
     static const int sg8_qmax = std::max(1, std::min(FA_DPAS_MAX_Q, ggml_sycl_get_env("GGML_SYCL_FA_DPAS_SG8_QMAX", 1)));
@@ -121,8 +121,10 @@ static bool fattn_dpas_sg8_supported(const ggml_tensor * dst) {
     if (Q->ne[2] / K->ne[2] > 16) {
         return false;
     }
+    const size_t align_req = (K->ne[0] == 128) ? 4 : 16;
     for (const ggml_tensor * t : { K, V }) {
-        if (t->nb[1] % 16 != 0 || t->nb[2] % 16 != 0 || t->nb[3] % 16 != 0 || (uintptr_t) t->data % 16 != 0) {
+        if (t->nb[1] % align_req != 0 || t->nb[2] % align_req != 0 || t->nb[3] % align_req != 0 ||
+            (uintptr_t) t->data % align_req != 0) {
             return false;
         }
     }
@@ -1195,8 +1197,7 @@ static void fattn_dpas_kernel_sg8(const fa_dpas_params p, const int nkvh, const 
     });
 }
 
-template <bool Q8V> static void fattn_dpas_case_sg8(ggml_backend_sycl_context & ctx, ggml_tensor * dst) {
-    constexpr int D    = 256;
+template <int D, bool Q8V> static void fattn_dpas_case_sg8(ggml_backend_sycl_context & ctx, ggml_tensor * dst) {
     constexpr int NR16 = 1;
     constexpr int KG   = 8;
     constexpr int TK   = 16 * KG;
@@ -1257,7 +1258,8 @@ template <bool Q8V> static void fattn_dpas_case_sg8(ggml_backend_sycl_context & 
     p.meta  = meta.get();
 
     dpct::queue_ptr stream = ctx.stream();
-    fattn_dpas_kernel_sg8<D, NR16, KG, 1, 1, Q8V>(p, nkvh, ne03, stream);
+    constexpr int ST = (D == 128) ? 2 : 1;
+    fattn_dpas_kernel_sg8<D, NR16, KG, 1, ST, Q8V>(p, nkvh, ne03, stream);
 
     if (nsplit > 1) {
         float *        parts_p = parts.get();
@@ -1280,20 +1282,29 @@ static void fattn_dpas_sg8_dispatch(ggml_backend_sycl_context & ctx, ggml_tensor
     const ggml_tensor * K = dst->src[1];
     const ggml_tensor * V = dst->src[2];
 
-    bool aligned16 = true;
+    const size_t align_req = (K->ne[0] == 128) ? 4 : 16;
+    bool aligned_ok = true;
     for (const ggml_tensor * t : { K, V }) {
-        aligned16 = aligned16 && t->nb[1] % 16 == 0 && t->nb[2] % 16 == 0 && t->nb[3] % 16 == 0 &&
-                    (uintptr_t) t->data % 16 == 0;
+        aligned_ok = aligned_ok && t->nb[1] % align_req == 0 && t->nb[2] % align_req == 0 && t->nb[3] % align_req == 0 &&
+                     (uintptr_t) t->data % align_req == 0;
     }
     // supported() has narrowed ACM to this case; anything else reaching here is a wiring bug
     static const int sg8_qmax = std::max(1, std::min(FA_DPAS_MAX_Q, ggml_sycl_get_env("GGML_SYCL_FA_DPAS_SG8_QMAX", 1)));
-    if (K->ne[0] != 256 || Q->ne[1] < 1 || Q->ne[1] > sg8_qmax || Q->ne[2] / K->ne[2] > 16 || !aligned16) {
+    if ((K->ne[0] != 256 && K->ne[0] != 128) || Q->ne[1] < 1 || Q->ne[1] > sg8_qmax || Q->ne[2] / K->ne[2] > 16 || !aligned_ok) {
         GGML_ABORT("fattn-dpas sg8: shape outside the v1 staged decode case");
     }
-    if (V->type == GGML_TYPE_Q8_0) {
-        fattn_dpas_case_sg8<true>(ctx, dst);
+    if (K->ne[0] == 128) {
+        if (V->type == GGML_TYPE_Q8_0) {
+            fattn_dpas_case_sg8<128, true>(ctx, dst);
+        } else {
+            fattn_dpas_case_sg8<128, false>(ctx, dst);
+        }
     } else {
-        fattn_dpas_case_sg8<false>(ctx, dst);
+        if (V->type == GGML_TYPE_Q8_0) {
+            fattn_dpas_case_sg8<256, true>(ctx, dst);
+        } else {
+            fattn_dpas_case_sg8<256, false>(ctx, dst);
+        }
     }
 }
 
