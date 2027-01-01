@@ -3541,6 +3541,24 @@ inline void ggml_sycl_op_mul_mat_sycl(
     bool use_fp16 = false;
 #endif
 
+extern bool ggml_sycl_mul_mat_bf16_sg8(int device, const void * src0_dd_i, const float * src1_ddf_i,
+                                       float * dst_dd_i, int ncols, int nrows, int src1_ncols,
+                                       int ldy, int ldd, dpct::queue_ptr stream);
+
+#if defined(GGML_SYCL_HAS_BF16)
+    if (src0->type == GGML_TYPE_BF16 && src1->type == GGML_TYPE_F32 && dst->type == GGML_TYPE_F32 &&
+        ggml_is_contiguous(src0) && row_diff == src0->ne[1] && src1_ncols >= 1 && src1_ncols <= 8) {
+        if (ggml_sycl_mul_mat_bf16_sg8(id, src0_dd_i, src1_ddf_i, dst_dd_i,
+                                       (int) ne10, (int) row_diff, (int) src1_ncols,
+                                       (int) ne10, (int) ldc, stream)) {
+            GGML_UNUSED(dst);
+            GGML_UNUSED(src1_ddq_i);
+            GGML_UNUSED(src1_padded_row_size);
+            return;
+        }
+    }
+#endif
+
 #if GGML_SYCL_DNNL && defined(GGML_SYCL_HAS_BF16)
     // Fast path for bf16 src0
     if (src0->type == GGML_TYPE_BF16 && g_ggml_sycl_enable_dnn &&

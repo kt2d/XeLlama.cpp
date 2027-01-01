@@ -2248,7 +2248,9 @@ ESIMD_INLINE void xmx_sg8_mul_mat_q4_k(const void * vx,
             for (int n = 0; n < NT; ++n) {
                 const size_t r = row0 + n < nrows ? (size_t) (row0 + n) : (size_t) (nrows - 1);
                 const uint32_t * p = qs32 + r * (size_t) (bpr * 32) + sb * 32 + part * 16;
-                simd<uint32_t, 16> v = block_load<uint32_t, 16>(p);
+                simd<uint32_t, 16> v = block_load<uint32_t, 16>(
+                    p, properties{ cache_hint_L1<cache_hint::streaming>,
+                                   cache_hint_L2<cache_hint::uncached> });
                 qa.template select<8, 8>(n) = v.template select<8, 1>(0);
                 qb.template select<8, 8>(n) = v.template select<8, 1>(8);
             }
@@ -2356,7 +2358,180 @@ static void xmx_sg8_launch_q4_k(const void *    vx,
 #pragma clang diagnostic pop
     });
 }
+
+// ============================================================================
+// BF16 ESIMD multi-column mat-vec (bypass oneDNN + to_bf16 for small N=1..8)
+// Tuned on Arc A770 (Xe1): ROWS=4, KS=8, KC=16, GRF=128 (opt-in: GGML_SYCL_BF16_SG8=1)
+// ============================================================================
+static bool ggml_sycl_bf16_sg8_env_enabled() {
+    static const bool enabled = []() {
+        const char * v = std::getenv("GGML_SYCL_BF16_SG8");
+        return v && v[0] == '1';
+    }();
+    return enabled;
+}
+
+template <int NC>
+static inline void bf16_sg8_mul_mat_kernel(const uint16_t * vx,
+                                           const float *    vy,
+                                           float *          dst,
+                                           const int        ncols,
+                                           const int        nrows,
+                                           const int        ldy,
+                                           const int        ldd,
+                                           const int        tile,
+                                           const int        lid) {
+    using namespace sycl::ext::intel::esimd;
+    constexpr int ROWS = 4;
+    constexpr int KS   = 8;
+    constexpr int KC   = 16; // 16 bf16 = 32B load per thread
+
+    slm_init<KS * NC * ROWS * sizeof(float)>();
+
+    const int row0 = tile * ROWS;
+    simd<float, KC> acc[NC][ROWS];
+#pragma unroll
+    for (int m = 0; m < NC; ++m) {
+#pragma unroll
+        for (int r = 0; r < ROWS; ++r) {
+            acc[m][r] = 0.0f;
+        }
+    }
+
+    const int k_stride = KS * KC;
+    for (int k = lid * KC; k < ncols; k += k_stride) {
+        simd<float, KC> y[NC];
+#pragma unroll
+        for (int m = 0; m < NC; ++m) {
+            y[m] = block_load<float, KC>(vy + (size_t) m * ldy + k);
+        }
+
+#pragma unroll
+        for (int r = 0; r < ROWS; ++r) {
+            const int rr = row0 + r;
+            if (rr < nrows) {
+                simd<uint16_t, KC> wh = block_load<uint16_t, KC>(vx + (size_t) rr * ncols + k);
+                simd<uint32_t, KC> wu = convert<uint32_t>(wh) << 16;
+                simd<float, KC>    w  = wu.template bit_cast_view<float>();
+#pragma unroll
+                for (int m = 0; m < NC; ++m) {
+                    acc[m][r] += w * y[m];
+                }
+            }
+        }
+    }
+
+    simd<float, NC * ROWS> sums;
+#pragma unroll
+    for (int m = 0; m < NC; ++m) {
+#pragma unroll
+        for (int r = 0; r < ROWS; ++r) {
+            simd<float, 16> v  = acc[m][r];
+            simd<float, 8>  s8 = v.template select<8, 1>(0) + v.template select<8, 1>(8);
+            simd<float, 4>  s4 = s8.template select<4, 1>(0) + s8.template select<4, 1>(4);
+            simd<float, 2>  s2 = s4.template select<2, 1>(0) + s4.template select<2, 1>(2);
+            sums[m * ROWS + r] = s2[0] + s2[1];
+        }
+    }
+
+    slm_block_store<float, NC * ROWS>(lid * NC * ROWS * sizeof(float), sums);
+    barrier();
+    if (lid != 0) {
+        return;
+    }
+    sums = 0.0f;
+#pragma unroll
+    for (int j = 0; j < KS; ++j) {
+        sums += slm_block_load<float, NC * ROWS>(j * NC * ROWS * sizeof(float));
+    }
+
+#pragma unroll
+    for (int m = 0; m < NC; ++m) {
+#pragma unroll
+        for (int r = 0; r < ROWS; ++r) {
+            const int rr = row0 + r;
+            if (rr < nrows) {
+                dst[(size_t) m * ldd + rr] = sums[m * ROWS + r];
+            }
+        }
+    }
+}
+
+template <int NC>
+static void bf16_sg8_launch(const uint16_t * vx,
+                            const float *    vy,
+                            float *          dst,
+                            const int        ncols,
+                            const int        nrows,
+                            const int        ldy,
+                            const int        ldd,
+                            dpct::queue_ptr  stream) {
+    constexpr int ROWS    = 4;
+    constexpr int KS      = 8;
+    const size_t  n_tiles = (nrows + ROWS - 1) / ROWS;
+    stream->submit([&](sycl::handler & cgh) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+        cgh.parallel_for(sycl::nd_range<1>(sycl::range<1>(n_tiles * KS), sycl::range<1>(KS)),
+                         sycl::ext::oneapi::experimental::properties{
+                             sycl::ext::intel::experimental::grf_size<128> },
+                         [=](sycl::nd_item<1> it) [[intel::sycl_explicit_simd]] {
+                             bf16_sg8_mul_mat_kernel<NC>(
+                                 vx, vy, dst, ncols, nrows, ldy, ldd,
+                                 (int) it.get_group(0), (int) it.get_local_id(0));
+                         });
+#pragma clang diagnostic pop
+    });
+}
+
 #endif // GGML_SYCL_MMVQ_HAS_XMX
+
+bool ggml_sycl_mul_mat_bf16_sg8(int             device,
+                                const void *    src0_dd_i,
+                                const float *   src1_ddf_i,
+                                float *         dst_dd_i,
+                                int             ncols,
+                                int             nrows,
+                                int             src1_ncols,
+                                int             ldy,
+                                int             ldd,
+                                dpct::queue_ptr stream) {
+#ifdef GGML_SYCL_MMVQ_HAS_XMX
+    if (!ggml_sycl_bf16_sg8_env_enabled() || !ggml_sycl_xmx_sg8_enabled(device)) {
+        return false;
+    }
+    if (src1_ncols < 1 || src1_ncols > 8 || ncols < 256 || ncols % 16 != 0) {
+        return false;
+    }
+    if ((uintptr_t) src0_dd_i % 32 != 0 || (uintptr_t) src1_ddf_i % 16 != 0) {
+        return false;
+    }
+    const auto * vx = static_cast<const uint16_t *>(src0_dd_i);
+    switch (src1_ncols) {
+        case 1: bf16_sg8_launch<1>(vx, src1_ddf_i, dst_dd_i, ncols, nrows, ldy, ldd, stream); return true;
+        case 2: bf16_sg8_launch<2>(vx, src1_ddf_i, dst_dd_i, ncols, nrows, ldy, ldd, stream); return true;
+        case 3: bf16_sg8_launch<3>(vx, src1_ddf_i, dst_dd_i, ncols, nrows, ldy, ldd, stream); return true;
+        case 4: bf16_sg8_launch<4>(vx, src1_ddf_i, dst_dd_i, ncols, nrows, ldy, ldd, stream); return true;
+        case 5: bf16_sg8_launch<5>(vx, src1_ddf_i, dst_dd_i, ncols, nrows, ldy, ldd, stream); return true;
+        case 6: bf16_sg8_launch<6>(vx, src1_ddf_i, dst_dd_i, ncols, nrows, ldy, ldd, stream); return true;
+        case 7: bf16_sg8_launch<7>(vx, src1_ddf_i, dst_dd_i, ncols, nrows, ldy, ldd, stream); return true;
+        case 8: bf16_sg8_launch<8>(vx, src1_ddf_i, dst_dd_i, ncols, nrows, ldy, ldd, stream); return true;
+        default: return false;
+    }
+#else
+    GGML_UNUSED(device);
+    GGML_UNUSED(src0_dd_i);
+    GGML_UNUSED(src1_ddf_i);
+    GGML_UNUSED(dst_dd_i);
+    GGML_UNUSED(ncols);
+    GGML_UNUSED(nrows);
+    GGML_UNUSED(src1_ncols);
+    GGML_UNUSED(ldy);
+    GGML_UNUSED(ldd);
+    GGML_UNUSED(stream);
+    return false;
+#endif
+}
 
 bool ggml_sycl_mul_mat_vec_q_sg8(int                 device,
                                  const ggml_tensor * src0,
