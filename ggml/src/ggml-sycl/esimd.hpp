@@ -1361,6 +1361,24 @@ static void xmx_mul_mat_launch(const void *    vx,
                                dpct::queue_ptr stream) {
     // the fused kernel keeps two sets of accumulators in shared memory, half the threads for the same size
     constexpr int ks_max = xmx_n_split<NC>() / (FUSED ? 2 : 1);
+    // Shape-adaptive K-split for non-fused Xe2 XMX (NC <= 8), tuned on Arc Pro B60:
+    //   - wide K (bpr > 32, e.g. 19968): keep KS_MAX=32 (390 GB/s)
+    //   - short/medium K, tiny rows (nrows < 1024, e.g. 6656x256): KS_MAX=16 (occupancy, -10.0%)
+    //   - short/medium K, very tall rows (nrows > 8192, e.g. lm_head 6656x202048): KS_MAX=8 (441 GB/s, -5.9%)
+    //   - short/medium K, medium rows (1024..8192, e.g. 6656x4096, 4096x6656): KS_MAX=4 (-6.8% to -10.3%)
+    if constexpr (!FUSED && NC <= 8) {
+        const int bpr = ncols / QK_K;
+        if (bpr <= 32) {
+            if (nrows < 1024) {
+                xmx_mul_mat_launch_ks<HW, T, NC, 16, FUSED>(vx, vg, vy, dst, ncols, nrows, ncv, stride_y_bytes, ldd, glu_op, stream);
+            } else if (nrows > 8192) {
+                xmx_mul_mat_launch_ks<HW, T, NC, 8, FUSED>(vx, vg, vy, dst, ncols, nrows, ncv, stride_y_bytes, ldd, glu_op, stream);
+            } else {
+                xmx_mul_mat_launch_ks<HW, T, NC, 4, FUSED>(vx, vg, vy, dst, ncols, nrows, ncv, stride_y_bytes, ldd, glu_op, stream);
+            }
+            return;
+        }
+    }
     xmx_mul_mat_launch_ks<HW, T, NC, ks_max, FUSED>(vx, vg, vy, dst, ncols, nrows, ncv, stride_y_bytes, ldd, glu_op,
                                                     stream);
 }
