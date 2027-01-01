@@ -990,7 +990,12 @@ static void fattn_dpas_case(ggml_backend_sycl_context & ctx, ggml_tensor * dst) 
     // Xe2 core = 8 EUs, nsm = EUs / 16.
     const int xe_cores = std::max(1, ggml_sycl_info().devices[ctx.device].nsm * 2);
     // DEC: one sub-group per work-group, four 256-register threads per EU
-    const int wave     = xe_cores * (DEC ? 32 : NR16 == 1 && !PIPE ? 4 : 2);
+    // Unstaged F16 D=128 32-row (ST=0) runs with 128 GRF (2x EU occupancy), so 4 WGs/core
+    // saturates Xe2 latency hiding without excessive split-KV combine overhead (B60 69K: -40.6% FA).
+    const int wave_mult = (F16 && !DEC && NR16 == 2 && !PIPE && D == 128 && ST == 0)
+        ? 4
+        : (DEC ? 32 : NR16 == 1 && !PIPE ? 4 : 2);
+    const int wave     = xe_cores * wave_mult;
     const int nwg      = nkvh * ne03 * (DEC ? (p.G + 15) / 16 : p.nqc);
     const int ntiles   = (ne11 + TK - 1) / TK;
     int nsplit = std::max(1, std::min(wave / nwg, ntiles));
@@ -1023,8 +1028,11 @@ static void fattn_dpas_case(ggml_backend_sycl_context & ctx, ggml_tensor * dst) 
         // the large register file holds PIPE's tile in flight
         launch(std::true_type{});
     } else if constexpr (NR16 == 2) {
-        // the large register file pays off for 32-row launches from about 4K keys
-        if (ne11 >= 4096) {
+        // Unstaged F16 D=128 (ST=0) prefers 128 GRF to double EU occupancy and hide global load latency.
+        if constexpr (F16 && D == 128 && ST == 0) {
+            launch(std::false_type{});
+        } else if (ne11 >= 4096) {
+            // the large register file pays off for 32-row launches from about 4K keys
             launch(std::true_type{});
         } else {
             launch(std::false_type{});
@@ -1144,7 +1152,8 @@ static void fattn_dpas_dispatch_f16(ggml_backend_sycl_context & ctx, ggml_tensor
             } else if (rows16) {
                 fattn_dpas_case<128, 1, 8, 1, 1, false, true>(ctx, dst);
             } else {
-                fattn_dpas_case<128, 2, 4, 1, 1, false, true>(ctx, dst);
+                // Unstaged 64-key tiles (ST=0) with 128 GRF and wave_mult=4 beat staged ST=1 by ~40% at 69K ctx on B60.
+                fattn_dpas_case<128, 2, 4, 1, 0, false, true>(ctx, dst);
             }
             break;
         case 256:
